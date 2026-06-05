@@ -54,6 +54,7 @@ import {FocusInvalidCodeExamplesComponent} from './code-examples/focus-invalid/f
 import {ExternalLinkCodeExamplesComponent} from './code-examples/external-link/external-link-code-examples.component';
 import {Popover12CodeExamplesComponent} from './code-examples/popover-12/popover12-code-examples.component';
 import {FocusWithOutlineExamplesComponent} from './code-examples/focus-with-outline/focus-with-outline-examples.component';
+import {LocalizeCodeExamplesComponent} from './code-examples/localize/localize-code-examples.component';
 
 /* These imports are sorted alphabetically to reduce merge conflicts.
    If you add a new import above, please make sure it is sorted
@@ -86,6 +87,7 @@ const codeExamples: Record<string, Type<CodeExamples>> = {
 	icons: IconsCodeExamplesComponent,
 	language: LanguageCodeExamplesComponent,
 	'list-group': ListGroupCodeExamplesComponent,
+	localize: LocalizeCodeExamplesComponent,
 	'master-layout': MasterLayoutCodeExamplesComponent,
 	'material-table': MaterialTableCodeExamplesComponent,
 	'nav-tree': NavTreeCodeExamplesComponent,
