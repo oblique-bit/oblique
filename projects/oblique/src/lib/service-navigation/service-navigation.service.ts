@@ -50,6 +50,8 @@ export class ObServiceNavigationService {
 		it: 'Italiano',
 		en: 'English',
 	};
+	private readonly replaceLogoutUrlSource = signal<Signal<string | undefined> | null>(null);
+	private readonly replaceLogoutUrl = computed(() => this.replaceLogoutUrlSource()?.() ?? undefined);
 	private readonly rootUrl = signal<string | undefined>(undefined);
 	private readonly rootUrl$ = toObservable(this.rootUrl).pipe(filter((rootUrl): rootUrl is string => !!rootUrl));
 	private readonly returnUrlSource = signal<Signal<string | undefined> | null>(null);
@@ -61,8 +63,8 @@ export class ObServiceNavigationService {
 	);
 
 	private readonly config$ = this.rootUrl$.pipe(
-		combineLatestWith(toObservable(this.favoriteApplicationsCount)),
-		switchMap(([rootUrl, favoriteApplicationsCount]) => {
+		combineLatestWith(toObservable(this.favoriteApplicationsCount), toObservable(this.replaceLogoutUrl)),
+		switchMap(([rootUrl, favoriteApplicationsCount, replaceLogoutUrl]) => {
 			this.httpApiInterceptorEvents.deactivateNotificationOnNextAPICalls(1);
 			return this.configService.fetchUrls(rootUrl).pipe(
 				catchError(() => {
@@ -87,10 +89,10 @@ export class ObServiceNavigationService {
 					this.timeoutService.rootUrl = rootUrl;
 				}),
 				tap(data => {
-					this.timeoutService.logoutUrl = data.logout.url;
+					this.timeoutService.logoutUrl = replaceLogoutUrl ?? data.logout.url;
 				}),
 				tap(data => {
-					this.redirectorService.logoutUrl = data.logout.url;
+					this.redirectorService.logoutUrl = replaceLogoutUrl ?? data.logout.url;
 				})
 			);
 		}),
@@ -147,6 +149,14 @@ export class ObServiceNavigationService {
 	 */
 	connectReturnUrl(source: Signal<string | undefined>): void {
 		this.returnUrlSource.set(source);
+	}
+
+	/**
+	 * Connects the replace logout URL signal so it overrides the logout URL provided by the backend.
+	 * @param source the signal providing the replacement logout URL
+	 */
+	connectReplaceLogoutUrl(source: Signal<string | undefined>): void {
+		this.replaceLogoutUrlSource.set(source);
 	}
 
 	/**

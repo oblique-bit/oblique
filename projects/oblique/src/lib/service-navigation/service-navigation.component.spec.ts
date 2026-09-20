@@ -86,6 +86,7 @@ describe('ObServiceNavigationComponent', () => {
 	const mockServiceNavigationService = {
 		setUpRootUrls: vi.fn(),
 		connectReturnUrl: vi.fn(),
+		connectReplaceLogoutUrl: vi.fn(),
 		loginUrl: signal('loginUrl'),
 		profileUrls: signal([{url: 'profileUrl', label: 'profile', isInternalLink: true}]),
 		inboxMailUrl: signal('inboxMailUrl'),
@@ -124,6 +125,7 @@ describe('ObServiceNavigationComponent', () => {
 	};
 
 	beforeEach(async () => {
+		mockServiceNavigationService.loginState.set('SA');
 		TestBed.overrideProvider(ObServiceNavigationService, {useValue: mockServiceNavigationService});
 		await TestBed.configureTestingModule({
 			declarations: [
@@ -251,6 +253,16 @@ describe('ObServiceNavigationComponent', () => {
 				it('should call "connectReturnUrl" with the returnUrl signal', () => {
 					expect(service.connectReturnUrl).toHaveBeenCalledWith(component.returnUrl);
 				});
+			});
+		});
+
+		describe('replaceLogoutUrl', () => {
+			it('should be initialized to undefined', () => {
+				expect(component.replaceLogoutUrl()).toBeUndefined();
+			});
+
+			it('should call "connectReplaceLogoutUrl" with the replaceLogoutUrl signal', () => {
+				expect(service.connectReplaceLogoutUrl).toHaveBeenCalledWith(component.replaceLogoutUrl);
 			});
 		});
 
@@ -566,6 +578,21 @@ describe('ObServiceNavigationComponent', () => {
 						expect(await customElements[index].text()).toBe(content);
 					});
 				});
+			});
+		});
+
+		describe('replaceLoginUrl bindings', () => {
+			it('should pass replaceLoginUrl to ob-service-navigation-authentication', async () => {
+				const randomUrl = 'randomUrl';
+				mockServiceNavigationService.qualityOfAuthentication.set(ObEQualityOfAuthentication.ANONYMOUS);
+				fixture.componentRef.setInput('displayAuthentication', true);
+				fixture.componentRef.setInput('replaceLoginUrl', randomUrl);
+				fixture.detectChanges();
+
+				const authenticationHarness = await harness.getAuthenticationHarness();
+				const linkElement = await authenticationHarness.getLinkElement();
+
+				expect(await linkElement.getAttribute('href')).toBe(randomUrl);
 			});
 		});
 

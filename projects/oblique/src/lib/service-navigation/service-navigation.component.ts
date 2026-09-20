@@ -55,6 +55,8 @@ export class ObServiceNavigationComponent implements OnInit {
 	readonly environment = input<ObEPamsEnvironment>();
 	readonly rootUrl = input<string>();
 	readonly returnUrl = input<string>();
+	readonly replaceLoginUrl = input<string>();
+	readonly replaceLogoutUrl = input<string>();
 	readonly pamsAppId = input<string>();
 	readonly displayMessage = input(false);
 	readonly useInfoBackend = input(false);
@@ -76,7 +78,7 @@ export class ObServiceNavigationComponent implements OnInit {
 	);
 	readonly logoutTriggered = outputFromObservable<string>(inject(ObServiceNavigationService).getLogoutTrigger$());
 	readonly customWidgetTemplate = contentChildren<TemplateRef<unknown>>('customWidgetTemplate');
-	readonly loginUrl = inject(ObServiceNavigationService).loginUrl;
+	readonly loginUrl = computed(() => this.replaceLoginUrl() ?? this.headerControlsService.loginUrl());
 	/**
 	 * @deprecated since version 16.1. It will be removed with Oblique 17. Use qualityOfAuthentication instead
 	 */
@@ -108,6 +110,7 @@ export class ObServiceNavigationComponent implements OnInit {
 
 	constructor() {
 		this.headerControlsService.connectReturnUrl(this.returnUrl);
+		this.headerControlsService.connectReplaceLogoutUrl(this.replaceLogoutUrl);
 		// These inputs are synced to the service via toObservable().subscribe() because the service
 		// exposes imperative setters (setHandleLogout / setEportalLanguageSynchronization) that write to
 		// plain properties on downstream services (redirectorService.handleLogout and
