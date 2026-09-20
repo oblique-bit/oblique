@@ -82,6 +82,8 @@ export class ServiceNavigationSampleComponent implements OnInit {
 		formUrlText: 'form detailed text',
 	};
 	hasCustomWidgets = true;
+	replaceLoginUrl: string | undefined = undefined;
+	replaceLogoutUrl: string | undefined = undefined;
 	readonly rootUrl = environment.pams?.rootUrl;
 	readonly environment = environment.pams?.environment;
 

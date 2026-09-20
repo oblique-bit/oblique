@@ -22,6 +22,8 @@
 			[displayLanguages]="displayLanguages"
 			[eportalLanguageSynchronization]="eportalLanguageSynchronization"
 			[handleLogout]="handleLogout"
+			[replaceLoginUrl]="replaceLoginUrl"
+			[replaceLogoutUrl]="replaceLogoutUrl"
 			(qualityOfAuthentication)="qualityOfAuthentication = $event"
 			(logoutTriggered)="logoutURL = $event"
 		>
@@ -100,6 +102,17 @@
 		<fieldset class="toggles">
 			<legend>ePortal language synchronization</legend>
 			<mat-slide-toggle [(ngModel)]="eportalLanguageSynchronization">toggle synchronization</mat-slide-toggle>
+		</fieldset>
+		<fieldset>
+			<legend>Replace login/logout urls</legend>
+			<mat-form-field>
+				<mat-label>Replace login url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLoginUrl" />
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Replace logout url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLogoutUrl" />
+			</mat-form-field>
 		</fieldset>
 	</ng-container>
 </ob-column-layout>
