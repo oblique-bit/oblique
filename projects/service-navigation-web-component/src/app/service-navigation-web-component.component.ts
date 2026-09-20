@@ -88,6 +88,8 @@ export class ObServiceNavigationWebComponentComponent implements OnChanges, OnIn
 	readonly pamsAppId = input<string>(undefined);
 	readonly rootUrl = input<string>(undefined);
 	readonly returnUrl = input<string>(undefined);
+	readonly replaceLoginUrl = input<string>(undefined);
+	readonly replaceLogoutUrl = input<string>(undefined);
 	readonly customButtons = input<string>(undefined);
 	readonly languageChange = outputFromObservable<string>(inject(TranslationsService).languageChange$);
 	/**

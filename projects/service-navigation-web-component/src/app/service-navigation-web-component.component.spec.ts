@@ -62,6 +62,31 @@ describe(ObServiceNavigationWebComponentComponent.name, () => {
 			);
 		});
 
+		describe('replace url inputs', () => {
+			beforeEach(() => {
+				fixture.componentRef.setInput('environment', 'DEV');
+				fixture.componentRef.setInput('languageList', 'en');
+			});
+
+			it('should send replaceLoginUrl to ob-service-navigation', () => {
+				fixture.componentRef.setInput('replaceLoginUrl', 'https://login.example.ch');
+				fixture.detectChanges();
+
+				const serviceNavigation = fixture.debugElement.query(By.directive(ObServiceNavigationComponent));
+
+				expect(serviceNavigation.componentInstance.replaceLoginUrl()).toBe('https://login.example.ch');
+			});
+
+			it('should send replaceLogoutUrl to ob-service-navigation', () => {
+				fixture.componentRef.setInput('replaceLogoutUrl', 'https://logout.example.ch');
+				fixture.detectChanges();
+
+				const serviceNavigation = fixture.debugElement.query(By.directive(ObServiceNavigationComponent));
+
+				expect(serviceNavigation.componentInstance.replaceLogoutUrl()).toBe('https://logout.example.ch');
+			});
+		});
+
 		it.each(['DEV', 'TEST', 'REF', 'ABN', 'PROD'])('should embed service-navigation', environment => {
 			fixture.componentRef.setInput('environment', environment);
 			fixture.componentRef.setInput('languageList', 'en');
