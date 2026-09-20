@@ -187,6 +187,22 @@ describe('ObMasterLayoutHeaderComponent', () => {
 			});
 		});
 
+		describe('service navigation replace login/logout urls', () => {
+			const parameters = ['replaceLoginUrl', 'replaceLogoutUrl'] as const;
+
+			it.each(parameters)('should send %s to ob-service-navigation', (replaceUrlParameter: string) => {
+				const exempleUrl = 'https://example.ch';
+				mockMasterLayoutService.header.updateServiceNavigationConfiguration({
+					[replaceUrlParameter]: exempleUrl,
+				});
+				fixture.detectChanges();
+
+				const serviceNavigation = fixture.nativeElement.querySelector('ob-service-navigation');
+
+				expect(serviceNavigation[replaceUrlParameter]).toBe(exempleUrl);
+			});
+		});
+
 		describe('emitLoginState', () => {
 			beforeEach(() => {
 				vi.spyOn(mockMasterLayoutService.header, 'emitLoginState');
