@@ -61,6 +61,7 @@ export {
 	ObIServiceNavigationLink,
 	ObIServiceNavigationContact,
 	ObLoginState,
+	ObEQualityOfAuthentication,
 	OB_PAMS_CONFIGURATION,
 } from './lib/service-navigation';
 export {

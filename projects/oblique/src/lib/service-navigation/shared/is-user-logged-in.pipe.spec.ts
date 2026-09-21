@@ -1,5 +1,5 @@
 import {ObIsUserLoggedInPipe} from './is-user-logged-in.pipe';
-import {ObLoginState} from '../service-navigation.model';
+import {ObEQualityOfAuthentication} from '../service-navigation.model';
 
 describe('IsUserLoggedInPipe', () => {
 	const pipe = new ObIsUserLoggedInPipe();
@@ -8,15 +8,23 @@ describe('IsUserLoggedInPipe', () => {
 	});
 
 	describe('transform', () => {
-		describe.each([undefined, 'SA', 'S1'])('With "%s" as loginState', loginState => {
-			it('should be false', () => {
-				expect(pipe.transform(loginState as ObLoginState)).toBe(false);
-			});
-		});
+		describe.each([undefined, ObEQualityOfAuthentication.ANONYMOUS, ObEQualityOfAuthentication.WEAK])(
+			'With "%s" as qualityOfAuthentication',
+			qualityOfAuthentication => {
+				it('should be false', () => {
+					expect(pipe.transform(qualityOfAuthentication)).toBe(false);
+				});
+			}
+		);
 
-		describe.each(['S2OK', 'S2+OK', 'S3OK', 'S3+OK'])('With "%s" as loginState', loginState => {
+		describe.each([
+			ObEQualityOfAuthentication.NORMAL,
+			ObEQualityOfAuthentication.VERIFIED,
+			ObEQualityOfAuthentication.STRONG,
+			ObEQualityOfAuthentication.VERY_STRONG,
+		])('With "%s" as qualityOfAuthentication', qualityOfAuthentication => {
 			it('should be true', () => {
-				expect(pipe.transform(loginState as ObLoginState)).toBe(true);
+				expect(pipe.transform(qualityOfAuthentication)).toBe(true);
 			});
 		});
 	});

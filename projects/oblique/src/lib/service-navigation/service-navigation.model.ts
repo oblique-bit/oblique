@@ -35,6 +35,14 @@ export interface ObISectionLink {
 }
 
 export type ObLoginState = 'SA' | 'S1' | 'S2OK' | 'S2+OK' | 'S3OK' | 'S3+OK';
+export enum ObEQualityOfAuthentication {
+	ANONYMOUS = 0,
+	WEAK = 20,
+	NORMAL = 30,
+	VERIFIED = 40,
+	STRONG = 50,
+	VERY_STRONG = 60,
+}
 
 export interface ObIServiceNavigationApplication {
 	image: string;

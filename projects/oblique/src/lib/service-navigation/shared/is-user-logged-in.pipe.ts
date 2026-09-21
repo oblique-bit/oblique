@@ -1,12 +1,12 @@
 import {Pipe, PipeTransform} from '@angular/core';
-import {ObLoginState} from '../service-navigation.model';
+import {ObEQualityOfAuthentication} from '../service-navigation.model';
 
 @Pipe({
 	name: 'obIsUserLoggedIn',
 	standalone: false,
 })
 export class ObIsUserLoggedInPipe implements PipeTransform {
-	transform(loginState: ObLoginState): boolean {
-		return !!loginState?.includes('OK');
+	transform(qualityOfLife: ObEQualityOfAuthentication | undefined): boolean {
+		return (qualityOfLife ?? ObEQualityOfAuthentication.ANONYMOUS) >= ObEQualityOfAuthentication.NORMAL;
 	}
 }

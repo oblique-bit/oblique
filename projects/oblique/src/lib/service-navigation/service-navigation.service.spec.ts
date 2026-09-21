@@ -5,7 +5,7 @@ import {map} from 'rxjs/operators';
 import {ObServiceNavigationConfigApiService} from './api/service-navigation-config-api.service';
 import {ObServiceNavigationPollingService} from './api/service-navigation-polling.service';
 import {ObServiceNavigationApplicationsService} from './applications/service-navigation-applications.service';
-import {ObEPamsEnvironment, ObISectionLink, ObLoginState} from './service-navigation.model';
+import {ObEPamsEnvironment, ObEQualityOfAuthentication, ObISectionLink, ObLoginState} from './service-navigation.model';
 import {ObIServiceNavigationState} from './api/service-navigation.api.model';
 import {ObServiceNavigationService} from './service-navigation.service';
 import {ObServiceNavigationTimeoutService} from './timeout/service-navigation-timeout.service';
@@ -84,7 +84,7 @@ describe('ObServiceNavigationService', () => {
 					useValue: {
 						initialize: mockLanguageSynchronizationInitialize,
 						setLanguage: mockLanguageSynchronizationSetLanguage,
-						loginLevel: 'SA',
+						qualityOfAuthentication: ObEQualityOfAuthentication.ANONYMOUS,
 					},
 				},
 				{provide: ObGlobalEventsService, useValue: {navigate$: mockNavigate$.asObservable()}},
@@ -110,7 +110,7 @@ describe('ObServiceNavigationService', () => {
 			applicationsService = TestBed.inject(ObServiceNavigationApplicationsService);
 			redirectorService = TestBed.inject(ObServiceNavigationTimeoutRedirectorService);
 			service.setFavoriteApplicationsCount(1);
-			languageSynchronizationService.loginLevel = 'SA';
+			languageSynchronizationService.qualityOfAuthentication = ObEQualityOfAuthentication.ANONYMOUS;
 			TestBed.flushEffects();
 		});
 
@@ -381,7 +381,10 @@ describe('ObServiceNavigationService', () => {
 								beforeEach(() => {
 									service.setPamsAppId(fakePamsAppId);
 									TestBed.flushEffects();
-									mockStateChange.next({loginState: 'S3+OK', profile: {}} as ObIServiceNavigationState);
+									mockStateChange.next({
+										qoa: ObEQualityOfAuthentication.STRONG,
+										profile: {},
+									} as ObIServiceNavigationState);
 									urls = service.profileUrls();
 								});
 
@@ -398,11 +401,14 @@ describe('ObServiceNavigationService', () => {
 								});
 							});
 
-							describe.each(['SA', 'S1'])('no enough rights with %s', rightLevel => {
+							describe('without enough rights', () => {
 								it('should return empty array', () => {
 									service.setPamsAppId(fakePamsAppId);
 									TestBed.flushEffects();
-									mockStateChange.next({loginState: rightLevel, profile: {}} as ObIServiceNavigationState);
+									mockStateChange.next({
+										qoa: ObEQualityOfAuthentication.ANONYMOUS,
+										profile: {},
+									} as ObIServiceNavigationState);
 									expect(service.profileUrls()).toHaveLength(0);
 								});
 							});
@@ -524,14 +530,14 @@ describe('ObServiceNavigationService', () => {
 			expect(mockLanguageSynchronizationSetLanguage).toHaveBeenNthCalledWith(1, languageCode);
 		});
 
-		it('should set login state', () => {
-			const loginLevel: ObLoginState = 'S2OK';
+		it('should set quality of authentication', () => {
+			const qualityOfAuthentication = ObEQualityOfAuthentication.NORMAL;
 
 			service.setUpRootUrls(ObEPamsEnvironment.TEST);
 			TestBed.flushEffects();
-			mockStateChange.next({loginState: loginLevel, profile: {}} as ObIServiceNavigationState);
+			mockStateChange.next({qoa: qualityOfAuthentication, profile: {}} as ObIServiceNavigationState);
 
-			expect(languageSynchronizationService.loginLevel).toBe(loginLevel);
+			expect(languageSynchronizationService.qualityOfAuthentication).toBe(qualityOfAuthentication);
 		});
 	});
 

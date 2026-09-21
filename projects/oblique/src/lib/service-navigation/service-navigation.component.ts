@@ -13,6 +13,7 @@ import {ObServiceNavigationService} from './service-navigation.service';
 import {ObIServiceNavigationBackendInfo} from './api/service-navigation.api.model';
 import {
 	ObEPamsEnvironment,
+	ObEQualityOfAuthentication,
 	ObIServiceNavigationContact,
 	ObIServiceNavigationLink,
 	ObLoginState,
@@ -67,10 +68,14 @@ export class ObServiceNavigationComponent implements OnInit {
 	readonly loginStateChange = outputFromObservable<ObLoginState | undefined>(
 		toObservable(inject(ObServiceNavigationService).loginState)
 	);
+	readonly qualityOfAuthenticationChange = outputFromObservable<ObEQualityOfAuthentication | undefined>(
+		toObservable(inject(ObServiceNavigationService).qualityOfAuthentication)
+	);
 	readonly logoutTriggered = outputFromObservable<string>(inject(ObServiceNavigationService).getLogoutTrigger$());
 	readonly customWidgetTemplate = contentChildren<TemplateRef<unknown>>('customWidgetTemplate');
 	readonly loginUrl = inject(ObServiceNavigationService).loginUrl;
 	readonly loginState = inject(ObServiceNavigationService).loginState;
+	readonly qualityOfAuthentication = inject(ObServiceNavigationService).qualityOfAuthentication;
 	readonly userName = inject(ObServiceNavigationService).userName;
 	readonly profileUrls = inject(ObServiceNavigationService).profileUrls;
 	readonly inboxMailUrl = inject(ObServiceNavigationService).inboxMailUrl;

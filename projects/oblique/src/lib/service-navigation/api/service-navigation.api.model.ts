@@ -1,4 +1,5 @@
 import {
+	ObEQualityOfAuthentication,
 	ObIServiceNavigationContact,
 	ObIServiceNavigationLink,
 	ObLoginState,
@@ -82,6 +83,7 @@ export interface ObIServiceNavigationState {
 	favoriteApps: ObIServiceNavigationRawApplication[];
 	lastUsedApps: ObIServiceNavigationRawApplication[];
 	loginState: ObLoginState;
+	qoa: ObEQualityOfAuthentication;
 	messageCount: number;
 	profile: ObIProfileState;
 }
