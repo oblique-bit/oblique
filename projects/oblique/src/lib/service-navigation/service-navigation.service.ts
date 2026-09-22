@@ -275,7 +275,10 @@ export class ObServiceNavigationService {
 	);
 	/** The URL of the applications overview page. */
 	readonly applicationsUrl = this.toSignalWithFallback(this.config$.pipe(map(config => config.allServices.url)), '');
-	/** The current login state of the user. */
+	/**
+	 * The current login state of the user.
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use new qualityOfAuthentication instead
+	 */
 	readonly loginState = toSignal(
 		this.config$.pipe(
 			switchMap(() => this.state$),

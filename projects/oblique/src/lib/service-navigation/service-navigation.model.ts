@@ -34,6 +34,9 @@ export interface ObISectionLink {
 	extraText?: string;
 }
 
+/**
+ * @deprecated since version 16.1. It will be removed with Oblique 17. Use ObEQualityOfAuthentication instead
+ */
 export type ObLoginState = 'SA' | 'S1' | 'S2OK' | 'S2+OK' | 'S3OK' | 'S3+OK';
 export enum ObEQualityOfAuthentication {
 	ANONYMOUS = 0,
