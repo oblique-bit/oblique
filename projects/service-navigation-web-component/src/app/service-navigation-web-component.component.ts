@@ -19,6 +19,7 @@ import {MatBadgeModule} from '@angular/material/badge';
 import {ObServiceNavigationModule} from '../../../oblique/src/lib/service-navigation/service-navigation.module';
 import {
 	ObEPamsEnvironment,
+	type ObEQualityOfAuthentication,
 	type ObIServiceNavigationContact,
 	type ObIServiceNavigationLink,
 	type ObLoginState,
@@ -90,6 +91,7 @@ export class ObServiceNavigationWebComponentComponent implements OnChanges, OnIn
 	readonly customButtons = input<string>(undefined);
 	readonly languageChange = outputFromObservable<string>(inject(TranslationsService).languageChange$);
 	readonly loginState = output<ObLoginState>();
+	readonly qualityOfAuthentication = output<ObEQualityOfAuthentication>();
 	readonly buttonClickedEmitter = output<ObEIcon>();
 	readonly logoutTriggered = output<string>();
 
