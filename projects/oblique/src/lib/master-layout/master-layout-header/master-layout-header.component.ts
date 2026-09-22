@@ -118,6 +118,9 @@ export class ObMasterLayoutHeaderComponent {
 		);
 	}
 
+	/**
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use emitQualityOfAuthentication instead
+	 */
 	emitLoginState(loginState: ObLoginState): void {
 		this.masterLayout.header.emitLoginState(loginState);
 	}

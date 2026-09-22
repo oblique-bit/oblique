@@ -17,12 +17,18 @@ type ObIServiceNavigationConfigurationUpdate = Omit<Partial<ObIServiceNavigation
 @Injectable({providedIn: 'root'})
 export class ObMasterLayoutHeaderService {
 	readonly configEvents$: Observable<ObIMasterLayoutEvent>;
+	/**
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use qualityOfAuthentication$ instead
+	 */
 	readonly loginState$: Observable<ObLoginState>;
 	readonly qualityOfAuthentication$: Observable<ObEQualityOfAuthentication>;
 	readonly logoutUrl$: Observable<string>;
 	readonly serviceNavigationConfiguration: Signal<ObIServiceNavigationConfig>;
 	private readonly serviceNavigationConfigurationInternal: WritableSignal<ObIServiceNavigationConfig>;
 	private readonly events = new Subject<ObIMasterLayoutEvent>();
+	/**
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use qualityOfAuthentication instead
+	 */
 	private readonly loginState = new Subject<ObLoginState>();
 	private readonly qualityOfAuthentication = new Subject<ObEQualityOfAuthentication>();
 	private readonly logoutUrl = new Subject<string>();
@@ -86,6 +92,9 @@ export class ObMasterLayoutHeaderService {
 		);
 	}
 
+	/**
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use emitQualityOfAuthentication instead
+	 */
 	emitLoginState(loginState: ObLoginState): void {
 		this.loginState.next(loginState);
 	}
