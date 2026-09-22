@@ -24,7 +24,7 @@ import {ObMasterLayoutNavigationComponent} from '../master-layout-navigation/mas
 import {ObServiceNavigationModule} from '../../service-navigation/service-navigation.module';
 import {RouterModule} from '@angular/router';
 import {OB_HAS_LANGUAGE_IN_URL} from '../../language/language.provider';
-import {ObEPamsEnvironment} from '../../service-navigation/service-navigation.model';
+import {ObEPamsEnvironment, ObEQualityOfAuthentication} from '../../service-navigation/service-navigation.model';
 
 describe('ObMasterLayoutHeaderComponent', () => {
 	let component: ObMasterLayoutHeaderComponent;
@@ -40,6 +40,7 @@ describe('ObMasterLayoutHeaderComponent', () => {
 				this.serviceNavigationConfiguration.update(current => ({...current, ...configuration}));
 			},
 			emitLoginState: vi.fn(),
+			emitQualityOfAuthentication: vi.fn(),
 			emitLogoutUrl: vi.fn(),
 		},
 		layout: {configEvents$: new Subject<ObIMasterLayoutEvent>(), isMenuOpened: false},
@@ -198,6 +199,23 @@ describe('ObMasterLayoutHeaderComponent', () => {
 
 			it('should call emitLoginState on master layout service with the same parameter', () => {
 				expect(mockMasterLayoutService.header.emitLoginState).toHaveBeenCalledWith('S2OK');
+			});
+		});
+
+		describe('emitQualityOfAuthentication', () => {
+			beforeEach(() => {
+				vi.spyOn(mockMasterLayoutService.header, 'emitQualityOfAuthentication');
+				component.emitQualityOfAuthentication(ObEQualityOfAuthentication.NORMAL);
+			});
+
+			it('should call emitQualityOfAuthentication on master layout service once', () => {
+				expect(mockMasterLayoutService.header.emitQualityOfAuthentication).toHaveBeenCalledTimes(1);
+			});
+
+			it('should call emitQualityOfAuthentication on master layout service with the same parameter', () => {
+				expect(mockMasterLayoutService.header.emitQualityOfAuthentication).toHaveBeenCalledWith(
+					ObEQualityOfAuthentication.NORMAL
+				);
 			});
 		});
 

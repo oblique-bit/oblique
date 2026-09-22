@@ -17,6 +17,7 @@ import {ObINavigationLink} from '../master-layout.module';
 import {Observable, of} from 'rxjs';
 import {
 	ObEPamsEnvironment,
+	ObEQualityOfAuthentication,
 	ObIPamsConfiguration,
 	ObLoginState,
 } from '../../service-navigation/service-navigation.model';
@@ -55,6 +56,7 @@ export class ObMockMasterLayoutHeaderComponent {
 	readonly pamsConfiguration: ObIPamsConfiguration | null = null;
 
 	emitLoginState(loginState: ObLoginState): void {}
+	emitQualityOfAuthentication(qualityOfAuthentication: ObEQualityOfAuthentication): void {}
 	emitLogoutUrl(logoutUrl: string): void {}
 	emitNavigation(navigation: ObINavigationLink[]): void {}
 }

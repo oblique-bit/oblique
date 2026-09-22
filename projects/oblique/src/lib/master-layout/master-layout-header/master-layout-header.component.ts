@@ -35,6 +35,7 @@ import {
 } from '../master-layout.model';
 import {
 	ObEPamsEnvironment,
+	ObEQualityOfAuthentication,
 	ObIPamsConfiguration,
 	ObLoginState,
 } from '../../service-navigation/service-navigation.model';
@@ -119,6 +120,10 @@ export class ObMasterLayoutHeaderComponent {
 
 	emitLoginState(loginState: ObLoginState): void {
 		this.masterLayout.header.emitLoginState(loginState);
+	}
+
+	emitQualityOfAuthentication(qualityOfAuthentication: ObEQualityOfAuthentication): void {
+		this.masterLayout.header.emitQualityOfAuthentication(qualityOfAuthentication);
 	}
 
 	emitLogoutUrl(logoutUrl: string): void {

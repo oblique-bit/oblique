@@ -1,6 +1,10 @@
 import {Injectable, Signal, WritableSignal, inject, signal} from '@angular/core';
 import {Observable, Subject} from 'rxjs';
-import {ObIServiceNavigationContactBase, ObLoginState} from '../../service-navigation/service-navigation.model';
+import {
+	ObEQualityOfAuthentication,
+	ObIServiceNavigationContactBase,
+	ObLoginState,
+} from '../../service-navigation/service-navigation.model';
 import {ObMasterLayoutConfig} from '../master-layout.config';
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent, ObIServiceNavigationConfig} from '../master-layout.model';
 import {mergeDeep} from '../../utilities';
@@ -14,11 +18,13 @@ type ObIServiceNavigationConfigurationUpdate = Omit<Partial<ObIServiceNavigation
 export class ObMasterLayoutHeaderService {
 	readonly configEvents$: Observable<ObIMasterLayoutEvent>;
 	readonly loginState$: Observable<ObLoginState>;
+	readonly qualityOfAuthentication$: Observable<ObEQualityOfAuthentication>;
 	readonly logoutUrl$: Observable<string>;
 	readonly serviceNavigationConfiguration: Signal<ObIServiceNavigationConfig>;
 	private readonly serviceNavigationConfigurationInternal: WritableSignal<ObIServiceNavigationConfig>;
 	private readonly events = new Subject<ObIMasterLayoutEvent>();
 	private readonly loginState = new Subject<ObLoginState>();
+	private readonly qualityOfAuthentication = new Subject<ObEQualityOfAuthentication>();
 	private readonly logoutUrl = new Subject<string>();
 	private readonly config = inject(ObMasterLayoutConfig);
 	private isCustomInternal = this.config.header.isCustom;
@@ -30,6 +36,7 @@ export class ObMasterLayoutHeaderService {
 		this.serviceNavigationConfiguration = this.serviceNavigationConfigurationInternal.asReadonly();
 		this.configEvents$ = this.events.asObservable();
 		this.loginState$ = this.loginState.asObservable();
+		this.qualityOfAuthentication$ = this.qualityOfAuthentication.asObservable();
 		this.logoutUrl$ = this.logoutUrl.asObservable();
 	}
 
@@ -81,6 +88,10 @@ export class ObMasterLayoutHeaderService {
 
 	emitLoginState(loginState: ObLoginState): void {
 		this.loginState.next(loginState);
+	}
+
+	emitQualityOfAuthentication(qualityOfAuthentication: ObEQualityOfAuthentication): void {
+		this.qualityOfAuthentication.next(qualityOfAuthentication);
 	}
 
 	emitLogoutUrl(logoutUrl: string): void {
