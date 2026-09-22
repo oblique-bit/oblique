@@ -90,6 +90,9 @@ export class ObServiceNavigationWebComponentComponent implements OnChanges, OnIn
 	readonly returnUrl = input<string>(undefined);
 	readonly customButtons = input<string>(undefined);
 	readonly languageChange = outputFromObservable<string>(inject(TranslationsService).languageChange$);
+	/**
+	 * @deprecated since version 16.1. It will be removed with Oblique 17. Use qualityOfAuthentication instead
+	 */
 	readonly loginState = output<ObLoginState>();
 	readonly qualityOfAuthentication = output<ObEQualityOfAuthentication>();
 	readonly buttonClickedEmitter = output<ObEIcon>();
