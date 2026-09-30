@@ -1,0 +1,48 @@
+<!--
+name: add-oblique schematic
+slug: add-oblique
+order: 2
+min_version: 16
+max_version: null
+-->
+<h1>add-oblique schematic</h1><p>On this page you will learn how the add-oblique schematic embeds the Oblique master layout into a fresh Angular project.</p>
+<h2>Generating the Oblique master layout</h2>
+<p>The <code>add-oblique</code> schematic embeds the Oblique master layout into a fresh Angular project. It replaces the generated <code>app</code> component with a master layout setup and registers the supported locales. Run it with:</p>
+<pre><code>npx @angular/cli@latest generate @oblique/toolchain:add-oblique</code></pre>
+<p>Running the schematic will:</p>
+<ul>
+<li>embed the Oblique favicon into your <code>index.html</code>.</li>
+<li>replace the app component template with the Oblique master layout, using your application title and operator.</li>
+<li>replace the <code>title</code> property with a <code>year</code> signal used in the footer copyright.</li>
+<li>remove the title test that no longer applies.</li>
+<li>add the <code>ObMasterLayoutModule</code> to your <code>AppModule</code> and to the <code>TestBed</code> of the generated spec.</li>
+<li>call the <code>i18n</code> schematic with the provided locales. See the <a href="toolchain/i18n">i18n</a> documentation for details.</li>
+</ul>
+<p>The Oblique CLI runs this schematic as part of <code>ob new</code>. See the <a href="introductions/cli-16">CLI</a> documentation for details.</p>
+<h2>Options</h2>
+<p>Each option can be passed as an argument to the command. Options that are not passed are prompted for:</p>
+<pre><code>npx @angular/cli@latest generate @oblique/toolchain:add-oblique --title "My application" --application-operator "Federal Office" --locale "de-CH fr-CH it-CH"</code></pre>
+<p>Below is a list of all available options:</p>
+<ol>
+<li>
+<p><strong>What is the title of the application? This is a mandatory information (<code>--title</code>) </strong></p>
+<p>The title will automatically be set in the header of the application.</p>
+</li>
+<li>
+<p><strong>Enter the name and address of the federal office or other entity that operates the application. (<code>--application-operator</code>) </strong></p>
+<p>This information will be used for the footer copyright and wrapped in an <code>&lt;address&gt;</code> tag on the Accessibility Statement page. It accepts either text or a translation key, both of which support HTML.</p>
+</li>
+<li>
+<p><strong>Choose the supported locales (whitespace separated, e.g. de-CH fr-CH it-CH) (<code>--locale</code>) </strong></p>
+<p>The locales are passed to the <code>i18n</code> schematic, which registers them in Angular and Oblique. Defaults to <code>de-CH fr-CH it-CH</code>.</p>
+</li>
+<li>
+<p><strong>Disable schematic logging (<code>--silent</code>) </strong></p>
+<p>Disables the schematic logging. Defaults to <code>false</code>.</p>
+</li>
+</ol>
+<h2>Tips &amp; best practices</h2>
+<ul>
+<li>Use the CLI to create new projects rather than running the schematic manually.</li>
+<li>Adapt the Accessibility Statement information provided to <code>provideObliqueConfiguration</code> afterwards. See the <a href="helpers/provide-oblique-configuration-16">provideObliqueConfiguration</a> documentation.</li>
+</ul>

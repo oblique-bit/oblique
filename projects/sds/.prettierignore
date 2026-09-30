@@ -2,3 +2,5 @@
 schematics/src/**/*.js
 schematics/src/add-code-example/templates/**/*
 schematics/src/add-preview/templates/**/*
+# ignore CMS documentation sources: hand-authored HTML that must not be reformatted
+cms/toolchain/*.html
