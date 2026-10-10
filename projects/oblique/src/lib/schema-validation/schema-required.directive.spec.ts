@@ -155,9 +155,36 @@ class TestNumericFormArrayComponent {
 	};
 }
 
+@Component({
+	imports: [FormsModule, ReactiveFormsModule, ObSchemaValidationDirective, ObSchemaRequiredDirective, MatInput],
+	template: `<form [obSchemaValidation]="schema" [formGroup]="form">
+		<div formGroupName="nested">
+			<input matInput obSchemaValidate type="text" formControlName="text" />
+		</div>
+	</form>`,
+})
+class TestNestedReactiveComponent {
+	form = inject(FormBuilder).group({nested: inject(FormBuilder).group({text: ''})});
+	schema = {
+		title: 'SampleSchemaValidation',
+		type: 'object',
+		properties: {
+			nested: {
+				type: 'object',
+				required: ['text'],
+				properties: {text: {type: 'string'}},
+			},
+		},
+	};
+}
+
 describe(ObSchemaRequiredDirective.name, () => {
 	let fixture: ComponentFixture<
-		TestReactiveComponent | TestTemplateComponent | TestNumericFormArrayComponent | TestNestedTemplateComponent
+		| TestReactiveComponent
+		| TestTemplateComponent
+		| TestNumericFormArrayComponent
+		| TestNestedTemplateComponent
+		| TestNestedReactiveComponent
 	>;
 	let directive: ObSchemaRequiredDirective;
 
@@ -259,7 +286,24 @@ describe(ObSchemaRequiredDirective.name, () => {
 			fixture.detectChanges();
 		});
 
-		test('uses the model group path for required checks', () => {
+		test('uses the control path for required checks', () => {
+			expect(directive.required).toBe(true);
+		});
+	});
+
+	describe('Nested reactive form', () => {
+		beforeEach(async () => {
+			await TestBed.configureTestingModule({
+				imports: [ObSchemaRequiredDirective, TestNestedReactiveComponent],
+			}).compileComponents();
+
+			fixture = TestBed.createComponent(TestNestedReactiveComponent);
+			const debugElement = fixture.debugElement.query(By.directive(ObSchemaRequiredDirective));
+			directive = debugElement.injector.get(ObSchemaRequiredDirective);
+			fixture.detectChanges();
+		});
+
+		test('uses the control path for required checks', () => {
 			expect(directive.required).toBe(true);
 		});
 	});

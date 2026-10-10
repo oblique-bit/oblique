@@ -1,5 +1,5 @@
 import {AfterViewInit, Directive, ElementRef, OnInit, Renderer2, inject} from '@angular/core';
-import {NgControl, NgModelGroup} from '@angular/forms';
+import {FormControlName, NgControl, NgModel} from '@angular/forms';
 import {ObSchemaValidationDirective} from './schema-validation.directive';
 
 @Directive({
@@ -16,14 +16,14 @@ export class ObSchemaRequiredDirective implements AfterViewInit, OnInit {
 	private readonly host = inject(ElementRef);
 	private readonly renderer = inject(Renderer2);
 	private readonly control = inject(NgControl, {self: true});
-	private readonly modelGroup = inject(NgModelGroup, {optional: true});
 	private readonly schemaValidation = inject(ObSchemaValidationDirective);
 
 	ngOnInit(): void {
+		const control = this.control as NgModel | FormControlName;
+		// control.path includes the control's name which is passed separately
+		const path = control.path.slice(0, -1);
 		this.required =
-			typeof this.control.name === 'string'
-				? this.schemaValidation.isRequired(this.control.name, this.modelGroup?.path ?? [])
-				: false;
+			typeof this.control.name === 'string' ? this.schemaValidation.isRequired(this.control.name, path) : false;
 	}
 
 	ngAfterViewInit(): void {
