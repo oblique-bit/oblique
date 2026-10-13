@@ -1,4 +1,5 @@
 import {type Rule, type Tree, chain, template} from '@angular-devkit/schematics';
+import {NodeDependencyType, addPackageJsonDependency} from '@schematics/angular/utility/dependencies';
 import type {ObGroupLogger} from '../../../logger';
 import {addPropertyToJsonFile, readJson} from '../../shared/json';
 import {closeLogger} from '../../shared/logger-close';
@@ -17,8 +18,27 @@ export function adaptLintingConfiguration(logger: ObGroupLogger, prefix: string)
 
 function addLintPackageJsonProperties(logger: ObGroupLogger): Rule {
 	return (tree: Tree) => {
-		logger.step(`Add "scripts.format" property to package.json`);
-		addPropertyToJsonFile(tree, 'package.json', {key: 'scripts.format', value: 'npm run lint -- --fix'});
+		logger.step('Add Prettier to package.json');
+		const pkg = readJson(tree, 'package.json');
+		addPackageJsonDependency(tree, {
+			type: NodeDependencyType.Dev,
+			name: 'prettier',
+			version: '^3.8.4',
+		});
+		const scripts = pkg['scripts'];
+		const lintScript =
+			typeof scripts === 'object' && scripts !== null && 'lint' in scripts && typeof scripts['lint'] === 'string'
+				? scripts['lint']
+				: 'ng lint';
+		logger.step('Extend lint script and add format script with Prettier');
+		addPropertyToJsonFile(tree, 'package.json', {
+			key: 'scripts.lint',
+			value: `${lintScript} && prettier --check .`,
+		});
+		addPropertyToJsonFile(tree, 'package.json', {
+			key: 'scripts.format',
+			value: 'ng lint --fix && prettier --write .',
+		});
 		return tree;
 	};
 }

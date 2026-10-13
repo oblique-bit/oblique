@@ -26,7 +26,7 @@ describe(adaptLintingConfiguration.name, () => {
 
 	describe('with package.json', () => {
 		beforeEach(() => {
-			inputTree.create(packageJson, '{"keep": {}, "scripts": {"lint": ""}}');
+			inputTree.create(packageJson, '{"keep": {}, "scripts": {"lint": "ng lint"}}');
 		});
 
 		test('without tslint.json', async () => {
@@ -43,15 +43,34 @@ describe(adaptLintingConfiguration.name, () => {
 				inputTree.create('tsconfig.json', '{}');
 			});
 
-			test('package.json property addition', async () => {
+			test('Prettier dependency and scripts addition', async () => {
 				const resultTree = await runRule(runner, adaptLintingConfiguration(logger.group('A'), 'app'), {
 					tree: inputTree,
 					path: join(__dirname, '..'),
 				});
 
-				expect(resultTree.readText(packageJson)).toEqual(
-					'{"keep": {}, "scripts": {"lint": "","format": "npm run lint -- --fix"}}'
-				);
+				expect(resultTree.readJson(packageJson)).toMatchObject({
+					devDependencies: {prettier: '^3.8.4'},
+					scripts: {
+						lint: 'ng lint && prettier --check .',
+						format: 'ng lint --fix && prettier --write .',
+					},
+				});
+			});
+
+			test('falls back to ng lint when scripts.lint is not a string', async () => {
+				inputTree.overwrite(packageJson, '{"keep": {}, "scripts": {"lint": 42}}');
+				const resultTree = await runRule(runner, adaptLintingConfiguration(logger.group('A'), 'app'), {
+					tree: inputTree,
+					path: join(__dirname, '..'),
+				});
+
+				expect(resultTree.readJson(packageJson)).toMatchObject({
+					scripts: {
+						lint: 'ng lint && prettier --check .',
+						format: 'ng lint --fix && prettier --write .',
+					},
+				});
 			});
 
 			test('configuration file addition', async () => {
@@ -61,6 +80,7 @@ describe(adaptLintingConfiguration.name, () => {
 				});
 
 				expect(resultTree.exists('eslint.config.mjs')).toBe(true);
+				expect(resultTree.readText('.prettierrc.yml')).toContain('parser: angular');
 			});
 
 			test('references addition', async () => {

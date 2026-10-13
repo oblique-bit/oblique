@@ -1,0 +1,14 @@
+overrides:
+  - files: "*.{ts,js,mjs}"
+    options:
+      semi: true
+      singleQuote: true
+      bracketSpacing: false
+      trailingComma: es5
+      arrowParens: avoid
+  - files: "*.{css,scss}"
+    options:
+      semi: true
+  - files: "*.html"
+    options:
+      parser: angular
