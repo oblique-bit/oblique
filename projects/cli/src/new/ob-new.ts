@@ -209,7 +209,7 @@ function executeNgAddOblique(options: ObOptions, workingDirectory: string): void
 	execute({
 		name: 'ngAdd',
 		dependency: '@oblique/oblique',
-		options,
+		options: {...options, eslint: false},
 		spawnSyncOptions: {cwd: workingDirectory},
 	});
 }
