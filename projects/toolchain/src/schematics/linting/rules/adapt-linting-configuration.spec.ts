@@ -73,7 +73,8 @@ describe(adaptLintingConfiguration.name, () => {
 				});
 			});
 
-			test('configuration file addition', async () => {
+			test('configuration file addition and EditorConfig replacement', async () => {
+				inputTree.create('.editorconfig', 'old editor configuration');
 				const resultTree = await runRule(runner, adaptLintingConfiguration(logger.group('A'), 'app'), {
 					tree: inputTree,
 					path: join(__dirname, '..'),
@@ -81,6 +82,8 @@ describe(adaptLintingConfiguration.name, () => {
 
 				expect(resultTree.exists('eslint.config.mjs')).toBe(true);
 				expect(resultTree.readText('.prettierrc.yml')).toContain('parser: angular');
+				expect(resultTree.readText('.editorconfig')).toContain('max_line_length = false');
+				expect(resultTree.readText('.editorconfig')).not.toContain('old editor configuration');
 			});
 
 			test('references addition', async () => {

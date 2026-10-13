@@ -57,6 +57,10 @@ function addConfigurationFiles(logger: ObGroupLogger, prefix: string): Rule {
 					'Lint script might report additional errors about environment files'
 			);
 		}
+		if (tree.exists('.editorconfig')) {
+			logger.step('Replace ".editorconfig" configuration file');
+			tree.delete('.editorconfig');
+		}
 		return createFromTemplate('./templates/adapt-linting-configuration', [template({prefix})]);
 	};
 }
