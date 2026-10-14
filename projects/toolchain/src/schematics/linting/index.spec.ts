@@ -17,6 +17,17 @@ const testRunner = new SchematicTestRunner('schematics', join(__dirname, '../col
 const {logger, loggerGroups} = obMockLogger();
 
 describe('linting schematic', () => {
+	test('does not configure linting when declined', async () => {
+		const inputTree = new HostTree();
+
+		const resultTree = await runRule(testRunner, linting({silent: false, prefix: 'app', eslint: false}), {
+			tree: inputTree,
+			path: __dirname,
+		});
+
+		expect(resultTree.exists('package.json')).toBe(false);
+	});
+
 	test('orchestration', async () => {
 		const inputTree = new HostTree();
 		inputTree.create('package.json', JSON.stringify({devDependencies: {}}));
