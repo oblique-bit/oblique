@@ -21,7 +21,6 @@ describe(SchemaValidationSampleComponent.name, () => {
 	beforeEach(() => {
 		fixture = TestBed.createComponent(SchemaValidationSampleComponent);
 		component = fixture.componentInstance;
-		component.ngOnInit();
 		fixture.detectChanges();
 	});
 

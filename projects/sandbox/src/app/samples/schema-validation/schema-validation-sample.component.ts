@@ -1,9 +1,9 @@
-import {ChangeDetectionStrategy, Component, type OnInit, inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {
 	type AbstractControl,
+	FormControl,
+	FormGroup,
 	type NgForm,
-	UntypedFormBuilder,
-	type UntypedFormGroup,
 	type ValidationErrors,
 	type ValidatorFn,
 } from '@angular/forms';
@@ -18,13 +18,16 @@ import {of} from 'rxjs';
 	styleUrl: './schema-validation-sample.component.scss',
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class SchemaValidationSampleComponent implements OnInit {
-	text: string;
-	number: string;
-	firstName: string;
-	lastName: string;
+export class SchemaValidationSampleComponent {
+	text: string | undefined;
+	number: string | undefined;
+	firstName: string | undefined;
+	lastName: string | undefined;
 
-	materialTestForm: UntypedFormGroup;
+	materialTestForm = new FormGroup({
+		dateField: new FormControl<Date | string | number | null>(null),
+		textField: new FormControl<string | null>(''),
+	});
 
 	selectOptions = [
 		{label: 'Aaa', value: 'aaa'},
@@ -37,7 +40,23 @@ export class SchemaValidationSampleComponent implements OnInit {
 		{label: 'Invalid-3', value: 'invalid-3'},
 	];
 
-	formData: UntypedFormGroup;
+	formData = new FormGroup({
+		text: new FormControl<string | null>(null),
+		number: new FormControl<number | null>(null),
+		integer: new FormControl<number | null>(null),
+		date: new FormControl<Date | string | number | null>(null),
+		select: new FormControl<string | null>(null),
+		textarea: new FormControl<string | null>(null),
+		name: new FormGroup({
+			firstName: new FormControl<string | null>(null),
+			lastName: new FormControl<string | null>(null),
+			address: new FormGroup({
+				street: new FormControl<string | null>(null),
+				number: new FormControl<number | null>(null),
+			}),
+		}),
+	});
+
 	schema$ = of({
 		title: 'SampleSchemaSampleValidation',
 		type: 'object',
@@ -101,26 +120,8 @@ export class SchemaValidationSampleComponent implements OnInit {
 	});
 	private readonly schemaValidation = inject(ObSchemaValidationService);
 	private readonly notification = inject(ObNotificationService);
-	private readonly formBuilder = inject(UntypedFormBuilder);
 
-	ngOnInit(): void {
-		this.formData = this.formBuilder.group({
-			text: undefined,
-			number: undefined,
-			integer: undefined,
-			date: undefined,
-			select: undefined,
-			textarea: undefined,
-			name: this.formBuilder.group({
-				firstName: undefined,
-				lastName: undefined,
-				address: this.formBuilder.group({
-					street: undefined,
-					number: undefined,
-				}),
-			}),
-		});
-
+	constructor() {
 		this.initMaterialForm();
 	}
 
@@ -140,16 +141,12 @@ export class SchemaValidationSampleComponent implements OnInit {
 		this.schema$.subscribe(schema => {
 			const schemaValidatorInstance = this.schemaValidation.compileSchema(schema);
 
-			this.materialTestForm = this.formBuilder.group({
-				dateField: undefined,
-				textField: '',
-			});
+			this.materialTestForm.controls.dateField.setValidators([
+				schemaValidatorInstance.getValidator('date'),
+				this.dateBeforeNowValidator(),
+			]);
 
-			this.materialTestForm
-				.get('dateField')
-				.setValidators([schemaValidatorInstance.getValidator('date'), this.dateBeforeNowValidator()]);
-
-			this.materialTestForm.get('textField').setValidators([schemaValidatorInstance.getValidator('text')]);
+			this.materialTestForm.controls.textField.setValidators([schemaValidatorInstance.getValidator('text')]);
 		});
 	}
 
