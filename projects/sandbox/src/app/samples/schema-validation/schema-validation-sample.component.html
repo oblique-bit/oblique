@@ -71,6 +71,11 @@
 	<form [formGroup]="materialTestForm" [obSchemaValidation]="schema">
 		<fieldset>
 			<legend>Without obSchemaValidate</legend>
+			<ob-alert type="info">
+				The required marker (<code>*</code>) is not displayed in this example, even though the fields are required by
+				the schema. Without <code>obSchemaValidate</code>, Oblique does not inject the marker, and Material only shows
+				it natively for <code>Validators.required</code> or the <code>required</code> attribute.
+			</ob-alert>
 			<mat-form-field obErrorMessages>
 				<mat-label>Choose a date</mat-label>
 				<input matInput formControlName="dateField" [matDatepicker]="picker" />
