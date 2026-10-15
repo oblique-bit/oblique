@@ -21,6 +21,8 @@ import {of} from 'rxjs';
 export class SchemaValidationSampleComponent implements OnInit {
 	text: string;
 	number: string;
+	firstName: string;
+	lastName: string;
 
 	materialTestForm: UntypedFormGroup;
 

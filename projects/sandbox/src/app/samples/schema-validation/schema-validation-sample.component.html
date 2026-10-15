@@ -15,6 +15,20 @@
 				<input matInput obSchemaValidate formControlName="number" type="number" />
 				<mat-error />
 			</mat-form-field>
+			<div formGroupName="name">
+				<mat-form-field obErrorMessages>
+					<mat-label>First name</mat-label>
+					<input matInput obSchemaValidate formControlName="firstName" type="text" />
+					<mat-hint>Nested group: name.firstName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+				<mat-form-field obErrorMessages>
+					<mat-label>Last name</mat-label>
+					<input matInput obSchemaValidate formControlName="lastName" type="text" />
+					<mat-hint>Nested group: name.lastName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+			</div>
 		</fieldset>
 		<fieldset>
 			<legend>Template driven</legend>
@@ -28,6 +42,20 @@
 				<input matInput obSchemaValidate type="number" name="number" [(ngModel)]="number" />
 				<mat-error />
 			</mat-form-field>
+			<div ngModelGroup="name">
+				<mat-form-field obErrorMessages>
+					<mat-label>First name</mat-label>
+					<input matInput obSchemaValidate type="text" name="firstName" [(ngModel)]="firstName" />
+					<mat-hint>Nested group: name.firstName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+				<mat-form-field obErrorMessages>
+					<mat-label>Last name</mat-label>
+					<input matInput obSchemaValidate type="text" name="lastName" [(ngModel)]="lastName" />
+					<mat-hint>Nested group: name.lastName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+			</div>
 		</fieldset>
 		<fieldset [formGroup]="materialTestForm">
 			<legend>Without obSchemaValidate</legend>
