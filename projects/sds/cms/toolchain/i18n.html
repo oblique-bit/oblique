@@ -1,0 +1,35 @@
+<!--
+name: i18n schematic
+slug: i18n
+order: 3
+min_version: 16
+max_version: null
+-->
+<h1>i18n schematic</h1><p>On this page you will learn how the i18n schematic configures internationalization for an Angular project.</p>
+<h2>Configuring internationalization</h2>
+<p>The <code>i18n</code> schematic configures internationalization for an Angular project. It registers the supported locales in Angular and in Oblique, which shows a language control per language in the header. Run it with:</p>
+<pre><code>npx @angular/cli@latest generate @oblique/toolchain:i18n</code></pre>
+<p>For each provided locale, the schematic will:</p>
+<ul>
+<li>adapt the <code>app-module.ts</code> to register them in Angular with <code>registerLocaleData</code>.</li>
+<li>adapt the <code>app-module.ts</code> to provide them in Oblique, which will show a control per language in the header.</li>
+<li>set the <code>LOCALE_ID</code> to the first provided language, unless a <code>LOCALE_ID</code> provider already exists.</li>
+<li>configure the <code>translate</code> property of <code>provideObliqueConfiguration</code> with the provided locales and the first language as default.</li>
+<li>add the <code>@ngx-translate/core</code> dependency.</li>
+</ul>
+<p>The <code>add-oblique</code> schematic calls this schematic with the locales provided to it. See the <a href="toolchain/add-oblique">add-oblique</a> documentation for details.</p>
+<h2>Options</h2>
+<p>Each option can be passed as an argument to the command. Options that are not passed are prompted for:</p>
+<pre><code>npx @angular/cli@latest generate @oblique/toolchain:i18n --locales "de-CH fr-CH it-CH"</code></pre>
+<p>Below is a list of all available options:</p>
+<ol>
+<li>
+<p><strong>Choose the supported locales (<code>--locales</code>) </strong></p>
+<p>The locales to register, provided as a whitespace separated list, e.g. <code>de-CH fr-CH it-CH</code>. Defaults to <code>de-CH fr-CH it-CH</code>.</p>
+</li>
+<li>
+<p><strong>Disable schematic logging (<code>--silent</code>) </strong></p>
+<p>Disables the schematic logging. Defaults to <code>false</code>.</p>
+</li>
+</ol>
+<p>For more information about the language handling in Oblique, see the <a href="helpers/translations">translations</a> documentation.</p>

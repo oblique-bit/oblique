@@ -21,6 +21,10 @@ export const appRoutes: Routes = [
 		loadChildren: async () => import('./app/text-page/text-pages.routes'),
 	},
 	{
+		path: `toolchain/:${urlConst.urlParams.selectedSlug}`,
+		loadChildren: async () => import('./app/text-page/text-pages.routes'),
+	},
+	{
 		path: `foundations/:${urlConst.urlParams.selectedSlug}`,
 		loadChildren: async () => import('./app/tabbed-page/tabbed-pages.routes'),
 	},

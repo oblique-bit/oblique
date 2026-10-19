@@ -5,6 +5,8 @@ export default [
 			'projects/sds/schematics/src/add-preview/templates/*',
 			'projects/sds/schematics/src/add-code-example/templates/*',
 			'projects/sds/schematics/src/**/*.js',
+			// CMS documentation sources are not Angular templates: they contain shell commands with braces
+			'projects/sds/cms/toolchain/*.html',
 		],
 	},
 	{
