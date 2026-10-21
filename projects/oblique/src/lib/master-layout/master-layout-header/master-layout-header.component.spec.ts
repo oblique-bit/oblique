@@ -1,11 +1,12 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {CUSTOM_ELEMENTS_SCHEMA, DebugElement, signal} from '@angular/core';
+import {CUSTOM_ELEMENTS_SCHEMA, DebugElement, WritableSignal, signal} from '@angular/core';
 import {outputToObservable} from '@angular/core/rxjs-interop';
 import {EMPTY, Observable, Subject, firstValueFrom} from 'rxjs';
 import {ObMockTranslatePipe} from '../../_mocks/mock-translate.pipe';
 import {provideObliqueTestingConfiguration} from '../../utilities';
 import {OB_PAMS_CONFIGURATION} from '../../service-navigation/service-navigation.provider';
 import {OB_BANNER, ObEEnvironment} from '../../banner';
+import {OB_BANNER_CONFIG} from '../../banner/banner.provider';
 import {ObMasterLayoutHeaderComponent} from './master-layout-header.component';
 import {ObMasterLayoutConfig} from '../master-layout.config';
 import {ObMockMasterLayoutConfig} from '../_mocks/mock-master-layout.config';
@@ -89,6 +90,12 @@ describe('ObMasterLayoutHeaderComponent', () => {
 
 			it('should have a home$ property', () => {
 				expect(component.home$ instanceof Observable).toBe(true);
+			});
+
+			describe('banner', () => {
+				it('should expose a plain ObIBanner value rather than a signal', () => {
+					expect(typeof component.banner).toBe('object');
+				});
 			});
 
 			describe('isCustom', () => {
@@ -287,6 +294,26 @@ describe('ObMasterLayoutHeaderComponent', () => {
 			});
 		});
 
+		describe('With a signal banner configuration', () => {
+			beforeEach(() => {
+				TestBed.overrideProvider(OB_BANNER, {useValue: signal({text: 'DEV'})});
+				globalSetup();
+				banner = fixture.debugElement.query(By.css('aside'));
+			});
+
+			it('should have the correct text', () => {
+				expect(banner.nativeElement.textContent.trim()).toBe('DEV');
+			});
+
+			it('should have the correct background-color', () => {
+				expect(banner.styles['background-color']).toBe(backgroundColors.DEV);
+			});
+
+			it('should have the correct color', () => {
+				expect(banner.styles.color).toBe(colors.DEV);
+			});
+		});
+
 		describe('With an unknown environment', () => {
 			beforeEach(() => {
 				TestBed.overrideProvider(OB_BANNER, {useValue: {text: 'unknownBanner'}});
@@ -328,6 +355,20 @@ describe('ObMasterLayoutHeaderComponent', () => {
 				expect(banner.styles.color).toBe('rgb(17, 34, 51)');
 			});
 		});
+		describe('banner property', () => {
+			beforeEach(() => {
+				TestBed.overrideProvider(OB_BANNER, {
+					useValue: {text: 'BANNERTEXT', color: 'chartreuse', bgColor: 'cornflowerblue'},
+				});
+				globalSetup();
+			});
+
+			it('should match the banner rendered in the template', () => {
+				expect(component.banner.text).toEqual('BANNERTEXT');
+				expect(fixture.debugElement.query(By.css('aside')).nativeElement.textContent.trim()).toBe('BANNERTEXT');
+			});
+		});
+
 		describe('With OB_BANNER as string', () => {
 			beforeEach(() => {
 				TestBed.overrideProvider(OB_BANNER, {useValue: 'DEV'});
@@ -346,6 +387,42 @@ describe('ObMasterLayoutHeaderComponent', () => {
 			it('should handle string bannerToken correctly (color)', () => {
 				expect(banner.styles.color).toBe(colors.DEV);
 			});
+		});
+	});
+
+	describe('With an asynchronously loaded banner config', () => {
+		let bannerConfiguration: WritableSignal<{text: string} | undefined>;
+		beforeEach(() => {
+			bannerConfiguration = signal<{text: string} | undefined>(undefined);
+			TestBed.overrideProvider(OB_BANNER_CONFIG, {useValue: bannerConfiguration});
+			globalSetup();
+		});
+
+		it('should capture the banner when it becomes available asynchronously', async () => {
+			bannerConfiguration.set({text: 'ASYNC BANNER'});
+			await fixture.whenStable();
+			fixture.detectChanges();
+
+			const banner = fixture.debugElement.query(By.css('aside'));
+			expect(banner.nativeElement.textContent.trim()).toBe('ASYNC BANNER');
+		});
+
+		it('should synchronise component.banner with the banner signal', async () => {
+			bannerConfiguration.set({text: 'ASYNC BANNER'});
+			await fixture.whenStable();
+			fixture.detectChanges();
+			expect(component.banner.text).toBe(bannerConfiguration().text);
+		});
+
+		it('should update the banner when the configuration changes', async () => {
+			bannerConfiguration.set({text: 'ASYNC BANNER'});
+			await fixture.whenStable();
+			fixture.detectChanges();
+			bannerConfiguration.set({text: 'LATER UPDATE'});
+			await fixture.whenStable();
+			fixture.detectChanges();
+
+			expect(fixture.debugElement.query(By.css('aside')).nativeElement.textContent.trim()).toBe('LATER UPDATE');
 		});
 	});
 
