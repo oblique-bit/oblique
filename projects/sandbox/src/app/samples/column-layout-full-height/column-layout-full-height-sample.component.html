@@ -55,21 +55,59 @@
 			footer.isSticky and header.isSticky to true.
 		</p>
 		<ob-autocomplete [autocompleteOptions]="[{ label: 'test' }]" />
-		<h3>Controls</h3>
 		<div>
-			<mat-checkbox [(ngModel)]="left">Left column?</mat-checkbox>
-			@if (left) {
-				<button type="button" obButton mat-button (click)="obColumnLayout.toggleLeft()">Toggle</button>
-			}
+			<fieldset>
+				<legend>Left column controls</legend>
+				<span id="leftColumnStateLabel">State:</span>
+				<mat-radio-group aria-labelledby="leftColumnStateLabel" [(ngModel)]="left">
+					<mat-radio-button value="OPENED">Opened</mat-radio-button>
+					<mat-radio-button value="CLOSED">Closed</mat-radio-button>
+					<mat-radio-button value="NONE">None</mat-radio-button>
+				</mat-radio-group>
+				<p>
+					The <code>[left]</code> property is only evaluated when the column is created or destroyed. It doesn't react
+					to changes between <code>OPENED</code> and <code>CLOSED</code> states.
+				</p>
+				@if (left !== "NONE") {
+					<div>
+						<button type="button" obButton="primary" mat-button (click)="obColumnLayout.toggleLeft()">
+							Toggle with toggleLeft()
+						</button>
+					</div>
+				}
+			</fieldset>
 		</div>
 		<div>
-			<mat-checkbox [(ngModel)]="right">Right column?</mat-checkbox>
-			@if (right) {
-				<button type="button" obButton mat-button (click)="obColumnLayout.toggleRight()">Toggle</button>
-			}
+			<fieldset>
+				<legend>Right column controls</legend>
+				<span id="rightColumnStateLabel">State:</span>
+				<mat-radio-group aria-labelledby="rightColumnStateLabel" [(ngModel)]="right">
+					<mat-radio-button value="OPENED">Opened</mat-radio-button>
+					<mat-radio-button value="CLOSED">Closed</mat-radio-button>
+					<mat-radio-button value="NONE">None</mat-radio-button>
+				</mat-radio-group>
+				<p>
+					The <code>[right]</code> property is only evaluated when the column is created or destroyed. It doesn't react
+					to changes between <code>OPENED</code> and <code>CLOSED</code> states.
+				</p>
+				@if (right !== "NONE") {
+					<div>
+						<button type="button" obButton="primary" mat-button (click)="obColumnLayout.toggleRight()">
+							Toggle with toggleRight()
+						</button>
+					</div>
+				}
+			</fieldset>
 		</div>
-		<mat-slide-toggle [(ngModel)]="noLayout">Remove layout</mat-slide-toggle>
-		<mat-slide-toggle [(ngModel)]="wider">Wider columns</mat-slide-toggle>
+		<fieldset>
+			<legend>Layout controls</legend>
+			<div>
+				<mat-slide-toggle [(ngModel)]="noLayout">Remove layout</mat-slide-toggle>
+			</div>
+			<div>
+				<mat-slide-toggle [(ngModel)]="wider">Wider columns</mat-slide-toggle>
+			</div>
+		</fieldset>
 	</ng-container>
 	<ng-container column-right-content>
 		<h3 class="nav-header-title">Right Column</h3>
