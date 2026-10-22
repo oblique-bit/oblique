@@ -8,8 +8,8 @@ import type {ObTColumnState} from '@oblique/oblique';
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ColumnLayoutSampleComponent {
-	left = 'OPENED';
-	right = 'OPENED';
+	left: ObTColumnState = 'OPENED';
+	right: ObTColumnState = 'OPENED';
 	noLayout = false;
 	wider = false;
 	overflow = false;

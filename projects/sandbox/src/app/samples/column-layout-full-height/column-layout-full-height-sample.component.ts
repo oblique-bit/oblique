@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, type OnDestroy, type OnInit, inject} from '@angular/core';
-import {ObMasterLayoutService} from '@oblique/oblique';
+import {ObMasterLayoutService, type ObTColumnState} from '@oblique/oblique';
 
 @Component({
 	selector: 'sb-column-layout-full-height-sample',
@@ -8,8 +8,8 @@ import {ObMasterLayoutService} from '@oblique/oblique';
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ColumnLayoutFullHeightSampleComponent implements OnInit, OnDestroy {
-	left = 'OPENED';
-	right = 'OPENED';
+	left: ObTColumnState = 'OPENED';
+	right: ObTColumnState = 'OPENED';
 	noLayout = false;
 	wider = false;
 	private readonly masterLayoutService = inject(ObMasterLayoutService);
