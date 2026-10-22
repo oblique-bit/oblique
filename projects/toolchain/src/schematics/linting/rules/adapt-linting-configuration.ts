@@ -4,7 +4,7 @@ import type {ObGroupLogger} from '../../../logger';
 import {addPropertyToJsonFile, readJson} from '../../shared/json';
 import {closeLogger} from '../../shared/logger-close';
 import {createFromTemplate} from '../../shared/template/template';
-
+import {prettierVersion} from '../../shared/versions';
 export function adaptLintingConfiguration(logger: ObGroupLogger, prefix: string): Rule {
 	return () => {
 		const loggerGroup = logger.group('Adapt linting configuration');
@@ -23,7 +23,7 @@ function addLintPackageJsonProperties(logger: ObGroupLogger): Rule {
 		addPackageJsonDependency(tree, {
 			type: NodeDependencyType.Dev,
 			name: 'prettier',
-			version: '^3.8.4',
+			version: prettierVersion,
 		});
 		const scripts = pkg['scripts'];
 		const lintScript =
