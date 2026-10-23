@@ -35,6 +35,9 @@ export const OBLIQUE_COLLAPSE_DURATION = new InjectionToken<'slow' | 'fast' | nu
 export class ObCollapseComponent {
 	static index = 0;
 	readonly contentHeight = signal(0);
+	/**
+	 *  @deprecated since Oblique 16.1.0. To be removed in Oblique 17.0.0.
+	 */
 	readonly collapseToggle = viewChild.required<ElementRef<HTMLDivElement>>('collapseForToggle');
 	readonly collapseContent = viewChild.required<ElementRef<HTMLDivElement>>('collapseContent');
 	readonly id = input(`collapse-${ObCollapseComponent.index}`);
