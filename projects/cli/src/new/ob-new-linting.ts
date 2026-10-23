@@ -6,12 +6,16 @@ export function runAddLinting(
 	filteredOptions: Record<string, string | boolean>,
 	workingDirectory: string
 ): void {
-	if (shouldAddEslint) {
-		execute({
-			name: 'ngGenerate',
-			schematic: '@oblique/toolchain:linting',
-			options: {prefix: filteredOptions['prefix']},
-			spawnSyncOptions: {cwd: workingDirectory},
-		});
+	if (shouldAddEslint === false) {
+		return;
 	}
+	execute({
+		name: 'ngGenerate',
+		schematic: '@oblique/toolchain:linting',
+		options: {
+			...(filteredOptions['prefix'] === undefined ? {} : {prefix: filteredOptions['prefix']}),
+			...(shouldAddEslint === true ? {eslint: true} : {}),
+		},
+		spawnSyncOptions: {cwd: workingDirectory},
+	});
 }
