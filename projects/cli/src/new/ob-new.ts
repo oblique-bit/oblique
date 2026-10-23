@@ -12,6 +12,7 @@ import {
 } from '../utils/cli-utils.js';
 import {addObNewCommandOptions, convertOptionPropertyNames} from '../utils/ob-configure-command.js';
 import type {ObOptions} from '../utils/ob-cli.model.js';
+import {runAddLinting} from './ob-new-linting.js';
 import {
 	type HandleObNewActionOptions,
 	type ObNewOptions,
@@ -212,21 +213,6 @@ function executeNgAddOblique(options: ObOptions, workingDirectory: string): void
 		options: {...options, eslint: false},
 		spawnSyncOptions: {cwd: workingDirectory},
 	});
-}
-
-function runAddLinting(
-	shouldAddEslint: ObOptionValueType | undefined,
-	filteredOptions: Record<string, string | boolean>,
-	workingDirectory: string
-): void {
-	if (shouldAddEslint) {
-		execute({
-			name: 'ngGenerate',
-			schematic: '@oblique/toolchain:linting',
-			options: {prefix: filteredOptions['prefix']},
-			spawnSyncOptions: {cwd: workingDirectory},
-		});
-	}
 }
 
 function cleanupDependencies(workingDirectory: string): void {
