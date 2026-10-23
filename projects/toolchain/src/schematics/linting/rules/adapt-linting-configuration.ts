@@ -1,7 +1,7 @@
 import {type Rule, type Tree, chain, template} from '@angular-devkit/schematics';
 import {NodeDependencyType, addPackageJsonDependency} from '@schematics/angular/utility/dependencies';
 import type {ObGroupLogger} from '../../../logger';
-import {addPropertyToJsonFile, readJson} from '../../shared/json';
+import {addOrOverwritePropertyToJsonFile, readJson} from '../../shared/json';
 import {closeLogger} from '../../shared/logger-close';
 import {createFromTemplate} from '../../shared/template/template';
 import {prettierVersion} from '../../shared/versions';
@@ -31,11 +31,11 @@ function addLintPackageJsonProperties(logger: ObGroupLogger): Rule {
 				? scripts['lint']
 				: 'ng lint';
 		logger.step('Extend lint script and add format script with Prettier');
-		addPropertyToJsonFile(tree, 'package.json', {
+		addOrOverwritePropertyToJsonFile(tree, 'package.json', {
 			key: 'scripts.lint',
 			value: `${lintScript} && prettier --check .`,
 		});
-		addPropertyToJsonFile(tree, 'package.json', {
+		addOrOverwritePropertyToJsonFile(tree, 'package.json', {
 			key: 'scripts.format',
 			value: 'ng lint --fix && prettier --write .',
 		});
@@ -50,7 +50,7 @@ function addConfigurationFiles(logger: ObGroupLogger, prefix: string): Rule {
 		const references = tsconfig['references'] ?? [];
 		if (Array.isArray(references)) {
 			references.push({path: 'tsconfig.eslint.json'});
-			addPropertyToJsonFile(tree, 'tsconfig.json', {key: 'references', value: references});
+			addOrOverwritePropertyToJsonFile(tree, 'tsconfig.json', {key: 'references', value: references});
 		} else {
 			logger.stepError(
 				'Could not reference "tsconfig.eslint.json" in "tsconfig.json" because "references" array is invalid. ' +

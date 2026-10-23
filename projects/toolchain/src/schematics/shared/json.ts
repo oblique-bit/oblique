@@ -45,7 +45,7 @@ export function readJson(tree: Tree, filepath: string): JsonObject {
  * @throws {ObFileNotFoundError} If the file does not exist.
  * @throws {ObInvalidJsonError} If the file does not contain valid JSON.
  */
-export function addPropertyToJsonFile(tree: Tree, filepath: string, property: ObJsonProperty): void {
+export function addOrOverwritePropertyToJsonFile(tree: Tree, filepath: string, property: ObJsonProperty): void {
 	editProperty(tree, filepath, property);
 }
 
