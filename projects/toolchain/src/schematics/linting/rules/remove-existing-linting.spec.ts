@@ -15,7 +15,7 @@ describe(removeExistingLinting.name, () => {
 	});
 
 	test('package.json property removal', async () => {
-		inputTree.create('/package.json', '{"eslintConfig": {}, "keep": {}, "scripts": {"lint": ""}}');
+		inputTree.create('/package.json', '{"eslintConfig": {}, "prettier": {}, "keep": {}, "scripts": {"lint": ""}}');
 
 		const resultTree = await runRule(runner, removeExistingLinting(logger.group('A')), {tree: inputTree});
 
@@ -36,6 +36,9 @@ describe(removeExistingLinting.name, () => {
 			'eslint',
 			'eslint-config-prettier',
 			'eslint-plugin-prettier',
+			'prettier',
+			'@prettier/plugin-xml',
+			'stylelint-config-prettier-scss',
 		];
 		let resultPkg: {devDependencies: Record<string, string>};
 
@@ -62,6 +65,9 @@ describe(removeExistingLinting.name, () => {
 
 	describe('configuration files removal', () => {
 		const filesToRemove = [
+			'/.prettierignore',
+			'/.prettierrc.yml',
+			'/prettier.config.ts',
 			'/.eslintrc.js',
 			'/.eslintrc.cjs',
 			'/.eslintrc.json',
@@ -77,6 +83,7 @@ describe(removeExistingLinting.name, () => {
 				inputTree.create(path, '{}');
 			});
 			inputTree.create('/keep.txt', 'keep');
+			inputTree.create('/prettier-notes.md', 'keep');
 			inputTree.create('/package.json', '{}');
 			resultTree = await runRule(runner, removeExistingLinting(logger.group('A')), {tree: inputTree});
 		});
@@ -87,6 +94,7 @@ describe(removeExistingLinting.name, () => {
 
 		test('keeps regular files', () => {
 			expect(resultTree.exists('/keep.txt')).toBe(true);
+			expect(resultTree.exists('/prettier-notes.md')).toBe(true);
 		});
 	});
 });

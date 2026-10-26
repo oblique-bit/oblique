@@ -172,7 +172,7 @@ export function execute(config: ObCommandConfig): void {
 		case 'npmPrune':
 			return executeCommand('npm', ['prune', '--audit=false', '--fund=false'], config.spawnSyncOptions);
 		case 'npmFormat':
-			return executeCommand('npm', ['run', 'lint', '--', '--fix'], config.spawnSyncOptions);
+			return executeCommand('npm', ['run', 'format'], config.spawnSyncOptions);
 		case 'npmOutdated':
 			return executeCommand('npm', ['outdated'], config.spawnSyncOptions);
 	}

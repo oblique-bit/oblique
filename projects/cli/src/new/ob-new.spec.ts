@@ -53,7 +53,7 @@ describe('Ob new command', () => {
 			'--http-interceptors',
 			'--no-banner',
 			'--external-link',
-			'--eslint',
+			'--no-eslint',
 			'--husky',
 			...options,
 		]);
@@ -296,6 +296,7 @@ describe('Ob new command', () => {
 							'generate',
 							'@oblique/toolchain:linting',
 							buildOption('--prefix', 'app'),
+							buildOption('--eslint', true),
 						],
 						{
 							cwd: `${process.cwd()}/${projectName}`,
@@ -345,6 +346,20 @@ describe('Ob new command', () => {
 			});
 			test(`should have option --interactive to be`, () => {
 				expect(parsedObNewCommand.opts().interactive).toBe(true);
+			});
+
+			test('should run the toolchain linting schematic interactively', () => {
+				expect(spawnSync).toHaveBeenNthCalledWith(
+					4,
+					osNpxCommand,
+					[`@angular/cli@${currentVersions['@angular/cli']}`, 'generate', '@oblique/toolchain:linting'],
+					{
+						cwd: `${process.cwd()}/${projectName}`,
+						stdio: 'inherit',
+						encoding: 'utf8',
+						shell: isWindows(),
+					}
+				);
 			});
 
 			afterEach(() => {
@@ -440,11 +455,10 @@ describe('Ob new command', () => {
 			});
 
 			test(`should call npx ${options.join(', ')}`, () => {
-				const expected = options.includes('--interactive') ? buildNgAddCommand() : buildDefaultNgAddCommand();
-				// eslint-disable-next-line no-warning-comments
-				// FIXME: Use one call index once interactive prefix handling is fixed. For now, --interactive skips the eslinting and husky calls, so the index is different.
-				const obliqueAddCall = options.includes('--interactive') ? 4 : 5;
-				expect(spawnSync).toHaveBeenNthCalledWith(obliqueAddCall, expected.command, expected.args, {
+				const expected = options.includes('--interactive')
+					? buildNgAddCommand(['--no-eslint'])
+					: buildDefaultNgAddCommand();
+				expect(spawnSync).toHaveBeenNthCalledWith(5, expected.command, expected.args, {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',

@@ -667,6 +667,27 @@ Examples of use:
 			});
 		});
 
+		describe('npmFormat', () => {
+			test('without additional spawnSyncOptions', () => {
+				execute({name: 'npmFormat'});
+				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpmCommand, ['run', 'format'], {
+					encoding: 'utf8',
+					shell: isWindows(),
+					stdio: 'inherit',
+				});
+			});
+
+			test('with an additional spawnSyncOptions', () => {
+				execute({name: 'npmFormat', spawnSyncOptions: {cwd: 'test'}});
+				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpmCommand, ['run', 'format'], {
+					cwd: 'test',
+					encoding: 'utf8',
+					shell: isWindows(),
+					stdio: 'inherit',
+				});
+			});
+		});
+
 		describe('npmOutdated', () => {
 			test('without additional spawnSyncOptions', () => {
 				execute({name: 'npmOutdated'});

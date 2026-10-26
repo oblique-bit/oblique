@@ -4,6 +4,12 @@
   "title": "Generate linting setup",
   "type": "object",
   "properties": {
+    "eslint": {
+      "type": "boolean",
+      "default": true,
+      "description": "Configure ESLint and Prettier",
+      "x-prompt": "Add ESLint and Prettier to the project?"
+    },
     "silent": {
       "type": "boolean",
       "default": false,
