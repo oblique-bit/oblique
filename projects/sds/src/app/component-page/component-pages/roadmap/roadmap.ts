@@ -5,22 +5,34 @@ import {MatButton} from '@angular/material/button';
 import {ObAlertComponent, ObButtonDirective} from '@oblique/oblique';
 import {FormField, form} from '@angular/forms/signals';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
+import {MatSort, MatSortHeader, type Sort} from '@angular/material/sort';
 import {CmsDataService} from '../../../cms/cms-data.service';
 import {filterRoadmap} from './data/roadmap.filter';
+import {sortRoadmap} from './data/roadmap.sort';
 import type {RoadmapFilterState} from './data/roadmap.types';
 
 @Component({
 	selector: 'app-roadmap',
-	imports: [FormField, MatSlideToggle, RouterLink, ObAlertComponent, MatButton, ObButtonDirective],
+	imports: [
+		FormField,
+		MatButton,
+		MatSlideToggle,
+		MatSort,
+		MatSortHeader,
+		ObAlertComponent,
+		ObButtonDirective,
+		RouterLink,
+	],
 	templateUrl: './roadmap.html',
 	styleUrl: './roadmap.scss',
 	host: {class: 'directus-page'},
 })
 export class Roadmap {
 	protected readonly filter = form(signal<RoadmapFilterState>({showClosed: false, showTargetless: false}));
+	protected readonly sortState = signal<Sort>({active: '', direction: ''});
 	protected readonly data = computed(() => {
 		const items = this.roadmap.hasValue() ? this.roadmap.value() : [];
-		return filterRoadmap(items, this.filter().value());
+		return sortRoadmap(filterRoadmap(items, this.filter().value()), this.sortState());
 	});
 	protected readonly dataState = computed(() => {
 		if (this.data().length) {

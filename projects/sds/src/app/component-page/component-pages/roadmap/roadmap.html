@@ -8,17 +8,17 @@
 			<mat-slide-toggle [formField]="filter.showClosed">Show closed items</mat-slide-toggle>
 			<mat-slide-toggle [formField]="filter.showTargetless">Show items without a release target</mat-slide-toggle>
 		</form>
-		<table>
+		<table matSort (matSortChange)="sortState.set($event)">
 			<caption>
 				Oblique component roadmap: planned features by version and quarter
 			</caption>
 			<thead>
 				<tr>
-					<th aria-describedby="legend-epic">Epic</th>
+					<th aria-describedby="legend-epic" mat-sort-header="epic">Epic</th>
 					<th aria-describedby="legend-item">Item</th>
 					<th aria-describedby="legend-description">Description</th>
-					<th class="no-break" aria-describedby="legend-version">Version</th>
-					<th class="no-break" aria-describedby="legend-quarter">Quarter</th>
+					<th class="no-break" aria-describedby="legend-version" mat-sort-header="version">Version</th>
+					<th class="no-break" aria-describedby="legend-quarter" mat-sort-header="quarter">Quarter</th>
 					<th class="no-break" aria-describedby="legend-status">Status</th>
 				</tr>
 			</thead>

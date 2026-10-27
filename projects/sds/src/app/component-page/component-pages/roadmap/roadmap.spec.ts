@@ -143,6 +143,70 @@ describe(Roadmap.name, () => {
 		});
 	});
 
+	describe('sorting', () => {
+		beforeEach(() => {
+			showAllItems(fixture);
+		});
+
+		test.each([
+			{
+				column: 'epic',
+				ascending: ['Alpha Epic', 'Beta Epic', 'Delta Epic', 'Epsilon Epic', 'Gamma Epic', 'Zeta Epic'],
+				descending: ['Zeta Epic', 'Gamma Epic', 'Epsilon Epic', 'Delta Epic', 'Beta Epic', 'Alpha Epic'],
+			},
+			{
+				column: 'version',
+				ascending: ['Alpha Epic', 'Beta Epic', 'Epsilon Epic', 'Zeta Epic', 'Gamma Epic', 'Delta Epic'],
+				descending: ['Gamma Epic', 'Delta Epic', 'Zeta Epic', 'Beta Epic', 'Epsilon Epic', 'Alpha Epic'],
+			},
+			{
+				column: 'quarter',
+				ascending: ['Alpha Epic', 'Delta Epic', 'Zeta Epic', 'Beta Epic', 'Gamma Epic', 'Epsilon Epic'],
+				descending: ['Gamma Epic', 'Epsilon Epic', 'Beta Epic', 'Delta Epic', 'Zeta Epic', 'Alpha Epic'],
+			},
+		])('sort by $column', ({column, ascending, descending}) => {
+			const header = getHeader(fixture, column);
+
+			header.click();
+			fixture.detectChanges();
+			expect(getNthCellsContent(fixture, 1)).toEqual(ascending);
+
+			header.click();
+			fixture.detectChanges();
+			expect(getNthCellsContent(fixture, 1)).toEqual(descending);
+		});
+
+		test('restore the original order on a third click', () => {
+			const header = getHeader(fixture, 'epic');
+
+			header.click();
+			header.click();
+			header.click();
+			fixture.detectChanges();
+
+			expect(getNthCellsContent(fixture, 1)).toEqual([
+				'Alpha Epic',
+				'Beta Epic',
+				'Gamma Epic',
+				'Delta Epic',
+				'Epsilon Epic',
+				'Zeta Epic',
+			]);
+		});
+	});
+
+	describe('sorting with filters', () => {
+		test('sort the visible rows only', () => {
+			const header = getHeader(fixture, 'epic');
+
+			header.click();
+			header.click();
+			fixture.detectChanges();
+
+			expect(getNthCellsContent(fixture, 1)).toEqual(['Zeta Epic', 'Beta Epic', 'Alpha Epic']);
+		});
+	});
+
 	describe('template', () => {
 		test('render caption', () => {
 			const caption = fixture.debugElement.query(By.css('caption'));
@@ -252,6 +316,10 @@ describe(Roadmap.name, () => {
 		});
 	});
 });
+
+function getHeader(fixture: ComponentFixture<Roadmap>, column: string): HTMLElement {
+	return fixture.debugElement.query(By.css(`th[mat-sort-header="${column}"]`)).nativeElement;
+}
 
 function getHeaderCell(fixture: ComponentFixture<Roadmap>, label: string): DebugElement {
 	return fixture.debugElement.queryAll(By.css('thead th')).find(cell => cell.nativeElement.textContent.includes(label));
