@@ -38,7 +38,6 @@ function createFakeChild(): ChildProcess & {exited: (code: number | null) => voi
 }
 
 describe('startRegistry', () => {
-	const spawnMock = vi.spyOn(nodeChildProcess, 'spawn');
 	const readyMock = vi.mocked(isRegistryReady);
 	const runtimeMock = vi.mocked(ensureRuntimeFiles);
 
@@ -53,7 +52,7 @@ describe('startRegistry', () => {
 
 	it('ensures the runtime files, spawns Verdaccio, and waits for readiness', async () => {
 		const child = createFakeChild();
-		spawnMock.mockReturnValue(child);
+		const spawnMock = vi.spyOn(nodeChildProcess, 'spawn').mockReturnValue(child);
 		readyMock.mockResolvedValue(true);
 
 		const registry = startRegistry();
@@ -77,7 +76,7 @@ describe('startRegistry', () => {
 
 	it('registers SIGINT and SIGTERM forwarding to the Verdaccio child', async () => {
 		const child = createFakeChild();
-		spawnMock.mockReturnValue(child);
+		vi.spyOn(nodeChildProcess, 'spawn').mockReturnValue(child);
 		readyMock.mockResolvedValue(true);
 		const onceSpy = vi.spyOn(process, 'once');
 
@@ -92,7 +91,7 @@ describe('startRegistry', () => {
 
 	it('throws when Verdaccio stops before becoming ready', async () => {
 		const child = createFakeChild();
-		spawnMock.mockReturnValue(child);
+		vi.spyOn(nodeChildProcess, 'spawn').mockReturnValue(child);
 		readyMock.mockResolvedValue(false);
 
 		const registry = startRegistry();
