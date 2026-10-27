@@ -117,16 +117,16 @@ describe(Roadmap.name, () => {
 			fixture.detectChanges();
 
 			expect(getNthCellsContent(fixture, 6)).toEqual(['Open', 'Open', 'Open', 'Completed', 'Abandoned', 'Open']);
-			expect(getNthCellsContent(fixture, 5)).toEqual(['Q1 2024', 'Q2 2025', '', 'Q3 2024', '', 'Q3 2024']);
-			expect(getNthCellsContent(fixture, 4)).toEqual(['1.0', '2.0', '', '', '2', '2.5']);
+			expect(getNthCellsContent(fixture, 5)).toEqual(['Q1 2024', 'Q2 2025', 'TBD', 'Q3 2024', 'TBD', 'Q3 2024']);
+			expect(getNthCellsContent(fixture, 4)).toEqual(['1.0', '2.0', 'TBD', 'TBD', '2', '2.5']);
 		});
 
 		test('show only Open items when only showClosed is false', () => {
 			showTargetless.click();
 			fixture.detectChanges();
 			expect(getNthCellsContent(fixture, 6)).toEqual(['Open', 'Open', 'Open', 'Open']);
-			expect(getNthCellsContent(fixture, 5)).toEqual(['Q1 2024', 'Q2 2025', '', 'Q3 2024']);
-			expect(getNthCellsContent(fixture, 4)).toEqual(['1.0', '2.0', '', '2.5']);
+			expect(getNthCellsContent(fixture, 5)).toEqual(['Q1 2024', 'Q2 2025', 'TBD', 'Q3 2024']);
+			expect(getNthCellsContent(fixture, 4)).toEqual(['1.0', '2.0', 'TBD', '2.5']);
 		});
 
 		test('show only targeted items when only showTargetless is false', () => {

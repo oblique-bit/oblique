@@ -11,6 +11,7 @@ import {filterRoadmap} from './data/roadmap.filter';
 import {sortRoadmap} from './data/roadmap.sort';
 import type {RoadmapFilterState} from './data/roadmap.types';
 import {RichText} from './display/rich-text';
+import {ToBeDefined} from './display/to-be-defined';
 
 @Component({
 	selector: 'app-roadmap',
@@ -23,7 +24,8 @@ import {RichText} from './display/rich-text';
 		ObAlertComponent,
 		ObButtonDirective,
 		RichText,
-		RouterLink
+		RouterLink,
+		ToBeDefined,
 	],
 	templateUrl: './roadmap.html',
 	styleUrl: './roadmap.scss',

@@ -28,8 +28,8 @@
 						<td class="no-break">{{ row.epic }}</td>
 						<td class="no-break">{{ row.item }}</td>
 						<td [innerHTML]="row.description | richText"></td>
-						<td class="no-break">{{ row.version }}</td>
-						<td class="no-break">{{ row.quarter }}</td>
+						<td class="no-break" [innerHTML]="row.version | toBeDefined"></td>
+						<td class="no-break" [innerHTML]="row.quarter | toBeDefined"></td>
 						<td class="no-break">{{ row.status }}</td>
 					</tr>
 				}
