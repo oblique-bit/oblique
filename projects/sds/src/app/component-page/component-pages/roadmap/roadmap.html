@@ -4,6 +4,10 @@
 </p>
 @switch (dataState()) {
 	@case ("ready") {
+		<form>
+			<mat-slide-toggle [formField]="filter.showClosed">Show closed items</mat-slide-toggle>
+			<mat-slide-toggle [formField]="filter.showTargetless">Show items without a release target</mat-slide-toggle>
+		</form>
 		<table>
 			<caption>
 				Oblique component roadmap: planned features by version and quarter

@@ -1,3 +1,13 @@
+@use "@oblique/oblique/src/styles/scss/core/palette";
+@use "@oblique/oblique/src/styles/scss/core/variables";
+
+form {
+	display: flex;
+	justify-content: flex-end;
+	column-gap: variables.$ob-spacing-default;
+	margin-bottom: variables.$ob-spacing-default;
+}
+
 .no-break {
 	word-break: normal;
 	white-space: nowrap;

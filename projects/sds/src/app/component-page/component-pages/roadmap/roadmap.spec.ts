@@ -103,6 +103,46 @@ describe(Roadmap.name, () => {
 		expect(TestBed.inject(CmsDataService).getRoadmap).toHaveBeenCalled();
 	});
 
+	describe('filtering', () => {
+		let showClosed: HTMLElement;
+		let showTargetless: HTMLElement;
+		beforeEach(() => {
+			showClosed = getToggle(fixture, 'Show closed items');
+			showTargetless = getToggle(fixture, 'Show items without a release target');
+		});
+
+		test('show all items when both toggles are true', () => {
+			showClosed.click();
+			showTargetless.click();
+			fixture.detectChanges();
+
+			expect(getNthCellsContent(fixture, 6)).toEqual(['Open', 'Open', 'Open', 'Completed', 'Abandoned', 'Open']);
+			expect(getNthCellsContent(fixture, 5)).toEqual(['Q1 2024', 'Q2 2025', '', 'Q3 2024', '', 'Q3 2024']);
+			expect(getNthCellsContent(fixture, 4)).toEqual(['1.0', '2.0', '', '', '2', '2.5']);
+		});
+
+		test('show only Open items when only showClosed is false', () => {
+			showTargetless.click();
+			fixture.detectChanges();
+			expect(getNthCellsContent(fixture, 6)).toEqual(['Open', 'Open', 'Open', 'Open']);
+			expect(getNthCellsContent(fixture, 5)).toEqual(['Q1 2024', 'Q2 2025', '', 'Q3 2024']);
+			expect(getNthCellsContent(fixture, 4)).toEqual(['1.0', '2.0', '', '2.5']);
+		});
+
+		test('show only targeted items when only showTargetless is false', () => {
+			showClosed.click();
+			fixture.detectChanges();
+			expect(getNthCellsContent(fixture, 6)).toEqual(['Open', 'Open', 'Open']);
+			expect(getNthCellsContent(fixture, 5)).toEqual(['Q1 2024', 'Q2 2025', 'Q3 2024']);
+			expect(getNthCellsContent(fixture, 4)).toEqual(['1.0', '2.0', '2.5']);
+		});
+
+		test('show only targeted and open items when both toggles are false', () => {
+			fixture.detectChanges();
+			expect(getNthCellsContent(fixture, 6)).toEqual(['Open', 'Open', 'Open']);
+		});
+	});
+
 	describe('template', () => {
 		test('render caption', () => {
 			const caption = fixture.debugElement.query(By.css('caption'));
@@ -153,6 +193,8 @@ describe(Roadmap.name, () => {
 
 		describe('ready', () => {
 			test('render one row per roadmap item', () => {
+				showAllItems(fixture);
+
 				expect(queryRows(fixture).length).toBe(mockRoadmapData.length);
 			});
 		});
@@ -176,6 +218,7 @@ describe(Roadmap.name, () => {
 
 				fixture.debugElement.query(By.css('ob-alert button')).nativeElement.click();
 				fixture.detectChanges();
+				showAllItems(fixture);
 				await fixture.whenStable();
 
 				expect(getRoadmap.mock.calls.length).toBe(callsBeforeRetry + 1);
@@ -220,4 +263,28 @@ function queryRows(fixture: ComponentFixture<Roadmap>): DebugElement[] {
 
 function queryAlert(fixture: ComponentFixture<Roadmap>): DebugElement {
 	return fixture.debugElement.query(By.css('ob-alert'));
+}
+
+function getToggle(fixture: ComponentFixture<Roadmap>, label: string): HTMLElement {
+	const toggle = fixture.debugElement
+		.queryAll(By.css('mat-slide-toggle'))
+		.find(element => element.nativeElement.textContent.includes(label));
+
+	return toggle.query(By.css('button')).nativeElement;
+}
+
+function getNthCellsContent(fixture: ComponentFixture<Roadmap>, index: number): string[] {
+	return getNthCell(fixture, index).map(cell => cell.textContent.trim());
+}
+
+function getNthCell(fixture: ComponentFixture<Roadmap>, index: number): HTMLElement[] {
+	return fixture.debugElement
+		.queryAll(By.css('tbody tr'))
+		.map(row => row.query(By.css(`td:nth-child(${index})`)).nativeElement);
+}
+
+function showAllItems(fixture: ComponentFixture<Roadmap>): void {
+	getToggle(fixture, 'Show closed items').click();
+	getToggle(fixture, 'Show items without a release target').click();
+	fixture.detectChanges();
 }
