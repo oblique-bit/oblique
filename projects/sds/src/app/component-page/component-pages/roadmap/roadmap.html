@@ -27,7 +27,7 @@
 					<tr>
 						<td class="no-break">{{ row.epic }}</td>
 						<td class="no-break">{{ row.item }}</td>
-						<td>{{ row.description }}</td>
+						<td [innerHTML]="row.description | richText"></td>
 						<td class="no-break">{{ row.version }}</td>
 						<td class="no-break">{{ row.quarter }}</td>
 						<td class="no-break">{{ row.status }}</td>

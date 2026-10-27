@@ -10,6 +10,7 @@ import {CmsDataService} from '../../../cms/cms-data.service';
 import {filterRoadmap} from './data/roadmap.filter';
 import {sortRoadmap} from './data/roadmap.sort';
 import type {RoadmapFilterState} from './data/roadmap.types';
+import {RichText} from './display/rich-text';
 
 @Component({
 	selector: 'app-roadmap',
@@ -21,7 +22,8 @@ import type {RoadmapFilterState} from './data/roadmap.types';
 		MatSortHeader,
 		ObAlertComponent,
 		ObButtonDirective,
-		RouterLink,
+		RichText,
+		RouterLink
 	],
 	templateUrl: './roadmap.html',
 	styleUrl: './roadmap.scss',
