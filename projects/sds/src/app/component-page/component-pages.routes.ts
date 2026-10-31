@@ -1,8 +1,7 @@
 import {ComponentPageComponent} from './component-page.component';
+import {componentSlugs} from './component-page.mapper';
 
 export default [
-	{path: 'roadmap', component: ComponentPageComponent},
-	{path: 'newsletter', component: ComponentPageComponent},
-	{path: 'ob-accessibility-statement', component: ComponentPageComponent},
+	...componentSlugs.map(slug => ({path: slug, component: ComponentPageComponent})),
 	{path: '**', redirectTo: '../invalid'},
 ];

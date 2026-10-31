@@ -15,6 +15,8 @@ const components: Record<string, ComponentPage> = {
 	'ob-accessibility-statement': {component: AccessibilityStatementComponent},
 };
 
+export const componentSlugs = Object.keys(components);
+
 export function getComponentPageComponent(name: string): ComponentPage | undefined {
 	return components[name];
 }
