@@ -1,12 +1,13 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable, inject} from '@angular/core';
-import type {Observable} from 'rxjs';
+import {type Observable, map} from 'rxjs';
 import type {CategoryCms} from './models/category.model';
 import type {TabbedPageCompleteCms} from './models/tabbed-page.model';
 import type {TextPageCompleteCms} from './models/text-page.model';
 import type {VersionCms} from './models/version.model';
 import type {CMSPageShortList} from './models/cms-page.model';
 import type {BannerCms} from './models/banner.model';
+import type {RoadmapItem} from './models/roadmap.model';
 
 @Injectable({
 	providedIn: 'root',
@@ -45,5 +46,11 @@ export class CmsDataService {
 
 	getBanner(): Observable<BannerCms> {
 		return this.httpClient.get<BannerCms>(`${this.baseUrl}items/Banner`);
+	}
+
+	getRoadmap(): Observable<RoadmapItem[]> {
+		return this.httpClient
+			.get<{data: RoadmapItem[]}>(`${this.baseUrl}items/roadmap?sort=-status,version,epic`)
+			.pipe(map(data => data.data));
 	}
 }
