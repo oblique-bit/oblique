@@ -3,6 +3,7 @@
  *
  * Subclasses extend this class to create specific exec-related errors:
  * - {@link ObSpawnError}
+ * - {@link ObSpawnRejectionError}
  * - {@link ObSpawnSignalError}
  * - {@link ObSpawnExitError}
  *

@@ -6,6 +6,7 @@ vi.mock('child_process', () => ({
 }));
 
 import {spawnSync} from 'child_process';
+import * as commandResolver from './command-resolver';
 import {type ObGroupLogger, type ObLogger, obCreateLogger} from '../logger';
 import {obExecWithLogging, obExecWithLoggingOrExit} from './exec-with-logging';
 
@@ -208,6 +209,50 @@ describe('exec-with-logging', () => {
 					expect(process.exit).not.toHaveBeenCalled();
 				}
 			});
+		});
+	});
+
+	// The resolver rejects batch files that cannot be spawned without a shell before `spawnSync` is ever called,
+	// so this failure mode cannot be reached by stubbing `spawnSync`.
+	describe.each([
+		{cmd: obExecWithLogging, exit: false},
+		{cmd: obExecWithLoggingOrExit, exit: true},
+	])('$cmd.name with an unresolvable command', ({cmd, exit}) => {
+		const resolverError = new Error("'tool.cmd' is a batch file and cannot be executed without a shell");
+
+		beforeEach(() => {
+			vi.spyOn(commandResolver, 'resolveSpawnTarget').mockImplementationOnce(() => {
+				throw resolverError;
+			});
+			result = cmd({logger: loggerGroup, command});
+		});
+
+		afterEach(() => {
+			vi.resetAllMocks();
+		});
+
+		test('logs the step', () => {
+			expect(loggerGroup.step).toHaveBeenCalledWith(`Execute: ${command}`);
+		});
+
+		test('logs the resolver error', () => {
+			expect(loggerGroup.logRawOutput).toHaveBeenCalledWith(expect.stringContaining(resolverError.message));
+		});
+
+		test('logs the step error', () => {
+			expect(loggerGroup.stepError).toHaveBeenCalled();
+		});
+
+		test('returns undefined', () => {
+			expect(result).toBeUndefined();
+		});
+
+		test(`do ${exit ? '' : 'not'} exit`, () => {
+			if (exit) {
+				expect(process.exit).toHaveBeenCalledWith(1);
+			} else {
+				expect(process.exit).not.toHaveBeenCalled();
+			}
 		});
 	});
 });

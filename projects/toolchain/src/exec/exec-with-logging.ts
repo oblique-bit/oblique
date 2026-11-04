@@ -18,9 +18,11 @@ const exitCode = {
 } as const;
 
 /**
- * Executes a shell command synchronously and logs its execution within a logger step.
+ * Executes a command synchronously and logs its execution within a logger step.
  *
- * The command is executed using {@link spawnSync}. If the command succeeds:
+ * The command is executed using {@link spawnSync}, never through a shell. On Windows, `.cmd` and `.bat` files
+ * cannot be spawned without one, so only `npm` and `npx` are supported there; any other batch file is rejected.
+ * If the command succeeds:
  * - The step is started via {@link ObGroupLogger#step|step()}.
  * - The command output is logged using {@link ObGroupLogger#logRawOutput|logRawOutput()}.
  * - The trimmed output is returned.
@@ -34,13 +36,13 @@ const exitCode = {
  * @example
  * ```ts
  * const group = logger.group('Build');
- * const output = obExecWithLogging(group, 'npm run build');
+ * const output = obExecWithLogging({logger: group, command: 'npm', args: ['run', 'build']});
  * group.end();
  * ```
  *
  * @param params - Parameters of the command
  * @param params.logger - The active {@link ObGroupLogger} used to log the command execution.
- * @param params.command - The shell command to execute.
+ * @param params.command - The command to execute, for example `npm`.
  * @param params.options - Optional {@link spawnSync} options. These are **merged with the defaults**, with properties
  *  in `options` taking priority over the default values. Default options:
  *    - `encoding: 'utf-8'` — ensures the output is returned as a string
@@ -56,9 +58,11 @@ export function obExecWithLogging({logger, command, args, options}: ObExecParams
 }
 
 /**
- * Executes a shell command synchronously and logs its execution within a logger step.
+ * Executes a command synchronously and logs its execution within a logger step.
  *
- * The command is executed using {@link execSync}. If the command succeeds:
+ * The command is executed using {@link spawnSync}, never through a shell. On Windows, `.cmd` and `.bat` files
+ * cannot be spawned without one, so only `npm` and `npx` are supported there; any other batch file is rejected.
+ * If the command succeeds:
  * - The step is started via {@link ObGroupLogger#step|step()}.
  * - The command output is logged using {@link ObGroupLogger#logRawOutput|logRawOutput()}.
  * - The trimmed output is returned.
@@ -72,14 +76,14 @@ export function obExecWithLogging({logger, command, args, options}: ObExecParams
  * @example
  * ```ts
  * const group = logger.group('Build');
- * const output = obExecWithLoggingOrExit(group, 'npm run build');
+ * const output = obExecWithLoggingOrExit({logger: group, command: 'npm', args: ['run', 'build']});
  * group.end();
  * ```
  *
  * @param params - Parameters of the command
  * @param params.logger - The active {@link ObGroupLogger} used to log the command execution.
- * @param params.command - The shell command to execute.
- * @param params.options - The options passed to {@link execSync}, defaults to
+ * @param params.command - The command to execute, for example `npm`.
+ * @param params.options - The options passed to {@link spawnSync}, defaults to
  * - encoding: 'utf-8'
  * - stdio: 'pipe'
  * - timeout: 60_000
