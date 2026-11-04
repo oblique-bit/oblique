@@ -13,7 +13,6 @@ import {
 	execute,
 	getHelpText,
 	getVersionedDependency,
-	isWindows,
 	minimumSupportedVersion,
 	obExamples,
 	optionDescriptions,
@@ -24,8 +23,11 @@ import {
 	startObCommand,
 	titleText,
 } from './cli-utils.js';
-import resolveCommand from './command-resolver.js';
 import {lt} from 'semver';
+
+vi.mock('./command-resolver.js', () => ({
+	resolveSpawnTarget: (command: string, args: string[]) => ({command, args}),
+}));
 
 vi.mock('node:child_process', async () => ({
 	...((await vi.importActual<typeof import('node:child_process')>('node:child_process')) as object),
@@ -40,8 +42,8 @@ function getMinimumRecommendedVersion(): string {
 }
 
 describe('CLI Utils', () => {
-	const osNpxCommand = resolveCommand('npx');
-	const osNpmCommand = resolveCommand('npm');
+	const osNpxCommand = 'npx';
+	const osNpmCommand = 'npm';
 
 	beforeAll(() => {
 		vi.spyOn(console, 'info').mockImplementation(() => {});
@@ -290,9 +292,9 @@ Examples of use:
 			Object.defineProperty(process, 'platform', {value: originalPlatform, configurable: true});
 		});
 
-		test('should return key="value" with a string value on Windows', () => {
+		test('should return key=value with a string value on Windows', () => {
 			Object.defineProperty(process, 'platform', {value: 'win32', configurable: true});
-			expect(buildOption('key', 'value')).toEqual('key="value"');
+			expect(buildOption('key', 'value')).toEqual('key=value');
 		});
 
 		test('should return key=value with a string value on other platforms', () => {
@@ -335,7 +337,7 @@ Examples of use:
 				execute({name: 'ngNew', projectName: 'project', options});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpxCommand, ['@angular/cli@^22', 'new', 'project'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -349,7 +351,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'new', 'project', '--truthy-flag', '--no-falsy-flag', buildOption('--option', 'value')],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -358,7 +360,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpxCommand, ['@angular/cli@^22', 'new', 'project'], {
 					cwd: 'test',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -367,7 +369,7 @@ Examples of use:
 				execute({name: 'ngNew', projectName: 'project', spawnSyncOptions: {stdio: 'pipe'}});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpxCommand, ['@angular/cli@^22', 'new', 'project'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'pipe',
 				});
 			});
@@ -381,7 +383,7 @@ Examples of use:
 				execute({name: 'ngAdd', dependency: 'jest', options});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpxCommand, ['@angular/cli@^22', 'add', 'jest@30'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -391,7 +393,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'add', 'jest@30', '--truthy-flag', '--no-falsy-flag', buildOption('--option', 'value')],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -400,7 +402,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpxCommand, ['@angular/cli@^22', 'add', 'jest@30'], {
 					cwd: 'test',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -409,7 +411,7 @@ Examples of use:
 				execute({name: 'ngAdd', dependency: 'jest', spawnSyncOptions: {stdio: 'pipe'}});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpxCommand, ['@angular/cli@^22', 'add', 'jest@30'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'pipe',
 				});
 			});
@@ -424,7 +426,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'generate', '@oblique/toolchain:add-oblique'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -437,7 +439,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'generate', '@oblique/toolchain:add-oblique', '--dry-run', '--no-force'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -452,7 +454,7 @@ Examples of use:
 					['@angular/cli@^22', 'generate', '@oblique/toolchain:add-oblique'],
 					{
 						encoding: 'utf8',
-						shell: isWindows(),
+						shell: false,
 						stdio: 'inherit',
 						cwd: 'test',
 					}
@@ -468,7 +470,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'generate', '@oblique/toolchain:add-oblique'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'pipe'}
+					{encoding: 'utf8', shell: false, stdio: 'pipe'}
 				);
 			});
 		});
@@ -479,14 +481,14 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'update', 'jest@30', '@angular/cli@22'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 			test('with a single dependency', () => {
 				execute({name: 'ngUpdate', dependencies: [], angularDependencies: ['jest']});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpxCommand, ['@angular/cli@^22', 'update', 'jest'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -497,7 +499,7 @@ Examples of use:
 					['@angular/cli@^22', 'update', 'jest@30'],
 					{
 						encoding: 'utf8',
-						shell: isWindows(),
+						shell: false,
 						stdio: 'inherit',
 					}
 				);
@@ -507,7 +509,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'update', 'jest@30', '@angular/cli@^22'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 			test('with multiple dependencies', () => {
@@ -519,7 +521,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'update', 'jest@30', '@types/jest@30', '@angular/cdk@22'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -533,7 +535,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'update', 'jest@30', '@angular/cli@22', '@angular/core@22', '--force'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -547,7 +549,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'update', 'jest@30', '@angular/cli@22', '--no-allow-dirty'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -561,7 +563,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'update', 'jest@30', '@angular/cli@^22', '@angular/common@22'],
-					{cwd: 'test', encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{cwd: 'test', encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -575,7 +577,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'update', 'jest@30', '@angular/cli@22'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'pipe'}
+					{encoding: 'utf8', shell: false, stdio: 'pipe'}
 				);
 			});
 		});
@@ -586,7 +588,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'generate', 'my-lib:toto'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -595,7 +597,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpxCommand,
 					['@angular/cli@^22', 'generate', 'my-lib:toto', buildOption('--prefix', 'app')],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 		});
@@ -606,7 +608,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpmCommand,
 					['install', 'jest@30', '--audit=false', '--fund=false'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -615,7 +617,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpmCommand,
 					['install', 'jest@30', '@types/jest@30', '--audit=false', '--fund=false'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -624,7 +626,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpmCommand,
 					['install', 'jest@30', '--audit=false', '--fund=false'],
-					{cwd: 'test', encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{cwd: 'test', encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -633,7 +635,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpmCommand,
 					['install', 'jest@30', '--audit=false', '--fund=false'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'pipe'}
+					{encoding: 'utf8', shell: false, stdio: 'pipe'}
 				);
 			});
 		});
@@ -644,7 +646,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpmCommand,
 					['update', '--save', '--audit=false', '--fund=false'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -653,7 +655,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpmCommand,
 					['update', '--save', '--audit=false', '--fund=false'],
-					{cwd: 'test', encoding: 'utf8', shell: isWindows(), stdio: 'inherit'}
+					{cwd: 'test', encoding: 'utf8', shell: false, stdio: 'inherit'}
 				);
 			});
 
@@ -662,7 +664,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(
 					osNpmCommand,
 					['update', '--save', '--audit=false', '--fund=false'],
-					{encoding: 'utf8', shell: isWindows(), stdio: 'pipe'}
+					{encoding: 'utf8', shell: false, stdio: 'pipe'}
 				);
 			});
 		});
@@ -672,7 +674,7 @@ Examples of use:
 				execute({name: 'npmFormat'});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpmCommand, ['run', 'format'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -682,7 +684,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpmCommand, ['run', 'format'], {
 					cwd: 'test',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -693,7 +695,7 @@ Examples of use:
 				execute({name: 'npmOutdated'});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpmCommand, ['outdated'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -703,7 +705,7 @@ Examples of use:
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpmCommand, ['outdated'], {
 					cwd: 'test',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'inherit',
 				});
 			});
@@ -712,7 +714,7 @@ Examples of use:
 				execute({name: 'npmOutdated', spawnSyncOptions: {stdio: 'pipe'}});
 				expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(osNpmCommand, ['outdated'], {
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 					stdio: 'pipe',
 				});
 			});
@@ -768,8 +770,7 @@ Examples of use:
 			expect(() => spawnCommand('node', [], {})).toThrow('Process was terminated by signal SIGTERM');
 		});
 
-		test('quotes an absolute command path when it contains a space', () => {
-			Object.defineProperty(process, 'platform', {value: 'win32', configurable: true});
+		test('never runs the command through a shell', () => {
 			vi.spyOn(nodeChildProcess, 'spawnSync').mockImplementation(() => {
 				return {
 					pid: 1,
@@ -780,33 +781,10 @@ Examples of use:
 					status: 0,
 				};
 			});
-			const commandWithSpace = path.join(fixtureDir, 'tool with space.cmd');
-			fs.writeFileSync(commandWithSpace, '');
-			spawnCommand(commandWithSpace, [], {});
-			expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(`"${commandWithSpace}"`, [], {
+			spawnCommand('tool', ['arg'], {});
+			expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith('tool', ['arg'], {
 				encoding: 'utf8',
-				shell: isWindows(),
-			});
-		});
-
-		test('does not quote a space-free absolute command path', () => {
-			Object.defineProperty(process, 'platform', {value: 'win32', configurable: true});
-			vi.spyOn(nodeChildProcess, 'spawnSync').mockImplementation(() => {
-				return {
-					pid: 1,
-					output: [''],
-					stderr: '',
-					signal: null,
-					stdout: 'ok',
-					status: 0,
-				};
-			});
-			const commandWithoutSpace = path.join(fixtureDir, 'tool.cmd');
-			fs.writeFileSync(commandWithoutSpace, '');
-			spawnCommand(commandWithoutSpace, [], {});
-			expect(nodeChildProcess.spawnSync).toHaveBeenCalledWith(commandWithoutSpace, [], {
-				encoding: 'utf8',
-				shell: isWindows(),
+				shell: false,
 			});
 		});
 	});
