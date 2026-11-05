@@ -60,13 +60,14 @@
 				<legend>Left column controls</legend>
 				<span id="leftColumnStateLabel">State:</span>
 				<mat-radio-group aria-labelledby="leftColumnStateLabel" [(ngModel)]="left">
-					<mat-radio-button value="OPENED">Opened</mat-radio-button>
-					<mat-radio-button value="CLOSED">Closed</mat-radio-button>
+					<mat-radio-button value="OPENED" [disabled]="left === 'CLOSED'">Opened</mat-radio-button>
+					<mat-radio-button value="CLOSED" [disabled]="left === 'OPENED'">Closed</mat-radio-button>
 					<mat-radio-button value="NONE">None</mat-radio-button>
 				</mat-radio-group>
 				<p>
 					The <code>[left]</code> property is only evaluated when the column is created or destroyed. It doesn't react
-					to changes between <code>OPENED</code> and <code>CLOSED</code> states.
+					to changes between <code>OPENED</code> and <code>CLOSED</code> states, which is why these transitions are
+					disabled.
 				</p>
 				@if (left !== "NONE") {
 					<div>
@@ -82,13 +83,14 @@
 				<legend>Right column controls</legend>
 				<span id="rightColumnStateLabel">State:</span>
 				<mat-radio-group aria-labelledby="rightColumnStateLabel" [(ngModel)]="right">
-					<mat-radio-button value="OPENED">Opened</mat-radio-button>
-					<mat-radio-button value="CLOSED">Closed</mat-radio-button>
+					<mat-radio-button value="OPENED" [disabled]="right === 'CLOSED'">Opened</mat-radio-button>
+					<mat-radio-button value="CLOSED" [disabled]="right === 'OPENED'">Closed</mat-radio-button>
 					<mat-radio-button value="NONE">None</mat-radio-button>
 				</mat-radio-group>
 				<p>
 					The <code>[right]</code> property is only evaluated when the column is created or destroyed. It doesn't react
-					to changes between <code>OPENED</code> and <code>CLOSED</code> states.
+					to changes between <code>OPENED</code> and <code>CLOSED</code> states, which is why these transitions are
+					disabled.
 				</p>
 				@if (right !== "NONE") {
 					<div>

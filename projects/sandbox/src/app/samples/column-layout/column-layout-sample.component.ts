@@ -1,4 +1,5 @@
 import {ChangeDetectionStrategy, Component} from '@angular/core';
+import type {ObTColumnState} from '@oblique/oblique';
 
 @Component({
 	selector: 'sb-column-layout-sample',
@@ -12,4 +13,8 @@ export class ColumnLayoutSampleComponent {
 	noLayout = false;
 	wider = false;
 	overflow = false;
+
+	protected isDisabled(optionValue: ObTColumnState, controlValue: ObTColumnState): boolean {
+		return optionValue !== 'NONE' && controlValue !== 'NONE' && optionValue !== controlValue;
+	}
 }
