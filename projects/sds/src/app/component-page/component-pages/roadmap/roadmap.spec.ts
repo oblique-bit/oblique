@@ -3,6 +3,7 @@ import type {DebugElement} from '@angular/core';
 import {provideRouter} from '@angular/router';
 import {By} from '@angular/platform-browser';
 import {NEVER, type Observable, of, throwError} from 'rxjs';
+import {provideObliqueTestingConfiguration} from '@oblique/oblique';
 import {Roadmap} from './roadmap';
 import {CmsDataService} from '../../../cms/cms-data.service';
 import type {RoadmapItem} from '../../../cms/models/roadmap.model';
@@ -71,7 +72,11 @@ describe(Roadmap.name, () => {
 	async function createComponent(): Promise<void> {
 		await TestBed.configureTestingModule({
 			imports: [Roadmap],
-			providers: [{provide: CmsDataService, useValue: {getRoadmap}}, provideRouter([])],
+			providers: [
+				provideObliqueTestingConfiguration(),
+				provideRouter([]),
+				{provide: CmsDataService, useValue: {getRoadmap}},
+			],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(Roadmap);
@@ -153,16 +158,53 @@ describe(Roadmap.name, () => {
 		});
 
 		describe('error', () => {
-			test('render one row per roadmap item', async () => {
+			test('render an error alert with a retry action instead of the table', async () => {
 				await createComponentWithResponse(throwError(() => new Error('roadmap unavailable')));
-				expect(queryRows(fixture).length).toBe(0);
+
+				const alert = queryAlert(fixture);
+
+				expect(fixture.debugElement.query(By.css('table'))).toBeNull();
+				expect(alert.nativeElement.classList.contains('ob-alert-error')).toBe(true);
+				expect(alert.nativeElement.textContent).toContain('The roadmap could not be loaded.');
+				expect(fixture.debugElement.query(By.css('ob-alert button')).nativeElement.textContent.trim()).toBe('Retry');
+			});
+
+			test('load the roadmap again when retrying', async () => {
+				await createComponentWithResponse(throwError(() => new Error('roadmap unavailable')));
+				const callsBeforeRetry = getRoadmap.mock.calls.length;
+				getRoadmap.mockReturnValue(of(mockRoadmapData));
+
+				fixture.debugElement.query(By.css('ob-alert button')).nativeElement.click();
+				fixture.detectChanges();
+				await fixture.whenStable();
+
+				expect(getRoadmap.mock.calls.length).toBe(callsBeforeRetry + 1);
+				expect(fixture.debugElement.query(By.css('ob-alert'))).toBeNull();
+				expect(queryRows(fixture).length).toBe(mockRoadmapData.length);
 			});
 		});
 
 		describe('loading', () => {
-			test('render one row per roadmap item', async () => {
+			test('render a neutral alert instead of the table', async () => {
 				await createComponentWithResponse(NEVER);
-				expect(queryRows(fixture).length).toBe(0);
+
+				const alert = queryAlert(fixture);
+
+				expect(fixture.debugElement.query(By.css('table'))).toBeNull();
+				expect(alert.nativeElement.classList.contains('ob-alert-error')).toBe(false);
+				expect(alert.nativeElement.textContent).toContain('Loading the roadmap…');
+			});
+		});
+
+		describe('empty', () => {
+			test('render a neutral alert instead of the table', async () => {
+				await createComponentWithResponse(of([]));
+
+				const alert = queryAlert(fixture);
+
+				expect(fixture.debugElement.query(By.css('table'))).toBeNull();
+				expect(alert.nativeElement.classList.contains('ob-alert-error')).toBe(false);
+				expect(alert.nativeElement.textContent).toContain('The roadmap is currently empty.');
 			});
 		});
 	});
@@ -174,4 +216,8 @@ function getHeaderCell(fixture: ComponentFixture<Roadmap>, label: string): Debug
 
 function queryRows(fixture: ComponentFixture<Roadmap>): DebugElement[] {
 	return fixture.debugElement.queryAll(By.css('tbody tr'));
+}
+
+function queryAlert(fixture: ComponentFixture<Roadmap>): DebugElement {
+	return fixture.debugElement.query(By.css('ob-alert'));
 }

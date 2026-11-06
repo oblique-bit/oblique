@@ -2,34 +2,49 @@
 	This page lists the Oblique features planned for upcoming releases, with their epic, version and quarter. See the
 	<a fragment="roadmap-legend" [routerLink]="[]">legend</a> for what each column means.
 </p>
-<table>
-	<caption>
-		Oblique component roadmap: planned features by version and quarter
-	</caption>
-	<thead>
-		<tr>
-			<th aria-describedby="legend-epic">Epic</th>
-			<th aria-describedby="legend-item">Item</th>
-			<th aria-describedby="legend-description">Description</th>
-			<th class="no-break" aria-describedby="legend-version">Version</th>
-			<th class="no-break" aria-describedby="legend-quarter">Quarter</th>
-			<th class="no-break" aria-describedby="legend-status">Status</th>
-		</tr>
-	</thead>
-	<tbody>
-		@for (row of data(); track row.id) {
-			<tr>
-				<td class="no-break">{{ row.epic }}</td>
-				<td class="no-break">{{ row.item }}</td>
-				<td>{{ row.description }}</td>
-				<td class="no-break">{{ row.version }}</td>
-				<td class="no-break">{{ row.quarter }}</td>
-				<td class="no-break">{{ row.status }}</td>
-			</tr>
-		}
-	</tbody>
-</table>
-
+@switch (dataState()) {
+	@case ("ready") {
+		<table>
+			<caption>
+				Oblique component roadmap: planned features by version and quarter
+			</caption>
+			<thead>
+				<tr>
+					<th aria-describedby="legend-epic">Epic</th>
+					<th aria-describedby="legend-item">Item</th>
+					<th aria-describedby="legend-description">Description</th>
+					<th class="no-break" aria-describedby="legend-version">Version</th>
+					<th class="no-break" aria-describedby="legend-quarter">Quarter</th>
+					<th class="no-break" aria-describedby="legend-status">Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (row of data(); track row.id) {
+					<tr>
+						<td class="no-break">{{ row.epic }}</td>
+						<td class="no-break">{{ row.item }}</td>
+						<td>{{ row.description }}</td>
+						<td class="no-break">{{ row.version }}</td>
+						<td class="no-break">{{ row.quarter }}</td>
+						<td class="no-break">{{ row.status }}</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	}
+	@case ("empty") {
+		<ob-alert>The roadmap is currently empty.</ob-alert>
+	}
+	@case ("loading") {
+		<ob-alert>Loading the roadmap…</ob-alert>
+	}
+	@case ("error") {
+		<ob-alert type="error">
+			<p>The roadmap could not be loaded.</p>
+			<button type="button" mat-button obButton="primary" (click)="roadmap.reload()">Retry</button>
+		</ob-alert>
+	}
+}
 <h2 id="roadmap-legend">Legend</h2>
 <dl class="ob-horizontal">
 	<dt>Epic</dt>
