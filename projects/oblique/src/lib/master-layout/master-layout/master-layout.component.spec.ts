@@ -9,6 +9,8 @@ import {Subject, firstValueFrom} from 'rxjs';
 import {provideObliqueTestingConfiguration} from '../../utilities';
 import {ObMockGlobalEventsService} from '../../global-events/_mocks/mock-global-events.service';
 import {ObMasterLayoutComponent} from './master-layout.component';
+import {ObMasterLayoutHeaderComponent} from '../master-layout-header/master-layout-header.component';
+import {ObMasterLayoutFooterComponent} from '../master-layout-footer/master-layout-footer.component';
 import {ObGlobalEventsService} from '../../global-events/global-events.service';
 import {ObMockMasterLayoutConfig} from '../_mocks/mock-master-layout.config';
 import {ObMasterLayoutService} from '../master-layout.service';
@@ -19,7 +21,6 @@ import {appVersion} from '../../version';
 import {ObConsoleService} from '../../console/ob-console.service';
 
 @Component({
-	standalone: false,
 	template: '',
 })
 export class MockComponent {}
@@ -61,9 +62,12 @@ describe('ObMasterLayoutComponent', () => {
 
 	beforeEach(async () => {
 		offCanvasOpened$ = new Subject<boolean>();
+		TestBed.overrideComponent(ObMasterLayoutComponent, {
+			add: {schemas: [CUSTOM_ELEMENTS_SCHEMA]},
+			remove: {imports: [ObMasterLayoutFooterComponent, ObMasterLayoutHeaderComponent]},
+		});
 		await TestBed.configureTestingModule({
-			imports: [RouterLink, TranslatePipe, ObMockLocalizePipe, MatTooltipModule],
-			declarations: [ObMasterLayoutComponent],
+			imports: [ObMasterLayoutComponent, RouterLink, TranslatePipe, ObMockLocalizePipe, MatTooltipModule],
 			providers: [
 				provideObliqueTestingConfiguration(),
 				provideRouter([
