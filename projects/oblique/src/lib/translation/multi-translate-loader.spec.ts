@@ -117,13 +117,15 @@ describe(ObMultiTranslateLoader.name, () => {
 				description: 'oblique file',
 				filePrefix: './assets/i18n/oblique-',
 				expectedWarning: `The "${englishLanguage.toUpperCase()}" language has been selected but Oblique doesn't provide a translation file for that language. The file "oblique-en.json" needs to be created in the project's "assets/i18n" directory. Each project is responsible for providing the files to enable Oblique's translation of additional languages.`,
+				expectedLink: 'components/translations/api#ob-multi-translate-loader-handle-error',
 			},
 			{
 				description: 'project file',
 				filePrefix: './assets/i18n/',
-				expectedWarning: `The "${englishLanguage.toUpperCase()}" language has been selected but the project does not provide a translation file for that language. Please make sure that the "en.json" file exists in the project's "assets/i18n" directory. Each project is responsible for its own translations`,
+				expectedWarning: `The "${englishLanguage.toUpperCase()}" language has been selected but the project does not provide a translation file for that language. Please make sure that the "en.json" file exists in the project's "assets/i18n" directory. Each project is responsible for its own translations.`,
+				expectedLink: 'components/translations/api#ob-multi-translate-loader-handle-error',
 			},
-		])('with missing $description', ({description, filePrefix, expectedWarning}) => {
+		])('with missing $description', ({description, filePrefix, expectedWarning, expectedLink}) => {
 			beforeEach(async () => {
 				obConsoleService = TestBed.inject(ObConsoleService);
 				vi.spyOn(obConsoleService, 'warn').mockImplementation(() => {});
@@ -143,7 +145,8 @@ describe(ObMultiTranslateLoader.name, () => {
 			test(`should log a warning mentioning missing ${description}`, () => {
 				expect(obConsoleService.warn).toHaveBeenCalledWith(
 					'ObMultiTranslateLoader handleError()',
-					expect.stringContaining(expectedWarning)
+					expect.stringContaining(expectedWarning),
+					expectedLink
 				);
 			});
 		});

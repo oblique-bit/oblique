@@ -43,6 +43,7 @@ describe(ObSpinnerService.name, () => {
 		expect(obConsoleService.warn).toHaveBeenCalledWith(
 			'ObSpinnerService activate()',
 			'Attempt to activate a channel that does not exist:',
+			'components/spinner/api#ob-spinner-activate',
 			'foobarbaz'
 		);
 	});
@@ -52,6 +53,7 @@ describe(ObSpinnerService.name, () => {
 		expect(obConsoleService.warn).toHaveBeenCalledWith(
 			'ObSpinnerService deactivate()',
 			'Attempt to deactivate a channel that does not exist:',
+			'components/spinner/api#ob-spinner-deactivate',
 			'foobarbaz'
 		);
 	});

@@ -531,7 +531,8 @@ describe('InputClear', () => {
 			test('that it writes a warning message in the console', () => {
 				expect(obConsoleService.warn).toHaveBeenCalledWith(
 					'ObInputClearDirective checkControlType()',
-					`${ObInputClearDirective.name}: illegal value for obInputClear Input, please use one of the following: [${AbstractControl.name}, ${HTMLInputElement.name}, ${NgModel.name}].`
+					`${ObInputClearDirective.name}: illegal value for obInputClear Input, please use one of the following: [${AbstractControl.name}, ${HTMLInputElement.name}, ${NgModel.name}].`,
+					'components/form/api#ob-input-clear-check-control-type'
 				);
 			});
 		});

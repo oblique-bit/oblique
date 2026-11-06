@@ -82,6 +82,7 @@ describe(ObIconButtonDirective.name, () => {
 					expect(obConsoleService.warn).toHaveBeenCalledWith(
 						'ObIconButtonDirective ensureVisibleText()',
 						'The following button lacks visible text. For improved usability and accessibility, consider adding a tooltip to clarify its purpose.',
+						'components/button/api#ob-icon-button-ensure-visible-text',
 						button.nativeElement
 					);
 				} else {
