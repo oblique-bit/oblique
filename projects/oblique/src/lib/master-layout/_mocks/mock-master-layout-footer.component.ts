@@ -5,7 +5,6 @@ import {ChangeDetectionStrategy, Component, Signal, TemplateRef, contentChildren
  */
 @Component({
 	selector: 'ob-master-layout-footer',
-	standalone: false,
 	template: '',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	exportAs: 'obMasterLayoutFooter',

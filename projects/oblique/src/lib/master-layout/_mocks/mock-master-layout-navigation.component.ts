@@ -19,7 +19,6 @@ import {ObMasterLayoutNavigationItemDirective} from '../master-layout-navigation
  */
 @Component({
 	selector: 'ob-master-layout-navigation',
-	standalone: false,
 	template: '',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	exportAs: 'obMasterLayoutNavigation',

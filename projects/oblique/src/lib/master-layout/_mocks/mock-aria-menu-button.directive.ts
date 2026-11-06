@@ -5,7 +5,6 @@ import {Directive, HostBinding, HostListener, input} from '@angular/core';
  */
 @Directive({
 	selector: '[obAriaMenuButton]',
-	standalone: false,
 })
 export class ObMockAriaMenuButtonDirective {
 	readonly target = input<string>(undefined, {alias: 'obAriaMenuButton'});
