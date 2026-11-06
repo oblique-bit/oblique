@@ -8,15 +8,19 @@ import {
 	inject,
 	input,
 } from '@angular/core';
+import {NgTemplateOutlet} from '@angular/common';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {RouterLink} from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
 import {filter, map} from 'rxjs/operators';
+import {ObLocalizePipe} from '../../router/ob-localize.pipe';
 import {ObMasterLayoutService} from '../master-layout.service';
 import {ObMasterLayoutConfig} from '../master-layout.config';
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent} from '../master-layout.model';
 
 @Component({
 	selector: 'ob-master-layout-footer',
-	standalone: false,
+	imports: [NgTemplateOutlet, ObLocalizePipe, RouterLink, TranslatePipe],
 	templateUrl: './master-layout-footer.component.html',
 	styleUrls: ['./master-layout-footer.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
