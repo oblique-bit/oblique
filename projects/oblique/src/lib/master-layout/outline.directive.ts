@@ -3,7 +3,6 @@ import {DOCUMENT, Directive, inject} from '@angular/core';
 @Directive({
 	// eslint-disable-next-line @angular-eslint/directive-selector
 	selector: 'ob-master-layout',
-	standalone: false,
 	host: {
 		'(window:keydown)': 'removeOutline()',
 		'(window:keydown.arrowDown)': 'addOutline()',

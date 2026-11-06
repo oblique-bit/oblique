@@ -1,24 +1,15 @@
 import {ObOutlineDirective} from './outline.directive';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component, NgModule} from '@angular/core';
+import {CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component} from '@angular/core';
 import {By} from '@angular/platform-browser';
 
 @Component({
-	standalone: false,
+	imports: [ObOutlineDirective],
 	template: `<ob-master-layout />`,
 	changeDetection: ChangeDetectionStrategy.Eager,
-})
-class OutLineDirectiveTestComponent {}
-
-// TODO remove once Master Layout have been migrated to standalone
-@NgModule({
-	declarations: [OutLineDirectiveTestComponent],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-// With Angular 22.2+, non-standalone components with dependencies have to be part of a Module to satisfy the AOT compiler
-// The module is unused but must still exist until the directive have been refactored into standalone
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-class OutLineDirectiveTestModule {}
+class OutLineDirectiveTestComponent {}
 
 describe(ObOutlineDirective.name, () => {
 	let fixture: ComponentFixture<OutLineDirectiveTestComponent>;
@@ -26,7 +17,7 @@ describe(ObOutlineDirective.name, () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [OutLineDirectiveTestComponent, ObOutlineDirective],
+			imports: [OutLineDirectiveTestComponent],
 		}).compileComponents();
 
 		fixture = TestBed.createComponent(OutLineDirectiveTestComponent);

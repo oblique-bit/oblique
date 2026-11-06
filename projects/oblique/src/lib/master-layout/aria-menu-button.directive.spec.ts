@@ -6,7 +6,7 @@ import {ObGlobalEventsService} from '../global-events/global-events.service';
 import {ObAriaMenuButtonDirective} from './aria-menu-button.directive';
 
 @Component({
-	standalone: false,
+	imports: [ObAriaMenuButtonDirective],
 	template: `<div obAriaMenuButton="test"></div>`,
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -23,7 +23,7 @@ describe(ObAriaMenuButtonDirective.name, () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TestComponent, ObAriaMenuButtonDirective],
+			imports: [TestComponent, ObAriaMenuButtonDirective],
 			providers: [{provide: ObGlobalEventsService, useValue: mock}],
 		});
 
