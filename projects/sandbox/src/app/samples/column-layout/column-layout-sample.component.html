@@ -86,7 +86,14 @@
 	<ng-container column-right-content>
 		<h3>Controls</h3>
 		<fieldset>
-			<legend>Left</legend>
+			<legend>
+				Left
+				<mat-icon
+					svgIcon="question_circle"
+					matTooltip='The "left" property is only evaluated when the column is created or destroy. It doesn&apos;t react to
+					changes between "OPENED" and "CLOSED" states which is why these transitions are disabled.'
+				/>
+			</legend>
 			<mat-radio-group [(ngModel)]="left">
 				@for (
 					radio of [
@@ -97,7 +104,9 @@
 					track radio.value
 				) {
 					<div>
-						<mat-radio-button [value]="radio.value">{{ radio.text }}</mat-radio-button>
+						<mat-radio-button [value]="radio.value" [disabled]="isDisabled(radio.value, left)">{{
+							radio.text
+						}}</mat-radio-button>
 					</div>
 				}
 			</mat-radio-group>
@@ -106,7 +115,14 @@
 			}
 		</fieldset>
 		<fieldset>
-			<legend>Right</legend>
+			<legend>
+				Right
+				<mat-icon
+					svgIcon="question_circle"
+					matTooltip='The "right" property is only evaluated when the column is created or destroy. It doesn&apos;t react to
+					changes between "OPENED" and "CLOSED" states which is why these transitions are disabled.'
+				/>
+			</legend>
 			<mat-radio-group [(ngModel)]="right">
 				@for (
 					radio of [
@@ -117,7 +133,9 @@
 					track radio.value
 				) {
 					<div>
-						<mat-radio-button [value]="radio.value">{{ radio.text }}</mat-radio-button>
+						<mat-radio-button [value]="radio.value" [disabled]="isDisabled(radio.value, right)">{{
+							radio.text
+						}}</mat-radio-button>
 					</div>
 				}
 			</mat-radio-group>
