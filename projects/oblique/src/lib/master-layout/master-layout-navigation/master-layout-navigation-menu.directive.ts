@@ -2,7 +2,6 @@ import {Directive, ElementRef, Renderer2, inject} from '@angular/core';
 
 @Directive({
 	selector: '[obMasterLayoutNavigationMenu]',
-	standalone: false,
 	host: {
 		'[class.ob-has-opened-menu]': 'hasOpenedMenu',
 		class: 'ob-master-layout-navigation-menu',

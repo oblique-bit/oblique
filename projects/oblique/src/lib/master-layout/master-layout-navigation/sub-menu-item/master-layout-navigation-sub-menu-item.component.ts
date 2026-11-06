@@ -4,17 +4,36 @@ import {
 	ElementRef,
 	ViewEncapsulation,
 	computed,
+	forwardRef,
 	inject,
 	input,
 	output,
 } from '@angular/core';
+import {MatIconModule} from '@angular/material/icon';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import {RouterLink, RouterLinkActive} from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
+import {ObExternalLinkDirective} from '../../../external-link/external-link.directive';
+import {ObLocalizePipe} from '../../../router/ob-localize.pipe';
+import {ObMasterLayoutNavigationGoToChildrenComponent} from '../go-to-children/master-layout-navigation-go-to-children.component';
 import {ObMasterLayoutNavigationItemDirective} from '../master-layout-navigation-item.directive';
 import {IsActiveMatchOptions} from '@angular/router';
 import {ObNavigationLink} from '../navigation-link.model';
 
 @Component({
 	selector: 'ob-master-layout-navigation-sub-menu-item',
-	standalone: false,
+	imports: [
+		// eslint-disable-next-line @angular-eslint/no-forward-ref -- Recursive standalone components require a forward reference.
+		forwardRef(() => ObMasterLayoutNavigationSubMenuItemComponent),
+		MatIconModule,
+		MatTooltipModule,
+		ObExternalLinkDirective,
+		ObLocalizePipe,
+		ObMasterLayoutNavigationGoToChildrenComponent,
+		RouterLink,
+		RouterLinkActive,
+		TranslatePipe,
+	],
 	templateUrl: './master-layout-navigation-sub-menu-item.component.html',
 	styleUrls: ['./master-layout-navigation-sub-menu-item.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,

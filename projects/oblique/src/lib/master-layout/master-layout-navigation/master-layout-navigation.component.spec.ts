@@ -1,5 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {Component, DebugElement, NO_ERRORS_SCHEMA, NgModule} from '@angular/core';
+import {Component, DebugElement, NO_ERRORS_SCHEMA} from '@angular/core';
 import {By} from '@angular/platform-browser';
 import {Router, RouterModule} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
@@ -28,25 +28,22 @@ import {OB_HAS_LANGUAGE_IN_URL} from '../../language/language.provider';
 import {outputToObservable} from '@angular/core/rxjs-interop';
 
 @Component({
-	standalone: false,
 	template: '',
 })
 class DummyFullPathComponent {}
 
 @Component({
-	standalone: false,
 	template: '',
 })
 class DummyPrefixPathComponent {}
 
 @Component({
-	standalone: false,
 	template: '',
 })
 class DummyDefaultPathComponent {}
 
 @Component({
-	standalone: false,
+	imports: [ObMasterLayoutNavigationComponent],
 	template: `
 		<ob-master-layout-navigation [links]="[]">
 			<ul class="ob-main-nav">
@@ -55,40 +52,33 @@ class DummyDefaultPathComponent {}
 			</ul>
 		</ob-master-layout-navigation>
 	`,
-})
-class CustomNavigationHostComponent {}
-
-// TODO remove once Master Layout have been migrated to standalone
-// with Angular 22.2+, non standalone components with dependencies have to be part of a Module to satisfy the AOT compiler
-@NgModule({
-	declarations: [CustomNavigationHostComponent],
 	schemas: [NO_ERRORS_SCHEMA],
 })
-export class CustomNavigationHostTestModule {}
+class CustomNavigationHostComponent {}
 
 describe(ObMasterLayoutNavigationComponent.name, () => {
 	let router: Router;
 	let component: ObMasterLayoutNavigationComponent;
 	let fixture: ComponentFixture<ObMasterLayoutNavigationComponent>;
+	let click$: Subject<MouseEvent>;
 	let keyUp$: Subject<KeyboardEvent>;
 	let keyDown$: Subject<KeyboardEvent>;
 	let resize$: Subject<UIEvent>;
 
 	beforeEach(async () => {
+		click$ = new Subject<MouseEvent>();
 		keyUp$ = new Subject<KeyboardEvent>();
 		keyDown$ = new Subject<KeyboardEvent>();
 		resize$ = new Subject<UIEvent>();
 		await TestBed.configureTestingModule({
-			declarations: [
-				ObMasterLayoutNavigationComponent,
-				ObMasterLayoutNavigationSubMenuItemComponent,
-				ObMockMasterLayoutNavigationItemDirective,
+			imports: [
 				DummyFullPathComponent,
 				DummyPrefixPathComponent,
 				DummyDefaultPathComponent,
 				CustomNavigationHostComponent,
-			],
-			imports: [
+				ObMasterLayoutNavigationComponent,
+				ObMasterLayoutNavigationSubMenuItemComponent,
+				ObMockMasterLayoutNavigationItemDirective,
 				ObMasterLayoutNavigationGoToChildrenComponent,
 				TranslatePipe,
 				RouterModule.forRoot([
@@ -105,7 +95,7 @@ describe(ObMasterLayoutNavigationComponent.name, () => {
 			schemas: [NO_ERRORS_SCHEMA],
 			providers: [
 				provideObliqueTestingConfiguration(),
-				{provide: ObGlobalEventsService, useValue: {keyUp$, keyDown$, resize$}},
+				{provide: ObGlobalEventsService, useValue: {click$, keyUp$, keyDown$, resize$}},
 				{provide: OB_HAS_LANGUAGE_IN_URL, useValue: false},
 			],
 		}).compileComponents();
@@ -114,6 +104,7 @@ describe(ObMasterLayoutNavigationComponent.name, () => {
 	describe('hasLanguageInUrl=false', () => {
 		beforeEach(() => {
 			fixture = TestBed.createComponent(ObMasterLayoutNavigationComponent);
+			fixture.nativeElement.parentElement.classList.add('ob-master-layout-header');
 			component = fixture.componentInstance;
 
 			fixture.componentRef.setInput('links', basicMockLinks);
@@ -584,6 +575,7 @@ describe(ObMasterLayoutNavigationComponent.name, () => {
 		beforeEach(() => {
 			TestBed.overrideProvider(OB_HAS_LANGUAGE_IN_URL, {useValue: true});
 			fixture = TestBed.createComponent(ObMasterLayoutNavigationComponent);
+			fixture.nativeElement.parentElement.classList.add('ob-master-layout-header');
 			component = fixture.componentInstance;
 
 			fixture.componentRef.setInput('links', basicMockLinks);

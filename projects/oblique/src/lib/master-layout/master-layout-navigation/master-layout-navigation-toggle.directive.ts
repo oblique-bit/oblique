@@ -4,7 +4,6 @@ import {ObMasterLayoutNavigationItemDirective} from './master-layout-navigation-
 
 @Directive({
 	selector: '[obMasterLayoutNavigationToggle]',
-	standalone: false,
 	host: {
 		'(click)': 'onClick($event)',
 		'(keyup.enter)': 'onClick($event)',
