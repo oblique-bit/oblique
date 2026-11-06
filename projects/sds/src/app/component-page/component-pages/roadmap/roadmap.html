@@ -1,0 +1,55 @@
+<p>
+	This page lists the Oblique features planned for upcoming releases, with their epic, version and quarter. See the
+	<a fragment="roadmap-legend" [routerLink]="[]">legend</a> for what each column means.
+</p>
+<table>
+	<caption>
+		Oblique component roadmap: planned features by version and quarter
+	</caption>
+	<thead>
+		<tr>
+			<th aria-describedby="legend-epic">Epic</th>
+			<th aria-describedby="legend-item">Item</th>
+			<th aria-describedby="legend-description">Description</th>
+			<th class="no-break" aria-describedby="legend-version">Version</th>
+			<th class="no-break" aria-describedby="legend-quarter">Quarter</th>
+			<th class="no-break" aria-describedby="legend-status">Status</th>
+		</tr>
+	</thead>
+	<tbody>
+		@for (row of data(); track row.id) {
+			<tr>
+				<td class="no-break">{{ row.epic }}</td>
+				<td class="no-break">{{ row.item }}</td>
+				<td>{{ row.description }}</td>
+				<td class="no-break">{{ row.version }}</td>
+				<td class="no-break">{{ row.quarter }}</td>
+				<td class="no-break">{{ row.status }}</td>
+			</tr>
+		}
+	</tbody>
+</table>
+
+<h2 id="roadmap-legend">Legend</h2>
+<dl class="ob-horizontal">
+	<dt>Epic</dt>
+	<dd id="legend-epic">
+		A long-lived topic that groups related items. An epic typically spans several versions and quarters.
+	</dd>
+	<dt>Item</dt>
+	<dd id="legend-item">The planned feature or improvement.</dd>
+	<dt>Description</dt>
+	<dd id="legend-description">What the item is about.</dd>
+	<dt>Version</dt>
+	<dd id="legend-version">The Oblique version in which the item is planned to be completed.</dd>
+	<dt>Quarter</dt>
+	<dd id="legend-quarter">The quarter in which the item is planned to be completed.</dd>
+	<dt>Status</dt>
+	<dd id="legend-status">
+		<ul>
+			<li><strong>Open</strong>: under development or planned, but not delivered yet.</li>
+			<li><strong>Completed</strong>: delivered.</li>
+			<li><strong>Abandoned</strong>: dropped, will not be delivered.</li>
+		</ul>
+	</dd>
+</dl>

@@ -5,7 +5,8 @@
 /* stylelint-disable-next-line selector-id-pattern */
 #text-page--html-container,
 #tabbed-page--ui-ux-tab,
-#tabbed-page--api-tab {
+#tabbed-page--api-tab,
+.directus-page {
 	table {
 		border-collapse: collapse;
 		background-color: #fafafa;
