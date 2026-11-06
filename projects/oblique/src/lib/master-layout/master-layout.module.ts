@@ -58,6 +58,17 @@ export {ObOutlineDirective} from './outline.directive';
 		ObButtonModule,
 		ObExternalLinkModule,
 		ObMasterLayoutNavigationGoToChildrenComponent,
+		ObAriaMenuButtonDirective,
+		ObMasterLayoutHeaderToggleDirective,
+		ObMasterLayoutNavigationItemDirective,
+		ObMasterLayoutNavigationMenuDirective,
+		ObMasterLayoutNavigationToggleDirective,
+		ObOutlineDirective,
+		ObMasterLayoutFooterComponent,
+		ObMasterLayoutHeaderComponent,
+		ObMasterLayoutComponent,
+		ObMasterLayoutNavigationComponent,
+		ObMasterLayoutNavigationSubMenuItemComponent,
 		ObNotificationModule,
 		ObOffCanvasModule,
 		ObScrollingModule,
@@ -68,19 +79,6 @@ export {ObOutlineDirective} from './outline.directive';
 		TranslatePipe,
 		ObLocalizePipe,
 	],
-	declarations: [
-		ObAriaMenuButtonDirective,
-		ObMasterLayoutComponent,
-		ObMasterLayoutFooterComponent,
-		ObMasterLayoutHeaderComponent,
-		ObMasterLayoutHeaderToggleDirective,
-		ObMasterLayoutNavigationComponent,
-		ObMasterLayoutNavigationItemDirective,
-		ObMasterLayoutNavigationMenuDirective,
-		ObMasterLayoutNavigationSubMenuItemComponent,
-		ObMasterLayoutNavigationToggleDirective,
-		ObOutlineDirective,
-	],
 	exports: [
 		ObMasterLayoutComponent,
 		ObMasterLayoutFooterComponent,
@@ -89,4 +87,7 @@ export {ObOutlineDirective} from './outline.directive';
 		ObOutlineDirective,
 	],
 })
+/**
+ * @deprecated since Oblique 16.1.0. Will be removed in Oblique 17.0.0. Use the standalone components instead.
+ */
 export class ObMasterLayoutModule {}
