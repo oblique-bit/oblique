@@ -127,16 +127,16 @@ For example:
 
 The type is required and must be one of the following:
 
-| Type         | Description                                                          |
-| ------------ | -------------------------------------------------------------------- |
-| **build**    | Changes that affect the build system or external dependencies        |
-| **ci**       | Changes that affect the CI/CD configuration files                    |
-| **docs**     | Changes that affect only the documentation                           |
-| **feat**     | Changes that creates, improves or removes a feature                  |
-| **fix**      | Changes that fixes a bug                                             |
-| **refactor** | Changes to a feature that neither adds, removes nor fixes a behavior |
-| **test**     | Changes that affect tests or their configuration only                |
-| **tools**    | Changes to the tooling that do not affect the library                |
+| Type         | Description                                                                        |
+| ------------ | ---------------------------------------------------------------------------------- |
+| **build**    | Changes to the build system, repository tooling, metadata or external dependencies |
+| **ci**       | Changes that affect the CI/CD configuration files                                  |
+| **docs**     | Changes that affect only the documentation                                         |
+| **feat**     | Changes that creates, improves or removes a feature                                |
+| **fix**      | Changes that fixes a bug                                                           |
+| **refactor** | Changes to a feature that neither adds, removes nor fixes a behavior               |
+| **test**     | Changes that affect tests or their configuration only                              |
+| **tools**    | Changes to the tooling that do not affect the library                              |
 
 ##### <a name="package"></a> Package
 
@@ -165,18 +165,17 @@ If no scope fits the change then it can be omitted and the separating slash (`/`
 
 ###### <a name="build"></a> build
 
-The `build` type has a mandatory scope that must be one of the following:
+The `build` type has a mandatory scope that must be one of the following. Use the most specific scope; `meta` is the
+fallback for documentation, configuration and metadata that are not covered by another scope:
 
-| Scope            | Description                                                              |
-| ---------------- | ------------------------------------------------------------------------ |
-| **cli**          | Changes in the CLI library                                               |
-| **changelog**    | Changes to anything related to the changelog                             |
-| **contributing** | Changes to anything related to the contributing guideline                |
-| **dependencies** | Changes related to dependencies that are not applicable to another scope |
-| **lint**         | Changes to anything related to linting and formatting                    |
-| **readme**       | Changes related to the readme                                            |
-| **release**      | New releases or changes to anything related to releases                  |
-| **scripts**      | Changes to the node scripts that are not applicable to another scope     |
+| Scope            | Description                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| **changelog**    | Changes to anything related to the changelog, including its generation script              |
+| **dependencies** | Changes related to dependencies that are not applicable to another scope                   |
+| **lint**         | Changes to anything related to linting and formatting                                      |
+| **meta**         | Changes to documentation, configuration and metadata that are not covered by another scope |
+| **release**      | New releases or changes to anything related to releases                                    |
+| **scripts**      | Changes to the node scripts that are not applicable to another scope                       |
 
 ###### <a name="ci"></a> ci
 
