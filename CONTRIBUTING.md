@@ -43,7 +43,7 @@ We welcome Pull Requests that follow these guidelines:
 
 - Respect the linting rules; do not bypass them
 - Write unit tests for your changes and ensure test coverage does not decrease
-- Document all public API methods and properties with JsDoc
+- Document all public API methods and properties with JSDoc
 - Follow our [Commit Message Guidelines](#commit)
 - Maintain a clean history by using [interactive rebase](https://git-scm.com/docs/git-rebase#_interactive_mode)
 
@@ -115,7 +115,7 @@ The `footer` is optional but must conform to the [Footer](#footer) format if pre
 
 #### <a name="header_"></a> Header
 
-The header is mandatory and follows the following structure:
+The header is mandatory and has the following structure:
 
 ```
 <type>(<package>/<scope>): <subject>
@@ -183,11 +183,11 @@ fallback for documentation, configuration and metadata that are not covered by a
 
 The `ci` type, which stands for Continuous Integration, has a mandatory scope that must be one of the following:
 
-| Scope       | Description                                           |
-| ----------- | ----------------------------------------------------- |
-| **rhos**    | Changes to the Red Hat Open Shift configuration files |
-| **jenkins** | Changes to the Jenkins configuration files            |
-| **github**  | for changes to the GitHub configuration files         |
+| Scope       | Description                                          |
+| ----------- | ---------------------------------------------------- |
+| **rhos**    | Changes to the Red Hat OpenShift configuration files |
+| **jenkins** | Changes to the Jenkins configuration files           |
+| **github**  | Changes to the GitHub configuration files            |
 
 ###### <a name="tools"></a> tools
 
@@ -232,7 +232,8 @@ You can include a comparison of the previous behavior with the new one in order 
 
 #### <a name="footer"></a> Footer
 
-The footer includes a reference to the JIRA ticket and any eventual breaking changes. It must adhere to the following structure:
+The footer includes a reference to all relevant tickets and any potential breaking changes. It must adhere to the following
+structure:
 
 ```
 OUI-715
