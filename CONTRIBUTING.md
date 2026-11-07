@@ -51,26 +51,19 @@ The Oblique team reserves the right to review and decide on all PRs submitted by
 
 ### <a name="pr_bitbucket"></a> BitBucket
 
-BitBucket is the primary repository for the Oblique monorepo. If you have access, prefer opening PRs there.
-
-PRs should target one of the release branches according to the type of changes:
-
-- `release/major_X.0.0` - for breaking changes
-- `release/minor_X.Y.0` - for new features
-- `release/patch_X.Y.Z` - for other changes
+If you have access, open your Pull Request on BitBucket, where it can target the long-lived branch that matches the
+change. See [Development and Release Workflow](WORKFLOW.md#which-branch-a-bitbucket-pull-request-targets) for which
+branch to pick and for the release flow.
 
 ### <a name="pr_github"></a> GitHub
 
-The `master` branch on GitHub is a public mirror of the `master` branch on BitBucket. To avoid branch pollution,
-conflicts and confusion, only the `master` branch is available on GitHub, development and release branches exist
-only on BitBucket.
+If you do not have BitBucket access, open your Pull Request against `master` on GitHub. No ticket is required, but
+reference the GitHub ticket if you have one. See
+[Development and Release Workflow](WORKFLOW.md#which-branch-a-github-pull-request-targets) for how the team processes
+such a Pull Request.
 
-If you do not have BitBucket access, you may open a PR against `master` on GitHub. The Oblique team will then:
-
-- Temporarily push the corresponding release branch to GitHub
-- Redirect the PR to that release branch
-- Merge the PR once approved
-- Remove the temporary release branch from GitHub
+An issue opened on GitHub without a Pull Request is reviewed; if a change is confirmed, a matching Jira ticket is
+created and its key is referenced on the issue. The issue is closed once the change is published.
 
 ## <a name="commit"></a> Commit Message Guidelines
 
