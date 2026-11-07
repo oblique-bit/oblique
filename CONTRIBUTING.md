@@ -87,9 +87,10 @@ project history which provides 3 main advantages:
 
 A good commit message:
 
-- Uses 1 and only one [Package](#package), if multiples packages are concerned, split the commit
-- Uses 1 and only one [Scope](#scope), if a commit spans multiple scopes, split it into several commits. **Exception**: changes that spans most of the library, such as formatting, can be grouped together, in which case the scope should be omitted
-- Concerns 1 and only one change, a change includes its tests, documentation and schematics
+- Uses at most one [Package](#package); if multiple packages are concerned, split the commit
+- Uses at most one [Scope](#scope); if a commit spans multiple scopes, split it into several commits. Changes that span
+  most of the library, such as formatting, can be grouped together with the scope omitted
+- Concerns exactly one change; a change includes its tests, documentation and schematics
 - Keep all lines below 101 characters
 
 With the help of Husky, all commits will be validated against these guidelines.
@@ -141,7 +142,7 @@ The type is required and must be one of the following:
 
 ##### <a name="package"></a> Package
 
-The package is required and must be one of the following:
+The package, when present, must be one of the following:
 
 | Package                | Description                                                                               |
 | ---------------------- | ----------------------------------------------------------------------------------------- |
@@ -157,12 +158,12 @@ The package is required and must be one of the following:
 
 Changes outside any package may omit the package name. This is the case for changes in the root folder of the
 repository or changes that affect the whole codebase, such as code format.
-If the package is omitted, then the scope is mandatory and the separating slash (`/`) is also omitted.
+If the package is omitted, use a scope when one fits; otherwise omit both the scope and the separating slash (`/`).
 
 ##### <a name="scope"></a> Scope
 
-The scope is required and depends on the type of change, described below.
-If no scope fits the change then it can be omitted and the separating slash (`/`) is also omitted.
+The scope depends on the type of change, described below. Use it when one fits the change; if none fits, omit it and
+the separating slash (`/`).
 
 ###### <a name="build"></a> build
 
