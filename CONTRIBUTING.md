@@ -270,12 +270,14 @@ BREAKING CHANGE:
 
 ##### <a name="ticket_number"></a> Ticket number
 
+Work is tracked in Jira. A ticket tracks a piece of work and is identified by its key, such as `OUI-1234`; most
+tickets belong to the `OUI` project, but tickets from other projects keep their own key.
+
 If a ticket is referenced:
 
-- it must be listed first
+- the `OUI` ticket number must be listed first, GitHub issues second, and any other ticket number last
 - more than one ticket number is allowed. Subtasks must omit the parent ticket number
-- Jira ticket numbers must be listed first, GitHub Issues second.
-- for GitHub issues, also use the corresponding JIRA ticket number if available.
+- for GitHub issues, also use the corresponding Jira ticket number if available
 - tickets must be separated with a comma and a whitespace
 
 For example:
