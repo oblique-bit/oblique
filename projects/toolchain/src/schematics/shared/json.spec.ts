@@ -13,20 +13,20 @@ describe('json', () => {
 		});
 
 		test('throws and logs error when package.json do not exists', () => {
-			expect(() => readJson(inputTree, packageJson)).toThrow('ObSchematicsError - Path "package.json" does not exist');
+			expect(() => readJson(inputTree, packageJson)).toThrow('Path "package.json" does not exist');
 		});
 
 		test('throws and logs error when package.json is not json', () => {
 			inputTree.create(packageJson, '');
 			expect(() => readJson(inputTree, packageJson)).toThrow(
-				'ObSchematicsError - Failed to parse "package.json" as JSON. ValueExpected at offset: 0'
+				'Failed to parse "package.json" as JSON. ValueExpected at offset: 0'
 			);
 		});
 
 		test.each([[], null, 42, 'string'])('throws and logs error when package.json is invalid "%s"', value => {
 			inputTree.create(packageJson, JSON.stringify(value));
 			expect(() => readJson(inputTree, packageJson)).toThrow(
-				'ObSchematicsError - Failed to parse "package.json" as JSON. Object expected at offset: 0'
+				'Failed to parse "package.json" as JSON. Object expected at offset: 0'
 			);
 		});
 
@@ -47,7 +47,7 @@ describe('json', () => {
 					} as unknown as Tree,
 					packageJson
 				)
-			).toThrow('ObSchematicsError - Failed to parse "package.json" as JSON. Object expected at offset: 0');
+			).toThrow('Failed to parse "package.json" as JSON. Object expected at offset: 0');
 		});
 	});
 
@@ -98,7 +98,7 @@ describe('json', () => {
 		test('inexistent package.json', () => {
 			expect(() => {
 				addOrOverwritePropertyToJsonFile(inputTree, packageJson, {key: 'property', value: 'hello'});
-			}).toThrow('ObSchematicsError - Path "package.json" does not exist');
+			}).toThrow('Path "package.json" does not exist');
 		});
 	});
 
@@ -147,7 +147,7 @@ describe('json', () => {
 		test('inexistent package.json', () => {
 			expect(() => {
 				deletePropertyFromJsonFile(inputTree, packageJson, 'property');
-			}).toThrow('ObSchematicsError - Path "package.json" does not exist');
+			}).toThrow('Path "package.json" does not exist');
 		});
 	});
 });
