@@ -19,6 +19,6 @@ describe(ObLoggerInactiveGroupError.name, () => {
 	});
 
 	test('has correct message', () => {
-		expect(error.message).toBe('ObLoggerError - Cannot call "step" after calling "end"');
+		expect(error.message).toBe('Cannot call "step" after calling "end"');
 	});
 });

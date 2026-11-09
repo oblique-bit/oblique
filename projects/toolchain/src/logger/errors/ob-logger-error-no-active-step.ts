@@ -18,7 +18,5 @@ import {ObLoggerError} from './ob-logger-error.js';
 export class ObLoggerNoActiveStepError extends ObLoggerError {
 	constructor(method: string) {
 		super(`Cannot call "${method}" before calling "step"`);
-		this.name = 'ObLoggerNoActiveStepError';
-		Object.setPrototypeOf(this, ObLoggerNoActiveStepError.prototype);
 	}
 }
