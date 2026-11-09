@@ -213,7 +213,8 @@ export class ObServiceNavigationService {
 				if (!pamsAppId && isDevMode()) {
 					this.obConsole.error(
 						'ObServiceNavigationService loginUrl()',
-						'Service Navigation requires an appId for step-up logins to work. The appId can be found on the application configuration page on ePortal.'
+						'Service Navigation requires an appId for step-up logins to work. The appId can be found on the application configuration page on ePortal.',
+						'guidelines/service-navigation#ob-service-navigation-login-url'
 					);
 				}
 			}),

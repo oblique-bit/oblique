@@ -28,7 +28,12 @@ export class ObSpinnerService {
 
 	public activate(channel = ObSpinnerService.CHANNEL): void {
 		if (!this.spinnerRegistry.hasChannel(channel)) {
-			this.obConsole.warn('ObSpinnerService activate()', 'Attempt to activate a channel that does not exist:', channel);
+			this.obConsole.warn(
+				'ObSpinnerService activate()',
+				'Attempt to activate a channel that does not exist:',
+				'components/spinner/api#ob-spinner-activate',
+				channel
+			);
 		}
 
 		if (this.increase(channel) === 1) {
@@ -44,6 +49,7 @@ export class ObSpinnerService {
 			this.obConsole.warn(
 				'ObSpinnerService deactivate()',
 				'Attempt to deactivate a channel that does not exist:',
+				'components/spinner/api#ob-spinner-deactivate',
 				channel
 			);
 		}

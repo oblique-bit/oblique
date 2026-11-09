@@ -179,7 +179,8 @@ export class ObMasterLayoutComponent
 			if (isDevMode()) {
 				this.obConsole.error(
 					'ObMasterLayoutComponent focusElementById() !(element instanceof Element)',
-					`${elementId} does not correspond to an existing DOM element.`
+					`${elementId} does not correspond to an existing DOM element.`,
+					'components/master-layout/api#ob-master-layout-focus-element-by-id-no-element'
 				);
 			}
 			return;
@@ -187,10 +188,7 @@ export class ObMasterLayoutComponent
 		const behavior = this.prefersReducedMotion() ? 'instant' : 'smooth';
 		if (this.isMainFocusedInStickyLayout(elementToFocus.id)) {
 			// Here the target is the already fully visible main container. The content of the container is being scrolled to the top.
-			elementToFocus.scrollTo({
-				top: 0,
-				behavior,
-			});
+			elementToFocus.scrollTo({top: 0, behavior});
 		} else {
 			// Here the whole page is scrolled to the target element.
 			elementToFocus.scrollIntoView({behavior});
@@ -202,7 +200,8 @@ export class ObMasterLayoutComponent
 			if (isDevMode()) {
 				this.obConsole.info(
 					'ObMasterLayoutComponent focusElementById() (document.activeElement !== element)',
-					`The element: ${this.createElementDescription(elementToFocus)} is not focusable. Oblique added a tabindex in order to make it focusable.`
+					`The element: ${this.createElementDescription(elementToFocus)} is not focusable. Oblique added a tabindex in order to make it focusable.`,
+					'components/master-layout/api#ob-master-layout-focus-element-by-id-not-focusable'
 				);
 			}
 		}

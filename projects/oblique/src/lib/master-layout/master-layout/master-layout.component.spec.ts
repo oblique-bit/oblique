@@ -480,7 +480,8 @@ describe('ObMasterLayoutComponent', () => {
 			it('should console.error that the targeted element does not correspond to an existing dom element', () => {
 				expect(obConsoleService.error).toHaveBeenCalledWith(
 					'ObMasterLayoutComponent focusElementById() !(element instanceof Element)',
-					'not_existing_element does not correspond to an existing DOM element.'
+					'not_existing_element does not correspond to an existing DOM element.',
+					'components/master-layout/api#ob-master-layout-focus-element-by-id-no-element'
 				);
 			});
 			afterEach(() => {
@@ -510,7 +511,8 @@ describe('ObMasterLayoutComponent', () => {
 				component.focusElementById('not_focusable_element');
 				expect(obConsoleService.info).toHaveBeenCalledWith(
 					'ObMasterLayoutComponent focusElementById() (document.activeElement !== element)',
-					'The element: input#not_focusable_element.foo.bar is not focusable. Oblique added a tabindex in order to make it focusable.'
+					'The element: input#not_focusable_element.foo.bar is not focusable. Oblique added a tabindex in order to make it focusable.',
+					'components/master-layout/api#ob-master-layout-focus-element-by-id-not-focusable'
 				);
 			});
 			it(`should give it a tabindex="-1" to make it focusable again`, () => {
