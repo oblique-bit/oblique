@@ -19,6 +19,6 @@ describe(ObSpawnError.name, () => {
 	});
 
 	test('has correct message', () => {
-		expect(error.message).toBe("ObExecError - Failed to execute 'npm install': Can't spawn");
+		expect(error.message).toBe("Failed to execute 'npm install': Can't spawn");
 	});
 });

@@ -19,6 +19,6 @@ describe(ObSpawnExitError.name, () => {
 	});
 
 	test('has correct message', () => {
-		expect(error.message).toBe('ObExecError - Command failed with exit code "1":\nprocess errored');
+		expect(error.message).toBe('Command failed with exit code "1":\nprocess errored');
 	});
 });

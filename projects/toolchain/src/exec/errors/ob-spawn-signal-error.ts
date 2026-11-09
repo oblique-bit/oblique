@@ -8,7 +8,5 @@ import {ObExecError} from './ob-exec-error.js';
 export class ObSpawnSignalError extends ObExecError {
 	constructor(signal: NodeJS.Signals) {
 		super(`Process was terminated by "${signal}" signal`);
-		this.name = 'ObSpawnSignalError';
-		Object.setPrototypeOf(this, ObSpawnSignalError.prototype);
 	}
 }

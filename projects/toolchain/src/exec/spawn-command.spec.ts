@@ -60,7 +60,7 @@ describe(obSpawnCommand.name, () => {
 
 			expect(() => {
 				obSpawnCommand('my-command', []);
-			}).toThrow("ObExecError - Failed to execute 'my-command': spawnSync my-command ENOENT");
+			}).toThrow("Failed to execute 'my-command': spawnSync my-command ENOENT");
 		});
 
 		test(ObSpawnSignalError.name, () => {
@@ -68,7 +68,7 @@ describe(obSpawnCommand.name, () => {
 
 			expect(() => {
 				obSpawnCommand('my-command', []);
-			}).toThrow('ObExecError - Process was terminated by "SIGKILL" signal');
+			}).toThrow('Process was terminated by "SIGKILL" signal');
 		});
 
 		test(ObSpawnExitError.name, () => {
@@ -76,7 +76,7 @@ describe(obSpawnCommand.name, () => {
 
 			expect(() => {
 				obSpawnCommand('my-command', []);
-			}).toThrow('ObExecError - Command failed with exit code "1"');
+			}).toThrow('Command failed with exit code "1"');
 		});
 	});
 });
