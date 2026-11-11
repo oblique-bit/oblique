@@ -21,7 +21,7 @@ describe(adaptLintingConfiguration.name, () => {
 				tree: inputTree,
 				path: join(__dirname, '..'),
 			})
-		).rejects.toThrow('ObSchematicsError - Path "package.json" does not exist');
+		).rejects.toThrow('Path "package.json" does not exist');
 	});
 
 	describe('with package.json', () => {
@@ -35,7 +35,7 @@ describe(adaptLintingConfiguration.name, () => {
 					tree: inputTree,
 					path: join(__dirname, '..'),
 				})
-			).rejects.toThrow('ObSchematicsError - Path "tsconfig.json" does not exist');
+			).rejects.toThrow('Path "tsconfig.json" does not exist');
 		});
 
 		describe('with valid tsconfig.json', () => {

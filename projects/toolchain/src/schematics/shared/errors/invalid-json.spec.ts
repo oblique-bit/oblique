@@ -21,11 +21,7 @@ describe(ObInvalidJsonError.name, () => {
 		});
 
 		test('has correct message', () => {
-			expect(error.message).toBe(
-				errorMessage
-					? `ObSchematicsError - ${errorMessage}`
-					: 'ObSchematicsError - Failed to parse "file.txt" as JSON. Object expected at offset: 0'
-			);
+			expect(error.message).toBe(errorMessage ?? 'Failed to parse "file.txt" as JSON. Object expected at offset: 0');
 		});
 	});
 });

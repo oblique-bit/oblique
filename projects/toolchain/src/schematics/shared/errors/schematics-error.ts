@@ -12,8 +12,8 @@ import {SchematicsException} from '@angular-devkit/schematics';
  */
 export abstract class ObSchematicsError extends SchematicsException {
 	protected constructor(message: string) {
-		super(`ObSchematicsError - ${message}`);
-		this.name = 'ObSchematicsError';
-		Object.setPrototypeOf(this, ObSchematicsError.prototype);
+		super(message);
+		this.name = new.target.name;
+		Object.setPrototypeOf(this, new.target.prototype);
 	}
 }

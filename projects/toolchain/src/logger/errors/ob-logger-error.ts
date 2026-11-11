@@ -10,8 +10,8 @@
  */
 export abstract class ObLoggerError extends Error {
 	protected constructor(message: string) {
-		super(`ObLoggerError - ${message}`);
-		this.name = 'ObLoggerError';
-		Object.setPrototypeOf(this, ObLoggerError.prototype);
+		super(message);
+		this.name = new.target.name;
+		Object.setPrototypeOf(this, new.target.prototype);
 	}
 }

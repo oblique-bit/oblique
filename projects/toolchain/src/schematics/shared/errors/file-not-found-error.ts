@@ -8,7 +8,5 @@ import {ObSchematicsError} from './schematics-error';
 export class ObFileNotFoundError extends ObSchematicsError {
 	constructor(path: string) {
 		super(`Path "${path}" does not exist`);
-		this.name = 'ObFileNotFoundError';
-		Object.setPrototypeOf(this, ObFileNotFoundError.prototype);
 	}
 }

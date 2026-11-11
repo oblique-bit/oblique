@@ -11,8 +11,8 @@
  */
 export abstract class ObExecError extends Error {
 	protected constructor(message: string) {
-		super(`ObExecError - ${message}`);
-		this.name = 'ObExecError';
-		Object.setPrototypeOf(this, ObExecError.prototype);
+		super(message);
+		this.name = new.target.name;
+		Object.setPrototypeOf(this, new.target.prototype);
 	}
 }

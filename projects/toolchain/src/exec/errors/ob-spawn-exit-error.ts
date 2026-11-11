@@ -8,7 +8,5 @@ import {ObExecError} from './ob-exec-error.js';
 export class ObSpawnExitError extends ObExecError {
 	constructor(status: number, error: string) {
 		super(`Command failed with exit code "${status}":\n${error}`);
-		this.name = 'ObSpawnExitError';
-		Object.setPrototypeOf(this, ObSpawnExitError.prototype);
 	}
 }
