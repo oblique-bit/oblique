@@ -10,6 +10,8 @@ import {ObSpinnerService, WINDOW} from '@oblique/oblique';
 })
 export class SpinnerSampleComponent {
 	readonly demoChannel = 'demo';
+	protected isFixed = false;
+	protected clicks = 0;
 	private readonly window = inject(WINDOW);
 	private readonly spinnerService = inject(ObSpinnerService);
 	private isSpinnerActive = {
@@ -31,5 +33,9 @@ export class SpinnerSampleComponent {
 			}, 5000);
 		}
 		this.isSpinnerActive[channel] = !this.isSpinnerActive[channel];
+	}
+
+	protected registerClick(): void {
+		this.clicks++;
 	}
 }

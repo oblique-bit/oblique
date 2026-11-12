@@ -6,7 +6,11 @@
 </section>
 <section>
 	<button type="button" mat-flat-button color="primary" (click)="toggleSpinner(demoChannel)">Demo channel</button>
-	<p>The spinner covers only the content section below. Click again to dismiss it.</p>
+	<mat-checkbox [(ngModel)]="isFixed">Fixed overlay</mat-checkbox>
+	<p>
+		The spinner covers only the content section below, which becomes inert while the spinner is active. Its controls
+		cannot be clicked or focused. Click again to dismiss it.
+	</p>
 </section>
 <section>
 	<button type="button" mat-flat-button color="primary" (click)="toggleSpinner('nonExistent')">
@@ -29,5 +33,7 @@
 		Johanna Müllauer aus Ingolstadt verheiratet.
 	</p>
 	<p>source: Wikipedia.random()</p>
-	<ob-spinner [channel]="demoChannel" />
+	<button type="button" mat-flat-button (click)="registerClick()">Action inside the channel</button>
+	<p>Clicks: {{ clicks }}</p>
+	<ob-spinner [channel]="demoChannel" [fixed]="isFixed" />
 </div>
