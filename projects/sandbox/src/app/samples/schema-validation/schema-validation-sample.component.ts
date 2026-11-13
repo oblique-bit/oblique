@@ -7,6 +7,7 @@ import {of} from 'rxjs';
 	selector: 'sb-schema-validation',
 	standalone: false,
 	templateUrl: './schema-validation-sample.component.html',
+	styleUrl: './schema-validation-sample.component.scss',
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class SchemaValidationSampleComponent {
