@@ -67,7 +67,7 @@
   "i18n.oblique.master-layout.master-layout-navigation.scroll-right": "Rechts scrollen",
   "i18n.oblique.header.logo": "Logo Schweizerische Eidgenossenschaft, zur Startseite der Applikation",
   "i18n.oblique.header.toggle": "Anwendungskopf umschalten",
-  "i18n.oblique.header.languages.title": "Sprachwechsel",
+  "i18n.oblique.header.languages.title": "Sprachauswahl: {{lang}}",
   "i18n.oblique.header.controls.title": "Weitere Funktion",
   "i18n.oblique.header.navigation.title": "Hauptnavigation",
   "i18n.oblique.header.service-navigation.title": "Service navigation",

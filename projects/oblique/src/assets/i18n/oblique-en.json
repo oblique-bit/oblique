@@ -67,7 +67,7 @@
   "i18n.oblique.master-layout.master-layout-navigation.scroll-right": "Scroll right",
   "i18n.oblique.header.logo": "Logo Swiss Confederation, to home page",
   "i18n.oblique.header.toggle": "Toggle application header",
-  "i18n.oblique.header.languages.title": "Language change",
+  "i18n.oblique.header.languages.title": "Language selection: {{lang}}",
   "i18n.oblique.header.controls.title": "Other functions",
   "i18n.oblique.header.navigation.title": "Main navigation menu",
   "i18n.oblique.header.navigation.remove": "Remove this main navigation item",
