@@ -10,12 +10,23 @@ import {
 	model,
 	output,
 } from '@angular/core';
-import {IsActiveMatchOptions, NavigationEnd, Router, isActive} from '@angular/router';
+import {MatButtonModule} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import {IsActiveMatchOptions, NavigationEnd, Router, RouterLink, RouterLinkActive, isActive} from '@angular/router';
 import {takeUntilDestroyed, toSignal} from '@angular/core/rxjs-interop';
 import {filter} from 'rxjs/operators';
+import {TranslatePipe} from '@ngx-translate/core';
 
+import {ObButtonDirective} from '../../button/button.directive';
+import {ObExternalLinkDirective} from '../../external-link/external-link.directive';
+import {ObLocalizePipe} from '../../router/ob-localize.pipe';
+import {ObAriaMenuButtonDirective} from '../aria-menu-button.directive';
 import {OB_HIDE_EXTERNAL_LINKS_IN_MAIN_NAVIGATION, ObINavigationLink} from '../master-layout.model';
 import {ObMasterLayoutNavigationItemDirective} from './master-layout-navigation-item.directive';
+import {ObMasterLayoutNavigationMenuDirective} from './master-layout-navigation-menu.directive';
+import {ObMasterLayoutNavigationSubMenuItemComponent} from './sub-menu-item/master-layout-navigation-sub-menu-item.component';
+import {ObMasterLayoutNavigationGoToChildrenComponent} from './go-to-children/master-layout-navigation-go-to-children.component';
 import {ObNavigationLink} from './navigation-link.model';
 import {TranslateService} from '@ngx-translate/core';
 import {getScrollIntoViewDelta} from './scroll-delta';
@@ -25,7 +36,22 @@ import {NavigationMenuStateSource} from './master-layout-navigation-state.model'
 
 @Component({
 	selector: 'ob-master-layout-navigation',
-	standalone: false,
+	imports: [
+		MatButtonModule,
+		MatIconModule,
+		MatTooltipModule,
+		ObAriaMenuButtonDirective,
+		ObButtonDirective,
+		ObExternalLinkDirective,
+		ObLocalizePipe,
+		ObMasterLayoutNavigationGoToChildrenComponent,
+		ObMasterLayoutNavigationItemDirective,
+		ObMasterLayoutNavigationMenuDirective,
+		ObMasterLayoutNavigationSubMenuItemComponent,
+		RouterLink,
+		RouterLinkActive,
+		TranslatePipe,
+	],
 	templateUrl: './master-layout-navigation.component.html',
 	styleUrls: ['./master-layout-navigation.component.scss', './master-layout-navigation-scrollable.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,

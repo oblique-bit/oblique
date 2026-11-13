@@ -5,7 +5,6 @@ import {Directive} from '@angular/core';
  */
 @Directive({
 	selector: '[obMasterLayoutNavigationItem]',
-	standalone: false,
 	exportAs: 'obMasterLayoutNavigationItem',
 })
 export class ObMockMasterLayoutNavigationItemDirective {

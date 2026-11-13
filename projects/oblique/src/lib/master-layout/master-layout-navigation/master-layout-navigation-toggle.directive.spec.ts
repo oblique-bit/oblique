@@ -5,7 +5,7 @@ import {ObMasterLayoutNavigationToggleDirective} from './master-layout-navigatio
 import {ObMasterLayoutNavigationItemDirective} from './master-layout-navigation-item.directive';
 
 @Component({
-	standalone: false,
+	imports: [ObMasterLayoutNavigationToggleDirective],
 	template: '<span obMasterLayoutNavigationToggle> test </span>',
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -21,7 +21,7 @@ describe('ObMasterLayoutNavigationToggleDirective', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TestComponent, ObMasterLayoutNavigationToggleDirective],
+			imports: [TestComponent, ObMasterLayoutNavigationToggleDirective],
 			providers: [{provide: ObMasterLayoutNavigationItemDirective, useValue: mock}],
 		});
 

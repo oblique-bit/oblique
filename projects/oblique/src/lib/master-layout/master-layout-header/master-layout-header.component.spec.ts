@@ -20,6 +20,8 @@ import {By} from '@angular/platform-browser';
 import {ObLocalizePipe} from '../../router/ob-localize.pipe';
 import {TranslatePipe} from '@ngx-translate/core';
 import {ObMasterLayoutComponentService} from '../master-layout/master-layout.component.service';
+import {ObMasterLayoutNavigationComponent} from '../master-layout-navigation/master-layout-navigation.component';
+import {ObServiceNavigationModule} from '../../service-navigation/service-navigation.module';
 import {RouterModule} from '@angular/router';
 import {OB_HAS_LANGUAGE_IN_URL} from '../../language/language.provider';
 import {ObEPamsEnvironment} from '../../service-navigation/service-navigation.model';
@@ -44,14 +46,18 @@ describe('ObMasterLayoutHeaderComponent', () => {
 	};
 
 	beforeEach(async () => {
+		TestBed.overrideComponent(ObMasterLayoutHeaderComponent, {
+			add: {schemas: [CUSTOM_ELEMENTS_SCHEMA]},
+			remove: {imports: [ObMasterLayoutNavigationComponent, ObServiceNavigationModule]},
+		});
 		await TestBed.configureTestingModule({
 			imports: [
+				ObMasterLayoutHeaderComponent,
 				ObMockTranslatePipe,
 				RouterModule.forRoot([{path: '**', component: ObMasterLayoutHeaderComponent}]),
 				ObLocalizePipe,
 				TranslatePipe,
 			],
-			declarations: [ObMasterLayoutHeaderComponent],
 			providers: [
 				provideObliqueTestingConfiguration(),
 				{provide: ObMasterLayoutService, useValue: mockMasterLayoutService},

@@ -24,9 +24,20 @@ import {
 	signal,
 	viewChild,
 } from '@angular/core';
-import {NavigationEnd, Params, Router} from '@angular/router';
+import {NgOptimizedImage, NgTemplateOutlet} from '@angular/common';
+import {MatButtonModule} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import {NavigationEnd, Params, Router, RouterLink, RouterOutlet} from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
 import {delay, filter, map, skip, takeUntil, tap} from 'rxjs/operators';
 
+import {ObButtonModule} from '../../button/button.module';
+import {ObNotificationComponent} from '../../notification/notification.component';
+import {ObOffCanvasModule} from '../../off-canvas/off-canvas.module';
+import {ObLocalizePipe} from '../../router/ob-localize.pipe';
+import {ObScrollingModule} from '../../scrolling/scrolling.module';
+import {ObSpinnerComponent} from '../../spinner/spinner.component';
 import {appVersion} from '../../version';
 import {WINDOW} from '../../window/window.provider';
 import {ObWindow} from '../../window/window.provider.model';
@@ -37,12 +48,33 @@ import {ObGlobalEventsService} from '../../global-events/global-events.service';
 import {HighContrastMode, HighContrastModeDetector} from '@angular/cdk/a11y';
 import {MasterLayoutComponentBase} from './master-layout-component-base';
 import {ObConsoleService} from '../../console/ob-console.service';
+import {ObMasterLayoutFooterComponent} from '../master-layout-footer/master-layout-footer.component';
+import {ObMasterLayoutHeaderComponent} from '../master-layout-header/master-layout-header.component';
+import {ScrollingModule} from '@angular/cdk/scrolling';
 
 const defaultCollapseBreakpoint = 'md';
 
 @Component({
 	selector: 'ob-master-layout',
-	standalone: false,
+	imports: [
+		MatButtonModule,
+		MatIconModule,
+		MatTooltipModule,
+		NgOptimizedImage,
+		NgTemplateOutlet,
+		ObButtonModule,
+		ObLocalizePipe,
+		ObMasterLayoutFooterComponent,
+		ObMasterLayoutHeaderComponent,
+		ObNotificationComponent,
+		ObOffCanvasModule,
+		ObScrollingModule,
+		ObSpinnerComponent,
+		RouterLink,
+		RouterOutlet,
+		ScrollingModule,
+		TranslatePipe,
+	],
 	templateUrl: './master-layout.component.html',
 	styleUrls: [
 		'./master-layout.component.scss',

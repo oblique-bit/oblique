@@ -13,11 +13,19 @@ import {
 	output,
 	viewChildren,
 } from '@angular/core';
+import {AsyncPipe, NgTemplateOutlet} from '@angular/common';
+import {RouterLink} from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
 import {Observable} from 'rxjs';
 import {filter, map} from 'rxjs/operators';
 
+import {ObAriaMenuButtonDirective} from '../aria-menu-button.directive';
 import {ObMasterLayoutService} from '../master-layout.service';
 import {ObMasterLayoutConfig} from '../master-layout.config';
+import {ObLocalizePipe} from '../../router/ob-localize.pipe';
+import {ObMasterLayoutNavigationComponent} from '../master-layout-navigation/master-layout-navigation.component';
+import {ObMasterLayoutHeaderToggleDirective} from './master-layout-header-toggle.directive';
+import {ObServiceNavigationModule} from '../../service-navigation/service-navigation.module';
 import {OB_BANNER, ObIBanner, buildBannerObject} from '../../banner';
 import {
 	ObEMasterLayoutEventValues,
@@ -36,7 +44,17 @@ import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'ob-master-layout-header',
-	standalone: false,
+	imports: [
+		AsyncPipe,
+		NgTemplateOutlet,
+		ObAriaMenuButtonDirective,
+		ObLocalizePipe,
+		ObMasterLayoutHeaderToggleDirective,
+		ObMasterLayoutNavigationComponent,
+		ObServiceNavigationModule,
+		RouterLink,
+		TranslatePipe,
+	],
 	templateUrl: './master-layout-header.component.html',
 	styleUrls: ['./master-layout-header.component.scss', './master-layout-header-controls.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,

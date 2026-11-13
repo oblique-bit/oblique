@@ -36,8 +36,8 @@ describe(ObMasterLayoutNavigationSubMenuItemComponent.name, () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [ObMasterLayoutNavigationSubMenuItemComponent],
 			imports: [
+				ObMasterLayoutNavigationSubMenuItemComponent,
 				ObMockTranslatePipe,
 				BrowserModule,
 				CommonModule,

@@ -4,7 +4,6 @@ import {isNotKeyboardEventOnButton} from '../../utilities';
 
 @Directive({
 	selector: '[obMasterLayoutHeaderToggle]',
-	standalone: false,
 	host: {
 		'(click)': 'toggle($event)',
 		'(keyup.enter)': 'toggle($event)',

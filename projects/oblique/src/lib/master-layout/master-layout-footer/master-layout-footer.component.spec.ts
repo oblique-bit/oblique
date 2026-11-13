@@ -20,11 +20,11 @@ describe('ObMasterLayoutFooterComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			imports: [
+				ObMasterLayoutFooterComponent,
 				RouterModule.forRoot([{path: '**', component: ObMasterLayoutFooterComponent}]),
 				ObLocalizePipe,
 				TranslatePipe,
 			],
-			declarations: [ObMasterLayoutFooterComponent],
 			providers: [
 				provideObliqueTestingConfiguration(),
 				{provide: ObMasterLayoutService, useValue: mockMasterLayoutService},

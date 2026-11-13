@@ -9,7 +9,7 @@ import {ObMasterLayoutNavigationItemDirective} from './master-layout-navigation-
 import {ObMasterLayoutNavigationMenuDirective} from './master-layout-navigation-menu.directive';
 
 @Component({
-	standalone: false,
+	imports: [ObMasterLayoutNavigationItemDirective],
 	template: '<li role="presentation" obMasterLayoutNavigationItem> test </li>',
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -33,7 +33,7 @@ describe(ObMasterLayoutNavigationItemDirective.name, () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TestComponent, ObMasterLayoutNavigationItemDirective],
+			imports: [TestComponent, ObMasterLayoutNavigationItemDirective],
 			providers: [
 				{provide: ObMasterLayoutComponentService, useClass: ObMockMasterLayoutComponentService},
 				{provide: ObGlobalEventsService, useValue: globalEventMock},

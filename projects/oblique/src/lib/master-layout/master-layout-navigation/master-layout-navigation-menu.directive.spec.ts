@@ -4,7 +4,7 @@ import {By} from '@angular/platform-browser';
 import {ObMasterLayoutNavigationMenuDirective} from './master-layout-navigation-menu.directive';
 
 @Component({
-	standalone: false,
+	imports: [ObMasterLayoutNavigationMenuDirective],
 	template: '<div class="ob-master-layout-header"><span obMasterLayoutNavigationMenu> test </span></div>',
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -17,7 +17,7 @@ describe(ObMasterLayoutNavigationMenuDirective.name, () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TestComponent, ObMasterLayoutNavigationMenuDirective],
+			imports: [TestComponent, ObMasterLayoutNavigationMenuDirective],
 		});
 
 		fixture = TestBed.createComponent(TestComponent);

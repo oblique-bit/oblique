@@ -5,7 +5,7 @@ import {ObMasterLayoutComponentService} from '../master-layout/master-layout.com
 import {ObMasterLayoutHeaderToggleDirective} from './master-layout-header-toggle.directive';
 
 @Component({
-	standalone: false,
+	imports: [ObMasterLayoutHeaderToggleDirective],
 	template: '<a obMasterLayoutHeaderToggle> test </a>',
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -19,7 +19,7 @@ describe('ObMasterLayoutHeaderToggleDirective', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TestComponent, ObMasterLayoutHeaderToggleDirective],
+			imports: [TestComponent, ObMasterLayoutHeaderToggleDirective],
 			providers: [{provide: ObMasterLayoutComponentService, useValue: {isMenuOpened: false}}],
 		});
 

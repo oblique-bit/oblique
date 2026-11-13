@@ -28,7 +28,6 @@ import {ObIServiceNavigationConfig} from '../master-layout.model';
  */
 @Component({
 	selector: 'ob-master-layout-header',
-	standalone: false,
 	template: '',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	exportAs: 'obMasterLayoutHeader',
