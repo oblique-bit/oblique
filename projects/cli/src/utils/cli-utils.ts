@@ -2,7 +2,7 @@ import type {ObCommandConfig, ObOptions} from './ob-cli.model.js';
 import {type SpawnSyncOptions, spawnSync} from 'child_process';
 import {gte, major} from 'semver';
 import {dasherize} from './strings.js';
-import resolveCommand from './command-resolver.js';
+import {resolveSpawnTarget} from './command-resolver.js';
 
 /* Generated content, do not edit */
 export const version = '16.0.5';
@@ -137,7 +137,7 @@ export function buildOption(key: string, value: string | boolean): string {
 	if (value === false || value === 'false') {
 		return `no-${key}`;
 	}
-	return isWindows() ? `${key}="${value}"` : `${key}=${value}`;
+	return `${key}=${value}`;
 }
 
 // eslint-disable-next-line max-lines-per-function
@@ -192,10 +192,6 @@ export function parseCommandArguments(): {
 		commandName,
 		arguments: args,
 	};
-}
-
-export function isWindows(): boolean {
-	return process.platform === 'win32';
 }
 
 function buildNgUpdateDependencyArgs(
@@ -253,16 +249,21 @@ function printCliVersion(): string {
  *
  * @param command The name of the command to execute, for example `npm`
  * @param args The arguments of the command, for example `["install"]`
- * @param options The `spawnSync` options, for example `{cwd: process.cwd()}`; they override the
- * defaults `encoding: 'utf8'` and `shell: isWindows()`
+ * @param options The `spawnSync` options, for example `{cwd: process.cwd()}`. Encoding is always
+ * `utf8`, and commands are never run through a shell.
  * @returns The stdout of the command if everything went well, throws an exception that
  * can be caught otherwise.
  */
-export function spawnCommand(command: string, args: string[], options: SpawnSyncOptions): string {
-	const result = spawnSync(resolveCommand(command), args, {
+export function spawnCommand(
+	command: string,
+	args: string[],
+	options: Omit<SpawnSyncOptions, 'encoding' | 'shell'>
+): string {
+	const target = resolveSpawnTarget(command, args);
+	const result = spawnSync(target.command, target.args, {
 		encoding: 'utf8',
-		shell: isWindows(),
 		...options,
+		shell: false,
 	});
 
 	// Failed to spawn the process
@@ -277,8 +278,8 @@ export function spawnCommand(command: string, args: string[], options: SpawnSync
 
 	// Process exited with a non-zero status
 	if (result.status !== 0) {
-		throw new Error(`Command failed with exit code ${result.status}\nstderr:\n${result.stderr as string}`);
+		throw new Error(`Command failed with exit code ${result.status}\nstderr:\n${result.stderr}`);
 	}
 
-	return result.stdout as string;
+	return result.stdout;
 }

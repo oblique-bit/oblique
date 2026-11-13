@@ -12,6 +12,7 @@ import process from 'node:process';
 import * as nodeChildProcess from 'child_process';
 import {obSpawnCommand} from './spawn-command';
 import {ObSpawnError} from './errors/ob-spawn-error';
+import {ObSpawnRejectionError} from './errors/ob-spawn-rejection-error';
 import {ObSpawnSignalError} from './errors/ob-spawn-signal-error';
 import {ObSpawnExitError} from './errors/ob-spawn-exit-error';
 
@@ -49,10 +50,31 @@ describe(obSpawnCommand.name, () => {
 	});
 
 	// Windows and Linux report spawn failures differently: on Linux a terminated process sets `signal`, while on
-	// Windows `signal` stays null and termination surfaces as a non-zero exit code. With `shell: true` (set on
-	// Windows), an unknown command also reports a non-zero exit code instead of an `error`. Since these branches
+	// Windows `signal` stays null and termination surfaces as a non-zero exit code. Since these branches
 	// cannot be triggered deterministically with real commands on every OS, the failure tests stub `spawnSync`.
 	describe('failure', () => {
+		test(`${ObSpawnRejectionError.name} for a batch file that cannot be run without a shell`, () => {
+			const batchDir = fs.mkdtempSync(path.join(os.tmpdir(), 'spawn-command-batch-'));
+			fs.writeFileSync(path.join(batchDir, 'tool.cmd'), '');
+			const originalPlatform = process.platform;
+			Object.defineProperty(process, 'platform', {value: 'win32', configurable: true});
+			vi.stubEnv('PATHEXT', '.cmd;.exe');
+			vi.stubEnv('PATH', batchDir);
+
+			try {
+				expect(() => {
+					obSpawnCommand('tool', ['arg']);
+				}).toThrow(ObSpawnRejectionError);
+				expect(() => {
+					obSpawnCommand('tool', ['arg']);
+				}).toThrow("Rejected '");
+			} finally {
+				Object.defineProperty(process, 'platform', {value: originalPlatform, configurable: true});
+				vi.unstubAllEnvs();
+				fs.rmSync(batchDir, {recursive: true, force: true});
+			}
+		});
+
 		test(ObSpawnError.name, () => {
 			vi.spyOn(nodeChildProcess, 'spawnSync').mockReturnValueOnce(
 				mockSpawnResult({error: new Error('spawnSync my-command ENOENT')}) as never

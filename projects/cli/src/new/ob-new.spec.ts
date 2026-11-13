@@ -5,9 +5,14 @@ import {spawnSync} from 'child_process';
 import * as nodeChildProcess from 'node:child_process';
 import fs from 'node:fs';
 import {obNewConfig} from './ob-new.model';
-import {buildOption, currentVersions, isWindows, version} from '../utils/cli-utils';
-import resolveCommand from '../utils/command-resolver';
+import {buildOption, currentVersions, version} from '../utils/cli-utils';
 import {createObNewCommand} from './ob-new';
+
+// Real Windows command resolution, including npx-to-Node mapping, is covered by command-resolver.spec.ts.
+// This mock keeps these command-construction tests platform independent.
+vi.mock('../utils/command-resolver', () => ({
+	resolveSpawnTarget: (command: string, args: string[]) => ({command, args}),
+}));
 
 vi.mock('node:child_process', async () => ({
 	...((await vi.importActual<typeof import('node:child_process')>('node:child_process')) as object),
@@ -15,8 +20,8 @@ vi.mock('node:child_process', async () => ({
 
 describe('Ob new command', () => {
 	const projectName = 'SuperduperProject';
-	const osNpxCommand = resolveCommand('npx');
-	const osNpmCommand = resolveCommand('npm');
+	const osNpxCommand = 'npx';
+	const osNpmCommand = 'npm';
 	let parsedObNewCommand: Command<[string], OptionValues>;
 
 	function buildNgAddCommand(options: string[] = []): {command: string; args: string[]} {
@@ -263,7 +268,7 @@ describe('Ob new command', () => {
 							buildOption('--style', 'scss'),
 							buildOption('--prefix', 'app'),
 						],
-						{stdio: 'inherit', encoding: 'utf8', shell: isWindows()}
+						{stdio: 'inherit', encoding: 'utf8', shell: false}
 					);
 				});
 
@@ -282,7 +287,7 @@ describe('Ob new command', () => {
 							cwd: `${process.cwd()}/${projectName}`,
 							stdio: 'inherit',
 							encoding: 'utf8',
-							shell: isWindows(),
+							shell: false,
 						}
 					);
 				});
@@ -301,7 +306,7 @@ describe('Ob new command', () => {
 						{
 							cwd: `${process.cwd()}/${projectName}`,
 							encoding: 'utf8',
-							shell: isWindows(),
+							shell: false,
 							stdio: 'inherit',
 						}
 					);
@@ -313,7 +318,7 @@ describe('Ob new command', () => {
 						cwd: `${process.cwd()}/${projectName}`,
 						stdio: 'inherit',
 						encoding: 'utf8',
-						shell: isWindows(),
+						shell: false,
 					});
 				});
 
@@ -323,7 +328,7 @@ describe('Ob new command', () => {
 						cwd: `${process.cwd()}/${projectName}`,
 						stdio: 'inherit',
 						encoding: 'utf8',
-						shell: isWindows(),
+						shell: false,
 					});
 				});
 			});
@@ -357,7 +362,7 @@ describe('Ob new command', () => {
 						cwd: `${process.cwd()}/${projectName}`,
 						stdio: 'inherit',
 						encoding: 'utf8',
-						shell: isWindows(),
+						shell: false,
 					}
 				);
 			});
@@ -462,7 +467,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -516,7 +521,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -526,7 +531,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -567,7 +572,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -577,7 +582,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -644,7 +649,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -654,7 +659,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -714,7 +719,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -768,7 +773,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -794,7 +799,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -816,7 +821,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -838,7 +843,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 

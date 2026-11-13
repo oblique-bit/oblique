@@ -6,40 +6,76 @@
  */
 import {statSync} from 'node:fs';
 import path from 'node:path';
+import type {SpawnTarget} from './types.js';
+import {ObSpawnRejectionError} from './errors/ob-spawn-rejection-error.js';
 
 /**
- * Resolves the command to an executable that can be spawned on the current platform.
+ * Resolves the command and its arguments to something that can be spawned without a shell.
  *
- * On non-Windows platforms the command is returned unchanged, as the operating system
- * resolves executables through its own mechanism (e.g. `PATH` via `execvp`).
+ * On Windows, `.cmd` and `.bat` files cannot be spawned without a shell (Node throws `EINVAL`, see CVE-2024-27980)
+ * and spawning them through `cmd.exe` re-parses every argument, which allows command injection. `npm` and `npx` are
+ * therefore executed as `node <npm-cli.js|npx-cli.js> ...args`, using the entry points shipped next to their `.cmd`
+ * wrappers. Any other batch file is rejected.
  *
- * On Windows, commands often need a file extension to be executable (e.g. `npm` needs
- * to be called as `npm.cmd`). The extension is not always `.cmd` and the command might
- * already include it. This resolver therefore:
- * - returns the command as-is if it already exists and includes an extension from PATHEXT
- *   (or if PATHEXT is unavailable),
- * - otherwise appends each extension from `PATHEXT` and searches the current working
- *   directory first, then each `PATH` directory in listed order, trying every extension
- *   within each directory before moving to the next one (directory-major, matching
- *   `cmd.exe`'s resolution), returning the first hit,
- * - quotes the resolved command when it contains spaces, so that `cmd.exe` can parse
- *   the command correctly,
- * - returns the command unchanged if nothing is found, so that `spawnSync`'s existing
- *   error handling can report the failure.
+ * On other platforms, or for real executables, the resolved command and the arguments are returned as-is.
  *
  * @param command The command to resolve, for example `npm`
- * @returns The resolved command
+ * @param args The arguments of the command
+ * @returns The command and arguments to pass to a shell-free process spawn
+ * @throws {ObSpawnRejectionError} If the command resolves to a batch file that cannot be spawned without a shell.
  */
-export default function resolveCommand(command: string): string {
+export function resolveSpawnTarget(command: string, args: string[]): SpawnTarget {
 	if (process.platform !== 'win32') {
+		return {command, args};
+	}
+
+	const resolved = resolveWindowsCommand(command);
+	if (!isBatchFile(resolved)) {
+		return {command: resolved, args};
+	}
+
+	const entryPoint = findNpmEntryPoint(resolved);
+	if (!entryPoint) {
+		throw new ObSpawnRejectionError(resolved, 'is a batch file and cannot be executed without a shell');
+	}
+
+	return {command: process.execPath, args: [entryPoint, ...args]};
+}
+
+/**
+ * Resolves a Windows command using its explicit executable extension or the directories in `PATH`.
+ *
+ * An existing file with an extension listed in `PATHEXT` is returned as-is. Otherwise, each
+ * extension in `PATHEXT` is tried in the current working directory and then each `PATH` directory,
+ * preserving directory order. If no matching file is found, the command is returned unchanged.
+ *
+ * @param command The command to resolve, for example `npm`
+ * @returns The resolved executable path, or the original command if no executable is found
+ */
+function resolveWindowsCommand(command: string): string {
+	if (isExistingFile(command) && hasExecutableExtension(command)) {
 		return command;
 	}
 
-	if (isExistingFile(command) && hasExecutableExtension(command)) {
-		return quoteCommand(command);
+	return findExecutable(command) ?? command;
+}
+
+function isBatchFile(command: string): boolean {
+	return ['.cmd', '.bat'].includes(path.extname(command).toLowerCase());
+}
+
+function findNpmEntryPoint(batchFile: string): string | undefined {
+	const name = path.basename(batchFile, path.extname(batchFile)).toLowerCase();
+	if (name !== 'npm' && name !== 'npx') {
+		return undefined;
 	}
 
-	return quoteCommand(findExecutable(command) ?? command);
+	const binDirectory = path.dirname(batchFile);
+	const entryPoints = [
+		path.join(binDirectory, 'node_modules', 'npm', 'bin', `${name}-cli.js`),
+		path.join(path.dirname(binDirectory), 'npm', 'bin', `${name}-cli.js`),
+	];
+	return entryPoints.find(isExistingFile);
 }
 
 function hasExecutableExtension(command: string): boolean {
@@ -52,13 +88,6 @@ function hasExecutableExtension(command: string): boolean {
 	return pathExt.split(';').some(pathExtension => pathExtension.toLowerCase() === extension);
 }
 
-/**
- * Appends each extension from `PATHEXT` to the command and searches the current working
- * directory first, then each `PATH` directory in listed order, trying every extension
- * within each directory before moving to the next one (directory-major, matching
- * `cmd.exe`'s resolution), returning the first hit, or `undefined` when `PATHEXT` or
- * `PATH` is missing.
- */
 function findExecutable(command: string): string | undefined {
 	const pathExt = process.env['PATHEXT'];
 	const pathValue = process.env['PATH'];
@@ -75,24 +104,6 @@ function findExecutable(command: string): string | undefined {
 	return candidates.find(isExistingFile);
 }
 
-/**
- * Checks whether the candidate is an existing file, ignoring directories — a directory
- * with the same name must not shadow a real executable (e.g. a `npm/` folder next to
- * `npm.cmd`).
- */
 function isExistingFile(candidate: string): boolean {
 	return statSync(candidate, {throwIfNoEntry: false})?.isFile() ?? false;
-}
-
-/**
- * Wraps a resolved command path in double quotes when it contains a space, so that
- * `cmd.exe` can parse it correctly when the command is spawned through `shell: true`.
- * Space-free paths are returned unchanged, and already-quoted paths are not quoted again.
- *
- * @param command The resolved command path, for example `C:\Program Files\nodejs\npm.cmd`
- * @returns The quoted command path, or the original path when it has no space
- */
-function quoteCommand(command: string): string {
-	const isQuoted = command.startsWith('"') && command.endsWith('"');
-	return command.includes(' ') && !isQuoted ? `"${command}"` : command;
 }

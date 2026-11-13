@@ -4,11 +4,11 @@ import * as path from 'node:path';
 import fs from 'node:fs';
 import type {PackageDependencies} from './ob-update.model.js';
 import * as obUpdate from './ob-update.js';
-import * as nodeChildProcess from 'node:child_process';
 import {execute} from '../utils/cli-utils.js';
 vi.mock('../utils/cli-utils.js', async () => ({
 	...((await vi.importActual<typeof import('../utils/cli-utils.js')>('../utils/cli-utils.js')) as object),
 	execute: vi.fn(),
+	spawnCommand: vi.fn(),
 }));
 vi.mock('node:child_process', async () => ({
 	...((await vi.importActual<typeof import('node:child_process')>('node:child_process')) as object),
@@ -46,7 +46,6 @@ describe('ObUpdateCommand Tests', () => {
 					JSON.stringify({dependencies: {jest: '^26.0.0'}} as PackageDependencies)
 				);
 				vi.spyOn(path, 'resolve').mockReturnValue('path');
-				vi.spyOn(nodeChildProcess, 'execSync').mockImplementation(() => '');
 				const cmd = obUpdate.createObUpdateCommand();
 				// @ts-expect-error this is necessary to mock exit
 				vi.spyOn(process, 'exit').mockImplementation(() => {});
