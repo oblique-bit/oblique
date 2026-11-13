@@ -11,7 +11,7 @@ import {of} from 'rxjs';
 })
 export class SchemaValidationSampleComponent {
 	text: string | undefined;
-	number: string | undefined;
+	number: number | undefined;
 	firstName: string | undefined;
 	lastName: string | undefined;
 
@@ -84,7 +84,7 @@ export class SchemaValidationSampleComponent {
 	}
 
 	private dateBeforeNowValidator(): ValidatorFn {
-		return (control: AbstractControl): ValidationErrors =>
+		return (control: AbstractControl): ValidationErrors | null =>
 			new Date(control.value).getTime() < Date.now() ? {invalidDateMin: {value: new Date().toDateString()}} : null;
 	}
 }
