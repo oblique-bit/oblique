@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, type OnInit, inject} from '@angular/core';
-import {FormBuilder, FormControl, type FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {MatInputModule} from '@angular/material/input';
 import {ObErrorMessagesModule} from '@oblique/oblique';
 // Since Oblique 16.0.0, schema validation is a secondary entry point because AJV requires `unsafe-eval`.
@@ -15,17 +15,23 @@ export class SchemaValidationExampleReactiveFormPreviewComponent implements OnIn
 	schema = {
 		title: 'SampleSchemaValidation',
 		type: 'object',
-		required: ['firstName', 'lastName'],
+		required: [],
 		properties: {
-			firstName: {
-				type: 'string',
-				minLength: 2,
-				maxLength: 30,
-			},
-			lastName: {
-				type: 'string',
-				minLength: 2,
-				maxLength: 30,
+			name: {
+				type: 'object',
+				required: ['firstName', 'lastName'],
+				properties: {
+					firstName: {
+						type: 'string',
+						minLength: 2,
+						maxLength: 30,
+					},
+					lastName: {
+						type: 'string',
+						minLength: 2,
+						maxLength: 30,
+					},
+				},
 			},
 			age: {
 				type: 'number',
@@ -40,8 +46,10 @@ export class SchemaValidationExampleReactiveFormPreviewComponent implements OnIn
 
 	ngOnInit(): void {
 		this.nameFormGroup = this.formBuilder.group({
-			firstName: new FormControl(''),
-			lastName: new FormControl(''),
+			name: new FormGroup({
+				firstName: new FormControl(''),
+				lastName: new FormControl(''),
+			}),
 			age: new FormControl(18),
 		});
 	}
