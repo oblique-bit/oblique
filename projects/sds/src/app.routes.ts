@@ -1,6 +1,7 @@
 import type {Routes, UrlMatchResult, UrlSegment} from '@angular/router';
 import {urlConst} from './app/shared/url/url.const';
 import {InvalidComponent} from './app/invalid/invalid.component';
+import {componentSlugs} from './app/component-page/component-page.mapper';
 
 export const appRoutes: Routes = [
 	{path: '', redirectTo: 'introductions/welcome', pathMatch: 'full'},
@@ -8,7 +9,7 @@ export const appRoutes: Routes = [
 	{
 		loadChildren: async () => import('./app/component-page/component-pages.routes'),
 		matcher: (url: UrlSegment[]): UrlMatchResult =>
-			['newsletter', 'ob-accessibility-statement'].includes(url[1].toString())
+			componentSlugs.includes(url[1].toString())
 				? {consumed: [url[0]], posParams: {[urlConst.urlParams.selectedSlug]: url[1]}}
 				: null,
 	},
