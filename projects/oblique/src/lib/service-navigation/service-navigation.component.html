@@ -4,7 +4,7 @@
 			<ng-container *ngTemplateOutlet="customControl" />
 		</li>
 	}
-	@if ((loginState() | obIsUserLoggedIn) && displayMessage()) {
+	@if ((qualityOfAuthentication() | obIsUserLoggedIn) && displayMessage()) {
 		<li>
 			<ob-service-navigation-message [linkHref]="inboxMailUrl()" [count]="messageCount()" />
 		</li>
@@ -25,13 +25,13 @@
 		<li>
 			<ob-service-navigation-applications
 				[applicationsUrl]="applicationsUrl()"
-				[isLoggedIn]="loginState() | obIsUserLoggedIn"
+				[isLoggedIn]="qualityOfAuthentication() | obIsUserLoggedIn"
 				[lastUsedApplications]="lastUsedApplications()"
 				[favoriteApplications]="favoriteApplications()"
 			/>
 		</li>
 	}
-	@if ((loginState() | obIsUserLoggedIn) && displayProfile()) {
+	@if ((qualityOfAuthentication() | obIsUserLoggedIn) && displayProfile()) {
 		<li>
 			<ob-service-navigation-profile [userName]="userName()" [profileUrls]="profileUrls()" [links]="profileLinks()" />
 		</li>
@@ -40,7 +40,7 @@
 		<li>
 			<ob-service-navigation-authentication
 				[loginUrl]="loginUrl()"
-				[isLoggedIn]="loginState() | obIsUserLoggedIn"
+				[isLoggedIn]="qualityOfAuthentication() | obIsUserLoggedIn"
 				(logoutClicked)="logoutClick()"
 			/>
 		</li>

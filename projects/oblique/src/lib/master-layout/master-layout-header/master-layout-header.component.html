@@ -71,6 +71,7 @@
 				[environment]="pamsConfiguration?.environment"
 				[rootUrl]="pamsConfiguration?.rootUrl"
 				(loginStateChange)="emitLoginState($event)"
+				(qualityOfAuthentication)="emitQualityOfAuthentication($event)"
 				(logoutTriggered)="emitLogoutUrl($event)"
 			>
 				@for (template of templates(); track template) {

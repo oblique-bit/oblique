@@ -9,9 +9,9 @@ import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {MatTooltip} from '@angular/material/tooltip';
 import {
 	ObButtonDirective,
+	ObEQualityOfAuthentication,
 	ObEScrollMode,
 	type ObIServiceNavigationContact,
-	type ObLoginState,
 	ObMasterLayoutService,
 } from '@oblique/oblique';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -44,7 +44,7 @@ import {map} from 'rxjs/operators';
 	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MasterLayoutNavigationSampleComponent {
-	loginState$: Observable<ObLoginState>;
+	qualityOfAuthentication$: Observable<ObEQualityOfAuthentication>;
 	logoutUrl$: Observable<string>;
 	isLoggedOut$: Observable<boolean>;
 	protected readonly scrollMode = ObEScrollMode;
@@ -59,10 +59,10 @@ export class MasterLayoutNavigationSampleComponent {
 	private useCustomNavigationInternal = false;
 	private dynamicItemIndex = 0;
 	constructor() {
-		this.loginState$ = this.masterLayout.header.loginState$;
+		this.qualityOfAuthentication$ = this.masterLayout.header.qualityOfAuthentication$;
 		this.logoutUrl$ = this.masterLayout.header.logoutUrl$;
-		this.isLoggedOut$ = this.loginState$.pipe(
-			map(loginState => !loginState?.includes('OK')),
+		this.isLoggedOut$ = this.qualityOfAuthentication$.pipe(
+			map(qualityOfAuthentication => qualityOfAuthentication === ObEQualityOfAuthentication.ANONYMOUS),
 			share()
 		);
 	}

@@ -22,7 +22,7 @@
 			[displayLanguages]="displayLanguages"
 			[eportalLanguageSynchronization]="eportalLanguageSynchronization"
 			[handleLogout]="handleLogout"
-			(loginStateChange)="loginState = $event"
+			(qualityOfAuthentication)="qualityOfAuthentication = $event"
 			(logoutTriggered)="logoutURL = $event"
 		>
 			@if (hasCustomWidgets) {
@@ -39,7 +39,7 @@
 			}
 		</ob-service-navigation>
 		<p>
-			Current login state: <output>{{ loginState }}</output>
+			Current quality of authentication: <output>{{ qualityOfAuthentication }}</output>
 		</p>
 		<p>
 			Logout triggered with this logoutURL: <output>{{ logoutURL }}</output>
@@ -65,14 +65,20 @@
 		</fieldset>
 		<fieldset class="toggles">
 			<legend>Profile widget settings</legend>
-			<mat-slide-toggle [disabled]="loginState === 'SA'" [(ngModel)]="displayProfile">toggle profile</mat-slide-toggle>
-			<mat-slide-toggle [disabled]="!displayProfile || loginState === 'SA'" [(ngModel)]="hasProfileLinks"
+			<mat-slide-toggle [disabled]="qualityOfAuthentication === anonymous" [(ngModel)]="displayProfile"
+				>toggle profile</mat-slide-toggle
+			>
+			<mat-slide-toggle
+				[disabled]="!displayProfile || qualityOfAuthentication === anonymous"
+				[(ngModel)]="hasProfileLinks"
 				>toggle profile links</mat-slide-toggle
 			>
 		</fieldset>
 		<fieldset class="toggles">
 			<legend>Messages widget settings</legend>
-			<mat-slide-toggle [disabled]="loginState === 'SA'" [(ngModel)]="displayMessage">toggle message</mat-slide-toggle>
+			<mat-slide-toggle [disabled]="qualityOfAuthentication === anonymous" [(ngModel)]="displayMessage"
+				>toggle message</mat-slide-toggle
+			>
 		</fieldset>
 		<fieldset class="toggles">
 			<legend>Authentication widget settings</legend>

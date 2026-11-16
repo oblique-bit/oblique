@@ -5,7 +5,7 @@ import type {Mock} from 'vitest';
 import {ObServiceNavigationLanguageSynchronizationService} from './service-navigation-language-synchronization.service';
 import {ObServiceNavigationLanguageSynchronizationApiService} from '../api/service-navigation-language-synchronization-api.service';
 import {provideObliqueTestingConfiguration} from '../../utilities';
-import {ObLoginState} from '../service-navigation.model';
+import {ObEQualityOfAuthentication} from '../service-navigation.model';
 
 describe('ObServiceNavigationLanguageSynchronizationService', () => {
 	let service: ObServiceNavigationLanguageSynchronizationService;
@@ -24,7 +24,7 @@ describe('ObServiceNavigationLanguageSynchronizationService', () => {
 		});
 
 		service = TestBed.inject(ObServiceNavigationLanguageSynchronizationService);
-		service.loginLevel = 'S3OK';
+		service.qualityOfAuthentication = ObEQualityOfAuthentication.STRONG;
 		translateService = TestBed.inject(TranslateService);
 		translateService.use(`de`);
 		vi.spyOn(translateService, 'use');
@@ -47,11 +47,11 @@ describe('ObServiceNavigationLanguageSynchronizationService', () => {
 			expect(fakeApiService.synchronizeLanguage).not.toHaveBeenCalled();
 		});
 
-		it.each(['SA', 'S1'] as ObLoginState[])(
-			'should skip the language synchronization when user has login level of %s',
-			loginLevel => {
+		it.each([ObEQualityOfAuthentication.ANONYMOUS, ObEQualityOfAuthentication.WEAK])(
+			'should skip language synchronization when quality of authentication is %s',
+			qualityOfAuthentication => {
 				service.shouldSynchronize = true;
-				service.loginLevel = loginLevel;
+				service.qualityOfAuthentication = qualityOfAuthentication;
 				service.initialize(rootUrl);
 
 				translateService.use('en');
@@ -61,19 +61,21 @@ describe('ObServiceNavigationLanguageSynchronizationService', () => {
 			}
 		);
 
-		it.each(['S2+OK', 'S2OK', 'S3+OK', 'S3OK'] as ObLoginState[])(
-			'should synchronize the language  when user has login level of %s',
-			loginLevel => {
-				service.shouldSynchronize = true;
-				service.loginLevel = loginLevel;
-				service.initialize(rootUrl);
+		it.each([
+			ObEQualityOfAuthentication.NORMAL,
+			ObEQualityOfAuthentication.VERIFIED,
+			ObEQualityOfAuthentication.STRONG,
+			ObEQualityOfAuthentication.VERY_STRONG,
+		])('should synchronize the language when quality of authentication is %s', qualityOfAuthentication => {
+			service.shouldSynchronize = true;
+			service.qualityOfAuthentication = qualityOfAuthentication;
+			service.initialize(rootUrl);
 
-				translateService.use('en');
-				translateService.use('fr');
+			translateService.use('en');
+			translateService.use('fr');
 
-				expect(fakeApiService.synchronizeLanguage).toHaveBeenCalled();
-			}
-		);
+			expect(fakeApiService.synchronizeLanguage).toHaveBeenCalled();
+		});
 
 		it('should skip first language change synchronization when shouldSynchronize is true', () => {
 			service.shouldSynchronize = true;

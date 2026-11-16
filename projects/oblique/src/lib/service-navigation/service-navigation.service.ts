@@ -27,7 +27,12 @@ import {
 } from './api/service-navigation.api.model';
 import {ObServiceNavigationApplicationsService} from './applications/service-navigation-applications.service';
 import {ObConsoleService} from '../console/ob-console.service';
-import {ObEPamsEnvironment, ObISectionLink, ObIServiceNavigationApplication} from './service-navigation.model';
+import {
+	ObEPamsEnvironment,
+	ObEQualityOfAuthentication,
+	ObISectionLink,
+	ObIServiceNavigationApplication,
+} from './service-navigation.model';
 import {ObServiceNavigationTimeoutRedirectorService} from './timeout/service-navigation-timeout-redirector.service';
 import {ObServiceNavigationTimeoutService} from './timeout/service-navigation-timeout.service';
 import {ObNotificationService} from '../notification/notification.service';
@@ -114,11 +119,11 @@ export class ObServiceNavigationService {
 
 	private readonly state$ = this.pollingService.state$.pipe(
 		tap(state => {
-			this.timeoutService.loginState = state.loginState;
+			this.timeoutService.qualityOfAuthentication = state.qoa;
 		}),
 		tap(state => {
 			this.languageSynchronizationService.setLanguage(state.profile.language);
-			this.languageSynchronizationService.loginLevel = state.loginState;
+			this.languageSynchronizationService.qualityOfAuthentication = state.qoa;
 		}),
 		shareReplay({bufferSize: 1, refCount: true})
 	);
@@ -228,7 +233,7 @@ export class ObServiceNavigationService {
 		this.config$.pipe(
 			combineLatestWith(this.state$, this.returnAppIdUrlParameter$),
 			map(([config, state, returnAppId]): ObISectionLink[] => {
-				if (state.loginState === 'SA' || state.loginState === 'S1') {
+				if (state.qoa === ObEQualityOfAuthentication.ANONYMOUS) {
 					return [];
 				}
 
@@ -270,12 +275,24 @@ export class ObServiceNavigationService {
 	);
 	/** The URL of the applications overview page. */
 	readonly applicationsUrl = this.toSignalWithFallback(this.config$.pipe(map(config => config.allServices.url)), '');
-	/** The current login state of the user. */
+	/**
+	 * The current login state of the user.
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use new qualityOfAuthentication instead
+	 */
 	readonly loginState = toSignal(
 		this.config$.pipe(
 			switchMap(() => this.state$),
 			catchError(() => of({loginState: undefined})),
 			map(state => state.loginState),
+			distinctUntilChanged((previousState, newState) => previousState === newState)
+		),
+		{initialValue: undefined}
+	);
+	readonly qualityOfAuthentication = toSignal(
+		this.config$.pipe(
+			switchMap(() => this.state$),
+			catchError(() => of({qoa: ObEQualityOfAuthentication.ANONYMOUS})),
+			map(state => state.qoa),
 			distinctUntilChanged((previousState, newState) => previousState === newState)
 		),
 		{initialValue: undefined}
