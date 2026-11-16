@@ -96,5 +96,16 @@
 			<legend>ePortal language synchronization</legend>
 			<mat-slide-toggle [(ngModel)]="hasEportalLanguageSynchronization">has synchronization</mat-slide-toggle>
 		</fieldset>
+		<fieldset>
+			<legend>Login/logout url replacement</legend>
+			<mat-form-field>
+				<mat-label>Replace login url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLoginUrl" />
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Replace logout url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLogoutUrl" />
+			</mat-form-field>
+		</fieldset>
 	</mat-card-content>
 </mat-card>

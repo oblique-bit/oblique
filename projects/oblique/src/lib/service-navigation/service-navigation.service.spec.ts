@@ -23,6 +23,7 @@ describe('ObServiceNavigationService', () => {
 	let service: ObServiceNavigationService;
 	let configService: ObServiceNavigationConfigApiService;
 	let applicationsService: ObServiceNavigationApplicationsService;
+	let timeoutService: ObServiceNavigationTimeoutService;
 	let redirectorService: ObServiceNavigationTimeoutRedirectorService;
 	let notification: ObNotificationService;
 	let languageSynchronizationService: ObServiceNavigationLanguageSynchronizationService;
@@ -108,6 +109,7 @@ describe('ObServiceNavigationService', () => {
 			service = TestBed.inject(ObServiceNavigationService);
 			configService = TestBed.inject(ObServiceNavigationConfigApiService);
 			applicationsService = TestBed.inject(ObServiceNavigationApplicationsService);
+			timeoutService = TestBed.inject(ObServiceNavigationTimeoutService);
 			redirectorService = TestBed.inject(ObServiceNavigationTimeoutRedirectorService);
 			service.setFavoriteApplicationsCount(1);
 			languageSynchronizationService.qualityOfAuthentication = ObEQualityOfAuthentication.ANONYMOUS;
@@ -284,6 +286,47 @@ describe('ObServiceNavigationService', () => {
 			describe.each([{environment: ObEPamsEnvironment.DEV, pamsRootUrl: 'https://pams-api.eportal-d.admin.ch/'}])(
 				'"setReturnUrl" called with "http://localhost" and "setUpRootUrls" called with "$environment" as "environment"',
 				({environment, pamsRootUrl}) => {
+					/*
+					 * AI GENERATED CODE: This snippet was produced or modified by AI. Review it carefully before relying on it.
+					 * Model: Claude Opus 5.5
+					 * Prompt: Replace the effect syncing replaceLogoutUrl with a connected signal source
+					 */
+					describe('replaceLogoutUrl', () => {
+						describe('setting value', () => {
+							const replaceLogoutUrl = 'http://replace-logout-url';
+
+							beforeEach(() => {
+								service.setUpRootUrls(environment, pamsRootUrl);
+								service.connectReplaceLogoutUrl(signal(replaceLogoutUrl));
+								TestBed.tick();
+							});
+
+							it('should set timeoutService.logoutUrl to replaceLogoutUrl', () => {
+								expect(timeoutService.logoutUrl).toBe(replaceLogoutUrl);
+							});
+
+							it('should set redirectorService.logoutUrl to replaceLogoutUrl', () => {
+								expect(redirectorService.logoutUrl).toBe(replaceLogoutUrl);
+							});
+						});
+
+						describe('set to undefined', () => {
+							beforeEach(() => {
+								service.setUpRootUrls(environment, pamsRootUrl);
+								service.connectReplaceLogoutUrl(signal(undefined));
+								TestBed.tick();
+							});
+
+							it('should set timeoutService.logoutUrl to http://logout', () => {
+								expect(timeoutService.logoutUrl).toBe('http://logout');
+							});
+
+							it('should set redirectorService.logoutUrl to undefined', () => {
+								expect(redirectorService.logoutUrl).toBe('http://logout');
+							});
+						});
+					});
+
 					describe.each([
 						{
 							desc: 'and "http://root-url" as "rootUrl"',

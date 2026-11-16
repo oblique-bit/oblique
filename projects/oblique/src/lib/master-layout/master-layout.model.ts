@@ -26,6 +26,8 @@ export interface ObIServiceNavigationConfig {
 	useInfoBackend?: boolean;
 	maxFavoriteApplications?: number;
 	returnUrl?: string;
+	replaceLoginUrl?: string;
+	replaceLogoutUrl?: string;
 	pamsAppId?: string;
 	displayApplications?: boolean;
 	displayAuthentication?: boolean;

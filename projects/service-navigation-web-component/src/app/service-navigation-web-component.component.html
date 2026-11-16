@@ -20,6 +20,8 @@
 		[eportalLanguageSynchronization]="eportalLanguageSynchronization()"
 		[rootUrl]="rootUrl()"
 		[returnUrl]="returnUrl()"
+		[replaceLoginUrl]="replaceLoginUrl()"
+		[replaceLogoutUrl]="replaceLogoutUrl()"
 		(loginStateChange)="loginState.emit($event)"
 		(qualityOfAuthentication)="qualityOfAuthentication.emit($event)"
 		(logoutTriggered)="logoutTriggered.emit($event)"

@@ -253,4 +253,20 @@ export class MasterLayoutNavigationSampleComponent {
 	set homePageRoute(value: string) {
 		this.masterLayout.homePageRoute = value;
 	}
+
+	get replaceLoginUrl(): string {
+		return this.serviceNavigationConfiguration().replaceLoginUrl ?? '';
+	}
+
+	set replaceLoginUrl(value: string) {
+		this.masterLayout.header.updateServiceNavigationConfiguration({replaceLoginUrl: value});
+	}
+
+	get replaceLogoutUrl(): string {
+		return this.serviceNavigationConfiguration().replaceLogoutUrl ?? '';
+	}
+
+	set replaceLogoutUrl(value: string) {
+		this.masterLayout.header.updateServiceNavigationConfiguration({replaceLogoutUrl: value});
+	}
 }
