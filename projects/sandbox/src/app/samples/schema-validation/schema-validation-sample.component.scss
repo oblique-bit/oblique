@@ -1,3 +1,11 @@
-.form-horizontal label {
-	text-align: right;
+@use "@oblique/oblique/src/styles/scss/core/variables";
+
+form {
+	margin-bottom: variables.$ob-spacing-default;
+}
+
+.form-controls {
+	display: flex;
+	gap: variables.$ob-spacing-default;
+	justify-content: flex-end;
 }
