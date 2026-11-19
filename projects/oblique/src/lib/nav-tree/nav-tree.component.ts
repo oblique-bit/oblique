@@ -18,7 +18,11 @@ import {FormsModule} from '@angular/forms';
 import {MatIconModule} from '@angular/material/icon';
 import {MatInputModule} from '@angular/material/input';
 import {ObLocalizePipe} from '../router/ob-localize.pipe';
+import {NAV_TREE_HIGHLIGHT, defaultLabelFormatterFactory, defaultPatternMatcherFactory} from './nav-tree-formatters';
 import {ObNavTreeItemModel} from './nav-tree-item.model';
+
+// Re-exported so the factories stay importable from this module, as they were before they moved.
+export {defaultLabelFormatterFactory, defaultPatternMatcherFactory} from './nav-tree-formatters';
 
 @Component({
 	selector: 'ob-nav-tree',
@@ -42,7 +46,7 @@ import {ObNavTreeItemModel} from './nav-tree-item.model';
 })
 export class ObNavTreeComponent {
 	static DEFAULTS = {
-		HIGHLIGHT: 'ob-pattern-highlight',
+		HIGHLIGHT: NAV_TREE_HIGHLIGHT,
 		LABEL_FORMATTER: defaultLabelFormatterFactory,
 	};
 
@@ -107,42 +111,4 @@ export class ObNavTreeComponent {
 		this.changeCollapsed(this.items(), false, true);
 		this.changeDetector.markForCheck();
 	}
-}
-
-export function defaultPatternMatcherFactory(
-	translate: TranslateService
-): (item: ObNavTreeItemModel, pattern?: string) => boolean {
-	const matcher = (item: ObNavTreeItemModel, pattern = ''): boolean => {
-		const text = pattern.replace(/[.*+?^@${}()|[\]\\]/g, '\\$&');
-		const label = translate.instant(item.label, item.labelParams);
-		const match = new RegExp(text, 'gi').test(label);
-		const childMatch = (item.items || []).some(subItem => {
-			const subMatch = matcher(subItem, text.replace(/\\/g, ''));
-			if (subMatch) {
-				// Ensure parent item is not collapsed:
-				item.collapsed = false;
-			}
-			return subMatch;
-		});
-		return match || childMatch;
-	};
-	return matcher;
-}
-
-export function defaultLabelFormatterFactory(
-	translate: TranslateService
-): (item: ObNavTreeItemModel, filterPattern?: string) => string {
-	// noinspection UnnecessaryLocalVariableJS because this will result in a build error
-	const formatter = (item: ObNavTreeItemModel, filterPattern?: string): string => {
-		const pattern = (filterPattern || '').replace(/[.*+?^@${}()|[\]\\]/g, '\\$&');
-		const label: string = translate.instant(item.label, item.labelParams);
-		return pattern
-			? label.replace(
-					new RegExp(pattern, 'ig'),
-					text => `<span class="${ObNavTreeComponent.DEFAULTS.HIGHLIGHT}">${text}</span>`
-				)
-			: label;
-	};
-
-	return formatter;
 }
