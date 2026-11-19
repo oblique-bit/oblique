@@ -14,14 +14,8 @@ export function defaultPatternMatcherFactory(
 		const text = pattern.replace(ESCAPE_PATTERN, '\\$&');
 		const label = translate.instant(item.label, item.labelParams);
 		const match = new RegExp(text, 'gi').test(label);
-		const childMatch = (item.items || []).some(subItem => {
-			const subMatch = matcher(subItem, text.replace(/\\/g, ''));
-			if (subMatch) {
-				// Ensure parent item is not collapsed:
-				item.collapsed = false;
-			}
-			return subMatch;
-		});
+		// A branch matches when one of its descendants matches, so filtering reveals whole subtrees.
+		const childMatch = (item.items || []).some(subItem => matcher(subItem, text.replace(/\\/g, '')));
 		return match || childMatch;
 	};
 	return matcher;
@@ -34,6 +28,7 @@ export function defaultLabelFormatterFactory(
 	const formatter = (item: ObNavTreeItemModel, filterPattern?: string): string => {
 		const pattern = (filterPattern || '').replace(ESCAPE_PATTERN, '\\$&');
 		const label: string = translate.instant(item.label, item.labelParams);
+		// The label is rendered with `innerHTML`, so the match is wrapped in a class instead of being sanitized away.
 		return pattern
 			? label.replace(new RegExp(pattern, 'ig'), text => `<span class="${NAV_TREE_HIGHLIGHT}">${text}</span>`)
 			: label;
