@@ -19,6 +19,7 @@ import {ObOffCanvasService} from '../../off-canvas/off-canvas.service';
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent, ObINavigationLink} from '../master-layout.model';
 import {appVersion} from '../../version';
 import {ObConsoleService} from '../../console/ob-console.service';
+import {ObMasterLayoutFocusService} from './master-layout-focus.service';
 
 @Component({
 	template: '',
@@ -78,6 +79,7 @@ describe('ObMasterLayoutComponent', () => {
 				{provide: ObMasterLayoutConfig, useClass: ObMockMasterLayoutConfig},
 				{provide: ObOffCanvasService, useValue: {opened$: offCanvasOpened$}},
 				{provide: ObGlobalEventsService, useClass: ObMockGlobalEventsService},
+				{provide: ObMasterLayoutFocusService},
 			],
 			schemas: [CUSTOM_ELEMENTS_SCHEMA],
 		}).compileComponents();
@@ -461,6 +463,20 @@ describe('ObMasterLayoutComponent', () => {
 
 			it('should scroll to the element', () => {
 				expect(element.scrollIntoView).toHaveBeenCalledWith({behavior: 'smooth'});
+			});
+		});
+
+		describe('with prefersReducedMotion true', () => {
+			beforeEach(() => {
+				element = document.getElementById('content');
+				vi.spyOn(element, 'scrollIntoView');
+				vi.spyOn(element, 'focus');
+				component.prefersReducedMotion.set(true);
+				component.focusElementById('content');
+			});
+
+			it('should scroll to the element', () => {
+				expect(element.scrollIntoView).toHaveBeenCalledWith({behavior: 'instant'});
 			});
 		});
 
