@@ -142,6 +142,25 @@ test.describe('makes header or footer sticky when enabled', () => {
 		await toggleFooterIsSticky(page);
 	});
 
+	test('main element uses full available height when header sticky true & footer sticky true', async ({page}) => {
+		await page.setViewportSize({width: 1000, height: 800});
+		await toggleHeaderIsSticky(page);
+		await toggleFooterIsSticky(page);
+		// Testing the height on home because it doesn't have enough content causing the scrollbar to appear
+		await page.goto('/en/home');
+		const mainElement = page.locator('main');
+		await expect(mainElement).toBeInViewport();
+		const mainElementHeight = (await mainElement.boundingBox()).height;
+		const footerHeight = (await footerElement.boundingBox()).height;
+		const headerHeight = (await headerElement.boundingBox()).height;
+		// If the main element uses the full height then it's height + footer & header height should equal the page's height
+		expect(mainElementHeight + footerHeight + headerHeight).toEqual(800);
+		await page.goto(masterLayoutRoute);
+		await toggleHeaderIsSticky(page);
+		await toggleFooterIsSticky(page);
+		await page.setViewportSize({width: 1000, height: 600});
+	});
+
 	test('header sticky false & footer sticky true keeps footer in viewport', async ({page}) => {
 		await toggleFooterIsSticky(page);
 		await expect(viewportElement).not.toContainClass('ob-continuous-layout');
