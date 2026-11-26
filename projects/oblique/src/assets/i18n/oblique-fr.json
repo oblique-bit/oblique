@@ -74,6 +74,7 @@
   "i18n.oblique.header.navigation.remove": "Supprimer cet élément de navigation principal",
   "i18n.oblique.header.navigation.home": "Page d'accueil",
   "i18n.oblique.footer.links.title": "Liens",
+  "i18n.oblique.footer.version": "Version de l’application",
   "i18n.oblique.multiselect.check-all": "Tout sélectionner",
   "i18n.oblique.multiselect.uncheck-all": "Tout désélectionner",
   "i18n.oblique.multiselect.checked": "{{amount}} checked",
