@@ -1,0 +1,21 @@
+{
+  "ob": {
+    "h": {
+      "strong": {
+        "token_family_docs": {
+          "description": {
+            "$type": "other",
+            "$value": "Tokens for the HTML elements strong and b. The element inherits all other properties from its parent."
+          }
+        },
+        "typography": {
+          "font_weight": {
+            "$type": "fontWeights",
+            "$value": "{ob.s.typography.scale.static.font_weight.bold}",
+            "$description": "Font weight of strong and b. Same value in every typography context."
+          }
+        }
+      }
+    }
+  }
+}

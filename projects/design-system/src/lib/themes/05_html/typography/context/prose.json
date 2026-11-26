@@ -330,7 +330,7 @@
               },
               "font_weight": {
                 "$type": "fontWeights",
-                "$value": "{ob.s.typography.scale.static.font_weight.bold}"
+                "$value": "{ob.h.strong.typography.font_weight}"
               },
               "line_height": {
                 "$type": "lineHeights",
