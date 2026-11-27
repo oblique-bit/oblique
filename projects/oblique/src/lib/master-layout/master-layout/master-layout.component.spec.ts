@@ -19,7 +19,7 @@ import {ObOffCanvasService} from '../../off-canvas/off-canvas.service';
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent, ObINavigationLink} from '../master-layout.model';
 import {appVersion} from '../../version';
 import {ObConsoleService} from '../../console/ob-console.service';
-import {ObMasterLayoutFocusService} from './master-layout-focus.service';
+import {ObMasterLayoutFocusService} from './helper/master-layout-focus.service';
 
 @Component({
 	template: '',

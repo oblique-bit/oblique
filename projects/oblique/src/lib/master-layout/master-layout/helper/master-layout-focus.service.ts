@@ -1,5 +1,5 @@
 import {DOCUMENT, Injectable, inject, isDevMode} from '@angular/core';
-import {ObConsoleService} from '../../console/ob-console.service';
+import {ObConsoleService} from '../../../console/ob-console.service';
 
 @Injectable({providedIn: 'root'})
 export class ObMasterLayoutFocusService {

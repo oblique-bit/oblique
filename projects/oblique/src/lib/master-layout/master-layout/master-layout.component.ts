@@ -45,11 +45,11 @@ import {Subject, fromEvent, startWith} from 'rxjs';
 import {ObGlobalEventsService} from '../../global-events/global-events.service';
 import {HighContrastMode, HighContrastModeDetector} from '@angular/cdk/a11y';
 import {MasterLayoutComponentBase} from './master-layout-component-base';
-import {ObMasterLayoutFocusService} from './master-layout-focus.service';
+import {ObMasterLayoutFocusService} from './helper/master-layout-focus.service';
 import {ObMasterLayoutFooterComponent} from '../master-layout-footer/master-layout-footer.component';
 import {ObMasterLayoutHeaderComponent} from '../master-layout-header/master-layout-header.component';
 import {ScrollingModule} from '@angular/cdk/scrolling';
-import {ObUrlService} from './url.service';
+import {ObUrlService} from './helper/url.service';
 
 const defaultCollapseBreakpoint = 'md';
 

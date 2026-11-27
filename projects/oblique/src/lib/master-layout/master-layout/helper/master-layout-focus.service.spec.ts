@@ -1,6 +1,6 @@
 import {TestBed} from '@angular/core/testing';
 import type {MockInstance} from 'vitest';
-import {ObConsoleService} from '../../console/ob-console.service';
+import {ObConsoleService} from '../../../console/ob-console.service';
 import {ObMasterLayoutFocusService} from './master-layout-focus.service';
 
 const INFO_LABEL = 'ObMasterLayoutComponent focusElementById() (document.activeElement !== element)';
