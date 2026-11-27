@@ -49,6 +49,7 @@ import {ObMasterLayoutFocusService} from './master-layout-focus.service';
 import {ObMasterLayoutFooterComponent} from '../master-layout-footer/master-layout-footer.component';
 import {ObMasterLayoutHeaderComponent} from '../master-layout-header/master-layout-header.component';
 import {ScrollingModule} from '@angular/cdk/scrolling';
+import {ObUrlService} from './url.service';
 
 const defaultCollapseBreakpoint = 'md';
 
@@ -140,6 +141,7 @@ export class ObMasterLayoutComponent
 	private readonly highContrastModeDetector = inject(HighContrastModeDetector);
 	private readonly changeDetectorRef = inject(ChangeDetectorRef);
 	private readonly masterLayoutFocusService = inject(ObMasterLayoutFocusService);
+	private readonly urlService = inject(ObUrlService);
 	private readonly gridBreakpoints = {
 		xs: 0,
 		sm: 600,
@@ -258,27 +260,15 @@ export class ObMasterLayoutComponent
 				tap(url => {
 					this.route.set({
 						path: (/^[^?&#]*/.exec(url) || [])[0],
-						params: this.formatQueryParameters(this.extractUrlPart(url, /[?&][^#]*/)),
+						params: this.urlService.formatQueryParameters(this.urlService.extractUrlPart(url, /[?&][^#]*/)),
 					});
 				}),
-				map(url => this.extractUrlPart(url, /#[^?&]*/)),
+				map(url => this.urlService.extractUrlPart(url, /#[^?&]*/)),
 				filter(fragment => !!fragment)
 			)
 			.subscribe(fragment => {
 				this.focusElementById(fragment);
 			});
-	}
-
-	private extractUrlPart(url: string, regex: RegExp): string {
-		// substring removes the leading #, ? or & character
-		return (url.match(regex) || [])[0]?.substring(1);
-	}
-
-	private formatQueryParameters(parameters: string): Params {
-		return parameters
-			?.split('&')
-			.map(mapParameters => mapParameters.split('='))
-			.reduce((params, parameter) => ({...params, [parameter[0]]: parameter[1]}), {});
 	}
 
 	private focusOffCanvasClose(): void {

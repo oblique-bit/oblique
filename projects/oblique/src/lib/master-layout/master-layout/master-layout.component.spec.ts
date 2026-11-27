@@ -572,23 +572,6 @@ describe('ObMasterLayoutComponent', () => {
 	});
 
 	describe('route helpers', () => {
-		it('should extract an empty path from an empty url', () => {
-			expect(
-				(component as unknown as {extractUrlPart: (url: string, regex: RegExp) => string}).extractUrlPart(
-					'',
-					/^[^?&#]*/
-				)
-			).toBe('');
-		});
-
-		it('should return undefined query parameters without parameters', () => {
-			expect(
-				(component as unknown as {formatQueryParameters: (parameters: string) => unknown}).formatQueryParameters(
-					undefined
-				)
-			).toBeUndefined();
-		});
-
 		it('should fall back to an undefined path without a route match', async () => {
 			const originalExec = RegExp.prototype.exec;
 			const exec = vi.spyOn(RegExp.prototype, 'exec').mockImplementation(function (url: string) {
