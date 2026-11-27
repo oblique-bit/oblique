@@ -3,6 +3,7 @@ import {
 	ChangeDetectorRef,
 	Component,
 	DOCUMENT,
+	DestroyRef,
 	DoCheck,
 	ElementRef,
 	OnChanges,
@@ -22,6 +23,7 @@ import {
 	signal,
 	viewChild,
 } from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {NgOptimizedImage, NgTemplateOutlet} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
@@ -29,7 +31,6 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import {NavigationEnd, Params, Router, RouterLink, RouterOutlet} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import {delay, filter, map, skip, takeUntil, tap} from 'rxjs/operators';
-
 import {ObButtonModule} from '../../button/button.module';
 import {ObNotificationComponent} from '../../notification/notification.component';
 import {ObOffCanvasModule} from '../../off-canvas/off-canvas.module';
@@ -132,7 +133,7 @@ export class ObMasterLayoutComponent
 	private navigationLength: number;
 
 	private readonly staticSkipLinks = computed(() => (!this.noNavigation() && this.navigation()?.length ? 2 : 1));
-
+	private readonly destroyRef = inject(DestroyRef);
 	private readonly router = inject(Router);
 	private readonly offCanvasService = inject(ObOffCanvasService);
 	private readonly globalEventsService = inject(ObGlobalEventsService);
@@ -165,7 +166,7 @@ export class ObMasterLayoutComponent
 	}
 
 	ngOnInit(): void {
-		this.globalEventsService.scroll$.pipe(takeUntil(this.unsubscribe)).subscribe(() => this.scrollTop());
+		this.globalEventsService.scroll$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.scrollTop());
 		this.hasHighContrast.set(this.isInHighContrastMode());
 		// this avoids re-executing handleLayoutMode if it has already been done in ngOnChanges
 		this.handleLayoutMode();
@@ -181,8 +182,6 @@ export class ObMasterLayoutComponent
 	}
 
 	ngOnDestroy(): void {
-		this.unsubscribe.next();
-		this.unsubscribe.complete();
 		this.unsubscribeMediaQuery.next();
 		this.unsubscribeMediaQuery.complete();
 	}
@@ -220,7 +219,7 @@ export class ObMasterLayoutComponent
 			.pipe(
 				filter(routerEvent => routerEvent instanceof NavigationEnd),
 				skip(1),
-				takeUntil(this.unsubscribe)
+				takeUntilDestroyed(this.destroyRef)
 			)
 			.subscribe(() => {
 				this.focusMainAfterNavigation();
@@ -274,7 +273,7 @@ export class ObMasterLayoutComponent
 	private focusOffCanvasClose(): void {
 		this.offCanvasService.opened$
 			.pipe(
-				takeUntil(this.unsubscribe),
+				takeUntilDestroyed(this.destroyRef),
 				filter(() => this.hasOffCanvas()),
 				filter(value => value),
 				delay(600) // duration of the open animation
