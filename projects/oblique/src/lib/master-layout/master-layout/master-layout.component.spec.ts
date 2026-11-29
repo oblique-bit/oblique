@@ -19,6 +19,7 @@ import {ObOffCanvasService} from '../../off-canvas/off-canvas.service';
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent, ObINavigationLink} from '../master-layout.model';
 import {appVersion} from '../../version';
 import {ObConsoleService} from '../../console/ob-console.service';
+import {ObMasterLayoutFocusService} from './helper/master-layout-focus.service';
 
 @Component({
 	template: '',
@@ -78,6 +79,7 @@ describe('ObMasterLayoutComponent', () => {
 				{provide: ObMasterLayoutConfig, useClass: ObMockMasterLayoutConfig},
 				{provide: ObOffCanvasService, useValue: {opened$: offCanvasOpened$}},
 				{provide: ObGlobalEventsService, useClass: ObMockGlobalEventsService},
+				{provide: ObMasterLayoutFocusService},
 			],
 			schemas: [CUSTOM_ELEMENTS_SCHEMA],
 		}).compileComponents();
@@ -464,6 +466,20 @@ describe('ObMasterLayoutComponent', () => {
 			});
 		});
 
+		describe('with prefersReducedMotion true', () => {
+			beforeEach(() => {
+				element = document.getElementById('content');
+				vi.spyOn(element, 'scrollIntoView');
+				vi.spyOn(element, 'focus');
+				component.prefersReducedMotion.set(true);
+				component.focusElementById('content');
+			});
+
+			it('should scroll to the element', () => {
+				expect(element.scrollIntoView).toHaveBeenCalledWith({behavior: 'instant'});
+			});
+		});
+
 		describe('targeting an id that is corresponding to an non-existing dom element', () => {
 			beforeEach(() => {
 				content = document.getElementById('content');
@@ -556,23 +572,6 @@ describe('ObMasterLayoutComponent', () => {
 	});
 
 	describe('route helpers', () => {
-		it('should extract an empty path from an empty url', () => {
-			expect(
-				(component as unknown as {extractUrlPart: (url: string, regex: RegExp) => string}).extractUrlPart(
-					'',
-					/^[^?&#]*/
-				)
-			).toBe('');
-		});
-
-		it('should return undefined query parameters without parameters', () => {
-			expect(
-				(component as unknown as {formatQueryParameters: (parameters: string) => unknown}).formatQueryParameters(
-					undefined
-				)
-			).toBeUndefined();
-		});
-
 		it('should fall back to an undefined path without a route match', async () => {
 			const originalExec = RegExp.prototype.exec;
 			const exec = vi.spyOn(RegExp.prototype, 'exec').mockImplementation(function (url: string) {

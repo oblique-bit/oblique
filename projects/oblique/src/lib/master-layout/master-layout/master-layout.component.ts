@@ -1,9 +1,9 @@
-/* eslint-disable max-lines */
 import {
 	ChangeDetectionStrategy,
 	ChangeDetectorRef,
 	Component,
 	DOCUMENT,
+	DestroyRef,
 	DoCheck,
 	ElementRef,
 	OnChanges,
@@ -18,12 +18,12 @@ import {
 	contentChildren,
 	inject,
 	input,
-	isDevMode,
 	model,
 	output,
 	signal,
 	viewChild,
 } from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {NgOptimizedImage, NgTemplateOutlet} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
@@ -31,7 +31,6 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import {NavigationEnd, Params, Router, RouterLink, RouterOutlet} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
 import {delay, filter, map, skip, takeUntil, tap} from 'rxjs/operators';
-
 import {ObButtonModule} from '../../button/button.module';
 import {ObNotificationComponent} from '../../notification/notification.component';
 import {ObOffCanvasModule} from '../../off-canvas/off-canvas.module';
@@ -47,10 +46,11 @@ import {Subject, fromEvent, startWith} from 'rxjs';
 import {ObGlobalEventsService} from '../../global-events/global-events.service';
 import {HighContrastMode, HighContrastModeDetector} from '@angular/cdk/a11y';
 import {MasterLayoutComponentBase} from './master-layout-component-base';
-import {ObConsoleService} from '../../console/ob-console.service';
+import {ObMasterLayoutFocusService} from './helper/master-layout-focus.service';
 import {ObMasterLayoutFooterComponent} from '../master-layout-footer/master-layout-footer.component';
 import {ObMasterLayoutHeaderComponent} from '../master-layout-header/master-layout-header.component';
 import {ScrollingModule} from '@angular/cdk/scrolling';
+import {ObUrlService} from './helper/url.service';
 
 const defaultCollapseBreakpoint = 'md';
 
@@ -133,7 +133,7 @@ export class ObMasterLayoutComponent
 	private navigationLength: number;
 
 	private readonly staticSkipLinks = computed(() => (!this.noNavigation() && this.navigation()?.length ? 2 : 1));
-
+	private readonly destroyRef = inject(DestroyRef);
 	private readonly router = inject(Router);
 	private readonly offCanvasService = inject(ObOffCanvasService);
 	private readonly globalEventsService = inject(ObGlobalEventsService);
@@ -141,6 +141,8 @@ export class ObMasterLayoutComponent
 	private readonly window = inject<ObWindow>(WINDOW);
 	private readonly highContrastModeDetector = inject(HighContrastModeDetector);
 	private readonly changeDetectorRef = inject(ChangeDetectorRef);
+	private readonly masterLayoutFocusService = inject(ObMasterLayoutFocusService);
+	private readonly urlService = inject(ObUrlService);
 	private readonly gridBreakpoints = {
 		xs: 0,
 		sm: 600,
@@ -148,7 +150,6 @@ export class ObMasterLayoutComponent
 		lg: 1240,
 		xl: 1440,
 	} as const;
-	private readonly obConsole = inject(ObConsoleService);
 
 	constructor() {
 		super();
@@ -165,7 +166,7 @@ export class ObMasterLayoutComponent
 	}
 
 	ngOnInit(): void {
-		this.globalEventsService.scroll$.pipe(takeUntil(this.unsubscribe)).subscribe(() => this.scrollTop());
+		this.globalEventsService.scroll$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.scrollTop());
 		this.hasHighContrast.set(this.isInHighContrastMode());
 		// this avoids re-executing handleLayoutMode if it has already been done in ngOnChanges
 		this.handleLayoutMode();
@@ -181,8 +182,6 @@ export class ObMasterLayoutComponent
 	}
 
 	ngOnDestroy(): void {
-		this.unsubscribe.next();
-		this.unsubscribe.complete();
 		this.unsubscribeMediaQuery.next();
 		this.unsubscribeMediaQuery.complete();
 	}
@@ -206,47 +205,13 @@ export class ObMasterLayoutComponent
 	}
 
 	focusElementById(elementId: string): void {
-		const elementToFocus = this.getElement(elementId);
-		if (!elementToFocus) {
-			if (isDevMode()) {
-				this.obConsole.error(
-					'ObMasterLayoutComponent focusElementById() !(element instanceof Element)',
-					`${elementId} does not correspond to an existing DOM element.`,
-					'components/master-layout/api#ob-master-layout-focus-element-by-id-no-element'
-				);
-			}
-			return;
-		}
 		const behavior = this.prefersReducedMotion() ? 'instant' : 'smooth';
-		if (this.isMainFocusedInStickyLayout(elementToFocus.id)) {
-			// Here the target is the already fully visible main container. The content of the container is being scrolled to the top.
-			elementToFocus.scrollTo({top: 0, behavior});
-		} else {
-			// Here the whole page is scrolled to the target element.
-			elementToFocus.scrollIntoView({behavior});
-		}
-		elementToFocus.focus({preventScroll: true});
-		if (document.activeElement !== elementToFocus) {
-			elementToFocus.setAttribute('tabindex', '-1');
-			elementToFocus.focus({preventScroll: true});
-			if (isDevMode()) {
-				this.obConsole.info(
-					'ObMasterLayoutComponent focusElementById() (document.activeElement !== element)',
-					`The element: ${this.createElementDescription(elementToFocus)} is not focusable. Oblique added a tabindex in order to make it focusable.`,
-					'components/master-layout/api#ob-master-layout-focus-element-by-id-not-focusable'
-				);
-			}
-		}
+		const mainFocusedInStickyLayout = this.isMainFocusedInStickyLayout(elementId);
+		this.masterLayoutFocusService.determineFocus(elementId, behavior, mainFocusedInStickyLayout);
 	}
 
 	private isMainFocusedInStickyLayout(id: string): boolean {
 		return id === this.contentId() && this.isFooterSticky() && this.isHeaderSticky();
-	}
-
-	private createElementDescription(element: Element): string {
-		const id = element.id ? `#${element.id}` : '';
-		const classes = element.classList.length ? `.${Array.from(element.classList).join('.')}` : '';
-		return `${element.tagName.toLowerCase()}${id}${classes}`;
 	}
 
 	private handleFocusAfterNavigation(): void {
@@ -254,7 +219,7 @@ export class ObMasterLayoutComponent
 			.pipe(
 				filter(routerEvent => routerEvent instanceof NavigationEnd),
 				skip(1),
-				takeUntil(this.unsubscribe)
+				takeUntilDestroyed(this.destroyRef)
 			)
 			.subscribe(() => {
 				this.focusMainAfterNavigation();
@@ -294,10 +259,10 @@ export class ObMasterLayoutComponent
 				tap(url => {
 					this.route.set({
 						path: (/^[^?&#]*/.exec(url) || [])[0],
-						params: this.formatQueryParameters(this.extractUrlPart(url, /[?&][^#]*/)),
+						params: this.urlService.formatQueryParameters(this.urlService.extractUrlPart(url, /[?&][^#]*/)),
 					});
 				}),
-				map(url => this.extractUrlPart(url, /#[^?&]*/)),
+				map(url => this.urlService.extractUrlPart(url, /#[^?&]*/)),
 				filter(fragment => !!fragment)
 			)
 			.subscribe(fragment => {
@@ -305,22 +270,10 @@ export class ObMasterLayoutComponent
 			});
 	}
 
-	private extractUrlPart(url: string, regex: RegExp): string {
-		// substring removes the leading #, ? or & character
-		return (url.match(regex) || [])[0]?.substring(1);
-	}
-
-	private formatQueryParameters(parameters: string): Params {
-		return parameters
-			?.split('&')
-			.map(mapParameters => mapParameters.split('='))
-			.reduce((params, parameter) => ({...params, [parameter[0]]: parameter[1]}), {});
-	}
-
 	private focusOffCanvasClose(): void {
 		this.offCanvasService.opened$
 			.pipe(
-				takeUntil(this.unsubscribe),
+				takeUntilDestroyed(this.destroyRef),
 				filter(() => this.hasOffCanvas()),
 				filter(value => value),
 				delay(600) // duration of the open animation
@@ -328,9 +281,5 @@ export class ObMasterLayoutComponent
 			.subscribe(() => {
 				this.offCanvasClose().nativeElement.focus();
 			});
-	}
-
-	private getElement(elementId: string): HTMLElement | null {
-		return this.document.getElementById(elementId);
 	}
 }
