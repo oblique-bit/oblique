@@ -16,6 +16,10 @@ export class ObSpinnerRegistry {
 		}
 	}
 
+	hasAnyChannel(): boolean {
+		return this.spinners.length > 0;
+	}
+
 	hasChannel(channelName: string): boolean {
 		return this.spinners.some(spinners => spinners.channel() === channelName);
 	}
