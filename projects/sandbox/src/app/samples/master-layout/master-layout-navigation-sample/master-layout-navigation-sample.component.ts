@@ -1,4 +1,5 @@
-import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {AsyncPipe} from '@angular/common';
 import {MatButton} from '@angular/material/button';
 import {MatButtonToggle, MatButtonToggleGroup} from '@angular/material/button-toggle';
@@ -41,7 +42,6 @@ import {map} from 'rxjs/operators';
 	],
 	templateUrl: './master-layout-navigation-sample.component.html',
 	styleUrl: './master-layout-navigation-sample.component.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MasterLayoutNavigationSampleComponent {
 	qualityOfAuthentication$: Observable<ObEQualityOfAuthentication>;
@@ -50,6 +50,11 @@ export class MasterLayoutNavigationSampleComponent {
 	protected readonly scrollMode = ObEScrollMode;
 	private readonly masterLayout = inject(ObMasterLayoutService);
 	private readonly dynamicNavigationService = inject(DynamicNavigationService);
+	// The home page route is shared with the layout sample, reading the change stream keeps both in sync
+	// even though the sample is OnPush.
+	private readonly homePageRouteSignal = toSignal(this.masterLayout.homePageRouteChange$, {
+		initialValue: this.masterLayout.homePageRoute,
+	});
 	private readonly serviceNavigationConfiguration = this.masterLayout.header.serviceNavigationConfiguration;
 	private readonly infoLinks = [...(this.serviceNavigationConfiguration().infoLinks ?? [])];
 	private readonly infoContact: ObIServiceNavigationContact = {
@@ -247,7 +252,7 @@ export class MasterLayoutNavigationSampleComponent {
 	}
 
 	get homePageRoute(): string {
-		return this.masterLayout.homePageRoute;
+		return this.homePageRouteSignal();
 	}
 
 	set homePageRoute(value: string) {

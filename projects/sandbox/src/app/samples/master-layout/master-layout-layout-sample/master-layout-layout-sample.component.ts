@@ -1,4 +1,5 @@
-import {ChangeDetectionStrategy, Component, inject, output, signal} from '@angular/core';
+import {Component, inject, output, signal} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {MatCard, MatCardContent, MatCardTitle} from '@angular/material/card';
 import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {FormsModule} from '@angular/forms';
@@ -23,7 +24,6 @@ import {DynamicNavigationService} from '../dynamic-navigation.service';
 	],
 	templateUrl: './master-layout-layout-sample.component.html',
 	styleUrl: './master-layout-layout-sample.component.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MasterLayoutLayoutSampleComponent {
 	readonly coverLayout = output<boolean>();
@@ -32,6 +32,11 @@ export class MasterLayoutLayoutSampleComponent {
 	breakpointOptions = ['xs', 'sm', 'md', 'lg', 'xl'];
 	private readonly masterLayout = inject(ObMasterLayoutService);
 	private readonly dynamicNavigationService = inject(DynamicNavigationService);
+	// The home page route is shared with the navigation sample, reading the change stream keeps both in sync
+	// even though the sample is OnPush.
+	private readonly homePageRouteSignal = toSignal(this.masterLayout.homePageRouteChange$, {
+		initialValue: this.masterLayout.homePageRoute,
+	});
 
 	get hasCover(): boolean {
 		return this.masterLayout.layout.hasCover;
@@ -82,7 +87,7 @@ export class MasterLayoutLayoutSampleComponent {
 	}
 
 	get homePageRoute(): string {
-		return this.masterLayout.homePageRoute;
+		return this.homePageRouteSignal();
 	}
 
 	set homePageRoute(value: string) {
