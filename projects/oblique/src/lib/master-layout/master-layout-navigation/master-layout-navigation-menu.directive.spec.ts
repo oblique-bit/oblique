@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {Component} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {By} from '@angular/platform-browser';
 import {ObMasterLayoutNavigationMenuDirective} from './master-layout-navigation-menu.directive';
@@ -6,7 +6,6 @@ import {ObMasterLayoutNavigationMenuDirective} from './master-layout-navigation-
 @Component({
 	imports: [ObMasterLayoutNavigationMenuDirective],
 	template: '<div class="ob-master-layout-header"><span obMasterLayoutNavigationMenu> test </span></div>',
-	changeDetection: ChangeDetectionStrategy.Eager,
 })
 class TestComponent {}
 
