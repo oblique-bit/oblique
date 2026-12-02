@@ -45,12 +45,17 @@ process.env.FIG_EVAL_TIMEOUT_MS = process.env.FIG_EVAL_TIMEOUT_MS || '1800000';
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const readline = require('readline');
 const { spawnSync } = require('child_process');
 
 const HERE = __dirname;
-const CLI = process.env.FIG_CLI || 'figma-ds-cli';
-const CLI_DIR = process.env.FIG_CLI_DIR || path.join(process.env.HOME || '', 'figma-cli');
+const CLI = process.env.FIG_CLI || process.execPath;
+const CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
+// figma-ds-cli is started as `node <CLI_DIR>/src/index.js`, not as the global
+// `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
+// cannot start without a shell. FIG_CLI (a full command) still replaces both.
+const CLI_ARGS = process.env.FIG_CLI ? [] : [path.join(CLI_DIR, 'src', 'index.js')];
 const CDP_PORT = process.env.FIG_CDP_PORT || '9222';
 
 const args = process.argv.slice(2);
@@ -67,7 +72,7 @@ const OPTS = {
   dryRun: args.includes('--dry-run'),
   yes: args.includes('--yes'),
   registry: getArg('--registry', path.join(HERE, 'registry.json')),
-  work: path.resolve(getArg('--work', path.join(process.env.HOME || '', 'icon-workflow', 'work'))),
+  work: path.resolve(getArg('--work', path.join(os.homedir(), 'icon-workflow', 'work'))),
   batch: Number(getArg('--batch', '40')),
 };
 if (args.includes('--help') || args.includes('-h')) {
@@ -78,7 +83,8 @@ if (args.includes('--help') || args.includes('-h')) {
 
 const step = (n, text) => console.log(`\n[${n}] ${text}`);
 const fail = (msg, code = 1) => { console.error(`\nerror: ${msg}`); process.exit(code); };
-const sleep = (s) => spawnSync('sleep', [String(s)]);
+// no `sleep` command on Windows: block this thread for s seconds instead
+const sleep = (s) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, s * 1000);
 
 // ---------------------------------------------------------------- a Figma URL
 // https://www.figma.com/design/<key>[/branch/<branchKey>]/<name>?node-id=a-b   or   figma://design/...
@@ -119,7 +125,7 @@ function generate(templateFile, input, outName) {
 }
 
 function evalFile(file, timeoutMs = 30 * 60 * 1000) {
-  const r = spawnSync(CLI, ['eval', '-f', file], { cwd: CLI_DIR, encoding: 'utf8', maxBuffer: 1 << 30, timeout: timeoutMs, env: process.env });
+  const r = spawnSync(CLI, [...CLI_ARGS, 'eval', '-f', file], { cwd: CLI_DIR, encoding: 'utf8', maxBuffer: 1 << 30, timeout: timeoutMs, env: process.env });
   if (r.error) return { error: `figma-ds-cli did not run: ${r.error.message}` };
   const lines = (r.stdout || '').split('\n').map((l) => l.trim()).filter(Boolean);
   const last = lines[lines.length - 1] || '';
@@ -134,7 +140,7 @@ function probeFile() {
   return f;
 }
 
-function reconnect() { spawnSync(CLI, ['daemon', 'reconnect'], { cwd: CLI_DIR, encoding: 'utf8', timeout: 30000 }); }
+function reconnect() { spawnSync(CLI, [...CLI_ARGS, 'daemon', 'reconnect'], { cwd: CLI_DIR, encoding: 'utf8', timeout: 30000 }); }
 
 async function cdpAlive() {
   try { const res = await fetch(`http://127.0.0.1:${CDP_PORT}/json/version`); return res.ok; } catch (e) { return false; }
@@ -149,8 +155,9 @@ async function cdpTabs() {
 
 // open a file in Figma Desktop and wait until the CLI talks to it; returns { ok, file, reason }
 async function switchTo(target, label, waitSeconds) {
-  const opener = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'start' : 'xdg-open';
-  spawnSync(opener, [target.deepLink]);
+  // `start` is built into cmd.exe on Windows, so it runs through cmd
+  if (process.platform === 'win32') spawnSync('cmd', ['/c', 'start', '""', target.deepLink]);
+  else spawnSync(process.platform === 'darwin' ? 'open' : 'xdg-open', [target.deepLink]);
   const probe = probeFile();
   const t0 = Date.now();
   let lastError = '';

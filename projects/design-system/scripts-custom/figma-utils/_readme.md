@@ -71,9 +71,12 @@ library drifts out of its cosmetic state between exports.
    toggleable via its own `enabled` flag. Defaults are today's known-good
    rules (heading/body/authoring text style trim, "h/link/\*" deletion,
    shadow effect style trim, and the `ob/s/color/` trim on the `semantic`
-   variable collection, so names start with `neutral/`, `interaction/` etc.); fill in `scopeVariables` only when
-   needed. The color doc builders accept both the trimmed and the untrimmed
-   variable names.
+   variable collection, so names start with `neutral/`, `interaction/` etc.,
+   and 4 scope rules that hide author-only colors from the fill and stroke
+   pickers: component colors, the S1/S2/S3 color tiers, primitives, and
+   `_inverse` colors). The rules match by name, so the script works in every
+   file with these variables. The color doc builders accept both the trimmed
+   and the untrimmed variable names.
 2. Run with `mode: 'scan'` first — every step reports its plan, changes
    nothing.
 3. Re-run with `mode: 'apply'` to run every enabled step for real, in order.
@@ -83,6 +86,28 @@ return, same scan-then-apply discipline as the standalone scripts it wraps.
 See `../FIGMA-WORKFLOW.md` for the full pipeline this step fits into, and the
 gotchas that motivated each step's defaults (composite tokens recreating
 regardless of set status, re-export orphaning a cosmetic rename, …).
+
+## cdp-eval.mjs: run a script in one Figma tab, by file key
+
+Runs from Node: `node cdp-eval.mjs <fileKey> <script.js>`. It finds the
+Figma Desktop tab whose URL holds the file key and runs the body of the
+script there through the debug port 9222, as an async function: `figma`
+and `await` work, the `return` value is printed as JSON. It stops when the
+open file has another key.
+
+Why: `figma-ds-cli eval` runs in the active tab, through a background
+process. When that process stops working, the only way back through
+figma-ds-cli is `connect`, which restarts Figma. This helper needs no
+background process. Needs Node 22 or newer.
+
+## figma-ds-cli-timeout.patch: let figma-ds-cli run long scripts
+
+A patch for figma-ds-cli 1.1.1 (commit 8701e16). The doc builders set
+`FIG_EVAL_TIMEOUT_MS` to 15 to 30 minutes; the original CLI ignores it and
+stops a script after 30 to 90 seconds. Apply it in the `figma-cli` folder
+with `git apply`, then `npm install`. Steps and the undo command are in the
+header of the patch file. Recommended for everyone who runs the doc
+builders.
 
 ## prune-orphan-variables.js — find (and delete) Figma variables with no JSON token
 

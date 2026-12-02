@@ -1,0 +1,112 @@
+figma-ds-cli timeout patch (recommended, OUX-350)
+
+For: figma-ds-cli 1.1.1, commit 8701e16 of github.com/silships/figma-cli.
+Why: the doc builders set FIG_EVAL_TIMEOUT_MS to 15 to 30 minutes, because
+building a documentation page takes longer than a minute. The original CLI
+ignores this value and stops a script after 30 to 90 seconds. With this
+patch the CLI reads FIG_EVAL_TIMEOUT_MS in every eval path (daemon, curl,
+CDP) and uses no fetch body timeout.
+
+Apply, in the figma-cli folder:
+  git apply <repo>/projects/design-system/scripts-custom/figma-utils/figma-ds-cli-timeout.patch
+  npm install          (adds the undici package the patch needs)
+Check: git diff --stat shows package.json, src/daemon.js, src/index.js.
+Undo: git checkout -- package.json src/daemon.js src/index.js
+
+diff --git a/package.json b/package.json
+index 9bec8a8..978dded 100644
+--- a/package.json
++++ b/package.json
+@@ -39,6 +39,7 @@
+     "chalk": "^5.3.0",
+     "commander": "^12.0.0",
+     "ora": "^8.0.0",
++    "undici": "^7.25.0",
+     "ws": "^8.16.0"
+   }
+ }
+diff --git a/src/daemon.js b/src/daemon.js
+index 409ed45..48029ac 100644
+--- a/src/daemon.js
++++ b/src/daemon.js
+@@ -396,7 +396,7 @@ async function handleRequest(req, res) {
+ 
+       for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+         try {
+-          const { action, code, jsx, jsxArray, gap, vertical } = JSON.parse(body);
++          const { action, code, jsx, jsxArray, gap, vertical, timeoutMs: reqTimeoutMs } = JSON.parse(body);
+           let result;
+ 
+           const execWithTimeout = async (fn, timeoutMs = 30000) => {
+@@ -410,7 +410,7 @@ async function handleRequest(req, res) {
+ 
+           switch (action) {
+             case 'eval':
+-              result = await execWithTimeout(() => executeEval(code));
++              result = await execWithTimeout(() => executeEval(code), reqTimeoutMs || 30000);
+               break;
+             case 'render': {
+               // Parse JSX to code, then execute via unified eval (works with both CDP and Plugin)
+diff --git a/src/index.js b/src/index.js
+index 16420b0..047ea3b 100755
+--- a/src/index.js
++++ b/src/index.js
+@@ -11,6 +11,7 @@ import { dirname, join } from 'path';
+ import { createInterface } from 'readline';
+ import { homedir, tmpdir } from 'os';
+ import { createServer } from 'http';
++import { Agent as UndiciAgent } from 'undici';
+ import { FigJamClient } from './figjam-client.js';
+ import { FigmaClient } from './figma-client.js';
+ import { isPatched, patchFigma, unpatchFigma, getFigmaCommand, getCdpPort, getFigmaBinaryPath } from './figma-patch.js';
+@@ -110,8 +111,12 @@ function isDaemonRunning(returnDetails = false) {
+   }
+ }
+ 
++// Custom undici Agent with body/header timeouts matching the eval timeout, so long-running
++// evals don't get killed by the default 5-min bodyTimeout in node's fetch.
++const longRunAgent = new UndiciAgent({ bodyTimeout: 0, headersTimeout: 0 });
++
+ // Send command to daemon (uses native fetch in Node 18+)
+-async function daemonExec(action, data = {}, timeoutMs = 90000) {
++async function daemonExec(action, data = {}, timeoutMs = parseInt(process.env.FIG_EVAL_TIMEOUT_MS, 10) || 90000) {
+   const token = getDaemonToken();
+   const headers = { 'Content-Type': 'application/json' };
+ 
+@@ -136,8 +141,9 @@ async function daemonExec(action, data = {}, timeoutMs = 90000) {
+     const response = await fetch(`http://localhost:${DAEMON_PORT}/exec`, {
+       method: 'POST',
+       headers,
+-      body: JSON.stringify({ action, ...data }),
+-      signal: AbortSignal.timeout(timeoutMs)
++      body: JSON.stringify({ action, ...data, timeoutMs }),
++      signal: AbortSignal.timeout(timeoutMs),
++      dispatcher: longRunAgent
+     });
+ 
+     if (!response.ok) {
+@@ -357,9 +363,12 @@ function figmaEvalSync(code) {
+       writeFileSync(payloadFile, payload);
+       const daemonToken = getDaemonToken();
+       const tokenHeader = daemonToken ? ` -H "X-Daemon-Token: ${daemonToken}"` : '';
++      const evalTimeoutMs = parseInt(process.env.FIG_EVAL_TIMEOUT_MS, 10) || 60000;
++      // Match curl's --max-time to the eval timeout so a long eval can finish
++      // without curl giving up first.
+       const result = execSync(
+-        `curl -s -X POST http://127.0.0.1:${DAEMON_PORT}/exec -H "Content-Type: application/json"${tokenHeader} -d @"${payloadFile}"`,
+-        { encoding: 'utf8', timeout: 60000 }
++        `curl -s --max-time ${Math.ceil(evalTimeoutMs/1000)} -X POST http://127.0.0.1:${DAEMON_PORT}/exec -H "Content-Type: application/json"${tokenHeader} -d @"${payloadFile}"`,
++        { encoding: 'utf8', timeout: evalTimeoutMs + 5000 }
+       );
+       try { unlinkSync(payloadFile); } catch {}
+       if (!result || result.trim() === '') {
+@@ -411,7 +420,8 @@ function figmaEvalSync(code) {
+ 
+   writeFileSync(tempFile, script);
+   try {
+-    execSync(`node "${tempFile}"`, { stdio: 'pipe', timeout: 60000 });
++    const cdpTimeoutMs = parseInt(process.env.FIG_EVAL_TIMEOUT_MS, 10) || 60000;
++    execSync(`node "${tempFile}"`, { stdio: 'pipe', timeout: cdpTimeoutMs });
+     if (existsSync(resultFile)) {
+       const data = JSON.parse(readFileSync(resultFile, 'utf8'));
+       try { unlinkSync(tempFile); } catch {}

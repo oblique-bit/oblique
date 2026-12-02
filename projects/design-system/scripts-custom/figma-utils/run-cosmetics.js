@@ -23,7 +23,7 @@
  *   4. rename variables — same cosmetic prefix trim, for variables (e.g. the
  *                 compiled-tier "ob/s/color/" trim,
  *                 leaving "neutral/...", "interaction/..." as the names)
- *   5. scope variables — bulk scopes/hiddenFromPublishing pass
+ *   5. scope variables — bulk scopes/hiddenFromPublishing pass, rule list in CONFIG
  *
  * NOT included here, run separately: prune-orphan-variables.js. Same "after
  * every export" cadence, but it needs Node's filesystem access to read the
@@ -113,18 +113,43 @@
       ],
     },
 
-    // scope-variables.js's own CONFIG shape — see that script's header for
-    // field meanings. Disabled by default; this pass does not use the
-    // scan/apply collision machinery the others do, it just writes what is
-    // configured here directly in apply mode.
+    // Keep the colors that only token authors need out of the fill and stroke pickers.
+    // Why: Tokens Studio gives every new variable all scopes, so without this step
+    // the pickers list about 1300 colors. Figma has no empty scope, so
+    // setScopes: ['EFFECT_COLOR'] keeps a color only in the effect color picker.
+    // hiddenFromPublishing hides it from files that use the published library;
+    // the library file itself still lists it. Every rule lists filters (all given
+    // filters must match) and what to set. A variable that an earlier rule matched
+    // is not counted again. Names are matched at this point of the run, so after
+    // step 4 a trimmed semantic name is meant.
+    // The rules match by name, so they work in every file that has these variables
+    // and collections; a rule that finds nothing changes nothing. Collections
+    // color_scheme, emphasis, contrast = S1, S2, S3. Result in DesignSystem@Tokens
+    // V10.0 on 2026-10-31: about 1230 colors hidden, about 140 semantic colors left.
     scopeVariables: {
-      enabled: false,
-      namePrefixes: [],
-      collectionNames: [],
-      resolvedTypes: [],
-      currentScopes: null,
-      setScopes: null,
-      setHiddenFromPublishing: null,
+      enabled: true,
+      rules: [
+        {
+          label: 'component colors',
+          namePrefixes: ['ob/c/', 'ob/h/'], nameSuffixes: [], collectionNames: [], resolvedTypes: ['COLOR'],
+          currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
+        },
+        {
+          label: 'S1, S2 and S3 color tiers',
+          namePrefixes: [], nameSuffixes: [], collectionNames: ['color_scheme', 'emphasis', 'contrast'], resolvedTypes: ['COLOR'],
+          currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
+        },
+        {
+          label: 'primitives (static and brand)',
+          namePrefixes: ['ob/p/'], nameSuffixes: [], collectionNames: [], resolvedTypes: ['COLOR'],
+          currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
+        },
+        {
+          label: 'inverse colors',
+          namePrefixes: [], nameSuffixes: ['_inverse'], collectionNames: ['semantic', 'elevation', 'dimmed'], resolvedTypes: ['COLOR'],
+          currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
+        },
+      ],
     },
   };
   // ==========================================================================
@@ -306,31 +331,42 @@
 
   // ── 5. scope variables ─────────────────────────────────────────────────
   if (CONFIG.scopeVariables.enabled) {
-    const sv = CONFIG.scopeVariables;
     const allVars = await figma.variables.getLocalVariablesAsync();
     const cols = await figma.variables.getLocalVariableCollectionsAsync();
     const collById = new Map(cols.map((c) => [c.id, c]));
-    const matched = allVars.filter((v) => {
-      if (sv.namePrefixes.length && !sv.namePrefixes.some((p) => v.name.startsWith(p))) return false;
-      if (sv.collectionNames.length) {
-        const c = collById.get(v.variableCollectionId);
-        if (!c || !sv.collectionNames.includes(c.name)) return false;
+    const sameSet = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+    const done = new Set();
+    const stepReport = { rules: [], failed: [] };
+    for (const sv of CONFIG.scopeVariables.rules) {
+      const matched = allVars.filter((v) => {
+        if (done.has(v.id)) return false;
+        if (sv.namePrefixes.length && !sv.namePrefixes.some((p) => v.name.startsWith(p))) return false;
+        if (sv.nameSuffixes.length && !sv.nameSuffixes.some((x) => v.name.endsWith(x))) return false;
+        if (sv.collectionNames.length) {
+          const c = collById.get(v.variableCollectionId);
+          if (!c || !sv.collectionNames.includes(c.name)) return false;
+        }
+        if (sv.resolvedTypes.length && !sv.resolvedTypes.includes(v.resolvedType)) return false;
+        if (sv.currentScopes && !sv.currentScopes.some((set) => sameSet(v.scopes, set))) return false;
+        return true;
+      });
+      matched.forEach((v) => done.add(v.id));
+      // only the variables that differ from the target count as "to change": a rescan after apply must report 0
+      const todo = matched.filter((v) => (sv.setScopes !== null && !sameSet(v.scopes, sv.setScopes))
+        || (sv.setHiddenFromPublishing !== null && v.hiddenFromPublishing !== sv.setHiddenFromPublishing));
+      const ruleReport = { label: sv.label, matched: matched.length, toChange: todo.length, updated: 0 };
+      if (APPLY) {
+        for (const v of todo) {
+          try {
+            if (sv.setScopes !== null) v.scopes = sv.setScopes;
+            if (sv.setHiddenFromPublishing !== null) v.hiddenFromPublishing = sv.setHiddenFromPublishing;
+            ruleReport.updated++;
+          } catch (e) { stepReport.failed.push({ name: v.name, err: String(e) }); }
+        }
       }
-      if (sv.resolvedTypes.length && !sv.resolvedTypes.includes(v.resolvedType)) return false;
-      if (sv.currentScopes && !sv.currentScopes.some((set) => JSON.stringify([...v.scopes].sort()) === JSON.stringify([...set].sort()))) return false;
-      return true;
-    });
-    const stepReport = { matched: matched.length, updated: 0, failed: [] };
-    if (APPLY) {
-      for (const v of matched) {
-        try {
-          if (sv.setScopes !== null) v.scopes = sv.setScopes;
-          if (sv.setHiddenFromPublishing !== null) v.hiddenFromPublishing = sv.setHiddenFromPublishing;
-          stepReport.updated++;
-        } catch (e) { stepReport.failed.push({ name: v.name, err: String(e) }); }
-      }
-      await flush();
+      stepReport.rules.push(ruleReport);
     }
+    if (APPLY) await flush();
     report.steps.scopeVariables = stepReport;
   }
 
