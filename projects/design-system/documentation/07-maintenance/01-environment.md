@@ -172,6 +172,14 @@ Which files run all 5 steps (DR, 2026-12-02):
 
 In a published library, the changes reach the product designers only with the next Publish, as renamed styles and variables in their library update. So in that file: read the `scan` report before `apply`.
 
+The two files differ in a few names. The rules work by name, so a rule that looks for a name a file does not have finds nothing there (scan of 2026-12-03):
+
+| What | V10.0 | «Oblique Next Design System» | Effect in Next DS |
+|---|---|---|---|
+| S1 color collection | `color_scheme` | `lightness` | the S1 rule does not see `lightness`; its colors are hidden today, but a new S1 color from a later export stays in the pickers |
+| Inverse colors | names end with `_inverse` | `inversity_flipped` in the name | the inverse rule finds nothing; the flipped colors stay in the pickers on purpose in this release (DR), because consumers who build their own components need them |
+| Primitives | `static` and `brand` collections, hidden | `static` collection (14 color families), not hidden | the primitives rule would hide them; the color doc page shows them either way, because the doc builder reads the variables of its own file |
+
 Optional helper: `scripts-custom/figma-utils/cdp-eval.mjs` runs a script in exactly one Figma tab, chosen by the file key, without the `figma-ds-cli` background process: `node cdp-eval.mjs <fileKey> <script.js>`. Why: when that process stops working, the only way back through `figma-ds-cli` is `connect`, which restarts Figma.
 
 ## 4. Optional: only for icons and covers
