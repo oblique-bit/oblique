@@ -6,7 +6,7 @@
 	</mat-form-field>
 }
 <ng-template #itemList let-items let-isParentCollapsed="isParentCollapsed">
-	@for (item of items; track item) {
+	@for (item of items; track item.id || $index) {
 		@if (item.disabled === true || null) {
 			@if (visible(item)) {
 				<li
@@ -19,12 +19,12 @@
 						role="treeitem"
 						aria-selected="false"
 						disabled
-						[class.collapsed]="item.items ? isParentCollapsed || item.collapsed : undefined"
+						[class.collapsed]="item.items ? isParentCollapsed || isCollapsed(item) : undefined"
 						[class.has-child]="item.items"
 						[attr.data-toggle]="item.items && !filterPattern() ? 'collapse' : null"
-						[attr.aria-expanded]="item.items ? !isParentCollapsed && !item.collapsed : undefined"
+						[attr.aria-expanded]="item.items ? !isParentCollapsed && !isCollapsed(item) : undefined"
 					>
-						@if (isParentCollapsed || item.collapsed) {
+						@if (isParentCollapsed || isCollapsed(item)) {
 							<span class="ob-icon-wrapper">
 								@if (item.items) {
 									<mat-icon svgIcon="chevron_right" />
@@ -40,12 +40,16 @@
 						<span [innerHTML]="formatter()(item, filterPattern())"></span>
 					</a>
 					@if (item.items) {
-						<div [id]="'#' + itemKey(item)" class="collapse" [hidden]="isParentCollapsed || item.collapsed">
-							<ul class="ob-nav-tree disabled" [class.ob-expanded]="!isParentCollapsed && !item.collapsed" role="group">
+						<div [id]="'#' + itemKey(item)" class="collapse" [hidden]="isParentCollapsed || isCollapsed(item)">
+							<ul
+								class="ob-nav-tree disabled"
+								[class.ob-expanded]="!isParentCollapsed && !isCollapsed(item)"
+								role="group"
+							>
 								<ng-container
 									*ngTemplateOutlet="
 										itemList;
-										context: { $implicit: item.items, isParentCollapsed: isParentCollapsed || item.collapsed }
+										context: { $implicit: item.items, isParentCollapsed: isParentCollapsed || isCollapsed(item) }
 									"
 								/>
 							</ul>
@@ -55,30 +59,23 @@
 			}
 		} @else {
 			@if (visible(item)) {
-				<li
-					class="open"
-					role="presentation"
-					(ob.navTree.item.toggleCollapsed)="item.collapsed = !item.collapsed"
-					[attr.id]="item.id ? (prefix() ? prefix() + '-' : '') + item.id : null"
-				>
+				<li class="open" role="presentation" [attr.id]="item.id ? (prefix() ? prefix() + '-' : '') + item.id : null">
 					<!-- eslint-disable @angular-eslint/template/role-has-required-aria -->
 					<a
 						class="ob-nav-link"
 						role="treeitem"
-						[attr.aria-current]="isLinkActive(rla, item) ? 'page' : null"
+						[attr.aria-current]="isCurrent(item) ? 'page' : null"
 						[routerLink]="item.routes | obLocalize"
-						#rla="routerLinkActive"
-						routerLinkActive
 						[queryParams]="item.queryParams"
 						[fragment]="item.fragment"
-						(click)="item.collapsed = !item.collapsed"
-						[class.collapsed]="item.items ? isParentCollapsed || item.collapsed : undefined"
+						(click)="toggleCollapsed(item)"
+						[class.collapsed]="item.items ? isParentCollapsed || isCollapsed(item) : undefined"
 						[class.has-child]="item.items"
-						[class.active]="isLinkActive(rla, item)"
+						[class.active]="isActive(item)"
 						[attr.data-toggle]="item.items && !filterPattern() ? 'collapse' : null"
-						[attr.aria-expanded]="item.items ? !isParentCollapsed && !item.collapsed : undefined"
+						[attr.aria-expanded]="item.items ? !isParentCollapsed && !isCollapsed(item) : undefined"
 					>
-						@if (isParentCollapsed || item.collapsed) {
+						@if (isParentCollapsed || isCollapsed(item)) {
 							<span class="ob-icon-wrapper">
 								@if (item.items) {
 									<mat-icon svgIcon="chevron_right" />
@@ -94,12 +91,12 @@
 						<span [innerHTML]="formatter()(item, filterPattern())"></span>
 					</a>
 					@if (item.items) {
-						<div [id]="'#' + itemKey(item)" class="collapse" [hidden]="isParentCollapsed || item.collapsed">
-							<ul class="ob-nav-tree" [class.ob-expanded]="!isParentCollapsed && !item.collapsed" role="group">
+						<div [id]="'#' + itemKey(item)" class="collapse" [hidden]="isParentCollapsed || isCollapsed(item)">
+							<ul class="ob-nav-tree" [class.ob-expanded]="!isParentCollapsed && !isCollapsed(item)" role="group">
 								<ng-container
 									*ngTemplateOutlet="
 										itemList;
-										context: { $implicit: item.items, isParentCollapsed: isParentCollapsed || item.collapsed }
+										context: { $implicit: item.items, isParentCollapsed: isParentCollapsed || isCollapsed(item) }
 									"
 								/>
 							</ul>
