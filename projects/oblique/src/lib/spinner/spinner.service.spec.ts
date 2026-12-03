@@ -48,6 +48,12 @@ describe(ObSpinnerService.name, () => {
 		);
 	});
 
+	it('should not log a warning if activated while no spinner is registered', () => {
+		registry.unregister(spinner);
+		service.activate('foobarbaz');
+		expect(obConsoleService.warn).not.toHaveBeenCalled();
+	});
+
 	it('should log a warning if deactivated with a non-registered channel', () => {
 		service.deactivate('foobarbaz');
 		expect(obConsoleService.warn).toHaveBeenCalledWith(
@@ -56,6 +62,12 @@ describe(ObSpinnerService.name, () => {
 			'components/spinner/api#ob-spinner-deactivate',
 			'foobarbaz'
 		);
+	});
+
+	it('should not log a warning if deactivated while no spinner is registered', () => {
+		registry.unregister(spinner);
+		service.deactivate('foobarbaz');
+		expect(obConsoleService.warn).not.toHaveBeenCalled();
 	});
 
 	it('should not log a warning if activated with a registered channel', () => {
