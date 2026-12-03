@@ -74,6 +74,7 @@
   "i18n.oblique.header.navigation.home": "Homepage",
   "i18n.oblique.header.service-navigation.title": "Service navigation",
   "i18n.oblique.footer.links.title": "Links",
+  "i18n.oblique.footer.version": "Application version number",
   "i18n.oblique.multiselect.check-all": "Check all",
   "i18n.oblique.multiselect.uncheck-all": "Uncheck all",
   "i18n.oblique.multiselect.checked": "{{amount}} checked",
