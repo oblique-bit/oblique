@@ -30,6 +30,7 @@ the following scopes:
 | **input-clear**        | For changes to the input-clear documentation        |
 | **icon**               | For changes to the icon documentation               |
 | **language**           | For changes to the language documentation           |
+| **localize**           | For changes to the localize documentation           |
 | **master-layout**      | For changes to the master-layout documentation      |
 | **nav-tree**           | For changes to the nav-tree documentation           |
 | **nested-form**        | For changes to the nested-form documentation        |
