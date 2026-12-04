@@ -284,6 +284,16 @@ test.describe('has skip links leading to content and navigation', () => {
 		await page.getByRole('link', {name: 'Skip to navigation [1]'}).press('Enter');
 		await expect(page.locator('#navigation')).toBeFocused();
 	});
+
+	test('first link focuses main content again when the URL already contains the fragment', async ({page}) => {
+		const skipLink = page.getByRole('link', {name: 'Skip to main content [0]'});
+		await skipLink.press('Enter');
+		await expect(page.locator('#content')).toBeFocused();
+
+		// pressing the link focuses it again, so the second activation has to move the focus back to the target
+		await skipLink.press('Enter');
+		await expect(page.locator('#content')).toBeFocused();
+	});
 });
 
 test.describe('breakpoints determine when layout collapses', () => {

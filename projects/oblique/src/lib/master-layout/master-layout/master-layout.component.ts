@@ -28,9 +28,9 @@ import {NgOptimizedImage, NgTemplateOutlet} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
 import {MatIconModule} from '@angular/material/icon';
 import {MatTooltipModule} from '@angular/material/tooltip';
-import {NavigationEnd, Params, Router, RouterLink, RouterOutlet} from '@angular/router';
+import {NavigationEnd, NavigationSkipped, Params, Router, RouterLink, RouterOutlet} from '@angular/router';
 import {TranslatePipe} from '@ngx-translate/core';
-import {delay, filter, map, skip, takeUntil, tap} from 'rxjs/operators';
+import {delay, filter, map, takeUntil} from 'rxjs/operators';
 import {ObButtonModule} from '../../button/button.module';
 import {ObNotificationComponent} from '../../notification/notification.component';
 import {ObOffCanvasModule} from '../../off-canvas/off-canvas.module';
@@ -155,7 +155,6 @@ export class ObMasterLayoutComponent
 		super();
 
 		this.handleFocusAfterNavigation();
-		this.focusFragment();
 		this.focusOffCanvasClose();
 	}
 
@@ -217,17 +216,37 @@ export class ObMasterLayoutComponent
 	private handleFocusAfterNavigation(): void {
 		this.router.events
 			.pipe(
-				filter(routerEvent => routerEvent instanceof NavigationEnd),
-				skip(1),
+				filter(
+					(routerEvent): routerEvent is NavigationEnd | NavigationSkipped =>
+						routerEvent instanceof NavigationEnd || routerEvent instanceof NavigationSkipped
+				),
+				map((routerEvent, index) => ({routerEvent, isInitialNavigation: index === 0})),
 				takeUntilDestroyed(this.destroyRef)
 			)
-			.subscribe(() => {
-				this.focusMainAfterNavigation();
-			});
+			.subscribe(({routerEvent, isInitialNavigation}) => this.focusAfterNavigation(routerEvent, isInitialNavigation));
 	}
 
-	private focusMainAfterNavigation(): void {
-		this.focusElementById(this.contentId());
+	private focusAfterNavigation(routerEvent: NavigationEnd | NavigationSkipped, isInitialNavigation: boolean): void {
+		this.setRoute(routerEvent.url);
+		const fragment = this.urlService.extractUrlPart(routerEvent.url, /#[^?&]*/);
+		if (fragment) {
+			this.focusElementById(fragment);
+			return;
+		}
+		if (routerEvent instanceof NavigationSkipped) {
+			// a skipped navigation without a fragment is not a focus request
+			return;
+		}
+		if (!isInitialNavigation) {
+			this.focusElementById(this.contentId());
+		}
+	}
+
+	private setRoute(url: string): void {
+		this.route.set({
+			path: (/^[^?&#]*/.exec(url) || [])[0],
+			params: this.urlService.formatQueryParameters(this.urlService.extractUrlPart(url, /[?&][^#]*/)),
+		});
 	}
 
 	private handleLayoutMode(): void {
@@ -249,25 +268,6 @@ export class ObMasterLayoutComponent
 	private isInHighContrastMode(): boolean {
 		const currentHighContrastMode: HighContrastMode = this.highContrastModeDetector.getHighContrastMode();
 		return currentHighContrastMode === HighContrastMode.WHITE_ON_BLACK;
-	}
-
-	private focusFragment(): void {
-		this.router.events
-			.pipe(
-				filter(evt => evt instanceof NavigationEnd),
-				map((evt: NavigationEnd) => evt.url),
-				tap(url => {
-					this.route.set({
-						path: (/^[^?&#]*/.exec(url) || [])[0],
-						params: this.urlService.formatQueryParameters(this.urlService.extractUrlPart(url, /[?&][^#]*/)),
-					});
-				}),
-				map(url => this.urlService.extractUrlPart(url, /#[^?&]*/)),
-				filter(fragment => !!fragment)
-			)
-			.subscribe(fragment => {
-				this.focusElementById(fragment);
-			});
 	}
 
 	private focusOffCanvasClose(): void {
