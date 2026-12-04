@@ -153,7 +153,7 @@ export {
 	ObUnsavedChangesService,
 } from './lib/unsaved-changes/unsaved-changes.module';
 export {provideObliqueConfiguration, provideObliqueTestingConfiguration, obFocusWithOutline} from './lib/utilities';
-export {OB_BANNER, ObIBanner, ObTBanner} from './lib/banner';
+export {OB_BANNER, ObBannerConfig, ObIBanner, ObTBanner} from './lib/banner';
 export {ObIObliqueConfiguration} from './lib/utilities.model';
 export {WINDOW} from './lib/window/window.provider';
 export {ObEColor} from './lib/style/colors.model';

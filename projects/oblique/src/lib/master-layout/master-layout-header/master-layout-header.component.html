@@ -7,9 +7,10 @@
 		</div>
 		<div class="ob-master-layout-header-title">
 			<div class="ob-master-layout-brand">
-				@if (banner.text) {
-					<aside [style.color]="banner.color" [style.backgroundColor]="banner.bgColor">
-						{{ banner.text }}
+				@let bannerValue = bannerSignal();
+				@if (bannerValue.text) {
+					<aside [style.color]="bannerValue.color" [style.backgroundColor]="bannerValue.bgColor">
+						{{ bannerValue.text }}
 					</aside>
 				}
 

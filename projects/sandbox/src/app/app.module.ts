@@ -1,7 +1,8 @@
-import {NgModule, inject} from '@angular/core';
+import {NgModule, inject, provideAppInitializer, signal} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {BrowserModule} from '@angular/platform-browser';
 import {HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
+import {delay, of, take} from 'rxjs';
 import {MatButtonModule} from '@angular/material/button';
 import {MatCardModule} from '@angular/material/card';
 import {MatFormFieldModule} from '@angular/material/form-field';
@@ -30,6 +31,7 @@ import {
 	ObScrollingModule,
 	ObSelectableModule,
 	ObSpinnerModule,
+	type ObTBanner,
 	ObUnsavedChangesModule,
 	provideObliqueConfiguration,
 } from '@oblique/oblique';
@@ -48,6 +50,8 @@ import {infoContact, infoLinks, profileLinks} from './service-navigation.config'
 
 registerLocaleData(localeFR);
 registerLocaleData(localeDE);
+
+const banner = signal<ObTBanner>(undefined);
 
 @NgModule({
 	imports: [
@@ -83,6 +87,13 @@ registerLocaleData(localeDE);
 		{provide: HTTP_INTERCEPTORS, useClass: ObHttpApiInterceptor, multi: true},
 		{provide: HTTP_INTERCEPTORS, useClass: HttpMockErrorInterceptor, multi: true},
 		{provide: OB_HIDE_EXTERNAL_LINKS_IN_MAIN_NAVIGATION, useValue: false},
+		provideAppInitializer(() => {
+			of(environment.banner)
+				.pipe(delay(3000), take(1))
+				.subscribe(value => {
+					banner.set(value);
+				});
+		}),
 		provideHttpClient(withXhr(), withInterceptorsFromDi()),
 		provideObliqueConfiguration({
 			accessibilityStatement: {
@@ -113,7 +124,7 @@ registerLocaleData(localeDE);
 			},
 			language: {hasLanguageInUrl: true},
 			consoleConfiguration: {silencedLabels: new Set()},
-			banner: environment.banner,
+			banner: banner.asReadonly(),
 			pams: environment.pams,
 			material: {
 				OB_MAT_ERROR_PREFIX: 'i18n.custom-token-prefix.',

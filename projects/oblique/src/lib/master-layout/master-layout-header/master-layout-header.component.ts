@@ -8,6 +8,7 @@ import {
 	computed,
 	contentChild,
 	contentChildren,
+	effect,
 	inject,
 	model,
 	output,
@@ -26,7 +27,8 @@ import {ObLocalizePipe} from '../../router/ob-localize.pipe';
 import {ObMasterLayoutNavigationComponent} from '../master-layout-navigation/master-layout-navigation.component';
 import {ObMasterLayoutHeaderToggleDirective} from './master-layout-header-toggle.directive';
 import {ObServiceNavigationModule} from '../../service-navigation/service-navigation.module';
-import {OB_BANNER, ObIBanner, buildBannerObject} from '../../banner';
+import {ObIBanner, getBanner} from '../../banner';
+import {OB_BANNER, OB_BANNER_CONFIG} from '../../banner/banner.provider';
 import {
 	ObEMasterLayoutEventValues,
 	ObIMasterLayoutEvent,
@@ -67,7 +69,7 @@ import {toSignal} from '@angular/core/rxjs-interop';
 })
 export class ObMasterLayoutHeaderComponent {
 	home$: Observable<string>;
-	banner: ObIBanner;
+	banner: ObIBanner = {};
 	readonly navigation = model<ObINavigationLink[]>([]);
 	/** @deprecated since Oblique 16. Will be removed in Oblique 17. Use `navigationChange` instead. */
 	readonly navigationChanged = output<ObINavigationLink[]>();
@@ -83,11 +85,14 @@ export class ObMasterLayoutHeaderComponent {
 	readonly isCustom: Signal<boolean>;
 	readonly isSmall: Signal<boolean>;
 	readonly pamsConfiguration = inject<ObIPamsConfiguration>(OB_PAMS_CONFIGURATION, {optional: true});
+	protected readonly bannerSignal = getBanner(inject(OB_BANNER_CONFIG), inject(OB_BANNER, {optional: true}));
 	private readonly masterLayout = inject(ObMasterLayoutService);
 	private readonly config = inject(ObMasterLayoutConfig);
 
 	constructor() {
-		const bannerToken = inject<ObIBanner>(OB_BANNER, {optional: true});
+		effect(() => {
+			this.banner = this.bannerSignal();
+		});
 		this.isCustom = toSignal(
 			this.masterLayout.header.configEvents$.pipe(
 				filter((evt: ObIMasterLayoutEvent) => evt.name === ObEMasterLayoutEventValues.HEADER_IS_CUSTOM),
@@ -102,7 +107,6 @@ export class ObMasterLayoutHeaderComponent {
 			),
 			{initialValue: this.masterLayout.header.isSmall}
 		);
-		this.banner = buildBannerObject(bannerToken);
 		this.home$ = this.masterLayout.homePageRouteChange$;
 		this.serviceNavigationConfig = computed(() => ({
 			...this.masterLayout.header.serviceNavigationConfiguration(),
