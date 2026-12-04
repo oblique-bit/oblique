@@ -4,8 +4,8 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for details about how to contribute
 
 ## <a name="commit"></a> Commit Message Guidelines
 
-`docs`, `feat`, `fix`, `test`, and `refactor` commits affecting the Toolchain package must use the
-**sds** package and one of the following scopes:
+`docs`, `feat`, `fix`, `test`, and `refactor` commits affecting the SDS package must use the **sds** package and one of
+the following scopes:
 
 ### <a name="scope"></a> Scope
 

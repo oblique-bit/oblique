@@ -1,4 +1,4 @@
-S# Contributing to Service Navigation Web Component
+# Contributing to Service Navigation Web Component
 
 See [CONTRIBUTING.md](../../CONTRIBUTING.md) for details about how to contribute.
 
