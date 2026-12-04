@@ -1,12 +1,11 @@
 import {ObOutlineDirective} from './outline.directive';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {CUSTOM_ELEMENTS_SCHEMA, ChangeDetectionStrategy, Component} from '@angular/core';
+import {CUSTOM_ELEMENTS_SCHEMA, Component} from '@angular/core';
 import {By} from '@angular/platform-browser';
 
 @Component({
 	imports: [ObOutlineDirective],
 	template: `<ob-master-layout />`,
-	changeDetection: ChangeDetectionStrategy.Eager,
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 class OutLineDirectiveTestComponent {}

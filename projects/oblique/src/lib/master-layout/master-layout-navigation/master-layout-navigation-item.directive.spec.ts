@@ -1,5 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {Component} from '@angular/core';
 import {By} from '@angular/platform-browser';
 import {Subject} from 'rxjs';
 import {ObGlobalEventsService} from '../../global-events/global-events.service';
@@ -7,11 +7,11 @@ import {ObMasterLayoutComponentService} from '../master-layout/master-layout.com
 import {ObMockMasterLayoutComponentService} from '../_mocks/mock-master-layout.component.service';
 import {ObMasterLayoutNavigationItemDirective} from './master-layout-navigation-item.directive';
 import {ObMasterLayoutNavigationMenuDirective} from './master-layout-navigation-menu.directive';
+import {ObMasterLayoutNavigationToggleDirective} from './master-layout-navigation-toggle.directive';
 
 @Component({
-	imports: [ObMasterLayoutNavigationItemDirective],
-	template: '<li role="presentation" obMasterLayoutNavigationItem> test </li>',
-	changeDetection: ChangeDetectionStrategy.Eager,
+	imports: [ObMasterLayoutNavigationItemDirective, ObMasterLayoutNavigationToggleDirective],
+	template: '<li role="presentation" obMasterLayoutNavigationItem obMasterLayoutNavigationToggle> test </li>',
 })
 class TestComponent {}
 
@@ -153,12 +153,27 @@ describe(ObMasterLayoutNavigationItemDirective.name, () => {
 			expect(directive.isExpanded).toBe(true);
 		});
 
-		test('that it has ob-expanded class', () => {
+		test('that it opens the menu', () => {
+			expect(mock.menuOpened).toHaveBeenCalled();
+		});
+	});
+
+	describe('ob-expanded class', () => {
+		// A directive host binding is only refreshed by a template event, an `OnPush` host does not repaint on a
+		// programmatic state change. The class is therefore asserted through the toggle directive's click path.
+		test('that it is added when the sub menu is expanded', () => {
+			directive.isExpanded = false;
+			element.click();
+			fixture.detectChanges();
 			expect(element.classList.contains('ob-expanded')).toBe(true);
 		});
 
-		test('that it opens the menu', () => {
-			expect(mock.menuOpened).toHaveBeenCalled();
+		test('that it is removed when the sub menu is collapsed', () => {
+			element.click();
+			fixture.detectChanges();
+			element.click();
+			fixture.detectChanges();
+			expect(element.classList.contains('ob-expanded')).toBe(false);
 		});
 	});
 
