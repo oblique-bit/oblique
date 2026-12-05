@@ -20,8 +20,9 @@ tokens-dev   ──►   tokens-main   ──►   master
 
 - **tokens-dev** — the system designer's working branch. All token editing
   happens here.
-- **tokens-main** — the handoff point. The system designer pushes the token
-  JSON here for the system developer to build from.
+- **tokens-main** — the handoff point. The system developer moves the token
+  JSON here from `tokens-dev` and builds from it. The system designer never
+  pushes to `tokens-main`, so that nothing lands there by mistake.
 - **master** — the system developer's branch. The official Style Dictionary
   build lives here. It reads the JSON from `tokens-main` and extracts the CSS
   the components use.
@@ -95,8 +96,9 @@ It writes `src/lib/css/layers/tokens.css`.
 
 1. **Run the resolver as a check.** Broken references or errors are fixed on
    `tokens-dev` first, before they reach the system developer.
-2. **Push the token JSON to `tokens-main`.** This is the handoff; the official
-   build runs from there.
+2. **The system developer moves the token JSON from `tokens-dev` to
+   `tokens-main`.** This is the handoff; the official build runs from there.
+   The system designer never pushes to `tokens-main`.
 
 ## When the token structure changes
 
@@ -128,7 +130,7 @@ Per structural change, in `../oblique-build`:
    `scripts/tokens/themes.mjs`. `git diff` now shows exactly the adaptation,
    nothing else.
 3. Commit, push, open the PR against `master`. It lands together with the
-   token JSON pushed to `tokens-main`.
+   token JSON on `tokens-main`.
 
 The PR branch keeps the `tokens-` prefix, like every branch here. Only
 `themes.mjs` crosses over — `resolve.mjs` and the rest of `oblique-resolver/`

@@ -1,112 +1,106 @@
 figma-ds-cli timeout patch (recommended, OUX-350)
 
-For: figma-ds-cli 1.1.1, commit 8701e16 of github.com/silships/figma-cli.
+For: figma-ds-cli 2.5.0, commit 7854781 of github.com/silships/figma-cli.
 Why: the doc builders set FIG_EVAL_TIMEOUT_MS to 15 to 30 minutes, because
 building a documentation page takes longer than a minute. The original CLI
-ignores this value and stops a script after 30 to 90 seconds. With this
-patch the CLI reads FIG_EVAL_TIMEOUT_MS in every eval path (daemon, curl,
-CDP) and uses no fetch body timeout.
+stops a script after at most 3 minutes. With this patch the CLI waits as
+long as FIG_EVAL_TIMEOUT_MS says, in every eval path (daemon, curl, node),
+and uses no fetch body timeout.
 
 Apply, in the figma-cli folder:
-  git apply <repo>/projects/design-system/scripts-custom/figma-utils/figma-ds-cli-timeout.patch
-  npm install          (adds the undici package the patch needs)
-Check: git diff --stat shows package.json, src/daemon.js, src/index.js.
-Undo: git checkout -- package.json src/daemon.js src/index.js
+  git apply <path to this file>
+  npm install
+Check: git diff --stat shows package.json, package-lock.json, src/lib/cli-core.js, src/lib/timeouts.js.
+Undo: git checkout -- package.json package-lock.json src/lib/cli-core.js src/lib/timeouts.js
 
 diff --git a/package.json b/package.json
-index 9bec8a8..978dded 100644
+index bf6ca54..073bb5f 100644
 --- a/package.json
 +++ b/package.json
-@@ -39,6 +39,7 @@
-     "chalk": "^5.3.0",
-     "commander": "^12.0.0",
+@@ -46,6 +46,7 @@
+     "jpeg-js": "^0.4.4",
      "ora": "^8.0.0",
-+    "undici": "^7.25.0",
-     "ws": "^8.16.0"
+     "pngjs": "^7.0.0",
++    "undici": "^8.14.0",
+     "ws": "^8.22.0",
+     "yaml": "^2.9.1"
    }
- }
-diff --git a/src/daemon.js b/src/daemon.js
-index 409ed45..48029ac 100644
---- a/src/daemon.js
-+++ b/src/daemon.js
-@@ -396,7 +396,7 @@ async function handleRequest(req, res) {
- 
-       for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-         try {
--          const { action, code, jsx, jsxArray, gap, vertical } = JSON.parse(body);
-+          const { action, code, jsx, jsxArray, gap, vertical, timeoutMs: reqTimeoutMs } = JSON.parse(body);
-           let result;
- 
-           const execWithTimeout = async (fn, timeoutMs = 30000) => {
-@@ -410,7 +410,7 @@ async function handleRequest(req, res) {
- 
-           switch (action) {
-             case 'eval':
--              result = await execWithTimeout(() => executeEval(code));
-+              result = await execWithTimeout(() => executeEval(code), reqTimeoutMs || 30000);
-               break;
-             case 'render': {
-               // Parse JSX to code, then execute via unified eval (works with both CDP and Plugin)
-diff --git a/src/index.js b/src/index.js
-index 16420b0..047ea3b 100755
---- a/src/index.js
-+++ b/src/index.js
-@@ -11,6 +11,7 @@ import { dirname, join } from 'path';
+diff --git a/src/lib/cli-core.js b/src/lib/cli-core.js
+index f5ae154..672c2cc 100644
+--- a/src/lib/cli-core.js
++++ b/src/lib/cli-core.js
+@@ -12,6 +12,9 @@ import { dirname, join } from 'path';
  import { createInterface } from 'readline';
  import { homedir, tmpdir } from 'os';
  import { createServer } from 'http';
++// LOCAL PATCH (oblique): an undici Agent without body/header timeouts, so a long
++// eval is not cut off by the default 5-min timeouts of Node's fetch.
 +import { Agent as UndiciAgent } from 'undici';
- import { FigJamClient } from './figjam-client.js';
- import { FigmaClient } from './figma-client.js';
- import { isPatched, patchFigma, unpatchFigma, getFigmaCommand, getCdpPort, getFigmaBinaryPath } from './figma-patch.js';
-@@ -110,8 +111,12 @@ function isDaemonRunning(returnDetails = false) {
+ import { FigJamClient } from '../figjam-client.js';
+ import { FigmaClient } from '../figma-client.js';
+ import * as apiDocs from '../api-docs.js';
+@@ -345,8 +348,12 @@ function isDaemonRunning(returnDetails = false, force = false) {
    }
  }
  
-+// Custom undici Agent with body/header timeouts matching the eval timeout, so long-running
-+// evals don't get killed by the default 5-min bodyTimeout in node's fetch.
+-// Send command to daemon (uses native fetch in Node 18+)
+-async function daemonExec(action, data = {}, timeoutMs = 90000) {
++// LOCAL PATCH (oblique): no body/header timeout; AbortSignal below is the only limit.
 +const longRunAgent = new UndiciAgent({ bodyTimeout: 0, headersTimeout: 0 });
 +
- // Send command to daemon (uses native fetch in Node 18+)
--async function daemonExec(action, data = {}, timeoutMs = 90000) {
++// Send command to daemon. LOCAL PATCH (oblique): default timeout from
++// FIG_EVAL_TIMEOUT_MS, and the timeout is sent to the daemon as well.
 +async function daemonExec(action, data = {}, timeoutMs = parseInt(process.env.FIG_EVAL_TIMEOUT_MS, 10) || 90000) {
    const token = getDaemonToken();
    const headers = { 'Content-Type': 'application/json' };
  
-@@ -136,8 +141,9 @@ async function daemonExec(action, data = {}, timeoutMs = 90000) {
+@@ -371,8 +378,9 @@ async function daemonExec(action, data = {}, timeoutMs = 90000) {
      const response = await fetch(`http://localhost:${DAEMON_PORT}/exec`, {
        method: 'POST',
        headers,
 -      body: JSON.stringify({ action, ...data }),
 -      signal: AbortSignal.timeout(timeoutMs)
-+      body: JSON.stringify({ action, ...data, timeoutMs }),
++      body: JSON.stringify({ timeoutMs, action, ...data }),
 +      signal: AbortSignal.timeout(timeoutMs),
 +      dispatcher: longRunAgent
      });
  
      if (!response.ok) {
-@@ -357,9 +363,12 @@ function figmaEvalSync(code) {
+@@ -761,9 +769,11 @@ function figmaEvalSync(code) {
        writeFileSync(payloadFile, payload);
        const daemonToken = getDaemonToken();
        const tokenHeader = daemonToken ? ` -H "X-Daemon-Token: ${daemonToken}"` : '';
++      // LOCAL PATCH (oblique): curl and execSync wait as long as FIG_EVAL_TIMEOUT_MS.
 +      const evalTimeoutMs = parseInt(process.env.FIG_EVAL_TIMEOUT_MS, 10) || 60000;
-+      // Match curl's --max-time to the eval timeout so a long eval can finish
-+      // without curl giving up first.
        const result = execSync(
 -        `curl -s -X POST http://127.0.0.1:${DAEMON_PORT}/exec -H "Content-Type: application/json"${tokenHeader} -d @"${payloadFile}"`,
 -        { encoding: 'utf8', timeout: 60000 }
-+        `curl -s --max-time ${Math.ceil(evalTimeoutMs/1000)} -X POST http://127.0.0.1:${DAEMON_PORT}/exec -H "Content-Type: application/json"${tokenHeader} -d @"${payloadFile}"`,
++        `curl -s --max-time ${Math.ceil(evalTimeoutMs / 1000)} -X POST http://127.0.0.1:${DAEMON_PORT}/exec -H "Content-Type: application/json"${tokenHeader} -d @"${payloadFile}"`,
 +        { encoding: 'utf8', timeout: evalTimeoutMs + 5000 }
        );
        try { unlinkSync(payloadFile); } catch {}
        if (!result || result.trim() === '') {
-@@ -411,7 +420,8 @@ function figmaEvalSync(code) {
+@@ -815,7 +825,7 @@ function figmaEvalSync(code) {
  
    writeFileSync(tempFile, script);
    try {
 -    execSync(`node "${tempFile}"`, { stdio: 'pipe', timeout: 60000 });
-+    const cdpTimeoutMs = parseInt(process.env.FIG_EVAL_TIMEOUT_MS, 10) || 60000;
-+    execSync(`node "${tempFile}"`, { stdio: 'pipe', timeout: cdpTimeoutMs });
++    execSync(`node "${tempFile}"`, { stdio: 'pipe', timeout: parseInt(process.env.FIG_EVAL_TIMEOUT_MS, 10) || 60000 });
      if (existsSync(resultFile)) {
        const data = JSON.parse(readFileSync(resultFile, 'utf8'));
        try { unlinkSync(tempFile); } catch {}
+diff --git a/src/lib/timeouts.js b/src/lib/timeouts.js
+index 0bbadcc..41f5d7d 100644
+--- a/src/lib/timeouts.js
++++ b/src/lib/timeouts.js
+@@ -7,7 +7,9 @@
+ 
+ export const EVAL_TIMEOUT_MS = 30000;
+ export const RENDER_TIMEOUT_MS = 90000;
+-export const MAX_EVAL_TIMEOUT_MS = 180000;
++// LOCAL PATCH (oblique): the figma-doc-builders run evals of up to 30 min
++// (FIG_EVAL_TIMEOUT_MS=1800000). Upstream caps at 180000.
++export const MAX_EVAL_TIMEOUT_MS = 1800000;
+ 
+ // Daemon side: the budget an eval request asked for, clamped to sane bounds.
+ export function evalTimeoutMs(requested) {

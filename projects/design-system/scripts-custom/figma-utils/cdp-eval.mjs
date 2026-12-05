@@ -17,7 +17,7 @@
 // no background process and never runs in the wrong file.
 //
 // Needs: Node 22 or newer (built-in WebSocket), Figma Desktop with the debug
-// port open (see documentation/07-maintenance/01-environment.md, step 2.4).
+// port open (`figma-ds-cli connect --desktop`; or Figma in the browser: `figma-ds-cli connect`).
 // Only the tab in front has the `figma` object: bring the file to the front
 // first.
 //
@@ -37,7 +37,7 @@ let tabs;
 try {
   tabs = await (await fetch('http://127.0.0.1:9222/json')).json();
 } catch {
-  console.error('The Figma debug port 9222 does not answer. Is Figma Desktop open with the debug port (step 2.4)?');
+  console.error('The Figma debug port 9222 does not answer. Is Figma open with the debug port (figma-ds-cli connect --desktop; or Figma in the browser: figma-ds-cli connect)?');
   process.exit(3);
 }
 const tab = tabs.find(t => t.type === 'page' && t.url.includes(key));

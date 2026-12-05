@@ -95,16 +95,16 @@ script there through the debug port 9222, as an async function: `figma`
 and `await` work, the `return` value is printed as JSON. It stops when the
 open file has another key.
 
-Why: `figma-ds-cli eval` runs in the active tab, through a background
-process. When that process stops working, the only way back through
-figma-ds-cli is `connect`, which restarts Figma. This helper needs no
-background process. Needs Node 22 or newer.
+Why: `figma-ds-cli eval` runs through a background process, in the file
+that process connected to: the first open design file, or the file named
+in `FIGMA_FILE`. This helper needs no background process, so it still works when
+that process stops. Needs Node 22 or newer.
 
 ## figma-ds-cli-timeout.patch: let figma-ds-cli run long scripts
 
-A patch for figma-ds-cli 1.1.1 (commit 8701e16). The doc builders set
-`FIG_EVAL_TIMEOUT_MS` to 15 to 30 minutes; the original CLI ignores it and
-stops a script after 30 to 90 seconds. Apply it in the `figma-cli` folder
+A patch for figma-ds-cli 2.5.0 (commit 7854781). The doc builders set
+`FIG_EVAL_TIMEOUT_MS` to 15 to 30 minutes; the original CLI stops a script
+after at most 3 minutes. Apply it in the `figma-cli` folder
 with `git apply`, then `npm install`. Steps and the undo command are in the
 header of the patch file. Recommended for everyone who runs the doc
 builders.
