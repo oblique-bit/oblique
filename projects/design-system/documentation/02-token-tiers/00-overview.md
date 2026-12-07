@@ -57,9 +57,9 @@ Beyond the source JSON, the type determines how a token is handled downstream:
 
 When a type definition conflicts across sources, apply this priority:
 
-1. **Tokens Studio** — highest priority. Tokens Studio is the authoring tool and brokers the token-to-Figma pipeline. It supports both official W3C types and its own unofficial types. Unofficial types are auto-converted to W3C equivalents by `@tokens-studio/sd-transforms` before export.
+1. **Tokens Studio** — highest priority. Tokens Studio is the authoring tool and brokers the token-to-Figma pipeline. It supports both the official types of the DTCG format (Design Tokens Community Group of the W3C; not a W3C standard) and its own unofficial types. Unofficial types are auto-converted to DTCG equivalents by `@tokens-studio/sd-transforms` before export.
 2. **Figma Variables** — sufficient, not strict. Tokens must land in Figma as a variable — Color, Number, String, or Boolean. The Figma variable type does not need to match the source `$type` precisely. A type mismatch at this boundary (e.g. `spacing` arriving as a Number variable rather than a hypothetical Spacing variable) is acceptable. What matters is that the value is bindable.
-3. **W3C DTCG specification** — reference standard, not binding when it conflicts with tooling. The spec is a draft (2nd editors' draft, June 2022) and is not yet fully adopted by Figma or Tokens Studio.
+3. **DTCG format**: reference, not binding when it conflicts with tooling. The spec is a draft (2nd editors' draft, June 2022) and is not yet fully adopted by Figma or Tokens Studio.
 
 **Rule**: A token type is acceptable if it can be authored in Tokens Studio and arrives in Figma as any variable. Figma type fidelity is a nice-to-have, not a requirement.
 
@@ -97,15 +97,15 @@ Defined mappings:
 | `typography` | `typography`, `fontSizes`, `fontWeights`, `fontFamilies`, `lineHeights`, `letterSpacing`, `paragraphSpacing`, `textCase`, `textDecoration`, `textAlign` | Typography composite or its sub-properties |
 | `duration` | `duration` | Motion timing |
 | `easing` | `cubicBezier` | Motion curves |
-| `shadow` | `boxShadow` | TS composite name for W3C `shadow` |
-| `border` | `border` | W3C composite |
+| `shadow` | `boxShadow` | TS composite name for DTCG `shadow` |
+| `border` | `border` | DTCG composite |
 | `multiplier` | `number` | Unitless ratio or scale factor |
 
 > **`$type` values are immutable — do not rename them.** These identifiers are Tokens Studio's internal conventions. Renaming any `$type` value (e.g. `boxShadow` → `box_shadow`) causes Tokens Studio to fall back to `other`, silently dropping the token from all Figma export pipelines. The path segment (left column) follows Oblique's snake\_case rule; the `$type` value (right column) follows Tokens Studio's camelCase convention. Both are intentional and coexist by design. See [Tokens Studio `$type` Exceptions](../01-introduction/02-naming.md#tokens-studio-type-exceptions) in the naming reference.
 
 > **Note on `other`**: `other` is the correct type for a token or node that carries no styling value — the mode selectors, the component settings, and the `token_family_docs` descriptions (the *Configuration & documentation tokens* category — see [Architecture](../01-introduction/01-architecture.md)). These are intentionally `other` and need no `{type}` path segment: rule R1 exists so consumers can read a *styling* type from the path, which does not apply here. `other` is a problem only when used as a lazy catch-all on a token that does hold a styling value — audit for that case, not for `other` as a whole.
 
-Per the W3C DTCG spec, type must not be inferred from the file or folder an object is stored in. The `$type` annotation is authoritative. The `{type}` path segment and `$type` must independently convey the type — neither replaces the other.
+Per the DTCG format, type must not be inferred from the file or folder an object is stored in. The `$type` annotation is authoritative. The `{type}` path segment and `$type` must independently convey the type — neither replaces the other.
 
 ---
 
@@ -132,7 +132,7 @@ The table below lists all types currently used in Oblique token files (via `$typ
 
 - **Native** — first-class support, maps directly without transformation
 - **Supported** — works in the tool; may require configuration or transforms
-- **Unofficial** — tool-specific type not in W3C spec; auto-converted during build
+- **Unofficial** — tool-specific type not in the DTCG format; auto-converted during build
 - **Partial** — limited support; some properties may not sync
 - **Not supported** — cannot be used without workaround
 - **Not specified** — not defined in draft spec
@@ -141,7 +141,7 @@ The table below lists all types currently used in Oblique token files (via `$typ
 
 ### Color & Visual
 
-| Oblique `$type` | W3C DTCG | Tokens Studio | Figma Variables | Notes |
+| Oblique `$type` | DTCG | Tokens Studio | Figma Variables | Notes |
 |-----------------|----------|---------------|-----------------|-------|
 | `color` | `color` (§8.1) | Native | **Color** | Full round-trip support. Handles light/dark via mode aliasing. |
 | `boxShadow` | `shadow` (§9.5) | Unofficial composite | **Effect Style** | Exported as Figma Effect Style, not a Variable. The `$type` identifier must be exactly `boxShadow` (camelCase) — Tokens Studio uses this string to route the token into the Effect Style pipeline. Renaming it breaks export silently. |
@@ -151,16 +151,16 @@ The table below lists all types currently used in Oblique token files (via `$typ
 
 ### Dimension & Spacing (the `size` vs `sizing` issue)
 
-> **Active inconsistency**: Oblique uses both `size` and `sizing` as path segments for the same conceptual category. Tokens Studio treats `sizing` as an unofficial type (converted to `dimension`). W3C has no `sizing` type — only `dimension`. See [decision below](#sizing-vs-size-decision).
+> **Active inconsistency**: Oblique uses both `size` and `sizing` as path segments for the same conceptual category. Tokens Studio treats `sizing` as an unofficial type (converted to `dimension`). DTCG has no `sizing` type, only `dimension`. See [decision below](#sizing-vs-size-decision).
 
-| Oblique `$type` | W3C DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
+| Oblique `$type` | DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
 |-----------------|----------|---------------|-----------------|------------|-------|
 | `dimension` | `dimension` (§8.2) | Native | **Number** | 363 tokens | Official. Value must include `px` or `rem` unit. |
 | `spacing` | Not specified | Unofficial → `dimension` | **Number** | 76 tokens | Tokens Studio–specific. Auto-converted to `dimension` by sd-transforms. Figma binds as Number. |
 | `sizing` | Not specified | Unofficial → `dimension` | **Number** | 2 tokens | Tokens Studio–specific. Auto-converted to `dimension`. Path-level segment `sizing` in Oblique is a naming inconsistency — see note below. |
 | `borderRadius` | Not specified | Unofficial → `dimension` | **Number** | 5 tokens | Unofficial. Converted to `dimension` on export. |
 | `borderWidth` | Not specified | Unofficial → `dimension` | **Number** | 8 tokens | Unofficial. Converted to `dimension` on export. |
-| `number` | (§ JSON number) | Native | **Number** | 44 tokens | Unitless. Used for multipliers, ratios, opacity. W3C treats this as a basic JSON type, not a named type. |
+| `number` | (§ JSON number) | Native | **Number** | 44 tokens | Unitless. Used for multipliers, ratios, opacity. DTCG treats this as a basic JSON type, not a named type. |
 
 #### `sizing` vs `size` decision
 
@@ -171,44 +171,44 @@ Two distinct uses of `size`/`sizing` exist in Oblique token paths today:
 
 Path segments and `$type` values are separate concerns. The inconsistency to fix is in the **path segments** (`.size.` vs `.sizing.`), not in the `$type` value.
 
-**Recommendation**: Standardize path segment to `dimension` to align with both W3C and Tokens Studio (e.g. `ob.c.{component}.dimension.lg`) for any future component that needs one. This mirrors `.spacing.` and `.border_radius.` already used elsewhere. The `sizing` and `spacing` unofficial types can remain as `$type` values if needed for Tokens Studio compatibility during transition, but should be migrated to `dimension` over time.
+**Recommendation**: Standardize path segment to `dimension` to align with both DTCG and Tokens Studio (e.g. `ob.c.{component}.dimension.lg`) for any future component that needs one. This mirrors `.spacing.` and `.border_radius.` already used elsewhere. The `sizing` and `spacing` unofficial types can remain as `$type` values if needed for Tokens Studio compatibility during transition, but should be migrated to `dimension` over time.
 
 ---
 
 ### Typography
 
-| Oblique `$type` | W3C DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
+| Oblique `$type` | DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
 |-----------------|----------|---------------|-----------------|------------|-------|
 | `typography` | `typography` (§9.7) | Supported composite | **Text Style** | 78 tokens | Figma cannot bind a full typography composite to a Variable. Tokens Studio exports it as a Figma Text Style. Individual sub-properties (fontSize, fontWeight, etc.) can each also bind to Number or String variables when exported separately. |
-| `fontSizes` | `dimension` (fontSize sub-value) | Unofficial → `dimension` | **Number** | 88 tokens | Tokens Studio name. Official W3C sub-value. Figma binds as Number. |
+| `fontSizes` | `dimension` (fontSize sub-value) | Unofficial → `dimension` | **Number** | 88 tokens | Tokens Studio name. Official DTCG sub-value. Figma binds as Number. |
 | `fontWeights` | `fontWeight` (§8.4) | Unofficial → `fontWeight` | **Number** (numeric only) | 45 tokens | Figma supports font weight as Number variable. String weights (e.g. "bold") are not bindable as variables. |
 | `fontFamilies` | `fontFamily` (§8.3) | Unofficial → `fontFamily` | **String** | 25 tokens | Figma binds as String. Must match exact installed font name. |
-| `lineHeights` | Not specified | Unofficial → `number` | **Number** | 89 tokens | Not in W3C spec. Figma binds as Number (interpreted as `%`). |
+| `lineHeights` | Not specified | Unofficial → `number` | **Number** | 89 tokens | Not in the DTCG format. Figma binds as Number (interpreted as `%`). |
 | `letterSpacing` | `dimension` (sub-value) | Unofficial → `dimension` | **Number** | 65 tokens | Figma interprets letter spacing in `px`, not `%`. |
-| `paragraphSpacing` | Not specified | Unofficial → `dimension` | **Number** | 79 tokens | Figma-specific text property. Not in W3C spec. |
-| `textCase` | Not specified | Unofficial → `string` | **String** | 12 tokens | Not in W3C spec. |
-| `textDecoration` | Not specified | Unofficial → `string` | **String** | 10 tokens | Not in W3C spec. |
+| `paragraphSpacing` | Not specified | Unofficial → `dimension` | **Number** | 79 tokens | Figma-specific text property. Not in the DTCG format. |
+| `textCase` | Not specified | Unofficial → `string` | **String** | 12 tokens | Not in the DTCG format. |
+| `textDecoration` | Not specified | Unofficial → `string` | **String** | 10 tokens | Not in the DTCG format. |
 | `textAlign` | Not specified | Unofficial → `string` | Not supported | 3 tokens | No Figma variable binding. Applied via Style or code only. |
 
 ---
 
 ### Animation & Motion
 
-| Oblique `$type` | W3C DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
+| Oblique `$type` | DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
 |-----------------|----------|---------------|-----------------|------------|-------|
-| `duration` | `duration` (§8.5) | Native | Not supported | 16 tokens | Official W3C type. Value must include `ms` unit. Figma has no variable type for duration — applied via code only. |
-| `cubicBezier` | `cubicBezier` (§8.6) | Native | Not supported | 9 tokens | Official W3C type. Array of 4 numbers defining a timing curve. No Figma variable binding. |
+| `duration` | `duration` (§8.5) | Native | Not supported | 16 tokens | Official DTCG type. Value must include `ms` unit. Figma has no variable type for duration — applied via code only. |
+| `cubicBezier` | `cubicBezier` (§8.6) | Native | Not supported | 9 tokens | Official DTCG type. Array of 4 numbers defining a timing curve. No Figma variable binding. |
 
 ---
 
 ### Structural & Utility
 
-| Oblique `$type` | W3C DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
+| Oblique `$type` | DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
 |-----------------|----------|---------------|-----------------|------------|-------|
 | `other` | Not specified | Unofficial | Not supported | 93 tokens | Tokens Studio's type for values with no styling meaning. Correct for the *Configuration & documentation tokens* — mode selectors, component settings, `token_family_docs`. A problem only when used as a lazy catch-all on a token that has a real styling value. |
 | `text` | (§ JSON string) | Unofficial → `string` | **String** | 31 tokens | Tokens Studio label for string/text tokens. |
-| `asset` | Not specified | Unofficial | Not supported | 5 tokens | URL-based asset references. Not in W3C spec. No Figma variable binding. |
-| `boolean` | (§ JSON boolean) | Native | **Boolean** | 0 tokens | Used for Figma layer visibility and variant props. W3C treats as basic JSON type. |
+| `asset` | Not specified | Unofficial | Not supported | 5 tokens | URL-based asset references. Not in the DTCG format. No Figma variable binding. |
+| `boolean` | (§ JSON boolean) | Native | **Boolean** | 0 tokens | Used for Figma layer visibility and variant props. DTCG treats as basic JSON type. |
 
 ---
 

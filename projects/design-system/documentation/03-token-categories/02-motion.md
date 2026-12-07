@@ -33,7 +33,7 @@ Two sub-families, 9 tokens.
 | `slow` | `300ms` | For modal appearances and complex transitions |
 | `slower` | `500ms` | For page transitions and major layout changes |
 
-`$type` is `duration` — an official W3C DTCG scalar type. The `ms` unit is part of the value.
+`$type` is `duration`: an official scalar type of the DTCG format (Design Tokens Community Group of the W3C; not a W3C standard). The `ms` unit is part of the value.
 
 ### `ob.p.motion.easing.*` — 4 curves
 
@@ -44,7 +44,7 @@ Two sub-families, 9 tokens.
 | `ease_in` | `cubic-bezier(0.4, 0, 1, 1)` | Starts slow, ends fast - good for exits |
 | `ease_in_out` | `cubic-bezier(0.4, 0, 0.2, 1)` | Slow start and end - good for emphasis |
 
-`$type` is `cubicBezier`, also an official W3C scalar type.
+`$type` is `cubicBezier`, also an official DTCG scalar type.
 
 > Primitives are atomic and context-agnostic. They must not be consumed directly by components.
 

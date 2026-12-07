@@ -248,7 +248,7 @@ A token's `$description` may begin with **at most one** label. The label lives i
 
 ### **`$extensions`**
 
-The W3C Design Token Community Group specification reserves the `$extensions` key for non-standard, tooling-specific metadata. **Oblique does not use `$extensions` to classify or mark tokens** — classification uses the three signals above. `$extensions` carries no Oblique metadata and is not read by the build, the resolver, or Figma.
+The DTCG format (Design Tokens Community Group of the W3C; not a W3C standard) reserves the `$extensions` key for non-standard, tooling-specific metadata. **Oblique does not use `$extensions` to classify or mark tokens** — classification uses the three signals above. `$extensions` carries no Oblique metadata and is not read by the build, the resolver, or Figma.
 
 Tokens Studio writes its own `$extensions` entry on some tokens (for example a colour modifier). That belongs to Tokens Studio and is not an Oblique marker.
 

@@ -59,7 +59,7 @@ The `$type` field in token JSON files is controlled by **Tokens Studio conventio
 
 > **Do not rename `$type` values during naming consistency cleanup.** Only token path segments are in scope for renaming.
 
-Tokens Studio uses camelCase for all unofficial (non-W3C) type identifiers:
+Tokens Studio uses camelCase for all unofficial type identifiers, which the DTCG format (Design Tokens Community Group of the W3C; not a W3C standard) does not define:
 
 | `$type` value | Figma output | Rename? |
 |---|---|---|

@@ -31,7 +31,7 @@ The design system follows a **pragmatic compatibility hierarchy** where real-wor
 **1.3 Token Value Usage Consistency (LOW)**
 Implementation methods can vary (design approximations acceptable). Focus on end-user outcome rather than technical implementation matching. Allow divergent approaches when tooling limitations require it.
 
-**Decision Rule:** If a W3C standard conflicts with Figma compatibility → **Choose Figma**
+**Decision Rule:** If the DTCG format (Design Tokens Community Group of the W3C; not a W3C standard) conflicts with Figma compatibility → **Choose Figma**
 
 **Exception:** If Figma limitations prevent optimal UX → **Implement design approximations in Figma, prioritize code UX**
 
@@ -47,7 +47,7 @@ Implementation methods can vary (design approximations acceptable). Focus on end
 - Generated code must work across supported browsers
 - No compilation errors or broken references
 
-**Decision Rule:** If W3C standard creates code compilation issues → **Adapt Style Dictionary scripts, not token structure**
+**Decision Rule:** If the DTCG format creates code compilation issues → **Adapt Style Dictionary scripts, not token structure**
 
 ---
 
@@ -82,49 +82,49 @@ When Figma's technical limitations prevent optimal UX implementation:
 
 ---
 
-### **Priority 4: LOWEST - W3C Design Tokens Standard Compliance**
+### **Priority 4: LOWEST - DTCG Format Compliance**
 **Status:** Preferred When Possible  
 **Rationale:** Future-proofing and industry alignment
 
 **Requirements:**
-- Follow W3C DTCG specification where it doesn't conflict with higher priorities
+- Follow the DTCG format where it doesn't conflict with higher priorities
 - Use standard token types (`$type`, `$value`, `$description`) when possible
 - Maintain standard naming patterns where feasible
-- Document deviations from W3C standard with rationale
+- Document deviations from the DTCG format with rationale
 
-**Decision Rule:** W3C compliance is **sacrificed** when it conflicts with tooling functionality
+**Decision Rule:** DTCG compliance is **sacrificed** when it conflicts with tooling functionality
 
 ---
 
 ## **Cross-Platform Token Type Compliance Analysis**
 
-This section analyzes design token type compatibility across W3C DTCG standards, Figma native support, and Tokens Studio plugin capabilities, following our Figma-first priority hierarchy.
+This section analyzes design token type compatibility across the DTCG format, Figma native support, and Tokens Studio plugin capabilities, following our Figma-first priority hierarchy.
 
 ### **Compliance Matrix**
 
-| Token Type | W3C DTCG Standard | Figma Native Support | Tokens Studio Plugin | Recommendation (Figma Priority) |
+| Token Type | DTCG Format | Figma Native Support | Tokens Studio Plugin | Recommendation (Figma Priority) |
 |------------|------------------|---------------------|---------------------|--------------------------------|
 | **`color`** | **Valid** | **Native Variables** | **Full Support** | **Use `"color"`** - Universal compatibility |
-| **`dimension`** | **Valid** | **Native Variables** | **Full Support** | **Use `"dimension"`** - W3C compliant, works everywhere |
-| **`fontFamily`** | **Valid** | **Text Properties** | **`fontFamilies` type** | **Use `"fontFamily"`** - W3C compliant |
-| **`fontWeight`** | **Valid** | **Text Properties** | **`fontWeights` type** | **Use `"fontWeight"`** - W3C compliant |
+| **`dimension`** | **Valid** | **Native Variables** | **Full Support** | **Use `"dimension"`** - DTCG compliant, works everywhere |
+| **`fontFamily`** | **Valid** | **Text Properties** | **`fontFamilies` type** | **Use `"fontFamily"`** - DTCG compliant |
+| **`fontWeight`** | **Valid** | **Text Properties** | **`fontWeights` type** | **Use `"fontWeight"`** - DTCG compliant |
 | **`duration`** | **Valid** | **Not supported** | **Not supported** | **Limited use** - No Figma support |
 | **`cubicBezier`** | **Valid** | **Not supported** | **Not supported** | **Limited use** - No Figma support |
 | **`spacing`** | **Invalid** | **Auto Layout** | **Native Support** | **Keep `"spacing"`** - Figma priority, essential |
 | **`borderRadius`** | **Invalid** | **Corner Radius** | **Native Support** | **Keep `"borderRadius"`** - Figma priority, essential |
-| **`sizing`** | **Invalid** | **Width/Height** | **Native Support** | **Use `"dimension"`** - W3C compliant alternative available |
-| **`borderWidth`** | **Invalid** | **Stroke Properties** | **Native Support** | **Keep `"borderWidth"`** - No W3C alternative, essential |
-| **`opacity`** | **Invalid** | **Opacity Property** | **Native Support** | **Keep `"opacity"`** - No W3C alternative, widely used |
-| **`boxShadow`** | **Invalid** | **Effects** | **Native Support** | **Keep `"boxShadow"`** - No W3C alternative, essential |
+| **`sizing`** | **Invalid** | **Width/Height** | **Native Support** | **Use `"dimension"`** - DTCG compliant alternative available |
+| **`borderWidth`** | **Invalid** | **Stroke Properties** | **Native Support** | **Keep `"borderWidth"`** - No DTCG alternative, essential |
+| **`opacity`** | **Invalid** | **Opacity Property** | **Native Support** | **Keep `"opacity"`** - No DTCG alternative, widely used |
+| **`boxShadow`** | **Invalid** | **Effects** | **Native Support** | **Keep `"boxShadow"`** - No DTCG alternative, essential |
 | **`typography`** | **Invalid** | **Text Styles** | **Native Support** | **Keep `"typography"`** - Composite token, widely used |
 
 ### **Implementation Strategy**
 
 Following our priority hierarchy, the recommended balanced approach:
 
-1. **Use W3C Types When Practical**: `color`, `dimension`, `fontFamily`, `fontWeight` (universal compatibility)
-2. **Keep Figma-Essential Types**: `spacing`, `borderRadius`, `borderWidth`, `opacity`, `boxShadow`, `typography` (non-W3C but essential)
-3. **Avoid Poor-Support Types**: `duration`, `cubicBezier` (W3C compliant but no Figma support)
+1. **Use DTCG Types When Practical**: `color`, `dimension`, `fontFamily`, `fontWeight` (universal compatibility)
+2. **Keep Figma-Essential Types**: `spacing`, `borderRadius`, `borderWidth`, `opacity`, `boxShadow`, `typography` (non-DTCG but essential)
+3. **Avoid Poor-Support Types**: `duration`, `cubicBezier` (DTCG compliant but no Figma support)
 
-This strategy provides maximum Figma/tooling compatibility while adopting W3C compliance where practical, aligning with our tooling priority hierarchy.
+This strategy provides maximum Figma/tooling compatibility while adopting DTCG compliance where practical, aligning with our tooling priority hierarchy.
 
