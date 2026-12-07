@@ -23,7 +23,7 @@
           { "text": "Choose the pair for your content, for example at least 4.5:1 for normal text (level AA). Use the tokens of that pair in your design." },
           { "heading": "Links" },
           { "text": "Read more in the color documentation on GitHub.",
-            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
         ]
       },
       "dark": {
@@ -35,7 +35,7 @@
           { "text": "Choose the pair for your content, for example at least 4.5:1 for normal text (level AA). Use the tokens of that pair in your design." },
           { "heading": "Links" },
           { "text": "Read more in the color documentation on GitHub.",
-            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
         ]
       }
     }

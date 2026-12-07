@@ -26,7 +26,7 @@
       { "text": "Use the semantic color tokens of tier S (ob.s.color…) in designs and components. The primitives and the tiers S1 and S2 make the modes work in the background and are not for direct use." },
       { "heading": "Links" },
       { "text": "Read more in the color documentation on GitHub.",
-        "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+        "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
     ]
   },
   "tableWidths": {

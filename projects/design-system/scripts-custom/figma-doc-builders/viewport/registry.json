@@ -18,7 +18,7 @@
       { "text": "In designs, set the viewport mode on a frame and use the page container widths. Breakpoints, ranges and CSS classes are for developers. The header variant token is temporary and only for this documentation." },
       { "heading": "Links" },
       { "text": "Read more in the viewport documentation on GitHub.",
-        "links": { "viewport documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/04-modes/06-viewport.md" } }
+        "links": { "viewport documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/04-modes/06-viewport.md" } }
     ]
   },
   "componentNames": {

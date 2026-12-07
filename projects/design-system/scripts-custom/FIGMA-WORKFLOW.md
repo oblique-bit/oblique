@@ -1,6 +1,6 @@
 # Figma workflow — from Token Studio export to a published library
 
-How a token change on `tokens-release-16` ends up as clean, publishable Figma
+How a token change on `tokens-next-preview` ends up as clean, publishable Figma
 variables and styles. Covers the steps between a Token Studio export and
 hitting Publish — the token JSON edit itself is a separate workflow, see the
 `token-change-workflow` skill.
@@ -23,14 +23,14 @@ Order matters, in both directions:
 
 ## Steps
 
-### 1. Edit tokens, push to `tokens-release-16`
+### 1. Edit tokens, push to `tokens-next-preview`
 
 Normal token-change-workflow: edit JSON → run the resolver → commit → push.
 Not covered here.
 
 ### 2. Pull in Token Studio
 
-GitHub sync → Pull. Brings the latest JSON from `tokens-release-16` into the
+GitHub sync → Pull. Brings the latest JSON from `tokens-next-preview` into the
 Token Studio plugin.
 
 ### 3. Push from Token Studio to Figma
