@@ -1,3 +1,35 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Bug Fixes
+
+- **master-layout:** focus skip link targets when the URL does not change ([ed4338ca](https://github.com/oblique-bit/oblique/commit/ed4338ca8d0c037b008175bd40bb3f55076fbdca), OUI-4762)
+- **master-layout:** ensure content uses full height of it's parent in fixed layout ([cf9e5412](https://github.com/oblique-bit/oblique/commit/cf9e5412780500b48f15087e231ceb1849bd3764), OUI-4801)
+- **nav-tree:** expand the active branch and keep expansion state ([c8c25981](https://github.com/oblique-bit/oblique/commit/c8c259818b3ae2e8efb63017dd86db230490f390), OUI-4704)
+- **service-navigation:** announce the purpose of the language selector ([41dc7e0c](https://github.com/oblique-bit/oblique/commit/41dc7e0cb0564855a69d5e351d6131f6eada7edd), OUI-4718)
+- **spinner:** stop warning about unknown channels before any spinner is registered ([7cbb8b8a](https://github.com/oblique-bit/oblique/commit/7cbb8b8a7e1ef1c64c9d601624c17099e0739f67), OUI-4820)
+
+## Features
+
+- **banner:** enable async loading ([9f35819c](https://github.com/oblique-bit/oblique/commit/9f35819cf6e36eeae3c958800995a46d60d70048), OUI-4727)
+- **collapse:** deprecate viewchild `collapseToggle` ([15a5547e](https://github.com/oblique-bit/oblique/commit/15a5547eb5135e403aac1483b95d7fd087005477), OUI-4748)
+- **console:** enhance logs with messages and links to diagnostic sections ([358cbba9](https://github.com/oblique-bit/oblique/commit/358cbba930a19609bafd5d77b25becbeff6dc059), OUI-4445)
+- **master-layout:** add tooltip as context to version number ([5674c31c](https://github.com/oblique-bit/oblique/commit/5674c31c4fe964e8ec6a718a60c4b515429ef0a1), OUI-4679)
+- **master-layout:** add login/logout replace url inputs ([25adeda0](https://github.com/oblique-bit/oblique/commit/25adeda0fd18df9596e9d0650ea04c130578f312), TPEFD-11171)
+- **master-layout:** deprecate `loginState` ([d5f474cb](https://github.com/oblique-bit/oblique/commit/d5f474cb5bffc70a2673a6282f2e33560a8efdc0), TPEFD-10752)
+- **master-layout:** add `qualityOfAuthentication` ([d63954c9](https://github.com/oblique-bit/oblique/commit/d63954c937ddf196cd6ad2e7b23ad0ef7266e42e), TPEFD-10752)
+- **master-layout:** deprecate master-layout.module ([cf94a729](https://github.com/oblique-bit/oblique/commit/cf94a729f83db8823a0b35c6d4fd5cbc62f6ca50), OUI-4746)
+- **master-layout:** migrate _mocks to standalone ([6a7d0699](https://github.com/oblique-bit/oblique/commit/6a7d069910ae90a0ab9bd5385933cafb934fc3b8), OUI-4746)
+- **master-layout:** migrate master-layout to standalone ([1d47a5e1](https://github.com/oblique-bit/oblique/commit/1d47a5e1a6ce0689288d754b3077af4c3d83f162), OUI-4746)
+- **master-layout:** migrate master-layout-footer to standalone ([ac5fcc81](https://github.com/oblique-bit/oblique/commit/ac5fcc81aa66816c7a716f5e74a4ba0772962315), OUI-4746)
+- **master-layout:** migrate master-layout-header to standalone ([afb54dfa](https://github.com/oblique-bit/oblique/commit/afb54dfa573356b32a4bcce41a056805d1b14dca), OUI-4746)
+- **master-layout:** migrate master-layout-navigation to standalone ([521015d0](https://github.com/oblique-bit/oblique/commit/521015d071f07f7498c4d9f65955cf7dfcc031ec), OUI-4746)
+- **master-layout:** migrate aria-menu-button and outline directives to standalone ([3c65fa42](https://github.com/oblique-bit/oblique/commit/3c65fa42b01a042560d003ef6f34f935cb677a52), OUI-4746)
+- **schema-validation:** support reactive forms for nested required check ([7b2fde82](https://github.com/oblique-bit/oblique/commit/7b2fde824f6af688bafa281bf9ce0cf47d94d32d), OUI-4790)
+- **service-navigation:** add login/logout replace url inputs ([d3cc3525](https://github.com/oblique-bit/oblique/commit/d3cc3525dc83eee8e8e0b431a88cdb0cc6041d38), TPEFD-11171)
+- **service-navigation:** deprecate `loginState` ([2fa91701](https://github.com/oblique-bit/oblique/commit/2fa9170117bcdb82a91a26aefcc805be87008518), TPEFD-10752)
+- **service-navigation:** add `qualityOfAuthentication` ([0b467a59](https://github.com/oblique-bit/oblique/commit/0b467a591267bb9ace05a1ad69a61b227186ce6b), TPEFD-10752)
+- **spinner:** migrate to OnPush change detection ([e39e0736](https://github.com/oblique-bit/oblique/commit/e39e073699a475c84c3497c795eb024780a2ca42), OUI-4819)
+
 # [16.0.5](https://github.com/oblique-bit/oblique/compare/16.0.4...16.0.5) (2026-11-19)
 
 ## Bug Fixes

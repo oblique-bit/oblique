@@ -1,3 +1,27 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Bug Fixes
+
+- **component-page:** allow fragment in url ([d66b1db8](https://github.com/oblique-bit/oblique/commit/d66b1db88beea72e8aa53e1517c22ef63bb1e3f6), OUI-4803)
+- **schematics:** make schematics build with TypeScript 6 ([88117ff9](https://github.com/oblique-bit/oblique/commit/88117ff9ffc0c71f7b2878de6ef28027e8a2649c), OUI-4526)
+- **schematics:** import TypeScript directly in schematics ([a5d6c945](https://github.com/oblique-bit/oblique/commit/a5d6c945fa597df49b504cae4b1fd9b86cca61fb), OUI-4526)
+
+## Features
+
+- **cms:** `CmsDataService` expose roadmap items ([f971999f](https://github.com/oblique-bit/oblique/commit/f971999fa440dacfc6377e2da6c36a5bc6ffb6f9), OUI-4803)
+- **cms:** add toolchain route ([6df06f90](https://github.com/oblique-bit/oblique/commit/6df06f90c83a2d3e4d834eef70349d9d0843b4d4), OUI-4570)
+- **code-examples:** add code-example for html in translations documentation ([8263e731](https://github.com/oblique-bit/oblique/commit/8263e731210ada248a5828addc712b91d344aeeb), OUI-4526)
+- **code-examples:** centralize stackblitz url ([d6eebffe](https://github.com/oblique-bit/oblique/commit/d6eebffe638f911e153b4558ace45d2a2abd9b84), OUI-4565)
+- **component-page:** add `toBeDefined` pipe to `roadmap` ([a6ef5f96](https://github.com/oblique-bit/oblique/commit/a6ef5f966aa922714025cadfc1c20edb824c7f4b), OUI-4803)
+- **component-page:** add `richText` pipe to `roadmap` ([ec31a19a](https://github.com/oblique-bit/oblique/commit/ec31a19a00c6c54b4c4a1230fcc0d1dd23db343c), OUI-4803)
+- **component-page:** add sorting to `roadmap` ([ad17152c](https://github.com/oblique-bit/oblique/commit/ad17152c804ccb18e9fcdc886aa322c0e981a16e), OUI-4803)
+- **component-page:** add filtering to `roadmap` ([c6b3c3a9](https://github.com/oblique-bit/oblique/commit/c6b3c3a9c1f2b7501c4baa447f0b75cea34ec3ca), OUI-4803)
+- **component-page:** add state management to `roadmap` ([ec3d1200](https://github.com/oblique-bit/oblique/commit/ec3d12005b39642ece7440364be783e157b2c747), OUI-4803)
+- **component-page:** add a custom `roadmap` page ([387d8fe8](https://github.com/oblique-bit/oblique/commit/387d8fe8a93ec7a6230c815ba346d2c5c5e85ac7), OUI-4803)
+- **schema-validation:** add nested form examples ([1ac9e749](https://github.com/oblique-bit/oblique/commit/1ac9e7497e3eda30a4e00d25cf7f7a67643609dd), OUI-4790)
+- **sds:** add stackblitz example for localize pipe ([2a6de496](https://github.com/oblique-bit/oblique/commit/2a6de496e82de984c0a29030747a3d85f1cbbba9), OUI-4513)
+- **sds:** make Directus's table header sticky ([121e3781](https://github.com/oblique-bit/oblique/commit/121e3781cb6e8dba273c9f34bf0b1a244ec74d06), OUI-4847)
+
 # [16.0.0](https://github.com/oblique-bit/oblique/compare/15.4.4...16.0.0) (2026-09-24)
 
 ## Bug Fixes

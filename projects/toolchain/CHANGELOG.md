@@ -1,3 +1,16 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Features
+
+- **exec:** run commands without a shell on Windows ([c92b7eff](https://github.com/oblique-bit/oblique/commit/c92b7eff01bdc8304e42ceec43eccab7b10118bd), OUI-4743)
+- **exec:** remove the feature name from error messages ([960395cf](https://github.com/oblique-bit/oblique/commit/960395cff11b29ff2e376b8529b480e6b016b67f), OUI-4644)
+- **exec:** resolve command extensions on Windows ([cb3b9027](https://github.com/oblique-bit/oblique/commit/cb3b9027cd36ee3f449154e440bfa728766692c3), OUI-4645)
+- **linting:** add an opt-out prompt for lint setup ([08abc90f](https://github.com/oblique-bit/oblique/commit/08abc90f6d9d3ba6a0cc04e71b8c7435037fde62), OUI-4626)
+- **linting:** configure EditorConfig in generated projects ([dc5d7e31](https://github.com/oblique-bit/oblique/commit/dc5d7e3193b583d9c245901c0976e68cb1855880), OUI-4059)
+- **linting:** configure Prettier in generated projects ([3d58fe33](https://github.com/oblique-bit/oblique/commit/3d58fe337aa5cabb694d1711c55b53e43a4241f5), OUI-4059)
+- **logger:** remove the feature name from error messages ([7b3fa91d](https://github.com/oblique-bit/oblique/commit/7b3fa91d00dd8d6465730f66d46a5a93c31af676), OUI-4644)
+- **schematics:** remove the feature name from error messages ([8f724e5c](https://github.com/oblique-bit/oblique/commit/8f724e5c526fcb67a32b7d8db72eeca16553c86b), OUI-4644)
+
 # [16.0.2](https://github.com/oblique-bit/oblique/compare/16.0.1...16.0.2) (2026-10-15)
 
 ## Bug Fixes

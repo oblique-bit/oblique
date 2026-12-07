@@ -1,3 +1,13 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Features
+
+- **new:** run toolchain lint setup interactively ([dc9943b5](https://github.com/oblique-bit/oblique/commit/dc9943b56650bf74612999a6f48173e441a50f5d), OUI-4059)
+- **new:** disable duplicate Oblique linting setup ([7a66f4a7](https://github.com/oblique-bit/oblique/commit/7a66f4a7e9424aadb49909b1a13316608095206c), OUI-4059)
+- **update:** install schematics through spawnCommand ([954bbd9c](https://github.com/oblique-bit/oblique/commit/954bbd9c99b201ec0595c41105ba5e884616c5d6), OUI-4743)
+- **utils:** spawn commands without a shell ([d2f1fcee](https://github.com/oblique-bit/oblique/commit/d2f1fceea824253cd780f8fbf5261ee4fb6a824c), OUI-4743)
+- **utils:** resolve command extensions on Windows ([8a59e325](https://github.com/oblique-bit/oblique/commit/8a59e325b2afa2fa8a94f8b1e287fee7d5e3fba5), OUI-4645)
+
 # [16.0.0](https://github.com/oblique-bit/oblique/compare/15.4.4...16.0.0) (2026-09-24)
 
 ## Bug Fixes

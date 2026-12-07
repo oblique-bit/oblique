@@ -1,3 +1,15 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Bug Fixes
+
+- **styles:** do not apply CSS color property to paragraph elements ([28042c69](https://github.com/oblique-bit/oblique/commit/28042c69645612251ace65eb0e0e53d6ffeac397##), OUI-4651)
+
+## Features
+
+- **icon:** add icon component ([0dabb248](https://github.com/oblique-bit/oblique/commit/0dabb2487afc8fe8219e56c8e0b59b1804dab792), OUI-4651)
+- **icons:** generate icons components ([7990c142](https://github.com/oblique-bit/oblique/commit/7990c1423799ea049fa9002490a265f0d407835f), OUI-4651)
+- **styles:** update tokens ([e24d06ed](https://github.com/oblique-bit/oblique/commit/e24d06ed7753e4c97eab59939046c860776e2ee7), OUI-4651)
+
 # [16.0.0](https://github.com/oblique-bit/oblique/compare/15.4.4...16.0.0) (2026-09-24)
 
 ## Features

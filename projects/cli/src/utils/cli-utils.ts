@@ -5,7 +5,7 @@ import {dasherize} from './strings.js';
 import {resolveSpawnTarget} from './command-resolver.js';
 
 /* Generated content, do not edit */
-export const version = '16.0.5';
+export const version = '16.1.0';
 /* End of generated content */
 
 export const currentVersions = {

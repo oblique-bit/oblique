@@ -1,3 +1,25 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Bug Fixes
+
+- **column-layout:** prevent unsupported column state transitions ([8afcbb67](https://github.com/oblique-bit/oblique/commit/8afcbb670ab81cb5bf49e97cd83bf067783a491e), OUI-4639)
+- **column-layout:** make the full-height controls drive the column state ([18d9b1b2](https://github.com/oblique-bit/oblique/commit/18d9b1b28532d0506e3531d04dbdae4ed0edd66f), OUI-4639)
+- **column-layout:** keep column-layout-full-height controls reachable ([8b0fa2db](https://github.com/oblique-bit/oblique/commit/8b0fa2db65bc9f7199d02e3b71145d0d16ccd316), OUI-4639)
+
+## Features
+
+- **app:** demonstrate async banner loading ([4edcdd25](https://github.com/oblique-bit/oblique/commit/4edcdd258c337026f6f2a15f34ae797750131714), OUI-4727)
+- **master-layout:** migrate samples to OnPush change detection ([ff68a2e5](https://github.com/oblique-bit/oblique/commit/ff68a2e55a64b68e03b96febc1729598269f3295), OUI-4754)
+- **master-layout:** add login/logout replace url inputs ([5566b7d5](https://github.com/oblique-bit/oblique/commit/5566b7d58532a84bb329452df2bfa91433d2eb49), TPEFD-11171)
+- **master-layout:** replace `loginState` with `qualityOfAuthentication` ([ae1ed5b4](https://github.com/oblique-bit/oblique/commit/ae1ed5b47c01e07c742cffed1ad8cd00d50c3ed0), TPEFD-10752)
+- **nav-tree:** demonstrate nav-tree expansion controls ([8e32a7d0](https://github.com/oblique-bit/oblique/commit/8e32a7d00f5cf0debf4a38377db0399a7d0d2a8c), OUI-4704)
+- **schema-validation:** document the missing required marker without `obSchemaValidate` ([886159e8](https://github.com/oblique-bit/oblique/commit/886159e86005c8776b02db3dee29ed1986176ad9), OUI-4790)
+- **schema-validation:** add reset and submit buttons ([42a6ca02](https://github.com/oblique-bit/oblique/commit/42a6ca02bbb6f73720824aa21b2f9d5cbae059d4), OUI-4790)
+- **schema-validation:** add nested form examples ([1a0f320e](https://github.com/oblique-bit/oblique/commit/1a0f320ef5e9c3af19afe8c01bb0eb58a0005740), OUI-4790)
+- **service-navigation:** add login/logout replace url inputs ([7c41cebb](https://github.com/oblique-bit/oblique/commit/7c41cebbea5236012fa60a2e42c78ff30d6842c5), TPEFD-11171)
+- **service-navigation:** replace `loginState` with `qualityOfAuthentication` ([583e8328](https://github.com/oblique-bit/oblique/commit/583e83285ac9c7d15ae8c39c6426ba13c4037058), TPEFD-10752)
+- **spinner:** add controls to exercise the overlay ([dc772797](https://github.com/oblique-bit/oblique/commit/dc7727977f64a655c34448ad98235a663edff01f), OUI-4819)
+
 # [16.0.1](https://github.com/oblique-bit/oblique/compare/16.0.0...16.0.1) (2026-10-08)
 
 ## Bug Fixes

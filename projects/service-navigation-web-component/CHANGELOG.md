@@ -1,3 +1,20 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Bug Fixes
+
+- **service-navigation:** announce the purpose of the language selector ([41dc7e0c](https://github.com/oblique-bit/oblique/commit/41dc7e0cb0564855a69d5e351d6131f6eada7edd), OUI-4718)
+
+## Features
+
+- **sample:** add login/logout replace url inputs ([06bc08d9](https://github.com/oblique-bit/oblique/commit/06bc08d9abbe61d9f298cbc859067e1bd2d3794d), OUI-4847)
+- **sample:** replace `loginState` with `qualityOfAuthentication` ([aa250405](https://github.com/oblique-bit/oblique/commit/aa2504056099e86392be675b679f74bb5a7e703e), TPEFD-10752)
+- **service-navigation:** add login/logout replace url inputs ([d3cc3525](https://github.com/oblique-bit/oblique/commit/d3cc3525dc83eee8e8e0b431a88cdb0cc6041d38), TPEFD-11171)
+- **service-navigation:** deprecate `loginState` ([2fa91701](https://github.com/oblique-bit/oblique/commit/2fa9170117bcdb82a91a26aefcc805be87008518), TPEFD-10752)
+- **service-navigation:** add `qualityOfAuthentication` ([0b467a59](https://github.com/oblique-bit/oblique/commit/0b467a591267bb9ace05a1ad69a61b227186ce6b), TPEFD-10752)
+- **web-component:** add login/logout replace url inputs ([f62c6259](https://github.com/oblique-bit/oblique/commit/f62c625922d1da218606f28abbaf8170115c9538), TPEFD-11171)
+- **web-component:** deprecate `loginState` ([a28e3d03](https://github.com/oblique-bit/oblique/commit/a28e3d033b72a92246d9adbee2e675d28fffe197), TPEFD-10752)
+- **web-component:** add `qualityOfAuthentication` ([8f134c51](https://github.com/oblique-bit/oblique/commit/8f134c51816a936857f7055eb3971d77cae0e234), TPEFD-10752)
+
 # [16.0.4](https://github.com/oblique-bit/oblique/compare/16.0.3...16.0.4) (2026-11-05)
 
 ## Bug Fixes

@@ -1,3 +1,9 @@
+# [16.1.0](https://github.com/oblique-bit/oblique/compare/16.0.5...16.1.0) (2026-12-07)
+
+## Features
+
+- **icon:** add example for icon component ([11b18f27](https://github.com/oblique-bit/oblique/commit/11b18f27a396803de53e25846f881a6ad15815cb), OUI-4651)
+
 # [16.0.4](https://github.com/oblique-bit/oblique/compare/16.0.3...16.0.4) (2026-11-05)
 
 ## Bug Fixes
