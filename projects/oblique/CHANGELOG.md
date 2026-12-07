@@ -118,12 +118,12 @@
 - **popover:** migrate simple inputs and outputs to signals ([e83a944c](https://github.com/oblique-bit/oblique/commit/e83a944cdd2ddf8c7fe549bad763099c8eafb9f4), OUI-4357)
 - **schema-validation:** turn schema validation into a secondary entry point ([c17598c1](https://github.com/oblique-bit/oblique/commit/c17598c1e115096372fedc9300799f0f2dd5c41f), OUI-4420)
 - **schema-validation:** migrate simple inputs and outputs to signals ([ed0e9a88](https://github.com/oblique-bit/oblique/commit/ed0e9a88ee636f03b5ab3028c60cbe4fb3d0abe1), OUI-4357)
-- **schematics:** `ng add` no longer offer Jest as a testing framework ([23249624](https://github.com/oblique-bit/oblique/commit/23249624f4adec7bfa63a398f52e7cf4a7085ba6))
+- **schematics:** `ng add` no longer offer Jest as a testing framework ([23249624](https://github.com/oblique-bit/oblique/commit/23249624f4adec7bfa63a398f52e7cf4a7085ba6), OUI-4694)
 - **schematics:** remove master layout embedding from `ng-add` schematic ([e3e7bdcf](https://github.com/oblique-bit/oblique/commit/e3e7bdcf8e26e6965018923f19f6668b5064f8cf), OUI-4562)
 - **schematics:** changes to `AppModule` are applied to `main.ts` as well ([60271dd7](https://github.com/oblique-bit/oblique/commit/60271dd7d769a974582ecb4f14982a2698b86939), OUI-4671)
 - **schematics:** migrate `provideHttpClient` to use `withXhr()` in existing apps ([d83dce1c](https://github.com/oblique-bit/oblique/commit/d83dce1c4f00a7e54c196b43a7776a67f8954b99), OUI-4589)
 - **schematics:** configure `provideHttpClient` with `withXhr()` for new apps ([e9f273c2](https://github.com/oblique-bit/oblique/commit/e9f273c2205be1567c7a90562b8629854449226f), OUI-4589)
-- **schematics:** remove locale handling from `ng-add` ([b0cf9264](https://github.com/oblique-bit/oblique/commit/b0cf9264faa78662329b7e2537ac426fde74ae03))
+- **schematics:** remove locale handling from `ng-add` ([b0cf9264](https://github.com/oblique-bit/oblique/commit/b0cf9264faa78662329b7e2537ac426fde74ae03), OUI-4527)
 - **schematics:** remove `npmrc` and `proxy` options from `ng-add` in favor of ([b7156952](https://github.com/oblique-bit/oblique/commit/b7156952960ecf909cb17a167306e8e3beac6dcd), OUI-4525)
 - **schematics:** remove eslint configuration from `ng-add` ([796e7d27](https://github.com/oblique-bit/oblique/commit/796e7d27c4231ff909bcf32b55f8d020161ea9cf), OUI-4058)
 - **schematics:** remove favicon embedding from `ng-add` ([132670da](https://github.com/oblique-bit/oblique/commit/132670da1e1b0d9eae7383f384463ccbc7c0d97b), OUI-4488)
@@ -399,63 +399,63 @@
 
 ## Bug Fixes
 
-- **master-layout:** resolve 'ObGlobalEventsService' initialization error ([7f5f74d6](https://github.com/oblique-bit/oblique/commit/7f5f74d614fb4f8b3298ae92fc6bc8d8e0b311d8))
-- **styles:** truncates form values ([3f55242e](https://github.com/oblique-bit/oblique/commit/3f55242e2bf0ffa84849389f07fc1826132fc327))
+- **master-layout:** resolve 'ObGlobalEventsService' initialization error ([7f5f74d6](https://github.com/oblique-bit/oblique/commit/7f5f74d614fb4f8b3298ae92fc6bc8d8e0b311d8), OUI-4375)
+- **styles:** truncates form values ([3f55242e](https://github.com/oblique-bit/oblique/commit/3f55242e2bf0ffa84849389f07fc1826132fc327), OUI-4326))
 
 # [15.1.0](https://github.com/oblique-bit/oblique/compare/15.0.3...15.1.0) (2026-03-05)
 
 ## Bug Fixes
 
-- **master-layout:** ensure that custom navigation is scrollable ([ca41817e](https://github.com/oblique-bit/oblique/commit/ca41817e2856fd528056e665019bfad094043480))
+- **master-layout:** ensure that custom navigation is scrollable ([ca41817e](https://github.com/oblique-bit/oblique/commit/ca41817e2856fd528056e665019bfad094043480), OUI-4223)
 
 ## Features
 
-- **accessibility-statement**: add a back navigation button to oblique's accessibility statement ([c015e183](https://github.com/oblique-bit/oblique/commit/c015e1831f451959d64608877ab7b7221887a07b))
-- **error-messages:** deprecate `ObErrorMessagesService` ([552cabbd](https://github.com/oblique-bit/oblique/commit/552cabbdc72b095259484678f492719ade9631f3))
-- **error-messages:** add custom validators ([d55be9fd](https://github.com/oblique-bit/oblique/commit/d55be9fdc5ffe9d441fc5c4666dc87bfd06b950e))
-- **material:** allow multiline step label for horizonal `mat-stepper` ([b681ec6b](https://github.com/oblique-bit/oblique/commit/b681ec6bdcd6c4e1f52ba4a01b7fbaf48a54bef4))
-- **spinner:** ensure focus is never trapped inside an inert area ([488d3402](https://github.com/oblique-bit/oblique/commit/488d3402e7b3081167437f5325bbea12b97283bf))
-- **spinner:** announce spinner activation and deactivation to screen readers ([a305bad2](https://github.com/oblique-bit/oblique/commit/a305bad24bd03322cca783c4ff9b1bf7fa534148))
-- **spinner:** ensure screen readers ignore elements behind the backdrop ([bd1bf0bb](https://github.com/oblique-bit/oblique/commit/bd1bf0bbbc1727e5ce78af010d826c7c5fd72a8e))
-- **spinner:** ensure spinner component is hidden from screen readers ([100046a1](https://github.com/oblique-bit/oblique/commit/100046a194b32c2f60906e719cb5bf447d84feaf))
-- **translation:** mark locales as deprecated ([df4c0a7d](https://github.com/oblique-bit/oblique/commit/df4c0a7d76f45203603208c3fe86eb37d4799799))
-- **utilities:** export oblique-version via the public api ([2ff94f30](https://github.com/oblique-bit/oblique/commit/2ff94f30ea438c26fee0480520b616fedad8b6b5))
+- **accessibility-statement**: add a back navigation button to oblique's accessibility statement ([c015e183](https://github.com/oblique-bit/oblique/commit/c015e1831f451959d64608877ab7b7221887a07b), OUI-4339)
+- **error-messages:** deprecate `ObErrorMessagesService` ([552cabbd](https://github.com/oblique-bit/oblique/commit/552cabbdc72b095259484678f492719ade9631f3), OUI-4220)
+- **error-messages:** add custom validators ([d55be9fd](https://github.com/oblique-bit/oblique/commit/d55be9fdc5ffe9d441fc5c4666dc87bfd06b950e), OUI-4220)
+- **material:** allow multiline step label for horizonal `mat-stepper` ([b681ec6b](https://github.com/oblique-bit/oblique/commit/b681ec6bdcd6c4e1f52ba4a01b7fbaf48a54bef4), OUI-4211)
+- **spinner:** ensure focus is never trapped inside an inert area ([488d3402](https://github.com/oblique-bit/oblique/commit/488d3402e7b3081167437f5325bbea12b97283bf), OUI-4218)
+- **spinner:** announce spinner activation and deactivation to screen readers ([a305bad2](https://github.com/oblique-bit/oblique/commit/a305bad24bd03322cca783c4ff9b1bf7fa534148), OUI-4218)
+- **spinner:** ensure screen readers ignore elements behind the backdrop ([bd1bf0bb](https://github.com/oblique-bit/oblique/commit/bd1bf0bbbc1727e5ce78af010d826c7c5fd72a8e), OUI-4218)
+- **spinner:** ensure spinner component is hidden from screen readers ([100046a1](https://github.com/oblique-bit/oblique/commit/100046a194b32c2f60906e719cb5bf447d84feaf), OUI-4218)
+- **translation:** mark locales as deprecated ([df4c0a7d](https://github.com/oblique-bit/oblique/commit/df4c0a7d76f45203603208c3fe86eb37d4799799), OUI-4207)
+- **utilities:** export oblique-version via the public api ([2ff94f30](https://github.com/oblique-bit/oblique/commit/2ff94f30ea438c26fee0480520b616fedad8b6b5), OUI-4338)
 
 # [15.0.2](https://github.com/oblique-bit/oblique/compare/15.0.1...15.0.2) (2026-02-26)
 
 ## Bug Fixes
 
-- **column-layout:** ensure styling for wider column applies ([73aea4f5](https://github.com/oblique-bit/oblique/commit/73aea4f5cd7f322cc8724e57cc9c39217113d1b2))
+- **column-layout:** ensure styling for wider column applies ([73aea4f5](https://github.com/oblique-bit/oblique/commit/73aea4f5cd7f322cc8724e57cc9c39217113d1b2), OUI-4318)
 
 # [15.0.1](https://github.com/oblique-bit/oblique/compare/15.0.0...15.0.1) (2026-02-16)
 
 ## Bug Fixes
 
-- **master-layout:** ensure only main navigation items past the 5th item are right aligned ([23831a11](https://github.com/oblique-bit/oblique/commit/23831a11f5a1ebf1d78d68c008f884a9b23b0ebf))
-- **material:** align icon prefix in inputs ([248ea38a](https://github.com/oblique-bit/oblique/commit/248ea38a86e39740e5baa71d41f1379424420f95))
+- **master-layout:** ensure only main navigation items past the 5th item are right aligned ([23831a11](https://github.com/oblique-bit/oblique/commit/23831a11f5a1ebf1d78d68c008f884a9b23b0ebf), OUI-4298)
+- **material:** align icon prefix in inputs ([248ea38a](https://github.com/oblique-bit/oblique/commit/248ea38a86e39740e5baa71d41f1379424420f95), OUI-4186)
 
 # [15.0.0](https://github.com/oblique-bit/oblique/compare/14.2.1...15.0.0) (2026-02-02)
 
 ## Features
 
-- **autocomplete:** add support for complex objects with `displayWith` ([95eeb698](https://github.com/oblique-bit/oblique/commit/95eeb6981733f384f4dd690699ddfe5b9619aa16))
-- **autocomplete:** add support for `mat-hint` ([ba4ddcbc](https://github.com/oblique-bit/oblique/commit/ba4ddcbc8c19840c2938acbb3e7c9bf598533080))
-- **icon:** update icon set with new, renamed and redrawn icons ([0ca1c464](https://github.com/oblique-bit/oblique/commit/0ca1c4645e118a95d90de1fbd959a57a7b9d4b9c))
-- **master-layout:** remove deprecated `maxLastUsedApplications` property ([74603fe0](https://github.com/oblique-bit/oblique/commit/74603fe024c4694b7a475b779b4182b7e535b3be))
-- **master-layout:** remove deprecated `maxFavoriteApplications` ([1a55eaa5](https://github.com/oblique-bit/oblique/commit/1a55eaa5b01f30dd96610bfe22e751d472d824ad))
-- **master-layout:** remove deprecated `ObILocale.display` ([e366dae7](https://github.com/oblique-bit/oblique/commit/e366dae78aa9c806b4afcf70496735421beaa5e0))
-- **schematics:** update schematics remove `BrowserAnimationsModule` if not used ([6528b6c7](https://github.com/oblique-bit/oblique/commit/6528b6c7e7deaabac5d23df9f84e5729504702d3))
-- **schematics:** add migration Schematics to Oblique 15 ([bfea029b](https://github.com/oblique-bit/oblique/commit/bfea029b082dc55f89d287b624cb4e6e075a18c8))
-- **schematics:** don't add `BrowserAnimationModule` to new projects ([d6b74614](https://github.com/oblique-bit/oblique/commit/d6b74614685f9120cc8977aba62b6a54729c578f))
-- **service-navigation:** remove deprecated `maxLastUsedApplications` property ([9470fcd5](https://github.com/oblique-bit/oblique/commit/9470fcd583d0898e76dc908d0fbc4cc0a1769937))
-- **service-navigation:** remove my-business-partnerships link in profile widget ([60eb5332](https://github.com/oblique-bit/oblique/commit/60eb53328ce1e36957f109768817035eeb634512))
-- **service-navigation:** return `undefined` in case of error while getting the login state ([3e12e2ac](https://github.com/oblique-bit/oblique/commit/3e12e2ac143239034c63d732c40bbd73d974a0eb))
+- **autocomplete:** add support for complex objects with `displayWith` ([95eeb698](https://github.com/oblique-bit/oblique/commit/95eeb6981733f384f4dd690699ddfe5b9619aa16), OUI-4128)
+- **autocomplete:** add support for `mat-hint` ([ba4ddcbc](https://github.com/oblique-bit/oblique/commit/ba4ddcbc8c19840c2938acbb3e7c9bf598533080), OUI-4130)
+- **icon:** update icon set with new, renamed and redrawn icons ([0ca1c464](https://github.com/oblique-bit/oblique/commit/0ca1c4645e118a95d90de1fbd959a57a7b9d4b9c), OUI-4167)
+- **master-layout:** remove deprecated `maxLastUsedApplications` property ([74603fe0](https://github.com/oblique-bit/oblique/commit/74603fe024c4694b7a475b779b4182b7e535b3be), OUI-4192)
+- **master-layout:** remove deprecated `maxFavoriteApplications` ([1a55eaa5](https://github.com/oblique-bit/oblique/commit/1a55eaa5b01f30dd96610bfe22e751d472d824ad), OUI-4192)
+- **master-layout:** remove deprecated `ObILocale.display` ([e366dae7](https://github.com/oblique-bit/oblique/commit/e366dae78aa9c806b4afcf70496735421beaa5e0), OUI-4192)
+- **schematics:** update schematics remove `BrowserAnimationsModule` if not used ([6528b6c7](https://github.com/oblique-bit/oblique/commit/6528b6c7e7deaabac5d23df9f84e5729504702d3), OUI-4120)
+- **schematics:** add migration Schematics to Oblique 15 ([bfea029b](https://github.com/oblique-bit/oblique/commit/bfea029b082dc55f89d287b624cb4e6e075a18c8), OUI-4120)
+- **schematics:** don't add `BrowserAnimationModule` to new projects ([d6b74614](https://github.com/oblique-bit/oblique/commit/d6b74614685f9120cc8977aba62b6a54729c578f), OUI-4120)
+- **service-navigation:** remove deprecated `maxLastUsedApplications` property ([9470fcd5](https://github.com/oblique-bit/oblique/commit/9470fcd583d0898e76dc908d0fbc4cc0a1769937), OUI-4192)
+- **service-navigation:** remove my-business-partnerships link in profile widget ([60eb5332](https://github.com/oblique-bit/oblique/commit/60eb53328ce1e36957f109768817035eeb634512), TPEFD-9873)
+- **service-navigation:** return `undefined` in case of error while getting the login state ([3e12e2ac](https://github.com/oblique-bit/oblique/commit/3e12e2ac143239034c63d732c40bbd73d974a0eb), OUI-4077)
 
 ## Bug Fixes
 
-- **master-layout:** make scroll buttons visible to screen readers ([b88b8820](https://github.com/oblique-bit/oblique/commit/b88b88208ff3cad047d0c32845397cce7bca689d))
-- **master-layout:** ensure nav scroll button icons are correctly sized ([91c89113](https://github.com/oblique-bit/oblique/commit/91c891131ab350cde05ab5dad397fe0433d45814))
-- **schematics:** ensure `ng-add` installs `@ngx-translate/core@17` instead of 16 ([771ca22a](https://github.com/oblique-bit/oblique/commit/771ca22ab21c6ca391ca615987416692c9aff45f))
+- **master-layout:** make scroll buttons visible to screen readers ([b88b8820](https://github.com/oblique-bit/oblique/commit/b88b88208ff3cad047d0c32845397cce7bca689d), OUI-4247)
+- **master-layout:** ensure nav scroll button icons are correctly sized ([91c89113](https://github.com/oblique-bit/oblique/commit/91c891131ab350cde05ab5dad397fe0433d45814), OUI-4245)
+- **schematics:** ensure `ng-add` installs `@ngx-translate/core@17` instead of 16 ([771ca22a](https://github.com/oblique-bit/oblique/commit/771ca22ab21c6ca391ca615987416692c9aff45f), OUI-4263)
 
 ## BREAKING CHANGES
 
@@ -484,167 +484,167 @@
 
 ## Bug Fixes
 
-- **selectable:** initialize `mode` correctly ([128ce0d0](https://github.com/oblique-bit/oblique/commit/128ce0d0db52b36f0b7a863ecad555564182a438))
-- **selectable:** propagate disabled state from group to each selectable item ([e6783a6e](https://github.com/oblique-bit/oblique/commit/e6783a6ea107944b28805ef54b0c386d48c36646))
-- **selectable:** do not bind boolean value to `disabled` attribute when set via forms ([2095faef](https://github.com/oblique-bit/oblique/commit/2095faeff76c3f5cae00506c08f59d611a593ace))
+- **selectable:** initialize `mode` correctly ([128ce0d0](https://github.com/oblique-bit/oblique/commit/128ce0d0db52b36f0b7a863ecad555564182a438), OUI-4281)
+- **selectable:** propagate disabled state from group to each selectable item ([e6783a6e](https://github.com/oblique-bit/oblique/commit/e6783a6ea107944b28805ef54b0c386d48c36646), OUI-4281)
+- **selectable:** do not bind boolean value to `disabled` attribute when set via forms ([2095faef](https://github.com/oblique-bit/oblique/commit/2095faeff76c3f5cae00506c08f59d611a593ace), OUI-4281)
 
 # [14.2.0](https://github.com/oblique-bit/oblique/compare/14.1.3...14.2.0) (2026-01-08)
 
 ## Bug Fixes
 
-- **breadcrumb:** make the last item ellipsable ([7303c3f2](https://github.com/oblique-bit/oblique/commit/7303c3f2329a3056ca932899705038cbeaa7d2f9))
-- **material:** remove vertical line in form fields in error state ([cc61f3e8](https://github.com/oblique-bit/oblique/commit/cc61f3e813ba8a0ed1da9597018569b29e9d7f29))
-- **popover:** ensure placement doesn't change after popover has been created ([9850e9a0](https://github.com/oblique-bit/oblique/commit/9850e9a017f08892d63d0dd2ddb5221e05bfc011))
+- **breadcrumb:** make the last item ellipsable ([7303c3f2](https://github.com/oblique-bit/oblique/commit/7303c3f2329a3056ca932899705038cbeaa7d2f9), OUI-4134)
+- **material:** remove vertical line in form fields in error state ([cc61f3e8](https://github.com/oblique-bit/oblique/commit/cc61f3e813ba8a0ed1da9597018569b29e9d7f29), OUI-4155)
+- **popover:** ensure placement doesn't change after popover has been created ([9850e9a0](https://github.com/oblique-bit/oblique/commit/9850e9a017f08892d63d0dd2ddb5221e05bfc011), OUI-4165)
 
 ## Features
 
-- **master-layout:** update with new PAMS language synchronization ([1589004f](https://github.com/oblique-bit/oblique/commit/1589004fe28233c65b61264b87188163639256eb))
-- **service-navigation:** use language code in state endpoint ([ebbcac0a](https://github.com/oblique-bit/oblique/commit/ebbcac0ad3768061edcc6ca256c7de8534880efa))
-- **service-navigation:** add language synchronization with PAMS ([91665799](https://github.com/oblique-bit/oblique/commit/91665799e5f5ab7157a71d14e90aada1f17dcf26))
+- **master-layout:** update with new PAMS language synchronization ([1589004f](https://github.com/oblique-bit/oblique/commit/1589004fe28233c65b61264b87188163639256eb), TPEFD-10039)
+- **service-navigation:** use language code in state endpoint ([ebbcac0a](https://github.com/oblique-bit/oblique/commit/ebbcac0ad3768061edcc6ca256c7de8534880efa), TPEFD-10039)
+- **service-navigation:** add language synchronization with PAMS ([91665799](https://github.com/oblique-bit/oblique/commit/91665799e5f5ab7157a71d14e90aada1f17dcf26), TPEFD-10039)
 
 # [14.1.3](https://github.com/oblique-bit/oblique/compare/14.1.2...14.1.3) (2025-12-11)
 
 ## Bug Fixes
 
-- **file-upload:** use a correct mime type for docx and xslsx ([0c835a32](https://github.com/oblique-bit/oblique/commit/0c835a32c898c1c7c17d80052497313bda06687a))
-- **master-layout:** ensure that the close icon does not overlap the scroll button ([9b9af4e0](https://github.com/oblique-bit/oblique/commit/9b9af4e0ba4118d5da33a178d787d3828585fa67))
-- **schematics:** return index.html path even when not defined in angular.json file ([c4bb704e](https://github.com/oblique-bit/oblique/commit/c4bb704e89115c911cb385c6eea21011c690aead))
+- **file-upload:** use a correct mime type for docx and xslsx ([0c835a32](https://github.com/oblique-bit/oblique/commit/0c835a32c898c1c7c17d80052497313bda06687a), OUI-4231)
+- **master-layout:** ensure that the close icon does not overlap the scroll button ([9b9af4e0](https://github.com/oblique-bit/oblique/commit/9b9af4e0ba4118d5da33a178d787d3828585fa67), OUI-4234)
+- **schematics:** return index.html path even when not defined in angular.json file ([c4bb704e](https://github.com/oblique-bit/oblique/commit/c4bb704e89115c911cb385c6eea21011c690aead), OUI-4208)
 
 # [14.1.2](https://github.com/oblique-bit/oblique/compare/14.1.1...14.1.2) (2025-12-01)
 
 ## Bug Fixes
 
-- **column-layout:** export missing `ObTColumnState` ([cd163d0c](https://github.com/oblique-bit/oblique/commit/cd163d0c67dc4133b285bdd03e8045667936dbb3))
-- **master-layout:** avoid badges overlapping the header separator line ([80d33a4d](https://github.com/oblique-bit/oblique/commit/80d33a4dbbd9fa7e7efb6d4030aa679b08f8964f))
-- **schematics:** removes jasmine if jest is active ([69b89755](https://github.com/oblique-bit/oblique/commit/69b8975578befed1cacf81ed2c179a421748740a))
+- **column-layout:** export missing `ObTColumnState` ([cd163d0c](https://github.com/oblique-bit/oblique/commit/cd163d0c67dc4133b285bdd03e8045667936dbb3), OUI-4214)
+- **master-layout:** avoid badges overlapping the header separator line ([80d33a4d](https://github.com/oblique-bit/oblique/commit/80d33a4dbbd9fa7e7efb6d4030aa679b08f8964f), OUI-4193)
+- **schematics:** removes jasmine if jest is active ([69b89755](https://github.com/oblique-bit/oblique/commit/69b8975578befed1cacf81ed2c179a421748740a), OUI-4189)
 
 # [14.1.1](https://github.com/oblique-bit/oblique/compare/14.1.0...14.1.1) (2025-11-06)
 
 ## Bug Fixes
 
-- **accessibility-statement:** make `ObContactData` properties mutually exclusive ([cbaa6b51](https://github.com/oblique-bit/oblique/commit/cbaa6b518cfd569d6cc4e2a2efb8559b22a1666b))
-- **accessibility-statement:** print meaningful error message in case of empty contact info ([958dbb79](https://github.com/oblique-bit/oblique/commit/958dbb791417c7c570d725ffb9ffc37440cd5f77))
-- **master-layout:** mark main nav as active if sub nav is active ([75f689d4](https://github.com/oblique-bit/oblique/commit/75f689d48a633a6065e4f86c77efee2fb023d2c1))
-- **service-navigation:** fix message last used / favorite applications are empty TPEFD-9925 ([4761e140](https://github.com/oblique-bit/oblique/commit/4761e14002d021f278bd82b81ae57f618902b4a7))
+- **accessibility-statement:** make `ObContactData` properties mutually exclusive ([cbaa6b51](https://github.com/oblique-bit/oblique/commit/cbaa6b518cfd569d6cc4e2a2efb8559b22a1666b), OUI-4139)
+- **accessibility-statement:** print meaningful error message in case of empty contact info ([958dbb79](https://github.com/oblique-bit/oblique/commit/958dbb791417c7c570d725ffb9ffc37440cd5f77), OUI-4139)
+- **master-layout:** mark main nav as active if sub nav is active ([75f689d4](https://github.com/oblique-bit/oblique/commit/75f689d48a633a6065e4f86c77efee2fb023d2c1), OUI-4146)
+- **service-navigation:** fix message last used / favorite applications are empty ([4761e140](https://github.com/oblique-bit/oblique/commit/4761e14002d021f278bd82b81ae57f618902b4a7), TPEFD-9925)
 
 # [14.1.0](https://github.com/oblique-bit/oblique/compare/14.0.2...14.1.0) (2025-11-03)
 
 ## Bug Fixes
 
-- **button:** show not-allowed cursor on disabled buttons ([51344fef](https://github.com/oblique-bit/oblique/commit/51344fef3f68117eb24df12383f9623dc5ed2224))
-- **service-navigation:** the use `pollingInterval` from the backend ([d571b871](https://github.com/oblique-bit/oblique/commit/d571b871c783099fd944ce6040c50161d388aaf5))
-- **service-navigation:** timeout service do not regularly trigger change detection anymore ([7a123947](https://github.com/oblique-bit/oblique/commit/7a12394770dfb4b0c4c770507300da042ab9cbc4))
+- **button:** show not-allowed cursor on disabled buttons ([51344fef](https://github.com/oblique-bit/oblique/commit/51344fef3f68117eb24df12383f9623dc5ed2224), OUI-4080)
+- **service-navigation:** the use `pollingInterval` from the backend ([d571b871](https://github.com/oblique-bit/oblique/commit/d571b871c783099fd944ce6040c50161d388aaf5), OUI-3885)
+- **service-navigation:** timeout service do not regularly trigger change detection anymore ([7a123947](https://github.com/oblique-bit/oblique/commit/7a12394770dfb4b0c4c770507300da042ab9cbc4), TPEFD-9860)
 
 ## Features
 
-- **button:** apply `disabled` button style to `disabledInteractive` ([1e0d7a47](https://github.com/oblique-bit/oblique/commit/1e0d7a4746cae29aa99ba287759fa4cb47fd5d75))
-- **master-layout:** deprecate `ObILocale.display` ([4ae459e3](https://github.com/oblique-bit/oblique/commit/4ae459e3c1926c379cf0c96e838c2335e11fe597))
-- **service-navigation:** add message when favorites applications are empty ([5d501f1f](https://github.com/oblique-bit/oblique/commit/5d501f1f04b77a96db1c4c661edd66a5766e474e))
-- **service-navigation:** add message when last used applications are empty ([d36f0efa](https://github.com/oblique-bit/oblique/commit/d36f0efac2411ea7255d8d130f317439dadd198e))
-- **service-navigation:** show a meaningful notification when the `state` api call fails ([f449d466](https://github.com/oblique-bit/oblique/commit/f449d466b1c726e325e575228b626f1c01a781f8))
-- **service-navigation:** disable the login button when the config api call fails ([74d052ac](https://github.com/oblique-bit/oblique/commit/74d052ac6de3da00b2658553b6e037fb0e07e5fb))
-- **service-navigation:** show a meaningful notification when the `config` api call fails ([9a841099](https://github.com/oblique-bit/oblique/commit/9a8410990359f0645b2ad2f713f0172d5d5645ca))
-- **utilities:** ensure that the loader property is overridable ([b48756fc](https://github.com/oblique-bit/oblique/commit/b48756fc4dc979c87b0a7dc92a268cfaba8fdd89))
+- **button:** apply `disabled` button style to `disabledInteractive` ([1e0d7a47](https://github.com/oblique-bit/oblique/commit/1e0d7a4746cae29aa99ba287759fa4cb47fd5d75), OUI-3964)
+- **master-layout:** deprecate `ObILocale.display` ([4ae459e3](https://github.com/oblique-bit/oblique/commit/4ae459e3c1926c379cf0c96e838c2335e11fe597), OUI-4140)
+- **service-navigation:** add message when favorites applications are empty ([5d501f1f](https://github.com/oblique-bit/oblique/commit/5d501f1f04b77a96db1c4c661edd66a5766e474e), TPEFD-9925)
+- **service-navigation:** add message when last used applications are empty ([d36f0efa](https://github.com/oblique-bit/oblique/commit/d36f0efac2411ea7255d8d130f317439dadd198e), TPEFD-9925)
+- **service-navigation:** show a meaningful notification when the `state` api call fails ([f449d466](https://github.com/oblique-bit/oblique/commit/f449d466b1c726e325e575228b626f1c01a781f8), OUI-3885)
+- **service-navigation:** disable the login button when the config api call fails ([74d052ac](https://github.com/oblique-bit/oblique/commit/74d052ac6de3da00b2658553b6e037fb0e07e5fb), OUI-3885)
+- **service-navigation:** show a meaningful notification when the `config` api call fails ([9a841099](https://github.com/oblique-bit/oblique/commit/9a8410990359f0645b2ad2f713f0172d5d5645ca), OUI-3885)
+- **utilities:** ensure that the loader property is overridable ([b48756fc](https://github.com/oblique-bit/oblique/commit/b48756fc4dc979c87b0a7dc92a268cfaba8fdd89), OUI-4012)
 
 # [14.0.2](https://github.com/oblique-bit/oblique/compare/14.0.1...14.0.2) (2025-10-27)
 
 ## Bug Fixes
 
-- **input-clear:** show input clear when value is set programmatically ([e267d210](https://github.com/oblique-bit/oblique/commit/e267d21089f69d224ba5c0a641d2b208ebea7aac))
-- **master-layout:** handle navigation collapsed and expanded state ([de1b8e9e](https://github.com/oblique-bit/oblique/commit/de1b8e9e263e9a4b8ed694d72329dc61703d35af))
+- **input-clear:** show input clear when value is set programmatically ([e267d210](https://github.com/oblique-bit/oblique/commit/e267d21089f69d224ba5c0a641d2b208ebea7aac), OUI-4126)
+- **master-layout:** handle navigation collapsed and expanded state ([de1b8e9e](https://github.com/oblique-bit/oblique/commit/de1b8e9e263e9a4b8ed694d72329dc61703d35af), OUI-4123)
 
 # [14.0.1](https://github.com/oblique-bit/oblique/compare/14.0.0...14.0.1) (2025-10-23)
 
 ## Bug Fixes
 
-- **autocomplete:** let the form control emit events when its value or status changes ([c2a91ac0](https://github.com/oblique-bit/oblique/commit/c2a91ac09058ab370d33ed25c43c347783d86936))
-- **file-upload:** return http error if upload fails ([1d67d59e](https://github.com/oblique-bit/oblique/commit/1d67d59efc8a67375925290b2fe4707aa32ba7de))
-- **icon:** solve broken reference to `ObIconConfig` ([d0ed4a09](https://github.com/oblique-bit/oblique/commit/d0ed4a09f4eacd48a0f7dad1a1a2e3a250617bbd))
-- **master-layout:** prevent flickering in tab navigation ([6dc8cac9](https://github.com/oblique-bit/oblique/commit/6dc8cac9c481c11d685811e795195fbee80b5adc))
-- **master-layout:** make items in collapsed header not tabbable ([2bec9941](https://github.com/oblique-bit/oblique/commit/2bec99415dea584b6ef58d47ec2a33426825ca04))
-- **material:** ensure `cursor: not-allowed` is shown on disabled mat-select labels ([ef315316](https://github.com/oblique-bit/oblique/commit/ef315316680b0eb530ab307b7e296f14374fd637))
-- **material:** ensure that disabled checkboxes have no hover effect ([25b529e5](https://github.com/oblique-bit/oblique/commit/25b529e5f87b0820333fd88c9ae166e135d7be0d))
-- **schematics:** replace "scrollTop" with "focusElement('content')" in master layout files ([e91ef234](https://github.com/oblique-bit/oblique/commit/e91ef2343fcd778ba7d998021e2d5bbb0727d0cb))
+- **autocomplete:** let the form control emit events when its value or status changes ([c2a91ac0](https://github.com/oblique-bit/oblique/commit/c2a91ac09058ab370d33ed25c43c347783d86936), OUI-4024)
+- **file-upload:** return http error if upload fails ([1d67d59e](https://github.com/oblique-bit/oblique/commit/1d67d59efc8a67375925290b2fe4707aa32ba7de), OUI-4110)
+- **icon:** solve broken reference to `ObIconConfig` ([d0ed4a09](https://github.com/oblique-bit/oblique/commit/d0ed4a09f4eacd48a0f7dad1a1a2e3a250617bbd), OUI-4137)
+- **master-layout:** prevent flickering in tab navigation ([6dc8cac9](https://github.com/oblique-bit/oblique/commit/6dc8cac9c481c11d685811e795195fbee80b5adc), OUI-4056)
+- **master-layout:** make items in collapsed header not tabbable ([2bec9941](https://github.com/oblique-bit/oblique/commit/2bec99415dea584b6ef58d47ec2a33426825ca04), OUI-4004)
+- **material:** ensure `cursor: not-allowed` is shown on disabled mat-select labels ([ef315316](https://github.com/oblique-bit/oblique/commit/ef315316680b0eb530ab307b7e296f14374fd637), OUI-4079)
+- **material:** ensure that disabled checkboxes have no hover effect ([25b529e5](https://github.com/oblique-bit/oblique/commit/25b529e5f87b0820333fd88c9ae166e135d7be0d), OUI-4038)
+- **schematics:** replace "scrollTop" with "focusElement('content')" in master layout files ([e91ef234](https://github.com/oblique-bit/oblique/commit/e91ef2343fcd778ba7d998021e2d5bbb0727d0cb), OUI-4068)
 
 # [14.0.0](https://github.com/oblique-bit/oblique/compare/13.3.3...14.0.0) (2025-09-22)
 
 ## Bug Fixes
 
-- **icon:** limit Oblique icon applied via CSS classes to elements with `.ob-icon` class ([263c8df2](https://github.com/oblique-bit/oblique/commit/263c8df2179db2e7abd1380e69209b4f8955e8ff))
-- **oblique:** add missing component styles ([570e0cfa](https://github.com/oblique-bit/oblique/commit/570e0cfac512649543254ae773d9117d367e8ebf))
-- **popover:** ensure that focus is always visible ([95d43356](https://github.com/oblique-bit/oblique/commit/95d43356093d4fabbb67f9a76ca92caa6cc28b0e))
-- **schematics:** do not display undefined file name and line number on error message ([76ac9737](https://github.com/oblique-bit/oblique/commit/76ac9737a3ec1cbce21e0f8bc52f6a067fa16133))
-- **schematics:** fix typos in prompts for ng-add ([74289180](https://github.com/oblique-bit/oblique/commit/7428918074574ca950c197a05d50808e91882f14))
-- **service-navigation:** fix wrap issue with applications popover ([742fc861](https://github.com/oblique-bit/oblique/commit/742fc8612e3549c32a7c7f7b9bcbfe52a7bae3b4))
-- **styles:** prevent grid styling from applying on icons ([cd086937](https://github.com/oblique-bit/oblique/commit/cd086937f3268b154078bc550bc52338f025b541))
+- **icon:** limit Oblique icon applied via CSS classes to elements with `.ob-icon` class ([263c8df2](https://github.com/oblique-bit/oblique/commit/263c8df2179db2e7abd1380e69209b4f8955e8ff), OUI-3959)
+- **oblique:** add missing component styles ([570e0cfa](https://github.com/oblique-bit/oblique/commit/570e0cfac512649543254ae773d9117d367e8ebf), OUI-4033)
+- **popover:** ensure that focus is always visible ([95d43356](https://github.com/oblique-bit/oblique/commit/95d43356093d4fabbb67f9a76ca92caa6cc28b0e), OUI-3947)
+- **schematics:** do not display undefined file name and line number on error message ([76ac9737](https://github.com/oblique-bit/oblique/commit/76ac9737a3ec1cbce21e0f8bc52f6a067fa16133), OUI-3940)
+- **schematics:** fix typos in prompts for ng-add ([74289180](https://github.com/oblique-bit/oblique/commit/7428918074574ca950c197a05d50808e91882f14), OUI-3757)
+- **service-navigation:** fix wrap issue with applications popover ([742fc861](https://github.com/oblique-bit/oblique/commit/742fc8612e3549c32a7c7f7b9bcbfe52a7bae3b4), TPEFD-8410)
+- **styles:** prevent grid styling from applying on icons ([cd086937](https://github.com/oblique-bit/oblique/commit/cd086937f3268b154078bc550bc52338f025b541), OUI-3959)
 
 ## Features
 
-- **accessibility-statement:** add possibility to pass an url as contact information ([f30aecd3](https://github.com/oblique-bit/oblique/commit/f30aecd3aef8e608da8fe10ce78fce96d7349f17))
-- **accessibility-statement:** add link to eCH-0059 Accessibility Standard ([06cb60d2](https://github.com/oblique-bit/oblique/commit/06cb60d22df71cdc34ca0dd28509a48209f29c1a))
-- **accessibility-statement:** remove the General Information section ([1f1613e1](https://github.com/oblique-bit/oblique/commit/1f1613e1289b4ce902ab8d0ce5e131b22580abc2))
-- **accessibility-statement:** make the `createdOn` field mandatory ([0b2d1c5b](https://github.com/oblique-bit/oblique/commit/0b2d1c5ba07670805a28d8b2c468d39c1516f2c6))
-- **accessibility-statement:** make the `conformity` property mandatory ([273b90b4](https://github.com/oblique-bit/oblique/commit/273b90b4ebfb3f8c144821af735d11649acb2816))
-- **authentication:** remove `getAllResourceAccessRoles` and `getIdentityClaims` functions ([150fc01f](https://github.com/oblique-bit/oblique/commit/150fc01ff4c622eb10f59b7d3c430cef87cb28bc))
-- **autocomplete:** increase icon size ([3fd860fe](https://github.com/oblique-bit/oblique/commit/3fd860fe77b528ff55d9b8d5a7c169c130bd81e5))
-- **button:** use `aria-labelledby` to label icon buttons with tooltip ([ecf0eac0](https://github.com/oblique-bit/oblique/commit/ecf0eac04f2f87a2848547b31cd1c8b386bca00a))
-- **column-layout:** allow columns to be initially closed ([c46ee3b7](https://github.com/oblique-bit/oblique/commit/c46ee3b78bba6c96350f350ec235d3c5cd3bb8c4))
-- **icon:** remove `ObTIconConfig` ([9eba071d](https://github.com/oblique-bit/oblique/commit/9eba071d86bff47427af6173658ed3247465691c))
-- **icon:** remove `ObIconModule.forRoot` method ([0e5e9afa](https://github.com/oblique-bit/oblique/commit/0e5e9afa3f7865f9e9e56ab638bd478929903705))
-- **icon:** update icon set with new, renamed, redrawn and removed icons ([31fb447e](https://github.com/oblique-bit/oblique/commit/31fb447eec48acbfb6199410af47bde3a6a99a34))
-- **language:** use type instead of an enum for date format ([975db92b](https://github.com/oblique-bit/oblique/commit/975db92bf04b2c7260d8b1076ae2c10e92bb09d6))
-- **master-layout:** increase icon size and realign icons ([bd1d9ef3](https://github.com/oblique-bit/oblique/commit/bd1d9ef34f273f549a3869c39e2a539c4083d605))
-- **master-layout:** deprecate `maxFavoriteApplications` in `ObMasterLayoutHeaderService` ([5349e849](https://github.com/oblique-bit/oblique/commit/5349e849ce26b7489f9d0ee1cc0ed58387db7eea))
-- **master-layout:** remove `scrollTarget` property ([ad292718](https://github.com/oblique-bit/oblique/commit/ad292718bafdc73972a51cdbc029f0e1d7a8cb0d))
-- **master-layout:** remove `ObMasterLayoutConfig.focusableFragments` ([0a8f5a33](https://github.com/oblique-bit/oblique/commit/0a8f5a3308e3bd8008d1e47f705dcf408981db9c))
-- **master-layout:** improve master layout menu buttons accessibility ([4d525fec](https://github.com/oblique-bit/oblique/commit/4d525fecc89552849248e9b0dc39eeb2605b1b0a))
-- **master-layout:** improve master layout footer accessibility ([4a069697](https://github.com/oblique-bit/oblique/commit/4a069697cc372d4f2d91f67320520f0068efdc98))
-- **master-layout:** improve master layout header accessibility ([eff4c38c](https://github.com/oblique-bit/oblique/commit/eff4c38c5c21e62b350b46da576863be1dd8d863))
-- **master-layout:** activate `showAccessibilityTitle` per default ([9a60fc5d](https://github.com/oblique-bit/oblique/commit/9a60fc5d05f405e6ca7d41ad2a449179bc393d4c))
-- **material:** increase icon size in buttons ([2f21f0f4](https://github.com/oblique-bit/oblique/commit/2f21f0f4c37c137416528410ec324116b634f83e))
-- **multi-translate-loader:** add option to avoid flattening files ([e672b36e](https://github.com/oblique-bit/oblique/commit/e672b36ef8aea88d391a716b7dce4dfae6b04b6c))
-- **http-interceptor:** remove deprecated `ObHttpApiInterceptorModule` ([e08eaed4](https://github.com/oblique-bit/oblique/commit/e08eaed4553833ecbc1080fbde8ae28785cb4499))
-- **oblique:** remove unused `jwt-decode` dependency ([4e24dd3b](https://github.com/oblique-bit/oblique/commit/4e24dd3b536f235a6a2fcc3dd4f4ca7400ac2b1b))
-- **oblique:** add new feature check ([ae7fd11c](https://github.com/oblique-bit/oblique/commit/ae7fd11c58a928fef5a15bc977e965e9d3c161a8))
-- **paginator:** remove `ObPaginatorModule` ([66c2fb1b](https://github.com/oblique-bit/oblique/commit/66c2fb1bccc61238daab5612e5cbb8597028c2ec))
-- **router:** add language in url if `hasLanguageInUrl` is activated ([a97bc19e](https://github.com/oblique-bit/oblique/commit/a97bc19e151aff7f8fd1682cab343ac9edee3d7e))
-- **router:** add `obLocalizePipe` ([c4520170](https://github.com/oblique-bit/oblique/commit/c45201708d4d9af098f1730c932c68b44c4d440b))
-- **schema-validation:** remove deprecated input `name` ([7c78c7e2](https://github.com/oblique-bit/oblique/commit/7c78c7e2beb2507c5572cb3195c738a6c32f6c2a))
-- **schematics:** check required dependencies in ng-add schematics ([a155f670](https://github.com/oblique-bit/oblique/commit/a155f670ca52d5798276a10ef837dd148caf94b8))
-- **schematics:** remove automatic addition of material dependencies ([2ebd7133](https://github.com/oblique-bit/oblique/commit/2ebd713364e5000551c89925083e035780317b8c))
-- **schematics:** remove failing default test about presence of title ([8b9338ed](https://github.com/oblique-bit/oblique/commit/8b9338ed60f715a09826ca2c0120ac1023f865c7))
-- **schematics:** remove `component` from home component name generated by `ng-add` ([37a5e2b9](https://github.com/oblique-bit/oblique/commit/37a5e2b9964402a58f2417e7559dd2e5e9bf81c8))
-- **schematics:** remove protractor schematics ([4c32d935](https://github.com/oblique-bit/oblique/commit/4c32d93520361a1d35eea42e803707011a73aac7))
-- **schematics:** don't add `.browserslistrc` to the project ([f7f9f88b](https://github.com/oblique-bit/oblique/commit/f7f9f88b8550708a84328cca7ff092bb33f0e1d0))
-- **schematics:** ng add ask if language should be added in the URL ([b5da492c](https://github.com/oblique-bit/oblique/commit/b5da492c06de30fc729748c481ab2ebe4ce430dd))
-- **schematics:** add `upgradeToV14` schematic ([ad57b0f9](https://github.com/oblique-bit/oblique/commit/ad57b0f97169c80934f2ad8ff2c3f4e5bad681c1))
-- **schematics:** remove sonar step ([761e97a6](https://github.com/oblique-bit/oblique/commit/761e97a6cbc95dd14d6b30425d5bd7a36d97708c))
-- **schematics:** add questions for accessibility statement ([d77a90db](https://github.com/oblique-bit/oblique/commit/d77a90db8d943a3a4a20111af660f2debfd16778))
-- **schematics:** add rule to migrate `scrollTarget.scrollTo({top: 0})` to `scrollTop()` ([a4ae1f67](https://github.com/oblique-bit/oblique/commit/a4ae1f67a1270f62e61f58f32be13f8c267f6b53))
-- **schematics:** add rule to remove `ObIconModule.forRoot()` ([5b6ed54e](https://github.com/oblique-bit/oblique/commit/5b6ed54e863057a2bd0782d70733970b16c205d7))
-- **scrolling:** remove `scrollTarget` property from `ObTopControlComponent` ([60c26bd5](https://github.com/oblique-bit/oblique/commit/60c26bd5f62035720b3cce4bccbffb436ce3e4ec))
-- **scrolling:** remove deprecated `ObScrollingEvents` ([b4874e02](https://github.com/oblique-bit/oblique/commit/b4874e0217d7e207d2bea44f97bd8798df855948))
-- **service-navigation:** add extra text for contacts ([711047f6](https://github.com/oblique-bit/oblique/commit/711047f6b41fd465ff8fecb6416282af1e9711ba))
-- **service-navigation:** change order of info popover ([686054a8](https://github.com/oblique-bit/oblique/commit/686054a81c4da1e24d507d383486e9a54be12fa8))
-- **service-navigation:** increase icon size and realign them ([46399f23](https://github.com/oblique-bit/oblique/commit/46399f232104305c0ed08fa426cd9c73db91b631))
-- **service-navigation:** rename property `tel` into `phone` on `ObIServiceNavigationContact` ([f3790c7f](https://github.com/oblique-bit/oblique/commit/f3790c7f3ae19a247cda55678bc09a7ce93c54a7))
-- **service-navigation:** remove avatar images ([ce068685](https://github.com/oblique-bit/oblique/commit/ce068685adcbd4b78ceaadcfba085ca9309a93b8))
-- **sticky:** remove deprecated sticky feature ([953312f1](https://github.com/oblique-bit/oblique/commit/953312f1e8f7f552c27262e50541c1ad93e7b239))
-- **styles:** deprecate the mixin `ob-focus-visible-tab-focus-box-shadow()` ([b1488c4e](https://github.com/oblique-bit/oblique/commit/b1488c4efb0dfd2abcf1094f709c4d858d2f1938))
-- **styles:** reduce size of headings ([a5e8be82](https://github.com/oblique-bit/oblique/commit/a5e8be82d3b0ec451f62ee08a0024c52834c24d3))
-- **styles:** add `ob-prose` class for bigger headings ([ddc652a3](https://github.com/oblique-bit/oblique/commit/ddc652a36cbdf2f030cddac2c4368314dfcf4992))
-- **utilities:** add `provideObliqueTestingConfiguration` ([80d7c299](https://github.com/oblique-bit/oblique/commit/80d7c299c6aec13b215d3d7b6ea01b558f46147e))
-- **utilities:** add an optional `context` to the `contact` of the accessibility statement ([d8b1f7c8](https://github.com/oblique-bit/oblique/commit/d8b1f7c800a0e5dc04d6e7783800fc694577e7e7))
-- **utilities:** change `contact` signature of `ObIAccessibilityStatementConfiguration` ([ac25ce5b](https://github.com/oblique-bit/oblique/commit/ac25ce5b64cc8ac4c5352de5d898653552ff1471))
-- **utilities:** add new possibility to provide contacts to the accessibility statement ([6b9a13ec](https://github.com/oblique-bit/oblique/commit/6b9a13ec25f7e62b883b79ee27fb6bd718b578c0))
-- **utilities:** remove deprecated `TRANSLATION_FILES` injection token ([50b16b6f](https://github.com/oblique-bit/oblique/commit/50b16b6fe9009dd4bc917f0cc154ebb840645782))
-- **utilities:** remove deprecated `ObMultiTranslateLoader` class ([4c36b496](https://github.com/oblique-bit/oblique/commit/4c36b49689ca39b4c68a9cb3d100ea7112000e1b))
-- **utilities:** remove deprecated `getTranslateLoader` function ([98534934](https://github.com/oblique-bit/oblique/commit/98534934d91c625144db48422326c3c66aa7809f))
-- **utilities:** remove deprecated `multiTranslateLoader` function ([209581a7](https://github.com/oblique-bit/oblique/commit/209581a7b23038030e1d43609eb56cfa7ff22a7e))
-- **utilities:** add `provideObliqueTranslations` function ([66f74c4a](https://github.com/oblique-bit/oblique/commit/66f74c4af734557d8de02708a627473c4241a51e))
-- **utilities:** merge custom material config with the Oblique one ([d3490e1d](https://github.com/oblique-bit/oblique/commit/d3490e1d302185922a3eb14b2ec35c40c201627a))
-- **utilities:** remove deprecated `OB_MATERIAL_CONFIG` token ([337bf7ac](https://github.com/oblique-bit/oblique/commit/337bf7acef5d8fc614b05502e4d360defebd4523))
-- **utilities:** add `hasLanguageInUrl` property to `ObIObliqueConfiguration` ([68dd2d6a](https://github.com/oblique-bit/oblique/commit/68dd2d6a74ba7931b8f6e82848224f040ee5a45d))
+- **accessibility-statement:** add possibility to pass an url as contact information ([f30aecd3](https://github.com/oblique-bit/oblique/commit/f30aecd3aef8e608da8fe10ce78fce96d7349f17), OUI-3991)
+- **accessibility-statement:** add link to eCH-0059 Accessibility Standard ([06cb60d2](https://github.com/oblique-bit/oblique/commit/06cb60d22df71cdc34ca0dd28509a48209f29c1a), OUI-3906)
+- **accessibility-statement:** remove the General Information section ([1f1613e1](https://github.com/oblique-bit/oblique/commit/1f1613e1289b4ce902ab8d0ce5e131b22580abc2), OUI-3906)
+- **accessibility-statement:** make the `createdOn` field mandatory ([0b2d1c5b](https://github.com/oblique-bit/oblique/commit/0b2d1c5ba07670805a28d8b2c468d39c1516f2c6), OUI-3725)
+- **accessibility-statement:** make the `conformity` property mandatory ([273b90b4](https://github.com/oblique-bit/oblique/commit/273b90b4ebfb3f8c144821af735d11649acb2816), OUI-3725)
+- **authentication:** remove `getAllResourceAccessRoles` and `getIdentityClaims` functions ([150fc01f](https://github.com/oblique-bit/oblique/commit/150fc01ff4c622eb10f59b7d3c430cef87cb28bc), OUI-4043)
+- **autocomplete:** increase icon size ([3fd860fe](https://github.com/oblique-bit/oblique/commit/3fd860fe77b528ff55d9b8d5a7c169c130bd81e5), OUI-4009)
+- **button:** use `aria-labelledby` to label icon buttons with tooltip ([ecf0eac0](https://github.com/oblique-bit/oblique/commit/ecf0eac04f2f87a2848547b31cd1c8b386bca00a), OUI-3777)
+- **column-layout:** allow columns to be initially closed ([c46ee3b7](https://github.com/oblique-bit/oblique/commit/c46ee3b78bba6c96350f350ec235d3c5cd3bb8c4), OUI-3993)
+- **icon:** remove `ObTIconConfig` ([9eba071d](https://github.com/oblique-bit/oblique/commit/9eba071d86bff47427af6173658ed3247465691c), OUI-3923)
+- **icon:** remove `ObIconModule.forRoot` method ([0e5e9afa](https://github.com/oblique-bit/oblique/commit/0e5e9afa3f7865f9e9e56ab638bd478929903705), OUI-3923)
+- **icon:** update icon set with new, renamed, redrawn and removed icons ([31fb447e](https://github.com/oblique-bit/oblique/commit/31fb447eec48acbfb6199410af47bde3a6a99a34), OUI-3858)
+- **language:** use type instead of an enum for date format ([975db92b](https://github.com/oblique-bit/oblique/commit/975db92bf04b2c7260d8b1076ae2c10e92bb09d6), OUI-3936)
+- **master-layout:** increase icon size and realign icons ([bd1d9ef3](https://github.com/oblique-bit/oblique/commit/bd1d9ef34f273f549a3869c39e2a539c4083d605), OUI-4009)
+- **master-layout:** deprecate `maxFavoriteApplications` in `ObMasterLayoutHeaderService` ([5349e849](https://github.com/oblique-bit/oblique/commit/5349e849ce26b7489f9d0ee1cc0ed58387db7eea), OUI-3948)
+- **master-layout:** remove `scrollTarget` property ([ad292718](https://github.com/oblique-bit/oblique/commit/ad292718bafdc73972a51cdbc029f0e1d7a8cb0d), OUI-3924)
+- **master-layout:** remove `ObMasterLayoutConfig.focusableFragments` ([0a8f5a33](https://github.com/oblique-bit/oblique/commit/0a8f5a3308e3bd8008d1e47f705dcf408981db9c), OUI-3924)
+- **master-layout:** improve master layout menu buttons accessibility ([4d525fec](https://github.com/oblique-bit/oblique/commit/4d525fecc89552849248e9b0dc39eeb2605b1b0a), OUI-3872)
+- **master-layout:** improve master layout footer accessibility ([4a069697](https://github.com/oblique-bit/oblique/commit/4a069697cc372d4f2d91f67320520f0068efdc98), OUI-3872)
+- **master-layout:** improve master layout header accessibility ([eff4c38c](https://github.com/oblique-bit/oblique/commit/eff4c38c5c21e62b350b46da576863be1dd8d863), OUI-3872)
+- **master-layout:** activate `showAccessibilityTitle` per default ([9a60fc5d](https://github.com/oblique-bit/oblique/commit/9a60fc5d05f405e6ca7d41ad2a449179bc393d4c), OUI-3870)
+- **material:** increase icon size in buttons ([2f21f0f4](https://github.com/oblique-bit/oblique/commit/2f21f0f4c37c137416528410ec324116b634f83e), OUI-4009)
+- **multi-translate-loader:** add option to avoid flattening files ([e672b36e](https://github.com/oblique-bit/oblique/commit/e672b36ef8aea88d391a716b7dce4dfae6b04b6c), OUI-3887)
+- **http-interceptor:** remove deprecated `ObHttpApiInterceptorModule` ([e08eaed4](https://github.com/oblique-bit/oblique/commit/e08eaed4553833ecbc1080fbde8ae28785cb4499), OUI-4043)
+- **oblique:** remove unused `jwt-decode` dependency ([4e24dd3b](https://github.com/oblique-bit/oblique/commit/4e24dd3b536f235a6a2fcc3dd4f4ca7400ac2b1b), OUI-4043)
+- **oblique:** add new feature check ([ae7fd11c](https://github.com/oblique-bit/oblique/commit/ae7fd11c58a928fef5a15bc977e965e9d3c161a8), OUI-3976)
+- **paginator:** remove `ObPaginatorModule` ([66c2fb1b](https://github.com/oblique-bit/oblique/commit/66c2fb1bccc61238daab5612e5cbb8597028c2ec), OUI-3924)
+- **router:** add language in url if `hasLanguageInUrl` is activated ([a97bc19e](https://github.com/oblique-bit/oblique/commit/a97bc19e151aff7f8fd1682cab343ac9edee3d7e), OUI-3792)
+- **router:** add `obLocalizePipe` ([c4520170](https://github.com/oblique-bit/oblique/commit/c45201708d4d9af098f1730c932c68b44c4d440b), OUI-3792)
+- **schema-validation:** remove deprecated input `name` ([7c78c7e2](https://github.com/oblique-bit/oblique/commit/7c78c7e2beb2507c5572cb3195c738a6c32f6c2a), OUI-3924)
+- **schematics:** check required dependencies in ng-add schematics ([a155f670](https://github.com/oblique-bit/oblique/commit/a155f670ca52d5798276a10ef837dd148caf94b8), OUI-3940)
+- **schematics:** remove automatic addition of material dependencies ([2ebd7133](https://github.com/oblique-bit/oblique/commit/2ebd713364e5000551c89925083e035780317b8c), OUI-3940)
+- **schematics:** remove failing default test about presence of title ([8b9338ed](https://github.com/oblique-bit/oblique/commit/8b9338ed60f715a09826ca2c0120ac1023f865c7), OUI-3992)
+- **schematics:** remove `component` from home component name generated by `ng-add` ([37a5e2b9](https://github.com/oblique-bit/oblique/commit/37a5e2b9964402a58f2417e7559dd2e5e9bf81c8), OUI-3992)
+- **schematics:** remove protractor schematics ([4c32d935](https://github.com/oblique-bit/oblique/commit/4c32d93520361a1d35eea42e803707011a73aac7), OUI-3938)
+- **schematics:** don't add `.browserslistrc` to the project ([f7f9f88b](https://github.com/oblique-bit/oblique/commit/f7f9f88b8550708a84328cca7ff092bb33f0e1d0), OUI-3826)
+- **schematics:** ng add ask if language should be added in the URL ([b5da492c](https://github.com/oblique-bit/oblique/commit/b5da492c06de30fc729748c481ab2ebe4ce430dd), OUI-3792)
+- **schematics:** add `upgradeToV14` schematic ([ad57b0f9](https://github.com/oblique-bit/oblique/commit/ad57b0f97169c80934f2ad8ff2c3f4e5bad681c1), OUI-3858)
+- **schematics:** remove sonar step ([761e97a6](https://github.com/oblique-bit/oblique/commit/761e97a6cbc95dd14d6b30425d5bd7a36d97708c), OUI-3874)
+- **schematics:** add questions for accessibility statement ([d77a90db](https://github.com/oblique-bit/oblique/commit/d77a90db8d943a3a4a20111af660f2debfd16778), OUI-3757)
+- **schematics:** add rule to migrate `scrollTarget.scrollTo({top: 0})` to `scrollTop()` ([a4ae1f67](https://github.com/oblique-bit/oblique/commit/a4ae1f67a1270f62e61f58f32be13f8c267f6b53), OUI-4033)
+- **schematics:** add rule to remove `ObIconModule.forRoot()` ([5b6ed54e](https://github.com/oblique-bit/oblique/commit/5b6ed54e863057a2bd0782d70733970b16c205d7), OUI-4033)
+- **scrolling:** remove `scrollTarget` property from `ObTopControlComponent` ([60c26bd5](https://github.com/oblique-bit/oblique/commit/60c26bd5f62035720b3cce4bccbffb436ce3e4ec), OUI-3924)
+- **scrolling:** remove deprecated `ObScrollingEvents` ([b4874e02](https://github.com/oblique-bit/oblique/commit/b4874e0217d7e207d2bea44f97bd8798df855948), OUI-3924)
+- **service-navigation:** add extra text for contacts ([711047f6](https://github.com/oblique-bit/oblique/commit/711047f6b41fd465ff8fecb6416282af1e9711ba), TPEFD-9875)
+- **service-navigation:** change order of info popover ([686054a8](https://github.com/oblique-bit/oblique/commit/686054a81c4da1e24d507d383486e9a54be12fa8), TPEFD-9875)
+- **service-navigation:** increase icon size and realign them ([46399f23](https://github.com/oblique-bit/oblique/commit/46399f232104305c0ed08fa426cd9c73db91b631), OUI-4009)
+- **service-navigation:** rename property `tel` into `phone` on `ObIServiceNavigationContact` ([f3790c7f](https://github.com/oblique-bit/oblique/commit/f3790c7f3ae19a247cda55678bc09a7ce93c54a7), OUI-3928)
+- **service-navigation:** remove avatar images ([ce068685](https://github.com/oblique-bit/oblique/commit/ce068685adcbd4b78ceaadcfba085ca9309a93b8), TPEFD-9257)
+- **sticky:** remove deprecated sticky feature ([953312f1](https://github.com/oblique-bit/oblique/commit/953312f1e8f7f552c27262e50541c1ad93e7b239), OUI-3869)
+- **styles:** deprecate the mixin `ob-focus-visible-tab-focus-box-shadow()` ([b1488c4e](https://github.com/oblique-bit/oblique/commit/b1488c4efb0dfd2abcf1094f709c4d858d2f1938), OUI-3947)
+- **styles:** reduce size of headings ([a5e8be82](https://github.com/oblique-bit/oblique/commit/a5e8be82d3b0ec451f62ee08a0024c52834c24d3), OUI-4010)
+- **styles:** add `ob-prose` class for bigger headings ([ddc652a3](https://github.com/oblique-bit/oblique/commit/ddc652a36cbdf2f030cddac2c4368314dfcf4992), OUI-4010)
+- **utilities:** add `provideObliqueTestingConfiguration` ([80d7c299](https://github.com/oblique-bit/oblique/commit/80d7c299c6aec13b215d3d7b6ea01b558f46147e), OUI-3903)
+- **utilities:** add an optional `context` to the `contact` of the accessibility statement ([d8b1f7c8](https://github.com/oblique-bit/oblique/commit/d8b1f7c800a0e5dc04d6e7783800fc694577e7e7), OUI-3907)
+- **utilities:** change `contact` signature of `ObIAccessibilityStatementConfiguration` ([ac25ce5b](https://github.com/oblique-bit/oblique/commit/ac25ce5b64cc8ac4c5352de5d898653552ff1471), OUI-3907)
+- **utilities:** add new possibility to provide contacts to the accessibility statement ([6b9a13ec](https://github.com/oblique-bit/oblique/commit/6b9a13ec25f7e62b883b79ee27fb6bd718b578c0), OUI-3907)
+- **utilities:** remove deprecated `TRANSLATION_FILES` injection token ([50b16b6f](https://github.com/oblique-bit/oblique/commit/50b16b6fe9009dd4bc917f0cc154ebb840645782), OUI-3921)
+- **utilities:** remove deprecated `ObMultiTranslateLoader` class ([4c36b496](https://github.com/oblique-bit/oblique/commit/4c36b49689ca39b4c68a9cb3d100ea7112000e1b), OUI-3921)
+- **utilities:** remove deprecated `getTranslateLoader` function ([98534934](https://github.com/oblique-bit/oblique/commit/98534934d91c625144db48422326c3c66aa7809f), OUI-3921)
+- **utilities:** remove deprecated `multiTranslateLoader` function ([209581a7](https://github.com/oblique-bit/oblique/commit/209581a7b23038030e1d43609eb56cfa7ff22a7e), OUI-3921)
+- **utilities:** add `provideObliqueTranslations` function ([66f74c4a](https://github.com/oblique-bit/oblique/commit/66f74c4af734557d8de02708a627473c4241a51e), OUI-3921)
+- **utilities:** merge custom material config with the Oblique one ([d3490e1d](https://github.com/oblique-bit/oblique/commit/d3490e1d302185922a3eb14b2ec35c40c201627a), OUI-3869)
+- **utilities:** remove deprecated `OB_MATERIAL_CONFIG` token ([337bf7ac](https://github.com/oblique-bit/oblique/commit/337bf7acef5d8fc614b05502e4d360defebd4523), OUI-3922)
+- **utilities:** add `hasLanguageInUrl` property to `ObIObliqueConfiguration` ([68dd2d6a](https://github.com/oblique-bit/oblique/commit/68dd2d6a74ba7931b8f6e82848224f040ee5a45d), OUI-3792)
 
 ## BREAKING CHANGES
 
@@ -680,255 +680,255 @@
 
 ## Bug Fixes
 
-- **accessibility-statement:** fix typo in de, fr and it ([b4f359b8](https://github.com/oblique-bit/oblique/commit/b4f359b87ecc03d71387334d405e5c4309f636bd))
-- **master-layout:** replace `100vh` with `100dvh` ([716717d1](https://github.com/oblique-bit/oblique/commit/716717d1a9f5f08957fa1b582c9f229799966532))
-- **service-navigation:** sanitize url redirection ([ed86dfbc](https://github.com/oblique-bit/oblique/commit/ed86dfbc132b180ef9d8b5e612c3462254756ea5))
+- **accessibility-statement:** fix typo in de, fr and it ([b4f359b8](https://github.com/oblique-bit/oblique/commit/b4f359b87ecc03d71387334d405e5c4309f636bd), OUI-3996)
+- **master-layout:** replace `100vh` with `100dvh` ([716717d1](https://github.com/oblique-bit/oblique/commit/716717d1a9f5f08957fa1b582c9f229799966532), OUI-3934)
+- **service-navigation:** sanitize url redirection ([ed86dfbc](https://github.com/oblique-bit/oblique/commit/ed86dfbc132b180ef9d8b5e612c3462254756ea5), OUI-3962)
 
 # [13.3.2](https://github.com/oblique-bit/oblique/compare/sds-13.3.1_release-patch_13.3.2__plbk6_2025-07-21T073817...13.3.2) (2025-07-22)
 
 ## Bug Fixes
 
-- **service-navigation:** correct french last-used translation ([7dac1350](https://github.com/oblique-bit/oblique/commit/7dac13501798cbbcbd0ae1c5803a37e8ee58796f))
+- **service-navigation:** correct french last-used translation ([7dac1350](https://github.com/oblique-bit/oblique/commit/7dac13501798cbbcbd0ae1c5803a37e8ee58796f), TPEFD-9130)
 
 ## Features
 
-- **master-layout:** change default value `maxFavoriteApplications` to 8 ([4b73018a](https://github.com/oblique-bit/oblique/commit/4b73018a58a6de9d00375e75770e992e5632a5db))
-- **master-layout:** deprecate `maxLastUsedApplications` ([c81a72aa](https://github.com/oblique-bit/oblique/commit/c81a72aa763b06cad4ea43cc89ae7316d99c772a))
-- **service-navigation:** add `cdkTrapFocus` on applications popover ([6ed499d3](https://github.com/oblique-bit/oblique/commit/6ed499d3f3e9699661295075ae02e9575e1440e8))
-- **service-navigation:** change application disabled look ([62d07609](https://github.com/oblique-bit/oblique/commit/62d076097bc114ac47644d25d73b9024624426ba))
-- **service-navigation:** change default value `maxFavoriteApplications` to 8 ([97bf7e4c](https://github.com/oblique-bit/oblique/commit/97bf7e4c896c43cf326386d8440f11d4e6480b3a))
-- **service-navigation:** deprecate input `maxLastUsedApplications` ([ce205abf](https://github.com/oblique-bit/oblique/commit/ce205abf7fdbd2b2b35cb5ac60bf536224530438))
-- **service-navigation:** update UI to allow 4 applications on the same row ([6370b2c3](https://github.com/oblique-bit/oblique/commit/6370b2c3f2c788a6e656fa5b8671cfb8ac81376b))
-- **service-navigation:** use 1 "all services" button per application section ([226db628](https://github.com/oblique-bit/oblique/commit/226db628ce74e8eeaec95b12cd345bb345f2897e))
-- **service-navigation:** add `MatTooltip` on applications icon ([5b9b46d1](https://github.com/oblique-bit/oblique/commit/5b9b46d1283019fc6c2a26281e1aefa771014408))
-- **service-navigation:** add `service-navigation-appliations-name-status` pipe ([00c5aacc](https://github.com/oblique-bit/oblique/commit/00c5aacc780e88503272bdf6987ff62b58469dde))
+- **master-layout:** change default value `maxFavoriteApplications` to 8 ([4b73018a](https://github.com/oblique-bit/oblique/commit/4b73018a58a6de9d00375e75770e992e5632a5db), TPEFD-9130)
+- **master-layout:** deprecate `maxLastUsedApplications` ([c81a72aa](https://github.com/oblique-bit/oblique/commit/c81a72aa763b06cad4ea43cc89ae7316d99c772a), TPEFD-9130)
+- **service-navigation:** add `cdkTrapFocus` on applications popover ([6ed499d3](https://github.com/oblique-bit/oblique/commit/6ed499d3f3e9699661295075ae02e9575e1440e8), TPEFD-9130)
+- **service-navigation:** change application disabled look ([62d07609](https://github.com/oblique-bit/oblique/commit/62d076097bc114ac47644d25d73b9024624426ba), TPEFD-9130)
+- **service-navigation:** change default value `maxFavoriteApplications` to 8 ([97bf7e4c](https://github.com/oblique-bit/oblique/commit/97bf7e4c896c43cf326386d8440f11d4e6480b3a), TPEFD-9130)
+- **service-navigation:** deprecate input `maxLastUsedApplications` ([ce205abf](https://github.com/oblique-bit/oblique/commit/ce205abf7fdbd2b2b35cb5ac60bf536224530438), TPEFD-9130)
+- **service-navigation:** update UI to allow 4 applications on the same row ([6370b2c3](https://github.com/oblique-bit/oblique/commit/6370b2c3f2c788a6e656fa5b8671cfb8ac81376b), TPEFD-9130)
+- **service-navigation:** use 1 "all services" button per application section ([226db628](https://github.com/oblique-bit/oblique/commit/226db628ce74e8eeaec95b12cd345bb345f2897e), TPEFD-9130)
+- **service-navigation:** add `MatTooltip` on applications icon ([5b9b46d1](https://github.com/oblique-bit/oblique/commit/5b9b46d1283019fc6c2a26281e1aefa771014408), TPEFD-9130)
+- **service-navigation:** add `service-navigation-appliations-name-status` pipe ([00c5aacc](https://github.com/oblique-bit/oblique/commit/00c5aacc780e88503272bdf6987ff62b58469dde), TPEFD-9130)
 
 # [13.3.1](https://github.com/oblique-bit/oblique/compare/13.3.0...13.3.1) (2025-07-10)
 
 ## Bug Fixes
 
-- **accessibility-statement:** fix the url to the eCH-0059 standards ([e15a51c8](https://github.com/oblique-bit/oblique/commit/e15a51c8d171911387c7f4e8dd21d4f5a2593c65))
-- **schematics:** fix skip links by enabling anchor scrolling in app routing module ([f258d67c](https://github.com/oblique-bit/oblique/commit/f258d67c1ae485f0615eab8659e4d493b6ea6392))
-- **service-navigation:** add `lang` attribute to language options ([56a3aed3](https://github.com/oblique-bit/oblique/commit/56a3aed3a2b4464b187b5541b016215082c1c489))
+- **accessibility-statement:** fix the url to the eCH-0059 standards ([e15a51c8](https://github.com/oblique-bit/oblique/commit/e15a51c8d171911387c7f4e8dd21d4f5a2593c65), OUI-3897)
+- **schematics:** fix skip links by enabling anchor scrolling in app routing module ([f258d67c](https://github.com/oblique-bit/oblique/commit/f258d67c1ae485f0615eab8659e4d493b6ea6392), OUI-3881)
+- **service-navigation:** add `lang` attribute to language options ([56a3aed3](https://github.com/oblique-bit/oblique/commit/56a3aed3a2b4464b187b5541b016215082c1c489), OUI-3854)
 
 # [13.3.0](https://github.com/oblique-bit/oblique/compare/13.2.3...13.3.0) (2025-06-12)
 
 ## Bug Fixes
 
-- **accessibility-statement:** replace broken links ([72a2c4cd](https://github.com/oblique-bit/oblique/commit/72a2c4cd3a81c65255a92a6ed6a7d1fe11e59607))
-- **master-layout:** ensure hovered sub-menu item have the correct background when collapsed ([09aad375](https://github.com/oblique-bit/oblique/commit/09aad3750bb16d82614d7949d992300e16c08522))
-- **master-layout:** ensure sub-menu item arrow horizontal alignment ([ac7d0c4d](https://github.com/oblique-bit/oblique/commit/ac7d0c4dda11a4b421b07641408608cf34cfb708))
-- **master-layout:** ensure sub-menu item don't move when hovered ([d273f138](https://github.com/oblique-bit/oblique/commit/d273f13877ade0bc91836cb3621a8c648c0a7c88))
-- **master-layout:** ensure sub-menu item also use the whole flyout width in expanded layout ([8d0a7f26](https://github.com/oblique-bit/oblique/commit/8d0a7f26412ddbcf804fed2ec49158b283633045))
-- **master-layout:** remove `margin-top` for external link icons in the main navigation ([d16c575f](https://github.com/oblique-bit/oblique/commit/d16c575f7d0a5f22a4d51778837763fbc04e8e10))
-- **master-layout:** remove `padding-left` & `border-left` from close buttons ([c9864173](https://github.com/oblique-bit/oblique/commit/c98641738b2c7c0ebc2b602d3edebe8a695fb1fb))
-- **material:** preserve the width of the sorting arrow ([15bdfd22](https://github.com/oblique-bit/oblique/commit/15bdfd225bb67b8caca2916665832cbdabbc0dcc))
-- **nav-tree:** change the disabled item's color to be lighter ([1c83f8a6](https://github.com/oblique-bit/oblique/commit/1c83f8a65548ce3e8ebe7455e747a042a713102e))
-- **nav-tree:** remove hover effect on disabled items ([13a48261](https://github.com/oblique-bit/oblique/commit/13a48261efa68bf9f48e9e045b323fcbb90d37a9))
-- **oblique:** ensure the change detection script don't fail ([4562cf99](https://github.com/oblique-bit/oblique/commit/4562cf99488972cee60fb9cbb058c1db98c1490c))
-- **translation:** correct spelling mistakes in the translation files ([6a6de5dd](https://github.com/oblique-bit/oblique/commit/6a6de5dd7f712d80e6127403660320a0b23bf2bd))
+- **accessibility-statement:** replace broken links ([72a2c4cd](https://github.com/oblique-bit/oblique/commit/72a2c4cd3a81c65255a92a6ed6a7d1fe11e59607), OUI-3843)
+- **master-layout:** ensure hovered sub-menu item have the correct background when collapsed ([09aad375](https://github.com/oblique-bit/oblique/commit/09aad3750bb16d82614d7949d992300e16c08522), OUI-3818)
+- **master-layout:** ensure sub-menu item arrow horizontal alignment ([ac7d0c4d](https://github.com/oblique-bit/oblique/commit/ac7d0c4dda11a4b421b07641408608cf34cfb708), OUI-3818)
+- **master-layout:** ensure sub-menu item don't move when hovered ([d273f138](https://github.com/oblique-bit/oblique/commit/d273f13877ade0bc91836cb3621a8c648c0a7c88), OUI-3818)
+- **master-layout:** ensure sub-menu item also use the whole flyout width in expanded layout ([8d0a7f26](https://github.com/oblique-bit/oblique/commit/8d0a7f26412ddbcf804fed2ec49158b283633045), OUI-3818)
+- **master-layout:** remove `margin-top` for external link icons in the main navigation ([d16c575f](https://github.com/oblique-bit/oblique/commit/d16c575f7d0a5f22a4d51778837763fbc04e8e10), OUI-3810)
+- **master-layout:** remove `padding-left` & `border-left` from close buttons ([c9864173](https://github.com/oblique-bit/oblique/commit/c98641738b2c7c0ebc2b602d3edebe8a695fb1fb), OUI-3799)
+- **material:** preserve the width of the sorting arrow ([15bdfd22](https://github.com/oblique-bit/oblique/commit/15bdfd225bb67b8caca2916665832cbdabbc0dcc), OUI-3802)
+- **nav-tree:** change the disabled item's color to be lighter ([1c83f8a6](https://github.com/oblique-bit/oblique/commit/1c83f8a65548ce3e8ebe7455e747a042a713102e), OUI-3803)
+- **nav-tree:** remove hover effect on disabled items ([13a48261](https://github.com/oblique-bit/oblique/commit/13a48261efa68bf9f48e9e045b323fcbb90d37a9), OUI-3803)
+- **oblique:** ensure the change detection script don't fail ([4562cf99](https://github.com/oblique-bit/oblique/commit/4562cf99488972cee60fb9cbb058c1db98c1490c), OUI-3853)
+- **translation:** correct spelling mistakes in the translation files ([6a6de5dd](https://github.com/oblique-bit/oblique/commit/6a6de5dd7f712d80e6127403660320a0b23bf2bd), OUI-3836)
 
 ## Features
 
-- **accessibility-statement:** add an optional conformity property ([b8ed1b9b](https://github.com/oblique-bit/oblique/commit/b8ed1b9b8227238645931ae68009d6aa74a11b10))
-- **language:** add ´ObDateComponent´ ([3c355148](https://github.com/oblique-bit/oblique/commit/3c355148e89a7f5206481d8d37d45ab74e9057e5))
-- **master-layout:** remove text around sub-menu label ([80b8171d](https://github.com/oblique-bit/oblique/commit/80b8171dbb1482e63d9f3cbd97c6934f2b735c49))
-- **master-layout:** add double quotes around submenu name in the tooltip ([35db489a](https://github.com/oblique-bit/oblique/commit/35db489a4a911c3093b8ee1e5b0c2da3b5d7a556))
-- **master-layout:** sync master-layout with info panel new descriptions ([7e162850](https://github.com/oblique-bit/oblique/commit/7e1628500cdfef0ac396327050ed2b65ae145e93))
-- **material:** ensure that the button's touch target is the same size as the button ([c3a0de24](https://github.com/oblique-bit/oblique/commit/c3a0de2496bb69cc4ffb7667761dff3aaf6d7db1))
-- **material:** support material design for the timepicker component ([b64a31fe](https://github.com/oblique-bit/oblique/commit/b64a31feee39df2fc2d3da72ddb41a0f6dd3dd31))
-- **popover:** add aria: expanded, controls, haspopup ([b96505cf](https://github.com/oblique-bit/oblique/commit/b96505cfbf921a39e3e19caf63bab862b4e4be12))
-- **schematics:** add `max-workers: ["2"]` to test config ([783be68c](https://github.com/oblique-bit/oblique/commit/783be68c709af036cfd131107c64578d17a9e514))
-- **schematics:** remove `@angular-eslint/schematics` dependency ([e607411c](https://github.com/oblique-bit/oblique/commit/e607411c6d46fed980dacf04194373b72aa8f5df))
-- **schematics:** add the conformity property ([0de80bc5](https://github.com/oblique-bit/oblique/commit/0de80bc511ce2eadb111a49ac9622a595c0fc6ec))
-- **service-navigation:** add AX title in services panel ([b5c7be98](https://github.com/oblique-bit/oblique/commit/b5c7be98edbaec46da7238d1361a29bc7d1cb0fc))
-- **service-navigation:** add AX title in profile panel ([3ee0b12d](https://github.com/oblique-bit/oblique/commit/3ee0b12d688254c2a7c7700275b14507002eaa69))
-- **service-navigation:** add focus trap in profile popover ([f1cb6062](https://github.com/oblique-bit/oblique/commit/f1cb60625d68e7783f0bca53a9421da95b38bf10))
-- **service-navigation:** add redeem page in profile popover ([b0ab3520](https://github.com/oblique-bit/oblique/commit/b0ab3520eaab5597127688bc1ed3aa9b3519c5f8))
-- **service-navigation:** add active style to links in a popover ([3acd847b](https://github.com/oblique-bit/oblique/commit/3acd847bac28dce0cc89cd8af4bb0a7d5dfd6515))
-- **service-navigation:** add h4 for popover-section ([27d91365](https://github.com/oblique-bit/oblique/commit/27d91365b97047d5f4cc99008f0453571d097a69))
-- **service-navigation:** add contact form possibility in info panel ([7ff34c2c](https://github.com/oblique-bit/oblique/commit/7ff34c2cae3f3cca48337361d92417bc1b6a4273))
-- **service-navigation:** add contact text in info panel ([ed34a24e](https://github.com/oblique-bit/oblique/commit/ed34a24eadaad3d2c9259a09f88500abd79c9397))
-- **service-navigation:** add help text in info panel ([5d9ad563](https://github.com/oblique-bit/oblique/commit/5d9ad563d975e51a7b0e7f377f16a1931d632414))
-- **service-navigation:** add description in info panel ([0c6b044f](https://github.com/oblique-bit/oblique/commit/0c6b044fb430d61983f6b8a6c24232a2b7e0a890))
-- **service-navigation:** add AX title in info panel ([ab26bad7](https://github.com/oblique-bit/oblique/commit/ab26bad79ddf065cb6ef5707009f6314324cfb4f))
-- **service-navigation:** add focus trap in info panel ([b63280ef](https://github.com/oblique-bit/oblique/commit/b63280ef2358f1b76cacc244e8780b9a52a256b0))
+- **accessibility-statement:** add an optional conformity property ([b8ed1b9b](https://github.com/oblique-bit/oblique/commit/b8ed1b9b8227238645931ae68009d6aa74a11b10), OUI-3724)
+- **language:** add ´ObDateComponent´ ([3c355148](https://github.com/oblique-bit/oblique/commit/3c355148e89a7f5206481d8d37d45ab74e9057e5), OUI-3819)
+- **master-layout:** remove text around sub-menu label ([80b8171d](https://github.com/oblique-bit/oblique/commit/80b8171dbb1482e63d9f3cbd97c6934f2b735c49), OUI-3818)
+- **master-layout:** add double quotes around submenu name in the tooltip ([35db489a](https://github.com/oblique-bit/oblique/commit/35db489a4a911c3093b8ee1e5b0c2da3b5d7a556), OUI-3818)
+- **master-layout:** sync master-layout with info panel new descriptions ([7e162850](https://github.com/oblique-bit/oblique/commit/7e1628500cdfef0ac396327050ed2b65ae145e93), TPEFD-9121)
+- **material:** ensure that the button's touch target is the same size as the button ([c3a0de24](https://github.com/oblique-bit/oblique/commit/c3a0de2496bb69cc4ffb7667761dff3aaf6d7db1), OUI-3801)
+- **material:** support material design for the timepicker component ([b64a31fe](https://github.com/oblique-bit/oblique/commit/b64a31feee39df2fc2d3da72ddb41a0f6dd3dd31), OUI-3820)
+- **popover:** add aria: expanded, controls, haspopup ([b96505cf](https://github.com/oblique-bit/oblique/commit/b96505cfbf921a39e3e19caf63bab862b4e4be12), TPEFD-9121)
+- **schematics:** add `max-workers: ["2"]` to test config ([783be68c](https://github.com/oblique-bit/oblique/commit/783be68c709af036cfd131107c64578d17a9e514), OUI-3821)
+- **schematics:** remove `@angular-eslint/schematics` dependency ([e607411c](https://github.com/oblique-bit/oblique/commit/e607411c6d46fed980dacf04194373b72aa8f5df), OI-3765))
+- **schematics:** add the conformity property ([0de80bc5](https://github.com/oblique-bit/oblique/commit/0de80bc511ce2eadb111a49ac9622a595c0fc6ec), OUI-3724)
+- **service-navigation:** add AX title in services panel ([b5c7be98](https://github.com/oblique-bit/oblique/commit/b5c7be98edbaec46da7238d1361a29bc7d1cb0fc), TPEFD-9131)
+- **service-navigation:** add AX title in profile panel ([3ee0b12d](https://github.com/oblique-bit/oblique/commit/3ee0b12d688254c2a7c7700275b14507002eaa69), TPEFD-9131)
+- **service-navigation:** add focus trap in profile popover ([f1cb6062](https://github.com/oblique-bit/oblique/commit/f1cb60625d68e7783f0bca53a9421da95b38bf10), TPEFD-9131)
+- **service-navigation:** add redeem page in profile popover ([b0ab3520](https://github.com/oblique-bit/oblique/commit/b0ab3520eaab5597127688bc1ed3aa9b3519c5f8), TPEFD-9131)
+- **service-navigation:** add active style to links in a popover ([3acd847b](https://github.com/oblique-bit/oblique/commit/3acd847bac28dce0cc89cd8af4bb0a7d5dfd6515), TPEFD-9131)
+- **service-navigation:** add h4 for popover-section ([27d91365](https://github.com/oblique-bit/oblique/commit/27d91365b97047d5f4cc99008f0453571d097a69), TPEFD-9121)
+- **service-navigation:** add contact form possibility in info panel ([7ff34c2c](https://github.com/oblique-bit/oblique/commit/7ff34c2cae3f3cca48337361d92417bc1b6a4273), TPEFD-9121)
+- **service-navigation:** add contact text in info panel ([ed34a24e](https://github.com/oblique-bit/oblique/commit/ed34a24eadaad3d2c9259a09f88500abd79c9397), TPEFD-9121)
+- **service-navigation:** add help text in info panel ([5d9ad563](https://github.com/oblique-bit/oblique/commit/5d9ad563d975e51a7b0e7f377f16a1931d632414), TPEFD-9121)
+- **service-navigation:** add description in info panel ([0c6b044f](https://github.com/oblique-bit/oblique/commit/0c6b044fb430d61983f6b8a6c24232a2b7e0a890), TPEFD-9121)
+- **service-navigation:** add AX title in info panel ([ab26bad7](https://github.com/oblique-bit/oblique/commit/ab26bad79ddf065cb6ef5707009f6314324cfb4f), TPEFD-9121)
+- **service-navigation:** add focus trap in info panel ([b63280ef](https://github.com/oblique-bit/oblique/commit/b63280ef2358f1b76cacc244e8780b9a52a256b0), TPEFD-9121)
 
 # [13.2.3](https://github.com/oblique-bit/oblique/compare/13.2.2...13.2.3) (2025-05-22)
 
 ## Bug Fixes
 
-- **material:** vertically align prefix, suffix and text of form inputs ([9b779f0d](https://github.com/oblique-bit/oblique/commit/9b779f0db5abf427b12dafef200e7da738339711))
+- **material:** vertically align prefix, suffix and text of form inputs ([9b779f0d](https://github.com/oblique-bit/oblique/commit/9b779f0db5abf427b12dafef200e7da738339711), OUI-3798)
 
 # [13.2.2](https://github.com/oblique-bit/oblique/compare/13.2.1...13.2.2) (2025-05-12)
 
 ## Bug Fixes
 
-- **accessibility-statement:** separate available languages from English links ([d9e2c695](https://github.com/oblique-bit/oblique/commit/d9e2c695f81059953995b678fc28d3fce42f4922))
-- **accessibility-statement:** remove duplicated available languages from English links ([4ae37240](https://github.com/oblique-bit/oblique/commit/4ae3724015862db23be38b76b298df08655b70e2))
-- **file-upload:** explicitly define the MatPaginator parameter in the MatTable constructor ([12fc5628](https://github.com/oblique-bit/oblique/commit/12fc56286ac107cd9ab9fc845371b4f0961a319a))
-- **master-layout:** exclude accessibility-statement from `hasMaxWidth` ([7c6360de](https://github.com/oblique-bit/oblique/commit/7c6360de1242f612a1c030f5841e912060b9e8e9))
+- **accessibility-statement:** separate available languages from English links ([d9e2c695](https://github.com/oblique-bit/oblique/commit/d9e2c695f81059953995b678fc28d3fce42f4922), OUI-3796)
+- **accessibility-statement:** remove duplicated available languages from English links ([4ae37240](https://github.com/oblique-bit/oblique/commit/4ae3724015862db23be38b76b298df08655b70e2), OUI-3796)
+- **file-upload:** explicitly define the MatPaginator parameter in the MatTable constructor ([12fc5628](https://github.com/oblique-bit/oblique/commit/12fc56286ac107cd9ab9fc845371b4f0961a319a), OUI-3763)
+- **master-layout:** exclude accessibility-statement from `hasMaxWidth` ([7c6360de](https://github.com/oblique-bit/oblique/commit/7c6360de1242f612a1c030f5841e912060b9e8e9), OUI-3772)
 
 # [13.2.1](https://github.com/oblique-bit/oblique/compare/13.2.0...13.2.1) (2025-05-01)
 
 ## Bug Fixes
 
-- **accessibility-statement:** correctly format `createdOn` date in German ([a26343f1](https://github.com/oblique-bit/oblique/commit/a26343f1aaaa54abb0856ad9b1a37b1b9b918a4e))
+- **accessibility-statement:** correctly format `createdOn` date in German ([a26343f1](https://github.com/oblique-bit/oblique/commit/a26343f1aaaa54abb0856ad9b1a37b1b9b918a4e), OUI-3781)
 
 # [13.2.0](https://github.com/oblique-bit/oblique/compare/13.1.2...13.2.0) (2025-04-24)
 
 ## Bug Fixes
 
-- **material:** ensure that mat-error and mat-hint appear on a single line ([3c325ddd](https://github.com/oblique-bit/oblique/commit/3c325ddd3d933c9f2c2e2155a37fa95c245c98cf))
-- **material:** `MatSort` only use the Oblique arrow ([cca2723c](https://github.com/oblique-bit/oblique/commit/cca2723c5c67a22a75ea0f8dd52e5558af5c5491))
-- **schema-validation:** set `aria-required` instead of `required` for required fields ([2200cf79](https://github.com/oblique-bit/oblique/commit/2200cf79412855517a6a168f6e286d3d84b552f4))
+- **material:** ensure that mat-error and mat-hint appear on a single line ([3c325ddd](https://github.com/oblique-bit/oblique/commit/3c325ddd3d933c9f2c2e2155a37fa95c245c98cf), OUI-3749)
+- **material:** `MatSort` only use the Oblique arrow ([cca2723c](https://github.com/oblique-bit/oblique/commit/cca2723c5c67a22a75ea0f8dd52e5558af5c5491), OUI-3418)
+- **schema-validation:** set `aria-required` instead of `required` for required fields ([2200cf79](https://github.com/oblique-bit/oblique/commit/2200cf79412855517a6a168f6e286d3d84b552f4), OUI-3750)
 
 ## Features
 
-- **file-upload:** add `mapFilesToDeleteUrlFunction` function ([47ea4b09](https://github.com/oblique-bit/oblique/commit/47ea4b0900b8af4a98a00fe74b18271a4f5ce614))
-- **file-upload:** ensure `ObFileInfo` sorts entries by ascending order on name per default ([81acf35a](https://github.com/oblique-bit/oblique/commit/81acf35aa2f17aef17ffd956ca90da4b535d0d99))
-- **master-layout:** add dedicated `<title>` info on accessibility page ([7304ee2a](https://github.com/oblique-bit/oblique/commit/7304ee2a2748696273afc49034d5d12ba4c22f0e))
-- **master-layout:** add `navigationChanged` output ([1773b4b7](https://github.com/oblique-bit/oblique/commit/1773b4b731454eb0ce5173845aa554252415f48f))
-- **master-layout:** add `removable` option to `ObINavigationLink` ([fd4ad35d](https://github.com/oblique-bit/oblique/commit/fd4ad35d206c86b5586b9ad2d8974eaaae4fc035))
-- **master-layout:** set min-height for flyout ([5e6918f9](https://github.com/oblique-bit/oblique/commit/5e6918f91d1346f9f3487bf940215bb9877ace1f))
-- **master-layout:** ensure flyouts are aligned with the edge of their respective toggle ([a64cb15f](https://github.com/oblique-bit/oblique/commit/a64cb15f42ff6101c6ce76ed3f0d7faebb686ee3))
-- **master-layout:** reduce red flyout hover line width ([a58a4d2c](https://github.com/oblique-bit/oblique/commit/a58a4d2c09b45ddef8981a6ae7944f885c5e49c2))
-- **master-layout:** reduce top and bottom margin on flyout button ([769a21fc](https://github.com/oblique-bit/oblique/commit/769a21fcde945abf5aa810473276aa937157ff07))
-- **master-layout:** set fixed width for flyout ([f30e1793](https://github.com/oblique-bit/oblique/commit/f30e179300199c1d01feefbcecc79e6b26189349))
-- **master-layout:** remove flyout padding ([3f89eb0f](https://github.com/oblique-bit/oblique/commit/3f89eb0fd5987294166cd3cf835b5bb7753a2c29))
-- **material:** `MatSort` arrow use `ob-default` color ([54ba12ed](https://github.com/oblique-bit/oblique/commit/54ba12edfa7859e19f5e84b90fd06a91059cfabd))
-- **material:** `MatSort` arrow is shown at full opacity on hover ([872bc23e](https://github.com/oblique-bit/oblique/commit/872bc23e09698e64f5bd65402a9c9955209ba02f))
-- **material:** provide `MatDatepickerIntl` translations ([4d6cb60b](https://github.com/oblique-bit/oblique/commit/4d6cb60b9a92698d73d2327dea87399c743fd9ec))
-- **material:** provide `MatStepperIntl` translations ([aa777d6e](https://github.com/oblique-bit/oblique/commit/aa777d6e900b511dfe42a5db44948ab3d3efae12))
-- **schema-validation:** add `formControlName` support for `ObSchemaRequiredDirective` ([6996cb3a](https://github.com/oblique-bit/oblique/commit/6996cb3aa434cff22c007d329f871c47b20d7c05))
-- **schema-validation:** deprecate `name` input from `ObSchemaRequiredDirective` ([e7622ddc](https://github.com/oblique-bit/oblique/commit/e7622ddc2c60efca677f7207fe4591cbd17db80d))
-- **schema-validation:** add marker for required fields in template driven forms ([a9d921eb](https://github.com/oblique-bit/oblique/commit/a9d921eb8947c62840571ba29e5547f3a9bbdedd))
-- **service-navigation:** unify tooltips and translations ([60be9c69](https://github.com/oblique-bit/oblique/commit/60be9c698db7d2e0ae4ffe6502042fc8a2eef0b7))
-- **service-navigation:** move alignement to the right in mobile view ([a8e9b853](https://github.com/oblique-bit/oblique/commit/a8e9b853a1e463fe8d056b2db4bf5b47e42213e8))
+- **file-upload:** add `mapFilesToDeleteUrlFunction` function ([47ea4b09](https://github.com/oblique-bit/oblique/commit/47ea4b0900b8af4a98a00fe74b18271a4f5ce614), OUI-3479)
+- **file-upload:** ensure `ObFileInfo` sorts entries by ascending order on name per default ([81acf35a](https://github.com/oblique-bit/oblique/commit/81acf35aa2f17aef17ffd956ca90da4b535d0d99), OUI-3418)
+- **master-layout:** add dedicated `<title>` info on accessibility page ([7304ee2a](https://github.com/oblique-bit/oblique/commit/7304ee2a2748696273afc49034d5d12ba4c22f0e), OUI-3599)
+- **master-layout:** add `navigationChanged` output ([1773b4b7](https://github.com/oblique-bit/oblique/commit/1773b4b731454eb0ce5173845aa554252415f48f), OUI-3531)
+- **master-layout:** add `removable` option to `ObINavigationLink` ([fd4ad35d](https://github.com/oblique-bit/oblique/commit/fd4ad35d206c86b5586b9ad2d8974eaaae4fc035), OUI-3531)
+- **master-layout:** set min-height for flyout ([5e6918f9](https://github.com/oblique-bit/oblique/commit/5e6918f91d1346f9f3487bf940215bb9877ace1f), OUI-3707)
+- **master-layout:** ensure flyouts are aligned with the edge of their respective toggle ([a64cb15f](https://github.com/oblique-bit/oblique/commit/a64cb15f42ff6101c6ce76ed3f0d7faebb686ee3), OUI-3707)
+- **master-layout:** reduce red flyout hover line width ([a58a4d2c](https://github.com/oblique-bit/oblique/commit/a58a4d2c09b45ddef8981a6ae7944f885c5e49c2), OUI-3707)
+- **master-layout:** reduce top and bottom margin on flyout button ([769a21fc](https://github.com/oblique-bit/oblique/commit/769a21fcde945abf5aa810473276aa937157ff07), OUI-3707)
+- **master-layout:** set fixed width for flyout ([f30e1793](https://github.com/oblique-bit/oblique/commit/f30e179300199c1d01feefbcecc79e6b26189349), OUI-3707)
+- **master-layout:** remove flyout padding ([3f89eb0f](https://github.com/oblique-bit/oblique/commit/3f89eb0fd5987294166cd3cf835b5bb7753a2c29), OUI-3707)
+- **material:** `MatSort` arrow use `ob-default` color ([54ba12ed](https://github.com/oblique-bit/oblique/commit/54ba12edfa7859e19f5e84b90fd06a91059cfabd), OUI-3418)
+- **material:** `MatSort` arrow is shown at full opacity on hover ([872bc23e](https://github.com/oblique-bit/oblique/commit/872bc23e09698e64f5bd65402a9c9955209ba02f), OUI-3418)
+- **material:** provide `MatDatepickerIntl` translations ([4d6cb60b](https://github.com/oblique-bit/oblique/commit/4d6cb60b9a92698d73d2327dea87399c743fd9ec), OUI-3570)
+- **material:** provide `MatStepperIntl` translations ([aa777d6e](https://github.com/oblique-bit/oblique/commit/aa777d6e900b511dfe42a5db44948ab3d3efae12), OUI-3570)
+- **schema-validation:** add `formControlName` support for `ObSchemaRequiredDirective` ([6996cb3a](https://github.com/oblique-bit/oblique/commit/6996cb3aa434cff22c007d329f871c47b20d7c05), OUI-3750)
+- **schema-validation:** deprecate `name` input from `ObSchemaRequiredDirective` ([e7622ddc](https://github.com/oblique-bit/oblique/commit/e7622ddc2c60efca677f7207fe4591cbd17db80d), OUI-3750)
+- **schema-validation:** add marker for required fields in template driven forms ([a9d921eb](https://github.com/oblique-bit/oblique/commit/a9d921eb8947c62840571ba29e5547f3a9bbdedd), OUI-3750)
+- **service-navigation:** unify tooltips and translations ([60be9c69](https://github.com/oblique-bit/oblique/commit/60be9c698db7d2e0ae4ffe6502042fc8a2eef0b7), TPEFD-9119)
+- **service-navigation:** move alignement to the right in mobile view ([a8e9b853](https://github.com/oblique-bit/oblique/commit/a8e9b853a1e463fe8d056b2db4bf5b47e42213e8), TPEFD-9119)
 
 # [13.1.2](https://github.com/oblique-bit/oblique/compare/sds-13.1.1_master__622p8_2025-04-07T142046...13.1.2) (2025-04-14)
 
 ## Bug Fixes
 
-- **accessibility-statement:** move other languages text outside of link ([2ce0ca2c](https://github.com/oblique-bit/oblique/commit/2ce0ca2c6b0873c2c8c9036310b8eab552171ae4))
-- **accessibility-statement:** improve German translations ([ff3cdc30](https://github.com/oblique-bit/oblique/commit/ff3cdc30586da4c3a00abd54bf5a983ffe82c9e5))
-- **accessibility-statement:** update broken accessibility urls ([c26a41ed](https://github.com/oblique-bit/oblique/commit/c26a41ed6dc13c4f89e5729d3ea20360c86d7a56))
-- **external-link:** ensure top-margin to be applied only to link that are not styled buttons ([4f12021c](https://github.com/oblique-bit/oblique/commit/4f12021c040929c368cf9ba828b5309a996df6c2))
-- **paginator:** ensure that the disabled button state is displayed ([9cc96d69](https://github.com/oblique-bit/oblique/commit/9cc96d6994d8070bebadfdaf3dc245deaa55c10b))
-- **translation:** fix spaces and single quotes ([7ea684c6](https://github.com/oblique-bit/oblique/commit/7ea684c62083f8e7a71ba8839bb200d75b9c4f34))
+- **accessibility-statement:** move other languages text outside of link ([2ce0ca2c](https://github.com/oblique-bit/oblique/commit/2ce0ca2c6b0873c2c8c9036310b8eab552171ae4), OUI-3753)
+- **accessibility-statement:** improve German translations ([ff3cdc30](https://github.com/oblique-bit/oblique/commit/ff3cdc30586da4c3a00abd54bf5a983ffe82c9e5), OUI-3753)
+- **accessibility-statement:** update broken accessibility urls ([c26a41ed](https://github.com/oblique-bit/oblique/commit/c26a41ed6dc13c4f89e5729d3ea20360c86d7a56), TPEFD-8879)
+- **external-link:** ensure top-margin to be applied only to link that are not styled buttons ([4f12021c](https://github.com/oblique-bit/oblique/commit/4f12021c040929c368cf9ba828b5309a996df6c2), OUI-3722)
+- **paginator:** ensure that the disabled button state is displayed ([9cc96d69](https://github.com/oblique-bit/oblique/commit/9cc96d6994d8070bebadfdaf3dc245deaa55c10b), OUI-3695)
+- **translation:** fix spaces and single quotes ([7ea684c6](https://github.com/oblique-bit/oblique/commit/7ea684c62083f8e7a71ba8839bb200d75b9c4f34), OUI-3753)
 
 # [13.1.1](https://github.com/oblique-bit/oblique/compare/13.1.0...13.1.1) (2025-04-07)
 
 ## Bug Fixes
 
-- **service-navigation:** add missing part in French translation key ([fae8434c](https://github.com/oblique-bit/oblique/commit/fae8434c34a0387d4e8085643248b6a4152d0814))
+- **service-navigation:** add missing part in French translation key ([fae8434c](https://github.com/oblique-bit/oblique/commit/fae8434c34a0387d4e8085643248b6a4152d0814), OUI-3738)
 
 # [13.1.0](https://github.com/oblique-bit/oblique/compare/13.0.3...13.1.0) (2025-03-27)
 
 ## Bug Fixes
 
-- **master-layout:** remove shadow on active main navigation item ([ed9e9f0f](https://github.com/oblique-bit/oblique/commit/ed9e9f0fb559c6534ec263108814d5c547b16401))
-- **material:** remove shadow on dialog ([344764be](https://github.com/oblique-bit/oblique/commit/344764bea8e3156e4e820e8a2cf705aec70cebd1))
-- **oblique:** properly format deprecation notices ([cddaea2c](https://github.com/oblique-bit/oblique/commit/cddaea2c62b5f97960cac7844cbdf3b812354529))
-- **service-navigation:** fix race condition ([9e5597b7](https://github.com/oblique-bit/oblique/commit/9e5597b79ee5d15fb79a773f041e84a94489ab5e))
-- **styles:** adapt shadows to match Figma ([fd5c6805](https://github.com/oblique-bit/oblique/commit/fd5c6805a041a122adc421995bbbcf27af7a090c))
+- **master-layout:** remove shadow on active main navigation item ([ed9e9f0f](https://github.com/oblique-bit/oblique/commit/ed9e9f0fb559c6534ec263108814d5c547b16401), OUI-3672)
+- **material:** remove shadow on dialog ([344764be](https://github.com/oblique-bit/oblique/commit/344764bea8e3156e4e820e8a2cf705aec70cebd1), OUI-3672)
+- **oblique:** properly format deprecation notices ([cddaea2c](https://github.com/oblique-bit/oblique/commit/cddaea2c62b5f97960cac7844cbdf3b812354529), OUI-3554)
+- **service-navigation:** fix race condition ([9e5597b7](https://github.com/oblique-bit/oblique/commit/9e5597b79ee5d15fb79a773f041e84a94489ab5e), TPEFD-9195)
+- **styles:** adapt shadows to match Figma ([fd5c6805](https://github.com/oblique-bit/oblique/commit/fd5c6805a041a122adc421995bbbcf27af7a090c), OUI-3672)
 
 ## Features
 
-- **input-clear:** only show input-clear if the field has a value ([585cb846](https://github.com/oblique-bit/oblique/commit/585cb84696e26119acfe98859740400f744bae4f))
-- **nav-tree:** deprecate `focusableFragments` ([7530e9cb](https://github.com/oblique-bit/oblique/commit/7530e9cbc683d9b4751ced79561e1b278b06d809))
-- **service-navigation:** rename my-push-notifications to my-email-sms-notifications ([568aa531](https://github.com/oblique-bit/oblique/commit/568aa53100147b04abccd6ea879b2c5122c00c92))
-- **styles:** deprecate `ob-inner-bottom-shadow` mixin ([0421c651](https://github.com/oblique-bit/oblique/commit/0421c651829c838d83b0bba1091fcad9bba6f3e0))
+- **input-clear:** only show input-clear if the field has a value ([585cb846](https://github.com/oblique-bit/oblique/commit/585cb84696e26119acfe98859740400f744bae4f), OUI-3379)
+- **nav-tree:** deprecate `focusableFragments` ([7530e9cb](https://github.com/oblique-bit/oblique/commit/7530e9cbc683d9b4751ced79561e1b278b06d809), OUI-3581)
+- **service-navigation:** rename my-push-notifications to my-email-sms-notifications ([568aa531](https://github.com/oblique-bit/oblique/commit/568aa53100147b04abccd6ea879b2c5122c00c92), TPEFD-9034)
+- **styles:** deprecate `ob-inner-bottom-shadow` mixin ([0421c651](https://github.com/oblique-bit/oblique/commit/0421c651829c838d83b0bba1091fcad9bba6f3e0), OUI-3672)
 
 # [13.0.3](https://github.com/oblique-bit/oblique/compare/13.0.2...13.0.3) (2025-03-24)
 
 ## Bug Fixes
 
-- **master-layout:** also handle breakpoint logic on initialization ([288b9033](https://github.com/oblique-bit/oblique/commit/288b903384564d404a22cee3aae3866bd74c2638))
-- **master-layout:** accept `null` and `undefined` as value for `navigation` ([35deabb6](https://github.com/oblique-bit/oblique/commit/35deabb6c1be37897575a17e1a872c8d9828fe05))
-- **material:** make sure form elements are properly vertically aligned ([83936fe0](https://github.com/oblique-bit/oblique/commit/83936fe0023bdd8ad1d1ddbd6df5c51a23fe6d14))
+- **master-layout:** also handle breakpoint logic on initialization ([288b9033](https://github.com/oblique-bit/oblique/commit/288b903384564d404a22cee3aae3866bd74c2638), OUI-3686)
+- **master-layout:** accept `null` and `undefined` as value for `navigation` ([35deabb6](https://github.com/oblique-bit/oblique/commit/35deabb6c1be37897575a17e1a872c8d9828fe05), OUI-3696)
+- **material:** make sure form elements are properly vertically aligned ([83936fe0](https://github.com/oblique-bit/oblique/commit/83936fe0023bdd8ad1d1ddbd6df5c51a23fe6d14), OUI-3666)
 
 # [13.0.2](https://github.com/oblique-bit/oblique/compare/13.0.1...13.0.2) (2025-03-17)
 
 ## Bug Fixes
 
-- **master-layout:** add tooltip to scroll left / right buttons ([66c4a931](https://github.com/oblique-bit/oblique/commit/66c4a9311501dfb74ec8b56e05db9cc894d430af))
-- **master-layout:** replace screen reader text on go to children button with a tooltip ([215d3118](https://github.com/oblique-bit/oblique/commit/215d311845bdff0d71c0d1f61b5c1bcf7f5050df))
-- **material:** ensure matTooltips are rendered above the off-canvas panel ([7caeb276](https://github.com/oblique-bit/oblique/commit/7caeb27633ca8434d2004464d06d6274af2d4bd1))
-- **off-canvas:** replace `ob-screen-reader-only` text on close button with a tooltip ([da408d18](https://github.com/oblique-bit/oblique/commit/da408d18ccce4a3998bbbf240e3e2b01febb216e))
-- **schematics:** remove `ObPaginatorDirective` with schematics ([255d98c8](https://github.com/oblique-bit/oblique/commit/255d98c8d1f3fee809cac8462794f292e5d9715d))
+- **master-layout:** add tooltip to scroll left / right buttons ([66c4a931](https://github.com/oblique-bit/oblique/commit/66c4a9311501dfb74ec8b56e05db9cc894d430af), OUI-3384)
+- **master-layout:** replace screen reader text on go to children button with a tooltip ([215d3118](https://github.com/oblique-bit/oblique/commit/215d311845bdff0d71c0d1f61b5c1bcf7f5050df), OUI-3384)
+- **material:** ensure matTooltips are rendered above the off-canvas panel ([7caeb276](https://github.com/oblique-bit/oblique/commit/7caeb27633ca8434d2004464d06d6274af2d4bd1), OUI-3384)
+- **off-canvas:** replace `ob-screen-reader-only` text on close button with a tooltip ([da408d18](https://github.com/oblique-bit/oblique/commit/da408d18ccce4a3998bbbf240e3e2b01febb216e), OUI-3384)
+- **schematics:** remove `ObPaginatorDirective` with schematics ([255d98c8](https://github.com/oblique-bit/oblique/commit/255d98c8d1f3fee809cac8462794f292e5d9715d), OUI-3645)
 
 # [13.0.1](https://github.com/oblique-bit/oblique/compare/13.0.0...13.0.1) (2025-03-06)
 
 ## Bug Fixes
 
-- **accessibility-statement:** use `time` element for dates ([9683cf37](https://github.com/oblique-bit/oblique/commit/9683cf376f0e028e47f3a47afa234bd03a68474a))
-- **external-link:** align the icon vertically ([f1185d1a](https://github.com/oblique-bit/oblique/commit/f1185d1aeec237f9c13ec3c74a74efb9f007aace))
-- **external-link:** improve external link accessibility ([bf9f6bc9](https://github.com/oblique-bit/oblique/commit/bf9f6bc9abcd4835d63166dbab9364db2089d99d))
+- **accessibility-statement:** use `time` element for dates ([9683cf37](https://github.com/oblique-bit/oblique/commit/9683cf376f0e028e47f3a47afa234bd03a68474a), OUI-3608)
+- **external-link:** align the icon vertically ([f1185d1a](https://github.com/oblique-bit/oblique/commit/f1185d1aeec237f9c13ec3c74a74efb9f007aace), OUI-3593)
+- **external-link:** improve external link accessibility ([bf9f6bc9](https://github.com/oblique-bit/oblique/commit/bf9f6bc9abcd4835d63166dbab9364db2089d99d), OUI-3593)
 
 # [13.0.0](https://github.com/oblique-bit/oblique/compare/12.2.3...13.0.0) (2025-02-27)
 
 ## Bug Fixes
 
-- **master-layout:** always show footer links ([9f37bda9](https://github.com/oblique-bit/oblique/commit/9f37bda94447daef2dad6c2c134cfdc71e7b9b25))
-- **master-layout:** fix gap in footer links ([b39b9a68](https://github.com/oblique-bit/oblique/commit/b39b9a686e7c8736ff2ff89781b9f4d809593ea3))
-- **material:** add ellipsis to long labels ([b51cefc5](https://github.com/oblique-bit/oblique/commit/b51cefc5f779dae31f9cf942a0a2120fdd3a80a3))
-- **master-layout:** adapt footer with respect to the new design ([67664340](https://github.com/oblique-bit/oblique/commit/67664340aaf1fa55a8ef9baa97e07947483554d5))
-- **master-layout:** let off-canvas in "layout expanded" mode behave correctly ([3c1bff7a](https://github.com/oblique-bit/oblique/commit/3c1bff7a0c986ee85a162661a2e41eb7d3c79735))
-- **material:** prevent labels from overflowing ([34c70681](https://github.com/oblique-bit/oblique/commit/34c70681b40275541405e2c2f9aad7011e0c47e7))
-- **material:** use `caption` typography for signature line in cards ([61cc95df](https://github.com/oblique-bit/oblique/commit/61cc95df8c825d12e6ff59b64580be9aed3faaef))
-- **nav-tree:** make disabled links non-reactive ([dc8f1459](https://github.com/oblique-bit/oblique/commit/dc8f14590b0fc4d1e6787b44f3517040af1e8aa0))
-- **service-navigation:** correct typo in i18n key ([449a3a0b](https://github.com/oblique-bit/oblique/commit/449a3a0bf85ec679fe0e9072797ef1d5cdebbf6a))
-- **service-navigation:** add missing i18n key for accessibility text on phone link ([fff30121](https://github.com/oblique-bit/oblique/commit/fff301210864e5f44efa95057ff8d8c662f0cc5d))
-- **schematics:** deactivate `@angular-eslint/prefer-standalone` for new projects ([c8ef1df0](https://github.com/oblique-bit/oblique/commit/c8ef1df0c20d7468fc184707cecf6545b7e889e2))
-- **schematics:** deactivate `@angular-eslint/prefer-signals` for new projects ([c4c84f1b](https://github.com/oblique-bit/oblique/commit/c4c84f1bbdcbab34738791423f6d867a89897147))
-- **schematics:** create valid accessibility contact information ([963ce71b](https://github.com/oblique-bit/oblique/commit/963ce71b0c65b6f55ce22103971c48cac639c0c3))
-- **schematics:** increase initial budget to 1.7mb for ng-add ([3a0f0228](https://github.com/oblique-bit/oblique/commit/3a0f0228139103b598364abb32324d18a6745e32))
-- **schematics:** don't remove the production configuration ([e15f0a20](https://github.com/oblique-bit/oblique/commit/e15f0a20ba23513dc9e388bcad23e91f1a8b11fd))
-- **schematics:** correct test configuration ([e6cf09f4](https://github.com/oblique-bit/oblique/commit/e6cf09f4fe027837d7310dbda1eecb846843b36d))
-- **schematics:** ng-add don't add `no-host-metadata-property` Eslint rule anymore ([32369304](https://github.com/oblique-bit/oblique/commit/323693042210b9486e1d56b126f43d3d8ef105f4))
-- **schematics:** let `removeImport` ensure there is no lingering comma ([96958a0b](https://github.com/oblique-bit/oblique/commit/96958a0bd23a7f1f602cba5c22741915a48bbd7d))
-- **schematics:** let `addImport` recognize imports on multiple lines ([88bd2776](https://github.com/oblique-bit/oblique/commit/88bd2776a2e7dbe22d0e3a0cb936e2d82ae2193c))
-- **schematics:** add missing `standalone: false` to home component ([83c72ee1](https://github.com/oblique-bit/oblique/commit/83c72ee186cf4add904a485b571eaad5b6270677))
+- **master-layout:** always show footer links ([9f37bda9](https://github.com/oblique-bit/oblique/commit/9f37bda94447daef2dad6c2c134cfdc71e7b9b25), OUI-3611)
+- **master-layout:** fix gap in footer links ([b39b9a68](https://github.com/oblique-bit/oblique/commit/b39b9a686e7c8736ff2ff89781b9f4d809593ea3), OUI-3596)
+- **material:** add ellipsis to long labels ([b51cefc5](https://github.com/oblique-bit/oblique/commit/b51cefc5f779dae31f9cf942a0a2120fdd3a80a3), OUI-3524)
+- **master-layout:** adapt footer with respect to the new design ([67664340](https://github.com/oblique-bit/oblique/commit/67664340aaf1fa55a8ef9baa97e07947483554d5), OUI-3521)
+- **master-layout:** let off-canvas in "layout expanded" mode behave correctly ([3c1bff7a](https://github.com/oblique-bit/oblique/commit/3c1bff7a0c986ee85a162661a2e41eb7d3c79735), OUI-3533)
+- **material:** prevent labels from overflowing ([34c70681](https://github.com/oblique-bit/oblique/commit/34c70681b40275541405e2c2f9aad7011e0c47e7), OUI-3524)
+- **material:** use `caption` typography for signature line in cards ([61cc95df](https://github.com/oblique-bit/oblique/commit/61cc95df8c825d12e6ff59b64580be9aed3faaef), OUI-3445)
+- **nav-tree:** make disabled links non-reactive ([dc8f1459](https://github.com/oblique-bit/oblique/commit/dc8f14590b0fc4d1e6787b44f3517040af1e8aa0), OUI-3475)
+- **service-navigation:** correct typo in i18n key ([449a3a0b](https://github.com/oblique-bit/oblique/commit/449a3a0bf85ec679fe0e9072797ef1d5cdebbf6a), OUI-3595)
+- **service-navigation:** add missing i18n key for accessibility text on phone link ([fff30121](https://github.com/oblique-bit/oblique/commit/fff301210864e5f44efa95057ff8d8c662f0cc5d), OUI-3595)
+- **schematics:** deactivate `@angular-eslint/prefer-standalone` for new projects ([c8ef1df0](https://github.com/oblique-bit/oblique/commit/c8ef1df0c20d7468fc184707cecf6545b7e889e2), OUI-3633)
+- **schematics:** deactivate `@angular-eslint/prefer-signals` for new projects ([c4c84f1b](https://github.com/oblique-bit/oblique/commit/c4c84f1bbdcbab34738791423f6d867a89897147), OUI-3633)
+- **schematics:** create valid accessibility contact information ([963ce71b](https://github.com/oblique-bit/oblique/commit/963ce71b0c65b6f55ce22103971c48cac639c0c3), OUI-3611)
+- **schematics:** increase initial budget to 1.7mb for ng-add ([3a0f0228](https://github.com/oblique-bit/oblique/commit/3a0f0228139103b598364abb32324d18a6745e32), OUI-3577)
+- **schematics:** don't remove the production configuration ([e15f0a20](https://github.com/oblique-bit/oblique/commit/e15f0a20ba23513dc9e388bcad23e91f1a8b11fd), OUI-3560)
+- **schematics:** correct test configuration ([e6cf09f4](https://github.com/oblique-bit/oblique/commit/e6cf09f4fe027837d7310dbda1eecb846843b36d), OUI-3556)
+- **schematics:** ng-add don't add `no-host-metadata-property` Eslint rule anymore ([32369304](https://github.com/oblique-bit/oblique/commit/323693042210b9486e1d56b126f43d3d8ef105f4), OUI-3557)
+- **schematics:** let `removeImport` ensure there is no lingering comma ([96958a0b](https://github.com/oblique-bit/oblique/commit/96958a0bd23a7f1f602cba5c22741915a48bbd7d), OUI-3554)
+- **schematics:** let `addImport` recognize imports on multiple lines ([88bd2776](https://github.com/oblique-bit/oblique/commit/88bd2776a2e7dbe22d0e3a0cb936e2d82ae2193c), OUI-3554)
+- **schematics:** add missing `standalone: false` to home component ([83c72ee1](https://github.com/oblique-bit/oblique/commit/83c72ee186cf4add904a485b571eaad5b6270677), OUI-3517)
 
 ## Features
 
-- **accessibility-statement:** add accessibility statement component ([d0416e5b](https://github.com/oblique-bit/oblique/commit/d0416e5b0b0f8a990c524056bd494063c69e2815))
-- **alert:** embed new alert icons ([c78548b9](https://github.com/oblique-bit/oblique/commit/c78548b97da3f11e51603c1ef32c86f08b308f86))
-- **authentication:** deprecate `getIdentityClaims` and `getAllResourceAccessRoles` methods ([6d192be1](https://github.com/oblique-bit/oblique/commit/6d192be112cdef94665f5ed8aafe42de8515dda2))
-- **authentication:** update angular-oauth-oidc dependency to version 19 ([505dae4e](https://github.com/oblique-bit/oblique/commit/505dae4ebd9571cece9fcfae16707e8afb94a1a4))
-- **http-interceptor:** deprecate `ObHttpApiInterceptorModule` ([3179135b](https://github.com/oblique-bit/oblique/commit/3179135bf53b23bbe475a77563190c7df5d9914c))
-- **icon:** embed new icon set ([faee5ee2](https://github.com/oblique-bit/oblique/commit/faee5ee202163611fd9cf1573bc638ee728581fe))
-- **icon:** deprecate `ObTIconConfig` and `ObIconModule` ([69db77a7](https://github.com/oblique-bit/oblique/commit/69db77a7685792e1302c8c688d319985a901a4fd))
-- **master-layout:** always show external link icons in the footer ([3fb1a5c8](https://github.com/oblique-bit/oblique/commit/3fb1a5c863477110eb481706f991db8b51d61db3))
-- **master-layout:** add accessibility statement route ([cee29311](https://github.com/oblique-bit/oblique/commit/cee293112ddec32710db60cfc413aaeb05d98255))
-- **master-layout:** reduce padding top & bottom of main nav elements ([6bbf611c](https://github.com/oblique-bit/oblique/commit/6bbf611c2a42faa6d28e5775f329fdf59318b722))
-- **master-layout:** reduce margin & padding to the divider between logo and title ([9b34af4d](https://github.com/oblique-bit/oblique/commit/9b34af4d158f6ccfffa0ece3bba52bbc0a8b2b2b))
-- **master-layout:** remove deprecated `reduceOnScroll` ([4643a8e3](https://github.com/oblique-bit/oblique/commit/4643a8e363da8cb9440246dda1e61f336d1a13a6))
-- **master-layout:** remove deprecated `hasLogoOnScroll` ([18adeec8](https://github.com/oblique-bit/oblique/commit/18adeec8544dbbb1140741288c9742477552cd1d))
-- **master-layout:** add input to configure collapse breakpoint ([e536b6f9](https://github.com/oblique-bit/oblique/commit/e536b6f9622cc4bb78d4dd6f277f3afad7a63770))
-- **material:** remove `ObCheckbox` feature ([1c112ae9](https://github.com/oblique-bit/oblique/commit/1c112ae9dc9079ce9e40ea33c6cb7f174e8963be))
-- **multi-translate-loader:** deprecate `TRANSLATION_FILES` and `ObMultiTranslateLoader` ([5dbeb542](https://github.com/oblique-bit/oblique/commit/5dbeb542a8d577c5335bf0d3b758c5759558e7bc))
-- **notification:** allow HTML in `message` parameter ([bf6df29f](https://github.com/oblique-bit/oblique/commit/bf6df29f0fbbfced06a587166caa0b2c1812ab2c))
-- **oblique:** deprecate `OB_MATERIAL_CONFIG` ([c039a8df](https://github.com/oblique-bit/oblique/commit/c039a8df1920ae574890bfb3b39bef77829b7740))
-- **oblique:** modules don't provide Material's configuration anymore ([792d6396](https://github.com/oblique-bit/oblique/commit/792d63960d6f627e9f4dae3b534d0fd60c0cbcbd))
-- **oblique:** remove directives to work around unsupported `:has` pseudo-selector ([9ff1ffc4](https://github.com/oblique-bit/oblique/commit/9ff1ffc46171e4c6f06e82d30de80b8aad6241e1))
-- **oblique:** remove directives to work around unsupported `:has` pseudo-selector ([9ff1ffc4](https://github.com/oblique-bit/oblique/commit/9ff1ffc46171e4c6f06e82d30de80b8aad6241e1))
-- **oblique:** update Angular to v19 and refactor accordingly ([e43d3296](https://github.com/oblique-bit/oblique/commit/e43d32966107eae67ba9889c62b7924aff9a43d3))
-- **paginator:** deprecate `ObPaginatorModule` ([572c7283](https://github.com/oblique-bit/oblique/commit/572c7283e04987ce90c9468d7fbe8856bff17727))
-- **paginator:** `ObPaginatorModule` don't provide `ObPaginatorService` anymore ([0f9127c0](https://github.com/oblique-bit/oblique/commit/0f9127c0364a9b872cfcc682aa7c474ffd2f315a))
-- **schematics:** warn instead of throwing error when standalone application is detected during update ([9f0162df](https://github.com/oblique-bit/oblique/commit/9f0162df2d7929c9624ce1cdb6fe92c3a3732161))
-- **schematics:** remove import of `TranslateModule.forRoot(multiTranslateLoader())` ([9df3d742](https://github.com/oblique-bit/oblique/commit/9df3d742a6f7aa4464aba865bdd8ef88e209d69c))
-- **schematics:** remove import of `ObIconModule.forRoot()` ([1b8235a9](https://github.com/oblique-bit/oblique/commit/1b8235a9d330d8b4d98359c33e4f2b03fcc631d8))
-- **schematics:** set oblique compatible builder for new projects ([68a547cf](https://github.com/oblique-bit/oblique/commit/68a547cf6ed1e428ef759f7b16287edecd07cf9e))
-- **schematics:** update `angular-oauth-oidc` dependency to version 19 ([eda5174a](https://github.com/oblique-bit/oblique/commit/eda5174a37b2cfa9274e6eb3b5683b89080748f8))
-- **scrolling:** deprecate `ObScrollingEvents` ([278adbad](https://github.com/oblique-bit/oblique/commit/278adbad4658dfaf92fee5f6376f03c15e4de03c))
-- **service-navigation:** adapt profile avatar height ([03cad93b](https://github.com/oblique-bit/oblique/commit/03cad93b331730a314c1f61bc386065f640365e4))
-- **styles:** replace Roboto and Frutiger fonts with Noto Sans ([b224359d](https://github.com/oblique-bit/oblique/commit/b224359d0c51282e576f4377d5596a82acebcda5))
-- **styles:** prevent main nav to spill over ([5b4287b0](https://github.com/oblique-bit/oblique/commit/5b4287b0150fd06fed4aced1bc53e528f667ac7a))
-- **utilities:** deprecate `multiTranslateLoader` and `getTranslateLoader` ([f3a852a0](https://github.com/oblique-bit/oblique/commit/f3a852a0d40262dc92010ac31eb925f2e18eb5aa))
-- **utilities:** `accessibilityStatement.contact` cannot be empty or contains empty arrays ([4f61d61a](https://github.com/oblique-bit/oblique/commit/4f61d61afbeda17a171908da95ad955925fe118a))
-- **utilities:** provide a `provideObliqueConfiguration` function to configure Oblique ([6744f4dd](https://github.com/oblique-bit/oblique/commit/6744f4dd475431e27b998a55632a2327cd7a9407))
+- **accessibility-statement:** add accessibility statement component ([d0416e5b](https://github.com/oblique-bit/oblique/commit/d0416e5b0b0f8a990c524056bd494063c69e2815), OUI-3468)
+- **alert:** embed new alert icons ([c78548b9](https://github.com/oblique-bit/oblique/commit/c78548b97da3f11e51603c1ef32c86f08b308f86), OUI-3536)
+- **authentication:** deprecate `getIdentityClaims` and `getAllResourceAccessRoles` methods ([6d192be1](https://github.com/oblique-bit/oblique/commit/6d192be112cdef94665f5ed8aafe42de8515dda2), OUI-3507)
+- **authentication:** update angular-oauth-oidc dependency to version 19 ([505dae4e](https://github.com/oblique-bit/oblique/commit/505dae4ebd9571cece9fcfae16707e8afb94a1a4), OUI-3507)
+- **http-interceptor:** deprecate `ObHttpApiInterceptorModule` ([3179135b](https://github.com/oblique-bit/oblique/commit/3179135bf53b23bbe475a77563190c7df5d9914c), OUI-3514)
+- **icon:** embed new icon set ([faee5ee2](https://github.com/oblique-bit/oblique/commit/faee5ee202163611fd9cf1573bc638ee728581fe), OUI-3536)
+- **icon:** deprecate `ObTIconConfig` and `ObIconModule` ([69db77a7](https://github.com/oblique-bit/oblique/commit/69db77a7685792e1302c8c688d319985a901a4fd), OUI-3554)
+- **master-layout:** always show external link icons in the footer ([3fb1a5c8](https://github.com/oblique-bit/oblique/commit/3fb1a5c863477110eb481706f991db8b51d61db3), OUI-3582)
+- **master-layout:** add accessibility statement route ([cee29311](https://github.com/oblique-bit/oblique/commit/cee293112ddec32710db60cfc413aaeb05d98255), OUI-3468)
+- **master-layout:** reduce padding top & bottom of main nav elements ([6bbf611c](https://github.com/oblique-bit/oblique/commit/6bbf611c2a42faa6d28e5775f329fdf59318b722), OUI-3522)
+- **master-layout:** reduce margin & padding to the divider between logo and title ([9b34af4d](https://github.com/oblique-bit/oblique/commit/9b34af4d158f6ccfffa0ece3bba52bbc0a8b2b2b), OUI-3522)
+- **master-layout:** remove deprecated `reduceOnScroll` ([4643a8e3](https://github.com/oblique-bit/oblique/commit/4643a8e363da8cb9440246dda1e61f336d1a13a6), OUI-3485)
+- **master-layout:** remove deprecated `hasLogoOnScroll` ([18adeec8](https://github.com/oblique-bit/oblique/commit/18adeec8544dbbb1140741288c9742477552cd1d), OUI-3485)
+- **master-layout:** add input to configure collapse breakpoint ([e536b6f9](https://github.com/oblique-bit/oblique/commit/e536b6f9622cc4bb78d4dd6f277f3afad7a63770), OUI-3388)
+- **material:** remove `ObCheckbox` feature ([1c112ae9](https://github.com/oblique-bit/oblique/commit/1c112ae9dc9079ce9e40ea33c6cb7f174e8963be), OUI-3529)
+- **multi-translate-loader:** deprecate `TRANSLATION_FILES` and `ObMultiTranslateLoader` ([5dbeb542](https://github.com/oblique-bit/oblique/commit/5dbeb542a8d577c5335bf0d3b758c5759558e7bc), OUI-3554)
+- **notification:** allow HTML in `message` parameter ([bf6df29f](https://github.com/oblique-bit/oblique/commit/bf6df29f0fbbfced06a587166caa0b2c1812ab2c), OUI-3530)
+- **oblique:** deprecate `OB_MATERIAL_CONFIG` ([c039a8df](https://github.com/oblique-bit/oblique/commit/c039a8df1920ae574890bfb3b39bef77829b7740), OUI-3514)
+- **oblique:** modules don't provide Material's configuration anymore ([792d6396](https://github.com/oblique-bit/oblique/commit/792d63960d6f627e9f4dae3b534d0fd60c0cbcbd), OUI-3514)
+- **oblique:** remove directives to work around unsupported `:has` pseudo-selector ([9ff1ffc4](https://github.com/oblique-bit/oblique/commit/9ff1ffc46171e4c6f06e82d30de80b8aad6241e1), OUI-3450)
+- **oblique:** remove directives to work around unsupported `:has` pseudo-selector ([9ff1ffc4](https://github.com/oblique-bit/oblique/commit/9ff1ffc46171e4c6f06e82d30de80b8aad6241e1), OUI-3450)
+- **oblique:** update Angular to v19 and refactor accordingly ([e43d3296](https://github.com/oblique-bit/oblique/commit/e43d32966107eae67ba9889c62b7924aff9a43d3), OUI-3451)
+- **paginator:** deprecate `ObPaginatorModule` ([572c7283](https://github.com/oblique-bit/oblique/commit/572c7283e04987ce90c9468d7fbe8856bff17727), OUI-3554)
+- **paginator:** `ObPaginatorModule` don't provide `ObPaginatorService` anymore ([0f9127c0](https://github.com/oblique-bit/oblique/commit/0f9127c0364a9b872cfcc682aa7c474ffd2f315a), OUI-3554)
+- **schematics:** warn instead of throwing error when standalone application is detected during update ([9f0162df](https://github.com/oblique-bit/oblique/commit/9f0162df2d7929c9624ce1cdb6fe92c3a3732161), OUI-3389)
+- **schematics:** remove import of `TranslateModule.forRoot(multiTranslateLoader())` ([9df3d742](https://github.com/oblique-bit/oblique/commit/9df3d742a6f7aa4464aba865bdd8ef88e209d69c), OUI-3554)
+- **schematics:** remove import of `ObIconModule.forRoot()` ([1b8235a9](https://github.com/oblique-bit/oblique/commit/1b8235a9d330d8b4d98359c33e4f2b03fcc631d8), OUI-3554)
+- **schematics:** set oblique compatible builder for new projects ([68a547cf](https://github.com/oblique-bit/oblique/commit/68a547cf6ed1e428ef759f7b16287edecd07cf9e), OUI-3495)
+- **schematics:** update `angular-oauth-oidc` dependency to version 19 ([eda5174a](https://github.com/oblique-bit/oblique/commit/eda5174a37b2cfa9274e6eb3b5683b89080748f8), OUI-3507)
+- **scrolling:** deprecate `ObScrollingEvents` ([278adbad](https://github.com/oblique-bit/oblique/commit/278adbad4658dfaf92fee5f6376f03c15e4de03c), OUI-3485)
+- **service-navigation:** adapt profile avatar height ([03cad93b](https://github.com/oblique-bit/oblique/commit/03cad93b331730a314c1f61bc386065f640365e4), OUI-3523)
+- **styles:** replace Roboto and Frutiger fonts with Noto Sans ([b224359d](https://github.com/oblique-bit/oblique/commit/b224359d0c51282e576f4377d5596a82acebcda5), OUI-3445)
+- **styles:** prevent main nav to spill over ([5b4287b0](https://github.com/oblique-bit/oblique/commit/5b4287b0150fd06fed4aced1bc53e528f667ac7a), OUI-3467)
+- **utilities:** deprecate `multiTranslateLoader` and `getTranslateLoader` ([f3a852a0](https://github.com/oblique-bit/oblique/commit/f3a852a0d40262dc92010ac31eb925f2e18eb5aa), OUI-3554)
+- **utilities:** `accessibilityStatement.contact` cannot be empty or contains empty arrays ([4f61d61a](https://github.com/oblique-bit/oblique/commit/4f61d61afbeda17a171908da95ad955925fe118a), OUI-3591)
+- **utilities:** provide a `provideObliqueConfiguration` function to configure Oblique ([6744f4dd](https://github.com/oblique-bit/oblique/commit/6744f4dd475431e27b998a55632a2327cd7a9407), OUI-3514)
 
 ## BREAKING CHANGES
 
@@ -957,117 +957,117 @@
 
 ## Bug Fixes
 
-- **autocomplete:** remove `bypassSecurityTrustHtml` ([e6270e9c](https://github.com/oblique-bit/oblique/commit/e6270e9cfba768c5c91fd5c05e54b3f374146dde))
-- **schematics:** update eslint config to flat format ([dfd18b35](https://github.com/oblique-bit/oblique/commit/dfd18b350fb9039de8afa2a389ecc77f2bfb907b))
-- **service-navigation:** remove `bypassSecurityTrustResourceUrl` ([e51d5f4c](https://github.com/oblique-bit/oblique/commit/e51d5f4c2ca96cc6458797eb86230be262ca72e6))
+- **autocomplete:** remove `bypassSecurityTrustHtml` ([e6270e9c](https://github.com/oblique-bit/oblique/commit/e6270e9cfba768c5c91fd5c05e54b3f374146dde), OUI-3455)
+- **schematics:** update eslint config to flat format ([dfd18b35](https://github.com/oblique-bit/oblique/commit/dfd18b350fb9039de8afa2a389ecc77f2bfb907b), OUI-3456)
+- **service-navigation:** remove `bypassSecurityTrustResourceUrl` ([e51d5f4c](https://github.com/oblique-bit/oblique/commit/e51d5f4c2ca96cc6458797eb86230be262ca72e6), OUI-3455)
 
 # [12.2.2](https://github.com/oblique-bit/oblique/compare/12.2.1...12.2.2) (2025-01-10)
 
 ## Bug Fixes
 
-- **material:** correct color for text inside mat dialog ([3d7dc7a2](https://github.com/oblique-bit/oblique/commit/3d7dc7a268fc7f11d83836bade6025c7e896c8a6))
+- **material:** correct color for text inside mat dialog ([3d7dc7a2](https://github.com/oblique-bit/oblique/commit/3d7dc7a268fc7f11d83836bade6025c7e896c8a6), OUI-3498)
 
 # [12.2.1](https://github.com/oblique-bit/oblique/compare/12.2.0...12.2.1) (2024-12-20)
 
 ## Bug Fixes
 
-- **master-layout:** ensure that the main navigation is scrollable even if initially empty ([ba829189](https://github.com/oblique-bit/oblique/commit/ba8291890f6bb4fc15858a9322712101b41a099c))
-- **material:** make collapsed mode support th cells ([bcbd8778](https://github.com/oblique-bit/oblique/commit/bcbd877884a956448bcd611c449b47e84ad9eb9d))
-- **material:** don't stretch images in cards ([203a2617](https://github.com/oblique-bit/oblique/commit/203a26179a7ebce6d3628f92e99ac4b9b7d7f30e))
+- **master-layout:** ensure that the main navigation is scrollable even if initially empty ([ba829189](https://github.com/oblique-bit/oblique/commit/ba8291890f6bb4fc15858a9322712101b41a099c), OUI-3470)
+- **material:** make collapsed mode support th cells ([bcbd8778](https://github.com/oblique-bit/oblique/commit/bcbd877884a956448bcd611c449b47e84ad9eb9d), OUI-3454)
+- **material:** don't stretch images in cards ([203a2617](https://github.com/oblique-bit/oblique/commit/203a26179a7ebce6d3628f92e99ac4b9b7d7f30e), OUI-3421)
 
 # [12.2.0](https://github.com/oblique-bit/oblique/compare/12.1.0...12.2.0) (2024-12-16)
 
 ## Features
 
-- **service-navigation:** remove profile links when in guest mode ([0ef1c72f](https://github.com/oblique-bit/oblique/commit/0ef1c72fa001b880b151f60ebb494a79a3a07dcb))
+- **service-navigation:** remove profile links when in guest mode ([0ef1c72f](https://github.com/oblique-bit/oblique/commit/0ef1c72fa001b880b151f60ebb494a79a3a07dcb), TPEFD-8854)
 - **service-navigation:** add id's to the profile links and my-notification button ([ccc05102](https://github.com/oblique-bit/oblique/commit/ccc05102206bcb33e6e99c7ae06775a11a9eb0be))
-- **service-navigation:** change settings link to 4 profile links ([3056decb](https://github.com/oblique-bit/oblique/commit/3056decb54e99b8e36a24dfd9ade2cf52c6ef5ca))
+- **service-navigation:** change settings link to 4 profile links ([3056decb](https://github.com/oblique-bit/oblique/commit/3056decb54e99b8e36a24dfd9ade2cf52c6ef5ca), TPEFD-6856)
 
 # [12.1.0](https://github.com/oblique-bit/oblique/compare/12.0.4...12.1.0) (2024-12-09)
 
 ## Bug Fixes
 
-- **input-clear:** ensure the control is visible when the field is in error ([69793d3f](https://github.com/oblique-bit/oblique/commit/69793d3f38052cd98c9240514dbd03384910d0aa))
-- **language:** remove export of `ObLanguageService` ([c89c123e](https://github.com/oblique-bit/oblique/commit/c89c123eb46e29fb396c15970328d25c48782c5d))
-- **material:** don't mix CSS pseudo-class with `not` ([11bcc11d](https://github.com/oblique-bit/oblique/commit/11bcc11d4f39569009cdedf41b29901353e3f1eb))
-- **material:** ensure chips autocomplete is the same height as a form field ([a83f64b1](https://github.com/oblique-bit/oblique/commit/a83f64b15c9fa6e3bcddd6c20c32ee7adc9d46f2))
-- **material:** remove margin-top from all chip variants ([7e504db2](https://github.com/oblique-bit/oblique/commit/7e504db2ca51cddc19647ca5e41bb826fe68ce75))
-- **material:** add padding before an input suffix ([cb86d9cd](https://github.com/oblique-bit/oblique/commit/cb86d9cd49076f7e68435d36c4e9eba32fd5cf51))
-- **notification:** enable dynamic change of translations ([44733804](https://github.com/oblique-bit/oblique/commit/447338048b685cdede5ae43e9c553c6d9820f6a4))
-- **schematics:** add 'allowedCommonJsDependencies' config to avoid ajv warnings on build ([cfc0ca18](https://github.com/oblique-bit/oblique/commit/cfc0ca186751af7dcc71959df3ce6974414b16ec))
-- **service-navigation:** make language dropdown keyboard accessible ([df2f38ef](https://github.com/oblique-bit/oblique/commit/df2f38efbf0d75396758cecd999ab919ae8b3cab))
+- **input-clear:** ensure the control is visible when the field is in error ([69793d3f](https://github.com/oblique-bit/oblique/commit/69793d3f38052cd98c9240514dbd03384910d0aa), OUI-3380)
+- **language:** remove export of `ObLanguageService` ([c89c123e](https://github.com/oblique-bit/oblique/commit/c89c123eb46e29fb396c15970328d25c48782c5d), OUI-3390)
+- **material:** don't mix CSS pseudo-class with `not` ([11bcc11d](https://github.com/oblique-bit/oblique/commit/11bcc11d4f39569009cdedf41b29901353e3f1eb), OUI-3344)
+- **material:** ensure chips autocomplete is the same height as a form field ([a83f64b1](https://github.com/oblique-bit/oblique/commit/a83f64b15c9fa6e3bcddd6c20c32ee7adc9d46f2), OUI-3400)
+- **material:** remove margin-top from all chip variants ([7e504db2](https://github.com/oblique-bit/oblique/commit/7e504db2ca51cddc19647ca5e41bb826fe68ce75), OUI-3400)
+- **material:** add padding before an input suffix ([cb86d9cd](https://github.com/oblique-bit/oblique/commit/cb86d9cd49076f7e68435d36c4e9eba32fd5cf51), OUI-3380)
+- **notification:** enable dynamic change of translations ([44733804](https://github.com/oblique-bit/oblique/commit/447338048b685cdede5ae43e9c553c6d9820f6a4), OUI-3411)
+- **schematics:** add 'allowedCommonJsDependencies' config to avoid ajv warnings on build ([cfc0ca18](https://github.com/oblique-bit/oblique/commit/cfc0ca186751af7dcc71959df3ce6974414b16ec), OUI-3343)
+- **service-navigation:** make language dropdown keyboard accessible ([df2f38ef](https://github.com/oblique-bit/oblique/commit/df2f38efbf0d75396758cecd999ab919ae8b3cab), OUI-3436)
 
 ## Features
 
-- **language:** remove `DateAdapter` warning ([98f3d36e](https://github.com/oblique-bit/oblique/commit/98f3d36edfd91bd6ad274ed0eb52df9397ea3f3f))
-- **master-layout:** add support for parent main menu item without URL ([cc58b075](https://github.com/oblique-bit/oblique/commit/cc58b07576a6880662eb5e0a6025247bcc76759c))
-- **master-layout:** deprecate `hasLogoOnScroll` and `reduceOnScroll` ([c2e08cb1](https://github.com/oblique-bit/oblique/commit/c2e08cb19f505dc98950e1d2874e7a7cd471ef9c))
-- **material:** deprecate `ObSelectDirective` ([f069add7](https://github.com/oblique-bit/oblique/commit/f069add799b2c6dc37c0c447579a37a82ea9fdb5))
-- **material:** deprecate `ObFormFieldModule` ([2a124305](https://github.com/oblique-bit/oblique/commit/2a124305d6d6268c4eaa16e752cb24a64ca3106a))
-- **material:** deprecate `ObFormFieldDirective` ([835557e5](https://github.com/oblique-bit/oblique/commit/835557e550b51aef06befc00ef3d58baae33b2ce))
-- **schematics:** remove `BrowserModule` from `app.module.ts` with ng-add ([7c39e3fb](https://github.com/oblique-bit/oblique/commit/7c39e3fb7706f8f6b0239fbd50fcd004c8de60aa))
-- **schematics:** remove Angular version check for 'allowedCommonJsDependencies' config ([cb704499](https://github.com/oblique-bit/oblique/commit/cb7044994be49c44aa4e90ea1853d90652193409))
-- **schematics:** increase `maximumError` budget to 1.8mb to avoid error on build ([95e49a62](https://github.com/oblique-bit/oblique/commit/95e49a6286ee2b83df20af9e85640a9a33b867cf))
-- **utilities:** add API to focus with outline ([8cd67063](https://github.com/oblique-bit/oblique/commit/8cd670638280e432cda27800d8b934fcd2c9c98d))
+- **language:** remove `DateAdapter` warning ([98f3d36e](https://github.com/oblique-bit/oblique/commit/98f3d36edfd91bd6ad274ed0eb52df9397ea3f3f), OUI-3364)
+- **master-layout:** add support for parent main menu item without URL ([cc58b075](https://github.com/oblique-bit/oblique/commit/cc58b07576a6880662eb5e0a6025247bcc76759c), OUI-3326)
+- **master-layout:** deprecate `hasLogoOnScroll` and `reduceOnScroll` ([c2e08cb1](https://github.com/oblique-bit/oblique/commit/c2e08cb19f505dc98950e1d2874e7a7cd471ef9c), OUI-3387)
+- **material:** deprecate `ObSelectDirective` ([f069add7](https://github.com/oblique-bit/oblique/commit/f069add799b2c6dc37c0c447579a37a82ea9fdb5), OUI-3449)
+- **material:** deprecate `ObFormFieldModule` ([2a124305](https://github.com/oblique-bit/oblique/commit/2a124305d6d6268c4eaa16e752cb24a64ca3106a), OUI-3449)
+- **material:** deprecate `ObFormFieldDirective` ([835557e5](https://github.com/oblique-bit/oblique/commit/835557e550b51aef06befc00ef3d58baae33b2ce), OUI-3449)
+- **schematics:** remove `BrowserModule` from `app.module.ts` with ng-add ([7c39e3fb](https://github.com/oblique-bit/oblique/commit/7c39e3fb7706f8f6b0239fbd50fcd004c8de60aa), OUI-3370)
+- **schematics:** remove Angular version check for 'allowedCommonJsDependencies' config ([cb704499](https://github.com/oblique-bit/oblique/commit/cb7044994be49c44aa4e90ea1853d90652193409), OUI-3343)
+- **schematics:** increase `maximumError` budget to 1.8mb to avoid error on build ([95e49a62](https://github.com/oblique-bit/oblique/commit/95e49a6286ee2b83df20af9e85640a9a33b867cf), OUI-3342)
+- **utilities:** add API to focus with outline ([8cd67063](https://github.com/oblique-bit/oblique/commit/8cd670638280e432cda27800d8b934fcd2c9c98d), OUI-3274)
 
 # [12.0.4](https://github.com/oblique-bit/oblique/compare/12.0.3...12.0.4) (2024-11-29)
 
 ## Bug Fixes
 
-- **material:** deactivate stretchTabs per default ([d7366cdd](https://github.com/oblique-bit/oblique/commit/d7366cdd33ec09f3c6b3678d3ae173bc21c006f1))
-- **material:** add missing theme for pseudo-checkboxes ([183eb334](https://github.com/oblique-bit/oblique/commit/183eb33401c4dc23268cd81c1408f685066aaf99))
-- **material:** add missing shadow to mat-menu ([d65e6d2f](https://github.com/oblique-bit/oblique/commit/d65e6d2f3a5a6a3cf9c8947ec7c7918bbbc6c917))
-- **schematics:** provide `provideHttpClient` instead of deprecated `HttpClientModule` ([5924c7da](https://github.com/oblique-bit/oblique/commit/5924c7dacd226eb280624bc3992336619ea87033))
-- **service-navigation:** change `flex` to `inline-flex` for authentication widget ([e7c5e361](https://github.com/oblique-bit/oblique/commit/e7c5e361b077a756d17145459838e213d1ac5685))
+- **material:** deactivate stretchTabs per default ([d7366cdd](https://github.com/oblique-bit/oblique/commit/d7366cdd33ec09f3c6b3678d3ae173bc21c006f1), OUI-3394)
+- **material:** add missing theme for pseudo-checkboxes ([183eb334](https://github.com/oblique-bit/oblique/commit/183eb33401c4dc23268cd81c1408f685066aaf99), OUI-3399)
+- **material:** add missing shadow to mat-menu ([d65e6d2f](https://github.com/oblique-bit/oblique/commit/d65e6d2f3a5a6a3cf9c8947ec7c7918bbbc6c917), OUI-3416)
+- **schematics:** provide `provideHttpClient` instead of deprecated `HttpClientModule` ([5924c7da](https://github.com/oblique-bit/oblique/commit/5924c7dacd226eb280624bc3992336619ea87033), OUI-3381)
+- **service-navigation:** change `flex` to `inline-flex` for authentication widget ([e7c5e361](https://github.com/oblique-bit/oblique/commit/e7c5e361b077a756d17145459838e213d1ac5685), OUI-3420)
 
 # [12.0.3](https://github.com/oblique-bit/oblique/compare/12.0.2...12.0.3) (2024-11-22)
 
 ## Bug Fixes
 
-- **master-layout:** check for high contrast mode limited to init ([53924d2c](https://github.com/oblique-bit/oblique/commit/53924d2c69c6fdb3acba468d54119a11a751d16c))
+- **master-layout:** check for high contrast mode limited to init ([53924d2c](https://github.com/oblique-bit/oblique/commit/53924d2c69c6fdb3acba468d54119a11a751d16c), OUI-3383)
 
 # [12.0.2](https://github.com/oblique-bit/oblique/compare/12.0.1...12.0.2) (2024-11-15)
 
 ## Bug Fixes
 
-- **master-layout:** removes the padding around the service navigation in collapsed mode ([5e140b33](https://github.com/oblique-bit/oblique/commit/5e140b3356982c722f203ca303f8af8a00020234))
-- **master-layout:** don't process fragments if none is provided ([ddaf7028](https://github.com/oblique-bit/oblique/commit/ddaf7028f18b62d7222c31b593cfe69cdc723a2f))
-- **service-navigation:** increase the padding around the profile & authentication widgets ([1853ee4e](https://github.com/oblique-bit/oblique/commit/1853ee4e279688567e1936f60f261af2a7665abc))
+- **master-layout:** removes the padding around the service navigation in collapsed mode ([5e140b33](https://github.com/oblique-bit/oblique/commit/5e140b3356982c722f203ca303f8af8a00020234), OUI-3401)
+- **master-layout:** don't process fragments if none is provided ([ddaf7028](https://github.com/oblique-bit/oblique/commit/ddaf7028f18b62d7222c31b593cfe69cdc723a2f), OUI-3373)
+- **service-navigation:** increase the padding around the profile & authentication widgets ([1853ee4e](https://github.com/oblique-bit/oblique/commit/1853ee4e279688567e1936f60f261af2a7665abc), OUI-3401)
 
 # [12.0.1](https://github.com/oblique-bit/oblique/compare/12.0.0...12.0.1) (2024-11-01)
 
 ## Bug Fixes
 
-- **breadcrumb:** ensure accessibility using aria attributes ([9cabfc04](https://github.com/oblique-bit/oblique/commit/9cabfc044672645a513aea4fb7064f91cb1d359b))
-- **button:** make it an inline element ([d854f320](https://github.com/oblique-bit/oblique/commit/d854f32086acfa95ee6750e3e1d42233af9754f0))
-- **master-layout:** add a padding around the service navigation ([12a3dfe2](https://github.com/oblique-bit/oblique/commit/12a3dfe221080d57ca0a729566c5707404326f9c))
-- **service-navigation:** make sure the language selection's height is consistent ([506c5f1a](https://github.com/oblique-bit/oblique/commit/506c5f1a7a4c7743867e9d3dcd22cb0c77f2ee5d))
+- **breadcrumb:** ensure accessibility using aria attributes ([9cabfc04](https://github.com/oblique-bit/oblique/commit/9cabfc044672645a513aea4fb7064f91cb1d359b), OUI-3325)
+- **button:** make it an inline element ([d854f320](https://github.com/oblique-bit/oblique/commit/d854f32086acfa95ee6750e3e1d42233af9754f0), OUI-3324)
+- **master-layout:** add a padding around the service navigation ([12a3dfe2](https://github.com/oblique-bit/oblique/commit/12a3dfe221080d57ca0a729566c5707404326f9c), OUI-3386)
+- **service-navigation:** make sure the language selection's height is consistent ([506c5f1a](https://github.com/oblique-bit/oblique/commit/506c5f1a7a4c7743867e9d3dcd22cb0c77f2ee5d), OUI-3386)
 
 # [12.0.0](https://github.com/oblique-bit/oblique/compare/11.3.4...12.0.0) (2024-10-08)
 
 ## Bug Fixes
 
-- **popover:** styles overflowing popover ([056593a7](https://github.com/oblique-bit/oblique/commit/056593a7d46ae54b78679c3f432099ea93c5752e))
-- **schematics:** ng-add correctly removes default Angular favicon ([01092cd9](https://github.com/oblique-bit/oblique/commit/01092cd9719c8d101bcfa0517515ca5d78929a10))
-- **schematics:** ng-add add `src/assets` entry to Angular.json's assets configuration ([78a32a03](https://github.com/oblique-bit/oblique/commit/78a32a03abfd1339f11f47e4a1d197c49451f55d))
-- **service-navigation:** adjust styling of application popover content ([da51c286](https://github.com/oblique-bit/oblique/commit/da51c28613575d613abd3dc83519392d3e6aab22))
-- **styles:** add theme styling for mat-spinner ([a1366fe5](https://github.com/oblique-bit/oblique/commit/a1366fe5801bf9dfa569d77403953e89ab23f60a))
+- **popover:** styles overflowing popover ([056593a7](https://github.com/oblique-bit/oblique/commit/056593a7d46ae54b78679c3f432099ea93c5752e), OUI-3198)
+- **schematics:** ng-add correctly removes default Angular favicon ([01092cd9](https://github.com/oblique-bit/oblique/commit/01092cd9719c8d101bcfa0517515ca5d78929a10), OUI-3316)
+- **schematics:** ng-add add `src/assets` entry to Angular.json's assets configuration ([78a32a03](https://github.com/oblique-bit/oblique/commit/78a32a03abfd1339f11f47e4a1d197c49451f55d), OUI-3316)
+- **service-navigation:** adjust styling of application popover content ([da51c286](https://github.com/oblique-bit/oblique/commit/da51c28613575d613abd3dc83519392d3e6aab22), OUI-3198)
+- **styles:** add theme styling for mat-spinner ([a1366fe5](https://github.com/oblique-bit/oblique/commit/a1366fe5801bf9dfa569d77403953e89ab23f60a), OUI-3328)
 
 ## Features
 
-- **language:** remove `ObLanguageService` ([c055990a](https://github.com/oblique-bit/oblique/commit/c055990aa45148648c3c43fb3da6ea49d75c8908))
-- **master-layout:** make master layout logs when skiplink fragments are not focusable ([b7d3baed](https://github.com/oblique-bit/oblique/commit/b7d3baed833b1e120620542d7957873b360ff8fc))
-- **master-layout:** focus `H1` instead of `main` ([86faf85e](https://github.com/oblique-bit/oblique/commit/86faf85e565433a648fe1230f0a9cad8c087e846))
-- **master-layout:** focus `#content` when back to top button is clicked ([377d6f9f](https://github.com/oblique-bit/oblique/commit/377d6f9fbeff1a3a20a65b9ba473bf81fe99d4ea))
-- **popover:** add visibility change property ([49e93f9d](https://github.com/oblique-bit/oblique/commit/49e93f9d70d4412bf0654dbd902a072dc02ea157))
-- **schematics:** add check for multi-project applications ([7df624b1](https://github.com/oblique-bit/oblique/commit/7df624b1d2b85b1c0e2b09612a96b882fc64391b))
-- **schematics:** remove Frutiger font from ng-add schematics ([f3fadc46](https://github.com/oblique-bit/oblique/commit/f3fadc46bd057f1fa6b0ea30dffcf402c5f5131e))
-- **scrolling:** top control only scrolls if a `scrollTarget` is provided ([f2dc4536](https://github.com/oblique-bit/oblique/commit/f2dc4536c9ea4bf606eefab931d83f1c846be88b))
-- **scrolling:** emit an event when the back to top button is clicked ([2f6dc766](https://github.com/oblique-bit/oblique/commit/2f6dc766a656d3949dc11a602b5fd071b010cf3b))
-- **service-navigation:** don't show the authentication widget until `loginState` is known ([7e3f9ce6](https://github.com/oblique-bit/oblique/commit/7e3f9ce606e511e0a101f7c6f7a9362e9f54fdaa))
-- **service-navigation:** `loginState` only emits once the server responded ([0a194f36](https://github.com/oblique-bit/oblique/commit/0a194f36694d0f6ac744676bb2f9370842193ac0))
-- **service-navigation:** throw error in case of missing `pamsAppId` ([848f71a6](https://github.com/oblique-bit/oblique/commit/848f71a6eb4cf2d961aaaf110167e9b97f8d8d2f))
-- **translation:** improve italian translations ([2d4a2ffe](https://github.com/oblique-bit/oblique/commit/2d4a2ffeeaf89dcdb571642dc63f53083dfebda0))
+- **language:** remove `ObLanguageService` ([c055990a](https://github.com/oblique-bit/oblique/commit/c055990aa45148648c3c43fb3da6ea49d75c8908), OUI-3215)
+- **master-layout:** make master layout logs when skiplink fragments are not focusable ([b7d3baed](https://github.com/oblique-bit/oblique/commit/b7d3baed833b1e120620542d7957873b360ff8fc), OUI-3234)
+- **master-layout:** focus `H1` instead of `main` ([86faf85e](https://github.com/oblique-bit/oblique/commit/86faf85e565433a648fe1230f0a9cad8c087e846), OUI-3020)
+- **master-layout:** focus `#content` when back to top button is clicked ([377d6f9f](https://github.com/oblique-bit/oblique/commit/377d6f9fbeff1a3a20a65b9ba473bf81fe99d4ea), OUI-3019)
+- **popover:** add visibility change property ([49e93f9d](https://github.com/oblique-bit/oblique/commit/49e93f9d70d4412bf0654dbd902a072dc02ea157), OUI-1966)
+- **schematics:** add check for multi-project applications ([7df624b1](https://github.com/oblique-bit/oblique/commit/7df624b1d2b85b1c0e2b09612a96b882fc64391b), OUI-3292)
+- **schematics:** remove Frutiger font from ng-add schematics ([f3fadc46](https://github.com/oblique-bit/oblique/commit/f3fadc46bd057f1fa6b0ea30dffcf402c5f5131e), OUI-3297)
+- **scrolling:** top control only scrolls if a `scrollTarget` is provided ([f2dc4536](https://github.com/oblique-bit/oblique/commit/f2dc4536c9ea4bf606eefab931d83f1c846be88b), OUI-3019)
+- **scrolling:** emit an event when the back to top button is clicked ([2f6dc766](https://github.com/oblique-bit/oblique/commit/2f6dc766a656d3949dc11a602b5fd071b010cf3b), OUI-3019)
+- **service-navigation:** don't show the authentication widget until `loginState` is known ([7e3f9ce6](https://github.com/oblique-bit/oblique/commit/7e3f9ce606e511e0a101f7c6f7a9362e9f54fdaa), OUI-3293)
+- **service-navigation:** `loginState` only emits once the server responded ([0a194f36](https://github.com/oblique-bit/oblique/commit/0a194f36694d0f6ac744676bb2f9370842193ac0), OUI-3293)
+- **service-navigation:** throw error in case of missing `pamsAppId` ([848f71a6](https://github.com/oblique-bit/oblique/commit/848f71a6eb4cf2d961aaaf110167e9b97f8d8d2f), OUI-3142)
+- **translation:** improve italian translations ([2d4a2ffe](https://github.com/oblique-bit/oblique/commit/2d4a2ffeeaf89dcdb571642dc63f53083dfebda0), OUI-3285)
 
 ## BREAKING CHANGES
 
@@ -1080,161 +1080,161 @@
 
 ## Bug Fixes
 
-- **breadcrumb:** use regular params interpolation for translations ([6525aab7](https://github.com/oblique-bit/oblique/commit/6525aab7b5c312b5584a0bd29a7eafe8382775ad))
-- **breadcrumb:** do not force translation keys to start with i18n prefix ([ea251657](https://github.com/oblique-bit/oblique/commit/ea251657846ca6731e6ac51a68f2b30f1d446ecc))
-- **styles:** add theme styling for mat-spinner ([97d8c5db](https://github.com/oblique-bit/oblique/commit/97d8c5db419009ac390cf667361dde302f7c88e3))
+- **breadcrumb:** use regular params interpolation for translations ([6525aab7](https://github.com/oblique-bit/oblique/commit/6525aab7b5c312b5584a0bd29a7eafe8382775ad), OUI-3289)
+- **breadcrumb:** do not force translation keys to start with i18n prefix ([ea251657](https://github.com/oblique-bit/oblique/commit/ea251657846ca6731e6ac51a68f2b30f1d446ecc), OUI-3289)
+- **styles:** add theme styling for mat-spinner ([97d8c5db](https://github.com/oblique-bit/oblique/commit/97d8c5db419009ac390cf667361dde302f7c88e3), OUI-3301)
 
 # [11.3.3](https://github.com/oblique-bit/oblique/compare/11.3.2...11.3.3) (2024-08-30)
 
 ## Bug Fixes
 
-- **master-layout:** fix scroll to top behavior ([e5839299](https://github.com/oblique-bit/oblique/commit/e5839299a1c1020993c834cc97539eb6c9054579))
+- **master-layout:** fix scroll to top behavior ([e5839299](https://github.com/oblique-bit/oblique/commit/e5839299a1c1020993c834cc97539eb6c9054579), OUI-3240)
 
 # [11.3.2](https://github.com/oblique-bit/oblique/compare/11.3.1...11.3.2) (2024-07-19)
 
 ## Bug Fixes
 
-- **service-navigation:** increase icon size ([83f5b171](https://github.com/oblique-bit/oblique/commit/83f5b171b3dfecda14873a090bbe5e1b718444ff))
-- **service-navigation:** ensure the status icon are tied to their applications ([a9f8b640](https://github.com/oblique-bit/oblique/commit/a9f8b64071f578adab52c2c0b75ad3d430c755e1))
+- **service-navigation:** increase icon size ([83f5b171](https://github.com/oblique-bit/oblique/commit/83f5b171b3dfecda14873a090bbe5e1b718444ff), OUI-3232)
+- **service-navigation:** ensure the status icon are tied to their applications ([a9f8b640](https://github.com/oblique-bit/oblique/commit/a9f8b64071f578adab52c2c0b75ad3d430c755e1), OUI-3239)
 
 # [11.3.1](https://github.com/oblique-bit/oblique/compare/11.3.0...11.3.1) (2024-07-12)
 
 ## Bug Fixes
 
-- **master-layout:** correctly size external link icons in the footer ([069a87a1](https://github.com/oblique-bit/oblique/commit/069a87a11927101a0da98a49bee72e9a2a087ac1))
+- **master-layout:** correctly size external link icons in the footer ([069a87a1](https://github.com/oblique-bit/oblique/commit/069a87a11927101a0da98a49bee72e9a2a087ac1), OUI-3211)
 
 # [11.3.0](https://github.com/oblique-bit/oblique/compare/11.2.4...11.3.0) (2024-07-05)
 
 ## Bug Fixes
 
-- **input-clear:** prevent input clear icon from flickering during initial loading ([6d2800e8](https://github.com/oblique-bit/oblique/commit/6d2800e8e9bcdb64f8d71592bed5f3b9b117e282))
-- **master-layout:** make sure the menu item shadow don't overflow into the flyout ([098ffc1c](https://github.com/oblique-bit/oblique/commit/098ffc1c6bdde42e53d2e3552ae1965acda059ca))
-- **master-layout:** remove empty icon wrapper in the main navigation ([f71c0641](https://github.com/oblique-bit/oblique/commit/f71c0641ea3436d27dd3853aefd0da99c321d6a7))
-- **selectable:** remove `private` modifier on `disabled` input ([ac162a6b](https://github.com/oblique-bit/oblique/commit/ac162a6b6cfd0d9118e923ba1664760ad7e9f217))
+- **input-clear:** prevent input clear icon from flickering during initial loading ([6d2800e8](https://github.com/oblique-bit/oblique/commit/6d2800e8e9bcdb64f8d71592bed5f3b9b117e282), OUI-1548)
+- **master-layout:** make sure the menu item shadow don't overflow into the flyout ([098ffc1c](https://github.com/oblique-bit/oblique/commit/098ffc1c6bdde42e53d2e3552ae1965acda059ca), OUI-3132)
+- **master-layout:** remove empty icon wrapper in the main navigation ([f71c0641](https://github.com/oblique-bit/oblique/commit/f71c0641ea3436d27dd3853aefd0da99c321d6a7), OUI-3132)
+- **selectable:** remove `private` modifier on `disabled` input ([ac162a6b](https://github.com/oblique-bit/oblique/commit/ac162a6b6cfd0d9118e923ba1664760ad7e9f217), OUI-2993)
 
 ## Features
 
-- **language:** deprecate `ObLanguageService` ([da3953d9](https://github.com/oblique-bit/oblique/commit/da3953d9499a36a43028dfdfcab7bb615594c4a8))
-- **language:** deprecate `setLocaleOnAdapter` and automate its logic ([a8507418](https://github.com/oblique-bit/oblique/commit/a8507418c2e49f82a834ba5abb26651298dd42f4))
-- **master-layout:** reduce and harmonize padding on main navigation flyouts ([b3cd4da4](https://github.com/oblique-bit/oblique/commit/b3cd4da4f9342741b79ac84cd13598b0c306b820))
-- **selectable:** turn `ObSelectableGroup` into a custom form element ([5fca7f1d](https://github.com/oblique-bit/oblique/commit/5fca7f1ddaaf32ff7695f5fc1a2ff025dca033cb))
-- **selectable:** add generics for the `value` type ([b44beec7](https://github.com/oblique-bit/oblique/commit/b44beec759d2db14e6b664d2e05d2c24aac7bb78))
+- **language:** deprecate `ObLanguageService` ([da3953d9](https://github.com/oblique-bit/oblique/commit/da3953d9499a36a43028dfdfcab7bb615594c4a8), OUI-3136)
+- **language:** deprecate `setLocaleOnAdapter` and automate its logic ([a8507418](https://github.com/oblique-bit/oblique/commit/a8507418c2e49f82a834ba5abb26651298dd42f4), OUI-3136)
+- **master-layout:** reduce and harmonize padding on main navigation flyouts ([b3cd4da4](https://github.com/oblique-bit/oblique/commit/b3cd4da4f9342741b79ac84cd13598b0c306b820), OUI-3132)
+- **selectable:** turn `ObSelectableGroup` into a custom form element ([5fca7f1d](https://github.com/oblique-bit/oblique/commit/5fca7f1ddaaf32ff7695f5fc1a2ff025dca033cb), OUI-2993)
+- **selectable:** add generics for the `value` type ([b44beec7](https://github.com/oblique-bit/oblique/commit/b44beec759d2db14e6b664d2e05d2c24aac7bb78), OUI-3134)
 
 # [11.2.4](https://github.com/oblique-bit/oblique/compare/11.2.3...11.2.4) (2024-06-28)
 
 ## Bug Fixes
 
-- **material:** ensure form fields are fully grayed when disabled ([c8f01fef](https://github.com/oblique-bit/oblique/commit/c8f01fef0fae1328b14df095ca81d2ab4d2d3405))
-- **schematics:** only run mdc-migration if angular 17 is installed ([a152f16d](https://github.com/oblique-bit/oblique/commit/a152f16d8bfbe75127ce04be0c6ccdae61d6d6b3))
+- **material:** ensure form fields are fully grayed when disabled ([c8f01fef](https://github.com/oblique-bit/oblique/commit/c8f01fef0fae1328b14df095ca81d2ab4d2d3405), OUI-3179)
+- **schematics:** only run mdc-migration if angular 17 is installed ([a152f16d](https://github.com/oblique-bit/oblique/commit/a152f16d8bfbe75127ce04be0c6ccdae61d6d6b3), OUI-3145)
 
 # [11.2.3](https://github.com/oblique-bit/oblique/compare/11.2.2...11.2.3) (2024-06-14)
 
 ## Bug Fixes
 
-- **oblique:** export `package.json` and `oblique.mjs` from `package.json` ([3b2b82e3](https://github.com/oblique-bit/oblique/commit/3b2b82e3b8263d793068b99347a08a246091f16b))
+- **oblique:** export `package.json` and `oblique.mjs` from `package.json` ([3b2b82e3](https://github.com/oblique-bit/oblique/commit/3b2b82e3b8263d793068b99347a08a246091f16b), OUI-3177)
 
 # [11.2.2](https://github.com/oblique-bit/oblique/compare/11.2.1...11.2.2) (2024-06-14)
 
 ## Bug Fixes
 
-- **master-layout:** ensure the links area in the footer has the correct background color ([a160fb26](https://github.com/oblique-bit/oblique/commit/a160fb268aaf76dbf1ffa66cc8fe016e0ff04206))
-- **master-layout:** make sure that footer info is always correctly aligned ([b83884a3](https://github.com/oblique-bit/oblique/commit/b83884a32b9699a3d451634c8e12fa3b87fd08ea))
-- **master-layout:** display footer info below logo on small viewports ([88859583](https://github.com/oblique-bit/oblique/commit/88859583ed4c8abca3e97448789ebb472bc321c2))
-- **master-layout:** show separation line between header and content ([93ea192f](https://github.com/oblique-bit/oblique/commit/93ea192ff7662a320dbcf06579d5e60895fcd20c))
-- **service-navigation:** add `aria-hidden` to profile image ([5571832e](https://github.com/oblique-bit/oblique/commit/5571832ea8a8d9482aa7c97921b7b2dfce040432))
+- **master-layout:** ensure the links area in the footer has the correct background color ([a160fb26](https://github.com/oblique-bit/oblique/commit/a160fb268aaf76dbf1ffa66cc8fe016e0ff04206), OUI-3157)
+- **master-layout:** make sure that footer info is always correctly aligned ([b83884a3](https://github.com/oblique-bit/oblique/commit/b83884a32b9699a3d451634c8e12fa3b87fd08ea), OUI-3158)
+- **master-layout:** display footer info below logo on small viewports ([88859583](https://github.com/oblique-bit/oblique/commit/88859583ed4c8abca3e97448789ebb472bc321c2), OUI-3155)
+- **master-layout:** show separation line between header and content ([93ea192f](https://github.com/oblique-bit/oblique/commit/93ea192ff7662a320dbcf06579d5e60895fcd20c), OUI-3077)
+- **service-navigation:** add `aria-hidden` to profile image ([5571832e](https://github.com/oblique-bit/oblique/commit/5571832ea8a8d9482aa7c97921b7b2dfce040432), OUI-3122)
 
 # [11.2.1](https://github.com/oblique-bit/oblique/compare/11.2.0...11.2.1) (2024-06-07)
 
 ## Bug Fixes
 
-- **column-layout:** enhance toggles' and panels' accessibility ([04a20c5e](https://github.com/oblique-bit/oblique/commit/04a20c5ee781bf2abadd042e780d4608c1f83af1))
-- **master-layout:** make sure main navigation menus are correctly placed ([5e6907ab](https://github.com/oblique-bit/oblique/commit/5e6907ab80b0d6f8fd01484f01aabab7a789b8eb))
-- **master-layout:** toggle backdrop if a menu is opened ([d508b5ad](https://github.com/oblique-bit/oblique/commit/d508b5ad2242183eceb9ef73abafbb4332c634f2))
-- **material:** don't show two outlines in mat-native selects ([688825a1](https://github.com/oblique-bit/oblique/commit/688825a10408c55fce796e9347be08fc49d23f2a))
-- **material:** show caret in mat-native selects ([021c1a86](https://github.com/oblique-bit/oblique/commit/021c1a865acb483411090d96c3dfab74b801af8e))
-- **material:** use Oblique icons for table's sorting arrows ([762ae2e4](https://github.com/oblique-bit/oblique/commit/762ae2e4bfc5a6066a9f9613d88df512126ef883))
-- **schematics:** add SCSS variable interpolation and whitespaces in schematics home template ([15f9b249](https://github.com/oblique-bit/oblique/commit/15f9b2498a557cd67ac148f63e6b0c504a55efcd))
-- **schematics:** make sure the constructor is inserted in the correct place ([e87b0542](https://github.com/oblique-bit/oblique/commit/e87b0542c58e1d89ca3b0daf6793811a64c49477))
-- **schematics:** keep the source file indentation style for generated code ([749a3eef](https://github.com/oblique-bit/oblique/commit/749a3eef0f0788ba73a74fe64ff5b6a3f8af8f26))
-- **service-navigation:** don't issue `pamsAppId` warning if pams is not configured ([9c278c61](https://github.com/oblique-bit/oblique/commit/9c278c61c9744ec9e9abe88ab3f0f41897250873))
+- **column-layout:** enhance toggles' and panels' accessibility ([04a20c5e](https://github.com/oblique-bit/oblique/commit/04a20c5ee781bf2abadd042e780d4608c1f83af1), OUI-3123)
+- **master-layout:** make sure main navigation menus are correctly placed ([5e6907ab](https://github.com/oblique-bit/oblique/commit/5e6907ab80b0d6f8fd01484f01aabab7a789b8eb), OUI-3025)
+- **master-layout:** toggle backdrop if a menu is opened ([d508b5ad](https://github.com/oblique-bit/oblique/commit/d508b5ad2242183eceb9ef73abafbb4332c634f2), OUI-3093)
+- **material:** don't show two outlines in mat-native selects ([688825a1](https://github.com/oblique-bit/oblique/commit/688825a10408c55fce796e9347be08fc49d23f2a), OUI-3084)
+- **material:** show caret in mat-native selects ([021c1a86](https://github.com/oblique-bit/oblique/commit/021c1a865acb483411090d96c3dfab74b801af8e), OUI-3084)
+- **material:** use Oblique icons for table's sorting arrows ([762ae2e4](https://github.com/oblique-bit/oblique/commit/762ae2e4bfc5a6066a9f9613d88df512126ef883), OUI-3126)
+- **schematics:** add SCSS variable interpolation and whitespaces in schematics home template ([15f9b249](https://github.com/oblique-bit/oblique/commit/15f9b2498a557cd67ac148f63e6b0c504a55efcd), OUI-3053)
+- **schematics:** make sure the constructor is inserted in the correct place ([e87b0542](https://github.com/oblique-bit/oblique/commit/e87b0542c58e1d89ca3b0daf6793811a64c49477), OUI-3095)
+- **schematics:** keep the source file indentation style for generated code ([749a3eef](https://github.com/oblique-bit/oblique/commit/749a3eef0f0788ba73a74fe64ff5b6a3f8af8f26), OUI-3095)
+- **service-navigation:** don't issue `pamsAppId` warning if pams is not configured ([9c278c61](https://github.com/oblique-bit/oblique/commit/9c278c61c9744ec9e9abe88ab3f0f41897250873), OUI-3133)
 
 # [11.2.0](https://github.com/oblique-bit/oblique/compare/11.1.3...11.2.0) (2024-05-31)
 
 ## Bug Fixes
 
-- **material:** add missing shadow to `mat-menu` ([58fba9a6](https://github.com/oblique-bit/oblique/commit/58fba9a68e0c514335f248f337f501417a295d53))
-- **material:** cancel padding for button with a card within ([f257c560](https://github.com/oblique-bit/oblique/commit/f257c5603c6a1815eb01f2b8739eae2f8d5e8697))
-- **popover:** ensure the vertical scrollbar is added on the edge ([53739874](https://github.com/oblique-bit/oblique/commit/5373987445766912cc70b8b47c47dc891a939f19))
-- **schematics:** ensure the `.browserslistrc` file is present ([8e90687d](https://github.com/oblique-bit/oblique/commit/8e90687df3c134b12d6587ee77d7a14a88c5f344))
-- **selectable:** don't add `disabled` attribute when `disabled` is set to `false` ([722d9f21](https://github.com/oblique-bit/oblique/commit/722d9f21b3c0b5c5f38dff3435c3d1c59a8c1ae7))
-- **selectable:** add unsubscribe for mode$ ([d4bf07a6](https://github.com/oblique-bit/oblique/commit/d4bf07a679e63cadda852f5e470f7bc62e4562a2))
-- **service-navigation:** make sure the application list is always wide enough ([922543e3](https://github.com/oblique-bit/oblique/commit/922543e3b7e36bfec96fd032cfab75972dc96e27))
+- **material:** add missing shadow to `mat-menu` ([58fba9a6](https://github.com/oblique-bit/oblique/commit/58fba9a68e0c514335f248f337f501417a295d53), OUI-3105)
+- **material:** cancel padding for button with a card within ([f257c560](https://github.com/oblique-bit/oblique/commit/f257c5603c6a1815eb01f2b8739eae2f8d5e8697), OUI-3110)
+- **popover:** ensure the vertical scrollbar is added on the edge ([53739874](https://github.com/oblique-bit/oblique/commit/5373987445766912cc70b8b47c47dc891a939f19), OUI-3100)
+- **schematics:** ensure the `.browserslistrc` file is present ([8e90687d](https://github.com/oblique-bit/oblique/commit/8e90687df3c134b12d6587ee77d7a14a88c5f344), OUI-3034)
+- **selectable:** don't add `disabled` attribute when `disabled` is set to `false` ([722d9f21](https://github.com/oblique-bit/oblique/commit/722d9f21b3c0b5c5f38dff3435c3d1c59a8c1ae7), OUI-3091)
+- **selectable:** add unsubscribe for mode$ ([d4bf07a6](https://github.com/oblique-bit/oblique/commit/d4bf07a679e63cadda852f5e470f7bc62e4562a2), OUI-2995)
+- **service-navigation:** make sure the application list is always wide enough ([922543e3](https://github.com/oblique-bit/oblique/commit/922543e3b7e36bfec96fd032cfab75972dc96e27), OUI-3100)
 
 ## Features
 
-- **focus-invalid:** add new focus-invalid directive ([95494678](https://github.com/oblique-bit/oblique/commit/9549467826aee57e8cdf9dfc938c110eecd79bb3))
-- **master-layout:** apply the same styling to all links in the footer ([bcecab1b](https://github.com/oblique-bit/oblique/commit/bcecab1b8bf6bf452fb9b00b0f7d3ce6794151b9))
-- **rxjs-operators:** add `obPauseWhenPageHidden` operator ([31349b59](https://github.com/oblique-bit/oblique/commit/31349b59a10c5ffc0c0a8bc509fdf65d376398bb))
-- **selectable:** add `disabled` feature ([f5d98306](https://github.com/oblique-bit/oblique/commit/f5d983061fbe405089ec2a570387a36f4117761b))
-- **service-navigation:** pause the polling when the page is not visible ([69f3e97c](https://github.com/oblique-bit/oblique/commit/69f3e97c575a6468c4883e1492825b3d04c012a2))
+- **focus-invalid:** add new focus-invalid directive ([95494678](https://github.com/oblique-bit/oblique/commit/9549467826aee57e8cdf9dfc938c110eecd79bb3), OUI-3021)
+- **master-layout:** apply the same styling to all links in the footer ([bcecab1b](https://github.com/oblique-bit/oblique/commit/bcecab1b8bf6bf452fb9b00b0f7d3ce6794151b9), OUI-3043)
+- **rxjs-operators:** add `obPauseWhenPageHidden` operator ([31349b59](https://github.com/oblique-bit/oblique/commit/31349b59a10c5ffc0c0a8bc509fdf65d376398bb), OUI-2116)
+- **selectable:** add `disabled` feature ([f5d98306](https://github.com/oblique-bit/oblique/commit/f5d983061fbe405089ec2a570387a36f4117761b), OUI-2995)
+- **service-navigation:** pause the polling when the page is not visible ([69f3e97c](https://github.com/oblique-bit/oblique/commit/69f3e97c575a6468c4883e1492825b3d04c012a2), OUI-2116)
 
 # [11.1.3](https://github.com/oblique-bit/oblique/compare/11.1.2...11.1.3) (2024-05-24)
 
 ## Bug Fixes
 
-- **autocomplete:** ensure no error is thrown in `onModelTouched()` ([02e853b1](https://github.com/oblique-bit/oblique/commit/02e853b173a4192fcbb6722d1b1ef1fa6c34e022))
-- **master-layout:** show white logo when `HighContrastMode` is activated ([b9ee4514](https://github.com/oblique-bit/oblique/commit/b9ee451430ec1305181cca1d6f6f934e40c238fd))
-- **material:** adapt stepper error styling ([71c7f43f](https://github.com/oblique-bit/oblique/commit/71c7f43fd891076c1277aef8ee4dc8a6821e6953))
+- **autocomplete:** ensure no error is thrown in `onModelTouched()` ([02e853b1](https://github.com/oblique-bit/oblique/commit/02e853b173a4192fcbb6722d1b1ef1fa6c34e022), OUI-3107)
+- **master-layout:** show white logo when `HighContrastMode` is activated ([b9ee4514](https://github.com/oblique-bit/oblique/commit/b9ee451430ec1305181cca1d6f6f934e40c238fd), OUI-3056)
+- **material:** adapt stepper error styling ([71c7f43f](https://github.com/oblique-bit/oblique/commit/71c7f43fd891076c1277aef8ee4dc8a6821e6953), OUI-3057)
 
 # [11.1.2](https://github.com/oblique-bit/oblique/compare/11.1.1...11.1.2) (2024-05-17)
 
 ## Bug Fixes
 
-- **autocomplete:** reset options list when the formControl is reset ([fd98c04c](https://github.com/oblique-bit/oblique/commit/fd98c04ca1b0ed068e21562b960997c5baac60f9))
-- **button:** increase lateral padding ([145a29d9](https://github.com/oblique-bit/oblique/commit/145a29d9b8035507d006ea7727ddcd105ac874aa))
-- **material:** make sure the header card's padding is consistent ([7f393468](https://github.com/oblique-bit/oblique/commit/7f393468ebb77340ea3535255e71edf70b57294e))
-- **material:** make sure the card's top padding is consistent ([a929a92e](https://github.com/oblique-bit/oblique/commit/a929a92eadca05f2967ddd4e89d23884418ad4d5))
-- **schematics:** correctly handle new lines for windows when adding feature detection ([c826de10](https://github.com/oblique-bit/oblique/commit/c826de101d081c55a9fa2b981d05f08131d8406e))
-- **schematics:** prevent browser compatibility warning being shown in google search ([26a88fb2](https://github.com/oblique-bit/oblique/commit/26a88fb238e7be3b56921d551d1466959414baaf))
+- **autocomplete:** reset options list when the formControl is reset ([fd98c04c](https://github.com/oblique-bit/oblique/commit/fd98c04ca1b0ed068e21562b960997c5baac60f9), OUI-2396)
+- **button:** increase lateral padding ([145a29d9](https://github.com/oblique-bit/oblique/commit/145a29d9b8035507d006ea7727ddcd105ac874aa), OUI-3092)
+- **material:** make sure the header card's padding is consistent ([7f393468](https://github.com/oblique-bit/oblique/commit/7f393468ebb77340ea3535255e71edf70b57294e), OUI-3078)
+- **material:** make sure the card's top padding is consistent ([a929a92e](https://github.com/oblique-bit/oblique/commit/a929a92eadca05f2967ddd4e89d23884418ad4d5), OUI-3078)
+- **schematics:** correctly handle new lines for windows when adding feature detection ([c826de10](https://github.com/oblique-bit/oblique/commit/c826de101d081c55a9fa2b981d05f08131d8406e), OUI-3082)
+- **schematics:** prevent browser compatibility warning being shown in google search ([26a88fb2](https://github.com/oblique-bit/oblique/commit/26a88fb238e7be3b56921d551d1466959414baaf), OUI-3051)
 
 # [11.1.1](https://github.com/oblique-bit/oblique/compare/11.1.0...11.1.1) (2024-05-03)
 
 ## Bug Fixes
 
-- **external-link:** set missing `ObNavigationLink.isExternal` in main nav links ([1060075e](https://github.com/oblique-bit/oblique/commit/1060075e1b32e5027f73e534fc7bf4394855c5b0))
-- **master-layout:** don't apply `hasMaxWidth` on small screens ([aed65a70](https://github.com/oblique-bit/oblique/commit/aed65a70102ab3a746ae974cdd6edeae3af8adf1))
-- **nested-form:** make sure to unsubscribe to every Observable ([3c1c1030](https://github.com/oblique-bit/oblique/commit/3c1c10302b7ec03007aaa05be5d5a6283679be09))
-- **nested-form:** mark the component as touched when the focus is lost ([d2e752a4](https://github.com/oblique-bit/oblique/commit/d2e752a4e1536123c8ac15f4f7ea5f71c63e0929))
+- **external-link:** set missing `ObNavigationLink.isExternal` in main nav links ([1060075e](https://github.com/oblique-bit/oblique/commit/1060075e1b32e5027f73e534fc7bf4394855c5b0), OUI-2997)
+- **master-layout:** don't apply `hasMaxWidth` on small screens ([aed65a70](https://github.com/oblique-bit/oblique/commit/aed65a70102ab3a746ae974cdd6edeae3af8adf1), OUI-3041)
+- **nested-form:** make sure to unsubscribe to every Observable ([3c1c1030](https://github.com/oblique-bit/oblique/commit/3c1c10302b7ec03007aaa05be5d5a6283679be09), OUI-2763)
+- **nested-form:** mark the component as touched when the focus is lost ([d2e752a4](https://github.com/oblique-bit/oblique/commit/d2e752a4e1536123c8ac15f4f7ea5f71c63e0929), OUI-2763)
 
 # [11.1.0](https://github.com/oblique-bit/oblique/compare/11.0.3...11.1.0) (2024-04-26)
 
 ## Bug Fixes
 
-- **autocomplete:** escape special characters in the search term ([fae80bfe](https://github.com/oblique-bit/oblique/commit/fae80bfe3585ff75df7eff43e44bbafd71afdef2))
-- **autocomplete:** correct filter omitting matched results ([0c7dbbf0](https://github.com/oblique-bit/oblique/commit/0c7dbbf0aacdd844b25372f78d80e9c1777dea44))
-- **service-navigation:** properly identify applications ([6f23fc41](https://github.com/oblique-bit/oblique/commit/6f23fc41bd91e7942897b00143ea8d1d1bcd2f28))
+- **autocomplete:** escape special characters in the search term ([fae80bfe](https://github.com/oblique-bit/oblique/commit/fae80bfe3585ff75df7eff43e44bbafd71afdef2), OUI-2958)
+- **autocomplete:** correct filter omitting matched results ([0c7dbbf0](https://github.com/oblique-bit/oblique/commit/0c7dbbf0aacdd844b25372f78d80e9c1777dea44), OUI-2958)
+- **service-navigation:** properly identify applications ([6f23fc41](https://github.com/oblique-bit/oblique/commit/6f23fc41bd91e7942897b00143ea8d1d1bcd2f28), TPEFD-7481)
 
 ## Features
 
-- **global-events:** `obOutsideFilter` accepts generics of type `Event` ([389666c4](https://github.com/oblique-bit/oblique/commit/389666c462c19da391506e1b9fda47c06cea7c77))
-- **language:** change text for required fields ([e25eccc9](https://github.com/oblique-bit/oblique/commit/e25eccc984c77a6fa0603c841f2b4fa25e520eba))
-- **material:** add datepicker validation translations ([5df0526e](https://github.com/oblique-bit/oblique/commit/5df0526e69611ae1dbd3b7e104b6e5ee23420b3c))
-- **oblique:** add rule to prevent warnings from material ([abba4f57](https://github.com/oblique-bit/oblique/commit/abba4f5756f0d09cfe0c6f7628f525f09974beb3))
-- **schematics:** remove obsolete information regarding Frutiger from ng-add ([daa109ce](https://github.com/oblique-bit/oblique/commit/daa109ce9291ff210612414a4ed2f5888d2fd7fd))
-- **service-navigation:** empty the applications cache when the application is closed ([a4b2fec1](https://github.com/oblique-bit/oblique/commit/a4b2fec10224fdff8b5d82c2736d3c8d262df418))
+- **global-events:** `obOutsideFilter` accepts generics of type `Event` ([389666c4](https://github.com/oblique-bit/oblique/commit/389666c462c19da391506e1b9fda47c06cea7c77), OUI-2520)
+- **language:** change text for required fields ([e25eccc9](https://github.com/oblique-bit/oblique/commit/e25eccc984c77a6fa0603c841f2b4fa25e520eba), OUI-2972)
+- **material:** add datepicker validation translations ([5df0526e](https://github.com/oblique-bit/oblique/commit/5df0526e69611ae1dbd3b7e104b6e5ee23420b3c), OUI-2992)
+- **oblique:** add rule to prevent warnings from material ([abba4f57](https://github.com/oblique-bit/oblique/commit/abba4f5756f0d09cfe0c6f7628f525f09974beb3), OUI-3005)
+- **schematics:** remove obsolete information regarding Frutiger from ng-add ([daa109ce](https://github.com/oblique-bit/oblique/commit/daa109ce9291ff210612414a4ed2f5888d2fd7fd), OUI-2896)
+- **service-navigation:** empty the applications cache when the application is closed ([a4b2fec1](https://github.com/oblique-bit/oblique/commit/a4b2fec10224fdff8b5d82c2736d3c8d262df418), TPEFD-7792)
 
 # [11.0.3](https://github.com/oblique-bit/oblique/compare/11.0.2...11.0.3) (2024-04-19)
 
 ## Bug Fixes
 
-- **material:** make margin-top consistent for all mat-chip ([563a79fc](https://github.com/oblique-bit/oblique/commit/563a79fc910e6658959164dedffab5feffcb7333))
-- **material:** ensure that chip colors are applied for all types of chips ([e73453f2](https://github.com/oblique-bit/oblique/commit/e73453f21470f421bf2c1da9d79cd4ea58f2951d))
+- **material:** make margin-top consistent for all mat-chip ([563a79fc](https://github.com/oblique-bit/oblique/commit/563a79fc910e6658959164dedffab5feffcb7333), OUI-3016)
+- **material:** ensure that chip colors are applied for all types of chips ([e73453f2](https://github.com/oblique-bit/oblique/commit/e73453f21470f421bf2c1da9d79cd4ea58f2951d), OUI-3016)
 
 # [11.0.2](https://github.com/oblique-bit/oblique/compare/11.0.1...11.0.2) (2024-04-12)
 
 ## Bug Fixes
 
-- **service-navigation:** make sure cookie activity is only monitored if PAMS is activated ([f91ca52c](https://github.com/oblique-bit/oblique/commit/f91ca52c60c1c0824b13ae7252bb1145f1bacb01))
+- **service-navigation:** make sure cookie activity is only monitored if PAMS is activated ([f91ca52c](https://github.com/oblique-bit/oblique/commit/f91ca52c60c1c0824b13ae7252bb1145f1bacb01), OUI-2419)
 
 # [11.0.1](https://github.com/oblique-bit/oblique/compare/11.0.0...11.0.1) (2024-04-02)
 
@@ -1352,8 +1352,8 @@
 - **material:** remove legacy-chips-theme ([8c987a6](https://github.com/oblique-bit/oblique/commit/8c987a6d7da9cbe6aba7bf13fefcf0fd0d3a5973))
 - **material:** create `ObPaginator` directive ([7358f87](https://github.com/oblique-bit/oblique/commit/7358f87d18ae4ae93484fbe2dbda17a3ce94a434))
 - **material:** remove `ob-selected` class for chips ([5ecf39e](https://github.com/oblique-bit/oblique/commit/5ecf39ed289ae51c4faa538351e45a54595a0e53))
-- **material:** add `ObCheckboxDirective` & `ObCheckboxModule` ([f1c0b7a7](https://github.com/oblique-bit/oblique/commit/f1c0b7a7414cb3a6dd9ddfee174cf10de7e7b597))
-- **material:** add `ObFormFieldDirective` and `ObSelectDirective` directives ([4d3a8fd3](https://github.com/oblique-bit/oblique/commit/4d3a8fd33da5fdcc25d8e0bc45871621f021f8e1))
+- **material:** add `ObCheckboxDirective` & `ObCheckboxModule` ([f1c0b7a7](https://github.com/oblique-bit/oblique/commit/f1c0b7a7414cb3a6dd9ddfee174cf10de7e7b597), OUI-2219)
+- **material:** add `ObFormFieldDirective` and `ObSelectDirective` directives ([4d3a8fd3](https://github.com/oblique-bit/oblique/commit/4d3a8fd33da5fdcc25d8e0bc45871621f021f8e1), OUI-2178)
 - **nav-tree:** remove fake focus ([ae7b590](https://github.com/oblique-bit/oblique/commit/ae7b5909f2796804e429fbe659c0f029d1a76cee))
 - **nav-tree:** add `hasFilter` input ([609bd27](https://github.com/oblique-bit/oblique/commit/609bd27887564ad77cd169f05f18cf21afc176e2))
 - **nav-tree:** redesign to match wgl 2023 ([5159625](https://github.com/oblique-bit/oblique/commit/51596255a383529d98fe4d7c598c1e8c0235c485))
@@ -2243,7 +2243,7 @@
 - **material:** display `mat-slide-toggle` with `brand-primary` color ([c53c275](https://github.com/oblique-bit/oblique/commit/c53c275f181938d03a9c609f8b8ce13d95ed0b3e))
 - **material:** improve the alignment of the label of checkboxes and radio buttons ([b93236d](https://github.com/oblique-bit/oblique/commit/b93236da355571c3d5c472f176415f3b5bb6d020))
 - **material:** rework `mat-form-field`'s sizing ([e5ee9d6](https://github.com/oblique-bit/oblique/commit/e5ee9d634252f570330c9cbd79740c021d0fe498))
-- **material:** avoid circular dependency ([8e2979e0](https://github.com/oblique-bit/oblique/commit/e5ee9d634252f570330c9cbd79740c021d0fe498))
+- **material:** avoid circular dependency ([8e2979e0](https://github.com/oblique-bit/oblique/commit/e5ee9d634252f570330c9cbd79740c021d0fe498), OUI-1264)
 - **material:** support the Oblique icons ([64b32cd](https://github.com/oblique-bit/oblique/commit/64b32cdaaa9518693270722a2869c3bc97ef8d72))
 - **nested-form:** add missing mocks ([6b7684e](https://github.com/oblique-bit/oblique/commit/6b7684e184a0d8a025ac5cf1c2d93bd60824e9c9))
 - **notification:** correct the rendering of the close button ([0f7808e](https://github.com/oblique-bit/oblique/commit/0f7808e59ef83b29eb186682cd6c0e67e4fdf297))
