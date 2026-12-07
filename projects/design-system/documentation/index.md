@@ -43,7 +43,6 @@ Design tokens answer these demands directly.
 - Design tokens as JSON files for color, typography, dimension, and more
 - Modes: lightness (light/dark), emphasis, UI scale, typography context, density, viewport, motion
 - Figma library with token-based variables, styles and variable modes
-- Token-based CSS
 
 ### What this Design System release does not contain yet
 - No components, in the token JSON or in the Figma library. It currently holds variables and text/effect styles only; components will be added in 2027.
@@ -51,7 +50,6 @@ Design tokens answer these demands directly.
 ### Release artifacts
 - **Markdown documentation** — the token documentation, in git: link pending
 - **Token JSON** — the token source files, in git: link pending
-- **CSS** — built by the system developer from the released tokens: link pending
 - **Figma library** — the new token-based library (variables and styles, no components): link pending
 
 ### How this relates to Oblique
