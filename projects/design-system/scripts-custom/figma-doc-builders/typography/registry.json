@@ -2,13 +2,34 @@
   "schema": "ob.typography.registry.v1",
   "page": "🔤 Typography – Styles & Specimens",
   "allowedFiles": [],
+  "pageIntro": {
+    "intro": "We provide a set of text styles for federal applications. It adapts to the typography context: interface for applications, prose for long texts.",
+    "column1": [
+      { "heading": "Which styles are for product designers" },
+      { "text": "Use the heading and body styles in your designs, for page content such as titles, paragraphs and links:" },
+      { "list": [
+          "Headings: H1 to H6",
+          "Body: normal, link, strong and lead"
+        ] },
+      { "text": "Both follow the typography context mode. Set it on a frame to switch between interface and prose." },
+      { "heading": "Which styles are for system maintainers" },
+      { "text": "The authoring styles in t-shirt sizes are for building components. Static styles keep their size. Dynamic styles follow the UI scale mode (sm, md, lg). This page shows md: switch the mode on a frame to see sm or lg." }
+    ],
+    "column2": [
+      { "heading": "Styles and variables" },
+      { "text": "Figma text styles are based on single variables. These variables are not meant to be used or changed by product designers, so this page does not document them. You can still find them in the variables panel for reference." },
+      { "heading": "Links" },
+      { "text": "Read more in the typography documentation on GitHub.",
+        "links": { "typography documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/01-typography.md" } }
+    ]
+  },
   "componentNames": {
     "sectionBar":       "_docs/typography/section_bar",
     "sharedSectionBar": "_docs/shared/section_bar",
     "headerRow":        "_docs/typography/header_row",
     "row":              "_docs/typography/row",
     "groupHeader":      "_docs/shared/group_header",
-    "foundationBar":    "_building_blocks/shared/foundation_bar"
+    "foundationIntro":  "_building_blocks/shared/foundation_intro"
   },
   "foundationName": "Typography",
   "subgroups": {
@@ -45,7 +66,7 @@
         "purpose": "Heading text styles (H1–H6) for HTML document contexts. Switches between `interface` and `prose` typography contexts.",
         "guideline": "Pair semantically with HTML <h1>…<h6> elements. Heading scale comes from typography_context — set the parent's context mode to switch between interface and prose."
       },
-      "stylePrefix": "heading/",
+      "stylePrefix": ["heading/", "h/heading/"],
       "subtitle": "ob.h.heading",
       "grouping": "none"
     },
@@ -60,7 +81,7 @@
         "purpose": "Body / paragraph / link text styles used in HTML document contexts (interface and prose).",
         "guideline": "Default body style is `normal`; `strong` matches <strong>/<b>; `lead` is for opening paragraphs; `link` covers inline links."
       },
-      "stylePrefix": "body/",
+      "stylePrefix": ["body/", "h/body/"],
       "subtitle": "ob.h.body",
       "grouping": "none"
     },
@@ -75,7 +96,7 @@
         "purpose": "T-shirt sized composite text styles (font-family + weight + size + line-height + letter-spacing + paragraph-spacing) that do NOT change with the ui_scale mode.",
         "guideline": "Use for any text whose typographic dimensions must remain constant across ui_scale (sm / md / lg). Pair with the dimension foundation when laying out static layouts."
       },
-      "stylePrefix": "~authoring/static/",
+      "stylePrefix": ["~authoring/static/", "s/typography/authoring/static/"],
       "subtitle": "ob.s.typography.authoring.static",
       "grouping": "size_class"
     },
@@ -91,7 +112,7 @@
         "purpose": "T-shirt sized composite text styles that scale with the active ui_scale mode. Previewed at the page default (md). Switch the ui_scale mode on the containing frame to inspect sm or lg.",
         "guideline": "Use as the default body and label styles. Renders at the active ui_scale mode wherever applied."
       },
-      "stylePrefix": "~authoring/dynamic/",
+      "stylePrefix": ["~authoring/dynamic/", "s/typography/authoring/dynamic/"],
       "subtitle": "ob.s.typography.authoring.dynamic",
       "grouping": "size_class"
     }

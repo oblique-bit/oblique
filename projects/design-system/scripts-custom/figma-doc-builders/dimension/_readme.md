@@ -60,7 +60,7 @@ node scripts-custom/figma-doc-builders/dimension/build-dimension.js
 
 ## Prerequisites
 
-1. Figma Desktop running, with the file you want to build into open and active — typically **DesignSystem@Tokens V9.7** (file key `QpPWJjCglSlj9oNS5zGHkd`), but the builder runs against whatever file is active.
+1. Figma Desktop running, with the file you want to build into open and active — typically **DesignSystem@Tokens V9.9** (file key `7A7MvoktM02XVA7smntGvD`), but the builder runs against whatever file is active.
 2. `figma-ds-cli` connected — `figma-ds-cli connect` (Yolo) or `figma-ds-cli connect --safe`.
 3. The target page **📐 Dimension: Spacing & Sizing** must exist.
 
@@ -107,3 +107,17 @@ Exit policy: any error → exit 1. Warnings print but don't block.
   build log you don't recognize, they were probably a phantom from this.
 - **`_docs/shared/section_bar`'s wrong variant** — see "Components used"
   above; same bug, same fix commit (`6307d71d7`) as the `--validate` one.
+
+## Refresh a single row (`--token` / `--variable`)
+
+Rebuilds the table that owns the row in place from the live Figma variable (value, description, preview bar); other tables are not touched and on a clean page the other rows come out unchanged. Works on the canonical page (`registry.page`) and does not create a timestamped scratch page. A `--page` option still wins.
+
+```bash
+# token as shown in the Token Name column (dots)
+node build-dimension.js --token ob.s.dimension.dynamic.density.xs.px
+
+# Figma variable name (slashes or dots accepted)
+node build-dimension.js --variable ob/s/dimension/dynamic/density/xs/px
+```
+
+Every dimension row is built from a Figma variable, so both flags point to the same row here. A name with no variable in the file stops the run, and so does a flag without a value (exit 2). Only the table that owns the row is built and validated. A row that is not on the page yet is built and sorted into place.

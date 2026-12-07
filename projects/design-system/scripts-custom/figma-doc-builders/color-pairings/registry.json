@@ -5,14 +5,48 @@
   "varPathPrefix": "ob/s/color",
   "targetPageName": "🎨  Colors – Contrast Pairing",
   "rootFrameName": "color-pairing-build",
-  "foundationDescription": "Accessible color pairings derived from semantic color tokens — every foreground × background combination with WCAG 2.1 contrast ratios and AA/AAA pass/fail flags. Source for component contrast decisions. This page is locked to its own color mode — do not switch it manually. See the companion Light/Dark page for the other mode.",
+  "pageIntro": {
+    "intro": "We show the WCAG 2.1 contrast ratio of foreground and background pairs of the semantic color tokens, in light and dark mode. Use this page to choose a pair that fits your content.",
+    "column1": [
+      { "heading": "How to read a pairing" },
+      { "text": "Each pairing shows the two tokens, a preview, the contrast ratio and the WCAG result for normal and large text (AA and AAA). It also says what the pair is recommended for." },
+      { "text": "The pairings are grouped like the semantic colors on the Colors page. Brand is shown for reference only, without pairings.",
+        "links": { "Colors page": {"page": "Colors"} } }
+    ],
+    "byMode": {
+      "light": {
+        "column2": [
+          { "heading": "Light and dark mode" },
+          { "text": "This page shows light mode. The dark mode page shows the same pairs in dark mode. The mode of this page is fixed, so do not change it.",
+            "links": { "dark mode page": {"page": "Dark mode"} } },
+          { "heading": "How to use" },
+          { "text": "Choose the pair for your content, for example at least 4.5:1 for normal text (level AA). Use the tokens of that pair in your design." },
+          { "heading": "Links" },
+          { "text": "Read more in the color documentation on GitHub.",
+            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+        ]
+      },
+      "dark": {
+        "column2": [
+          { "heading": "Light and dark mode" },
+          { "text": "This page shows dark mode. The light mode page shows the same pairs in light mode. The mode of this page is fixed, so do not change it.",
+            "links": { "light mode page": {"page": "Light mode"} } },
+          { "heading": "How to use" },
+          { "text": "Choose the pair for your content, for example at least 4.5:1 for normal text (level AA). Use the tokens of that pair in your design." },
+          { "heading": "Links" },
+          { "text": "Read more in the color documentation on GitHub.",
+            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+        ]
+      }
+    }
+  },
   "componentNames": {
     "swatch": "_docs/color-pairings/contrast_swatch",
     "sectionBar": "_docs/shared/section_bar",
     "groupHeader": "_docs/shared/group_header",
     "pillSet": "_docs/color-pairings/wcag_pill",
     "recommendationBadgeSet": "_docs/color-pairings/wcag_recommendation_badge",
-    "foundationBar": "_building_blocks/shared/foundation_bar"
+    "foundationIntro": "_building_blocks/shared/foundation_intro"
   },
   "wcag": {
     "AA_normal": 4.5,

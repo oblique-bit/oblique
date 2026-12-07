@@ -3,8 +3,8 @@
 **Stale as of 2026-09-14 — verify against `registry.json` before trusting counts.**
 This file still describes 5 tables including "Header Variant"
 (`ob.c.header.variant`); `registry.json` only has 4 (`breakpoints`,
-`ranges`, `css_selectors`, `page_container`) — its source directory
-(`04_component/molecule/header`) doesn't exist in release 16. Not fixed as
+`ranges`, `css_selectors`, `page_container`); the header variant tokens
+(`04_component/molecule/header`, a temporary Figma-only pseudo header) have no table in it. Not fixed as
 part of the 2026-09-14 work below; flagging so this doesn't mislead anyone
 in the meantime.
 
@@ -12,7 +12,7 @@ Generates the **entire 📱 Responsiveness** Figma docs page from `src/lib/theme
 
 ## Which file the builder writes to
 
-The target file is `registry.json` → `figmaFile` ("Oblique Design System R16 Prep"). The builder passes it to `figma-ds-cli` as `FIGMA_TAB`, and the plugin code stops before writing anything if the open file has a different name (error `FILE`). Note: `figma-ds-cli` keeps one long-running daemon that remembers its tab. If you get the `FILE` error, restart it for the right file: `FIGMA_TAB="Oblique Design System R16 Prep" figma-ds-cli daemon restart`. `--validate` never creates a page; it stops with "page not found".
+The target file is `registry.json` → `figmaFile` ("Oblique Design System R16 Prep"). The builder passes it to `figma-ds-cli` as `FIGMA_FILE`, and the plugin code stops before writing anything if the open file has a different name (error `FILE`). Note: `figma-ds-cli` keeps one long-running daemon that remembers its file. If you get the `FILE` error, restart it for the right file: `FIGMA_FILE="Oblique Design System R16 Prep" figma-ds-cli daemon restart`. `--validate` never creates a page; it stops with "page not found".
 
 ## Applied Viewport Modes
 
@@ -26,7 +26,7 @@ The illustration comes from the component `_docs/viewport/applied_viewport_modes
 
 No manual step is needed after a build. The builder also adds the hidden `__sectionSubTitle` text layer to the `_docs/shared/section_bar` variants if they do not have it (needed for "Global Tokens").
 
-If mode frames already exist on the page, a run leaves them and only repairs the width binding. To rebuild the illustration, remove the mode frames, their labels and the section bar first. The validation expects one mode frame per viewport mode, bound to `min_width` and as wide as that mode's `min_width`.
+If mode frames already exist on the page, a run does not make them again: it repairs the width binding and moves the frames, their labels, the note and the section bar as one group, so that they start 64 px below the Viewport Output frame (that frame grows with the page intro and the tables; without the move it would cover them). To rebuild the illustration, remove the mode frames, their labels and the section bar first. The validation expects one mode frame per viewport mode, bound to `min_width` and as wide as that mode's `min_width`.
 
 The 5 tables:
 
@@ -65,7 +65,7 @@ Section title / purpose / guideline / subtitle / tier letter all come from `regi
 
 The tier subtitles ("Global Tokens", "Semantic Tokens", "Component Tokens") of the tier header bars come from `registry.json` → `tierSubtitles`. They are shown in the text layer `__sectionSubTitle` of the `section_bar` variants; the builder adds that layer (hidden by default) when a variant has none.
 
-The **foundation bar** description is the umbrella family-doc text at `01_global/mode_collection/viewport.json` → `ob.g.mode_collection.viewport.token_family_docs.$description`. Token Studio does not push family-docs to Figma variables (`export: false` on `kind: family_docs`), so the builder reads it Node-side. The foundation name (`Responsiveness`) comes from `registry.json` → `foundationName`.
+The **page header** texts (intro and two columns) come from `registry.json` → `pageIntro`; `../_shared/page-intro.plugin.js` fills them (format in that file). The family description of the tokens (`token_family_docs`) is not shown on the page. The foundation name (`Responsiveness`) comes from `registry.json` → `foundationName`.
 
 ## Usage
 
@@ -90,13 +90,13 @@ node scripts-custom/figma-doc-builders/viewport/build-viewport.js
 
 ## Prerequisites
 
-1. Figma Desktop running, with **DesignSystem@Tokens V9.7** (file key `QpPWJjCglSlj9oNS5zGHkd`) open and active.
+1. Figma Desktop running, with **DesignSystem@Tokens V9.9** (file key `7A7MvoktM02XVA7smntGvD`) open and active.
 2. `figma-ds-cli` daemon healthy — `figma-ds-cli daemon diagnose`.
 3. Target page **📱 Responsiveness** exists. (Builder creates it if missing.)
 
 ## Components used
 
-- `_building_blocks/shared/foundation_bar` — page header bar (foundation name, description, build-provenance meta). The shared master the dimension / typography / colour builders also populate.
+- `_building_blocks/shared/foundation_intro` — page header (foundation name, intro, two text columns, build-provenance meta). The shared template the dimension / typography / colour builders also fill. A `__foundation_bar` from an older build is swapped to it.
 - `_docs/viewport/applied_viewport_modes` — the Applied Viewport Modes illustration, componentised onto the **🔧 Utilities** page (`_building_blocks/viewport` section). The builder only places an instance; the artwork lives in the master and is edited there.
 - `_docs/shared/section_bar` — section header (tier letter, title, subtitle, description)
 - `_docs/viewport/header_row` (COMPONENT_SET: `type=single_value`, `type=muliti_value`)
@@ -114,10 +114,10 @@ single-table tier sits directly in the wrapper.
 
 ```
 📱 Responsiveness  (page)
-└─ Viewport Output                (outer frame, direct page child — VERTICAL, gap=64)
-   ├─ __foundation_bar            (instance of _building_blocks/shared/foundation_bar)
-   ├─ Viewport Tables             (wrapper, HORIZONTAL auto-layout, gap=64)
-   │  ├─ Column: G                (VERTICAL, gap=64)
+└─ Viewport Output                (outer frame, direct page child — VERTICAL, gap=24)
+   ├─ __foundation_intro          (instance of _building_blocks/shared/foundation_intro)
+   ├─ Viewport Tables             (wrapper, HORIZONTAL auto-layout, gap=24)
+   │  ├─ Column: G                (VERTICAL, gap=24)
    │  │  ├─ _docs/shared/section_bar   (tier-G header — full 1628 width)
    │  │  ├─ Table: breakpoints         (box; section_bar tier letter hidden)
    │  │  ├─ Table: ranges
@@ -145,7 +145,8 @@ Every build runs `validatePage()` at the end. `--validate` runs the same checks 
 | `SECTBAR` | Section bar `__sectionTitle` is non-empty |
 | `COUNT` | Data row count matches materialized row count from JSON |
 | `EMPTY` | Each row's `Cell: Token Name` text is non-empty |
-| `FBAR` | Outer frame has exactly one `__foundation_bar` instance (warns if its `$build_generation_meta` is empty) |
+| `FBAR` | Outer frame has exactly one `__foundation_intro` instance (warns if its `$build_generation_meta` is empty) |
+| `INTRO` | The page header could not be filled from `pageIntro` (missing text layer, link text not in its paragraph, link page not found) |
 | `WRAP` | Outer frame has exactly one `Viewport Tables` wrapper |
 | `APPLIED` | Outer frame has exactly one `__applied_viewport_modes` instance |
 
@@ -153,7 +154,7 @@ Every build runs `validatePage()` at the end. `--validate` runs the same checks 
 
 ## Idempotency
 
-A full build (`node build-viewport.js`, no `--table`) clears the **Viewport Tables** wrapper and rebuilds every tier from scratch, then refreshes the `__foundation_bar` (name, description, provenance meta) and re-asserts the `__applied_viewport_modes` instance. The outer **Viewport Output** frame and the page are kept; child order is re-enforced to `[foundation_bar, tables, applied]`. `--table <id>` replaces just that one table box in place, wherever it sits (directly in the wrapper or inside a tier column), and leaves the page chrome untouched. Manual edits inside the outer frame are not preserved — `registry.json` plus the token JSON are the source of truth.
+A full build (`node build-viewport.js`, no `--table`) clears the **Viewport Tables** wrapper and rebuilds every tier from scratch, then refreshes the `__foundation_intro` (name, intro, provenance meta) and re-asserts the `__applied_viewport_modes` instance. The outer **Viewport Output** frame and the page are kept; child order is re-enforced to `[foundation_intro, tables, applied]`. `--table <id>` replaces just that one table box in place, wherever it sits (directly in the wrapper or inside a tier column), and leaves the page chrome untouched. Manual edits inside the outer frame are not preserved — `registry.json` plus the token JSON are the source of truth.
 
 ## Adding a table
 
@@ -195,3 +196,20 @@ The builder picks the row component variant from `kind`: `single` or `multi`.
   baked default was. Now prefers `setProperties()` (matching the pattern in
   `../dimension/build-dimension.js`) with a direct node-write fallback
   using the real node name.
+
+## Refresh a single row (`--token` / `--variable`)
+
+Replaces one row in place, everything else on the page stays as it is. The row keeps its position.
+
+```bash
+# the token as shown in the Token Name column (dots). Works for every row, also for JSON-only tokens
+node build-viewport.js --token ob.s.dimension.viewport.min_width
+
+# a Figma variable (slashes or dots). Stops with an error if the open file has no such variable
+node build-viewport.js --variable ob/s/dimension/viewport/min_width
+```
+
+- `--token` and `--variable` name the same row but are not the same thing. Tokens such as `ob.g.mode_collection.viewport.range.*` have no Figma variable, so only `--token` finds them.
+- A name that matches no row (or more than one) stops the run before Figma is touched. So does a flag without a value (exit 2).
+- A row that is missing on the page is inserted where the source order puts it.
+- The table is validated afterwards like in every run.

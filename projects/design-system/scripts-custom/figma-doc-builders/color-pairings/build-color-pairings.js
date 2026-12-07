@@ -34,13 +34,19 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const CLI         = process.env.FIG_CLI || 'figma-ds-cli';
+const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
+// Figma-side code shared by the builders (page intro); inlined into the eval script.
+const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
 const REPO_ROOT   = path.resolve(HERE, '..', '..', '..');
 const JSON_OUT    = path.join(HERE, 'contrast-pairings.json');
 const MD_OUT      = path.join(HERE, 'accessible-pairings.md');
-const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(process.env.HOME || '', 'figma-cli');
+const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
+// figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
+// `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
+// cannot start without a shell. FIG_CLI (a full command) still replaces both.
+const CLI_ARGS = process.env.FIG_CLI ? [] : [path.join(FIG_CLI_DIR, 'src', 'index.js')];
 
 // ── CLI args ───────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
@@ -62,7 +68,7 @@ function runEval(scriptText) {
   const tmp = path.join(os.tmpdir(), `cp-build-${process.pid}-${Date.now()}.js`);
   fs.writeFileSync(tmp, scriptText);
   try {
-    const res = spawnSync(CLI, ['run', tmp], {
+    const res = spawnSync(CLI, [...CLI_ARGS, 'run', tmp], {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
       cwd: FIG_CLI_DIR,
@@ -339,7 +345,7 @@ async function buildSwatchRecord(pair, varMap, lightnessModeId) {
 }
 
 // ── visual builders (only when WRITE) ─────────────────────────────────────
-let swatchComp, sectionBarComp, groupHeaderComp, pillSetComp, recommendationBadgeSetComp, foundationBarComp;
+let swatchComp, sectionBarComp, groupHeaderComp, pillSetComp, recommendationBadgeSetComp, foundationIntroComp;
 
 async function loadComponents() {
   // Figma now requires explicit page loading before accessing children of
@@ -356,8 +362,8 @@ async function loadComponents() {
   groupHeaderComp           = found[registry.componentNames.groupHeader] || null;
   pillSetComp               = found[registry.componentNames.pillSet] || null;
   recommendationBadgeSetComp = found[registry.componentNames.recommendationBadgeSet] || null;
-  foundationBarComp         = found[registry.componentNames.foundationBar] || null;
-  L('components: swatch=' + !!swatchComp + ' sectionBar=' + !!sectionBarComp + ' groupHeader=' + !!groupHeaderComp + ' pillSet=' + !!pillSetComp + ' recommendationBadgeSet=' + !!recommendationBadgeSetComp + ' foundationBar=' + !!foundationBarComp);
+  foundationIntroComp       = found[registry.componentNames.foundationIntro] || null;
+  L('components: swatch=' + !!swatchComp + ' sectionBar=' + !!sectionBarComp + ' groupHeader=' + !!groupHeaderComp + ' pillSet=' + !!pillSetComp + ' recommendationBadgeSet=' + !!recommendationBadgeSetComp + ' foundationIntro=' + !!foundationIntroComp);
 }
 
 function findPillVariant(level, passed) {
@@ -383,7 +389,13 @@ function _cpPageBg(modeName) { return modeName === 'dark' ? _PAGE_BG_DARK : _PAG
 // for scratch runs (provenance.pageTs is fixed at Node-side launch, so
 // every call site lands on the same page even across minute boundaries).
 function _cpModeSuffix(modeName) { return modeName === 'dark' ? ' Dark' : ' Light'; }
-function _cpBasePageName(modeName) { return (pageOverride || registry.targetPageName) + _cpModeSuffix(modeName); }
+// "--page '{Mode} mode'" names the two pages directly ("Light mode", "Dark mode"):
+// {Mode} becomes Light or Dark and no suffix is added.
+function _cpBasePageName(modeName) {
+  const base = pageOverride || registry.targetPageName;
+  if (base.includes('{Mode}')) return base.replace('{Mode}', modeName === 'dark' ? 'Dark' : 'Light');
+  return base + _cpModeSuffix(modeName);
+}
 function _cpResolvedPageName(modeName) {
   const base = _cpBasePageName(modeName);
   if (pageOverride) return base;
@@ -806,11 +818,11 @@ async function validateSectionBar(sb, catName, catCfg) {
   return issues;
 }
 
-// Foundation bar: instance of _building_blocks/shared/foundation_bar pinned
-// at the top of the build page. Replaces the older standalone __build_header
-// TEXT. Carries the foundation name + per-page description + provenance meta.
+// Page header: instance of _building_blocks/shared/foundation_intro pinned
+// at the top of the build page. Carries the foundation name, the page intro
+// (registry.json pageIntro, filled by _shared/page-intro.plugin.js) and the
+// provenance meta.
 const _CP_OUTER_NAME          = 'Color Pairings Output';
-const _CP_FOUNDATION_BAR_NAME = '__foundation_bar';
 const _CP_FOUNDATION_NAME     = 'Colors – Contrast Pairings';
 
 function _cpFindFoundationNameNode(inst) {
@@ -823,7 +835,7 @@ function _cpFindFoundationNameNode(inst) {
   return titles.length ? titles[titles.length - 1] : null;
 }
 
-async function ensureCpHeaderAndOuter(page, root, metaText) {
+async function ensureCpHeaderAndOuter(page, root, metaText, modeName) {
   let outer = page.children.find(c => c.type === 'FRAME' && c.name === _CP_OUTER_NAME);
   if (!outer) {
     outer = figma.createFrame();
@@ -848,29 +860,23 @@ async function ensureCpHeaderAndOuter(page, root, metaText) {
     if (c.type === 'TEXT' && c.name === '__build_header') { try { c.remove(); } catch {} }
   }
 
-  // Foundation bar instance: find or create. foundationBarComp is loaded by
-  // loadComponents().
-  let bar = outer.children.find(c => c.type === 'INSTANCE' && c.name === _CP_FOUNDATION_BAR_NAME);
-  if (!bar) {
-    if (!foundationBarComp) { L('foundationBar component missing — skipping header'); return outer; }
-    try { bar = foundationBarComp.createInstance(); }
-    catch (e) { L('foundationBar createInstance failed: ' + e.message); return outer; }
-    bar.name = _CP_FOUNDATION_BAR_NAME;
-    outer.insertChild(0, bar);
-  } else {
-    try { outer.insertChild(0, bar); } catch {}
-  }
-  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_bar FILL failed: ' + e.message); }
+  // Header instance: find (or swap the old __foundation_bar) or create.
+  // foundationIntroComp is loaded by loadComponents().
+  if (!foundationIntroComp) { pageIntroProblems.push('component ' + registry.componentNames.foundationIntro + ' not found'); return outer; }
+  let bar;
+  try { bar = await pageIntroEnsureInstance(outer, foundationIntroComp); }
+  catch (e) { pageIntroProblems.push('header instance failed: ' + e.message); return outer; }
+  try { outer.insertChild(0, bar); } catch {}
+  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_intro FILL failed: ' + e.message); }
   try { bar.layoutAlign = 'STRETCH'; } catch {}
 
   const nameNode = _cpFindFoundationNameNode(bar);
   if (nameNode) await setText(nameNode, _CP_FOUNDATION_NAME);
-  // $foundation_description ← registry.foundationDescription (pairings is
-  // derivative — no semantic JSON family, so we keep the description string in
-  // the builder registry rather than a token family-doc).
-  const descNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$foundation_description');
-  const descText = (registry && registry.foundationDescription) || null;
-  if (descNode && descText) await setText(descNode, descText);
+  // Intro + two columns ← registry.pageIntro; the entries of
+  // pageIntro.byMode[modeName] replace the shared ones on that mode's page.
+  const pi = registry.pageIntro;
+  const intro = pi ? Object.assign({}, pi, (pi.byMode || {})[modeName] || {}) : null;
+  for (const p of await pageIntroFill(bar, intro)) pageIntroProblems.push(modeName + ': ' + p);
   const metaNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$build_generation_meta');
   if (metaNode) await setText(metaNode, metaText);
   return outer;
@@ -1096,7 +1102,7 @@ try {
       parts.push(errCount + ' error' + (errCount === 1 ? '' : 's'));
       parts.push(durSec + 's');
       const headerText = parts.join(' · ');
-      const outer = await ensureCpHeaderAndOuter(targetPage, root, headerText);
+      const outer = await ensureCpHeaderAndOuter(targetPage, root, headerText, modeName);
       try { outer.x = 0; outer.y = 0; } catch {}
     }
 
@@ -1109,7 +1115,7 @@ try {
 
   const validate = { light: lightResult.validate, dark: darkResult ? darkResult.validate : null };
 
-  return { result: out, validate, log };
+  return { result: out, validate, log, pageIntroProblems };
 } catch (e) {
   return { error: e.message, stack: e.stack, log };
 }
@@ -1133,6 +1139,7 @@ const payload = { registry, mode: MODE, onlyCategory: ONLY_CATEGORY, pageOverrid
 if (PAGE_OVERRIDE) console.log('  Page override: ' + PAGE_OVERRIDE);
 const script = `(async () => {
   const PAYLOAD = ${JSON.stringify(payload)};
+  ${PAGE_INTRO_CODE}
   ${PLUGIN_CODE}
 })()`;
 
@@ -1165,6 +1172,11 @@ if (parsed.result) {
     console.log('Wrote ' + path.relative(REPO_ROOT, MD_OUT));
   }
 }
+
+// Page header: problems while filling the intro from registry.json pageIntro.
+const introProblems = parsed.pageIntroProblems || [];
+if (introProblems.length) { console.error('Page intro:'); for (const p of introProblems) console.error('  ' + p); }
+else if (MODE !== 'export' && MODE !== 'validate') console.log('Page intro: OK');
 
 // Validation summary + non-zero exit on errors. parsed.validate is
 // { light: {errors, warnings, stats}, dark: {...} } — one page per mode.
@@ -1210,3 +1222,5 @@ if (parsed.validate) {
   console.log('');
   console.log('Validation OK.');
 }
+
+if (introProblems.length) process.exit(1);

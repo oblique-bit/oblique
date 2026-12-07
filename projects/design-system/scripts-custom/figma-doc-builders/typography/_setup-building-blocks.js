@@ -28,14 +28,18 @@ const os            = require('os');
 const path          = require('path');
 const { spawnSync } = require('child_process');
 
-const CLI         = process.env.FIG_CLI || 'figma-ds-cli';
-const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(process.env.HOME || '', 'figma-cli');
+const CLI         = process.env.FIG_CLI || process.execPath;
+const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
+// figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
+// `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
+// cannot start without a shell. FIG_CLI (a full command) still replaces both.
+const CLI_ARGS = process.env.FIG_CLI ? [] : [path.join(FIG_CLI_DIR, 'src', 'index.js')];
 
 function runEval(scriptText) {
   const tmp = path.join(os.tmpdir(), `typo-setup-${process.pid}-${Date.now()}.js`);
   fs.writeFileSync(tmp, scriptText);
   try {
-    const res = spawnSync(CLI, ['run', tmp], {
+    const res = spawnSync(CLI, [...CLI_ARGS, 'run', tmp], {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
       cwd: FIG_CLI_DIR,

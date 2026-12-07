@@ -39,6 +39,10 @@ node build-color-pairings.js --mode export
 # Exits 1 if any errors (CI-friendly).
 node build-color-pairings.js --mode validate
 
+# Build into other pages: "<name> Light" / "<name> Dark", or with {Mode}
+# exactly "Light mode" / "Dark mode" (the page names after cosmetics)
+node build-color-pairings.js --mode figma --page "{Mode} mode"
+
 # Restrict to a single category (for fast iteration during development)
 node build-color-pairings.js --category neutral
 node build-color-pairings.js --mode figma --category status
@@ -69,7 +73,7 @@ node scripts-custom/figma-doc-builders/color-pairings/build-color-pairings.js
 
 ## Prerequisites
 
-1. Figma Desktop running, with the file you want to build into open and active — typically **DesignSystem@Tokens V9.7** (file key `QpPWJjCglSlj9oNS5zGHkd`), but the builder runs against whatever file is active.
+1. Figma Desktop running, with the file you want to build into open and active — typically **DesignSystem@Tokens V9.9** (file key `7A7MvoktM02XVA7smntGvD`), but the builder runs against whatever file is active.
 2. `figma-ds-cli` connected — `figma-ds-cli connect` (Yolo) or `figma-ds-cli connect --safe`.
 3. The target page **🎨  Colors – Contrast Pairing Light / Dark** must exist (the build refuses to run otherwise).
 
@@ -91,6 +95,7 @@ node scripts-custom/figma-doc-builders/color-pairings/build-color-pairings.js
      - Root frame `color-pairing-build` (any prior copy is removed, nothing else on the page is touched).
      - One `category-<name>` frame per category, with `_Section Bar` header.
      - For grouped categories (status, free): `_Color Token Group Header` before each group, then row frames of `_ContrastSwatch` instances with `previewArea` / `colorDot` / `sample-link` fills bound to live variables.
+     - Page header: instance `__foundation_intro` of `_building_blocks/shared/foundation_intro`, texts from `registry.json` → `pageIntro` (filled by `../_shared/page-intro.plugin.js`). `pageIntro.byMode.light` / `.dark` replace the shared entries on that mode's page (the "Light and dark mode" column links to the other page).
 
 ## Registry shape (`registry.json`)
 

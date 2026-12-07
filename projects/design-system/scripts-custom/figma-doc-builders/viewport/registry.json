@@ -5,12 +5,28 @@
   "outerName": "Viewport Output",
   "figmaFile": "Oblique Design System R16 Prep",
   "allowedFiles": [],
+  "pageIntro": {
+    "intro": "We provide modes for different types of devices, so one layout adapts from mobile to extra-large desktop. There are six viewport modes, from xs to 2xl.",
+    "column1": [
+      { "heading": "Viewport ranges" },
+      { "text": "Each range starts at a breakpoint and ends one pixel before the next one, so ranges do not overlap. The 2xl range has no upper limit. The system also sets a minimum page width for the xs range." },
+      { "heading": "Page container widths" },
+      { "text": "Each viewport mode sets the minimum and maximum width of the page container. Frames use these values to show the layout at each screen size. The examples at the bottom of the page show one layout in each viewport mode." }
+    ],
+    "column2": [
+      { "heading": "Which tokens are for product designers" },
+      { "text": "In designs, set the viewport mode on a frame and use the page container widths. Breakpoints, ranges and CSS classes are for developers. The header variant token is temporary and only for this documentation." },
+      { "heading": "Links" },
+      { "text": "Read more in the viewport documentation on GitHub.",
+        "links": { "viewport documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/04-modes/06-viewport.md" } }
+    ]
+  },
   "componentNames": {
     "sectionBar":           "_docs/shared/section_bar",
     "headerRow":            "_docs/viewport/header_row",
     "row":                  "_docs/viewport/row",
     "groupHeader":          "_docs/shared/group_header",
-    "foundationBar":        "_building_blocks/shared/foundation_bar",
+    "foundationIntro":      "_building_blocks/shared/foundation_intro",
     "appliedViewportModes": "_docs/viewport/applied_viewport_modes"
   },
   "foundationName": "Responsiveness",
@@ -130,7 +146,10 @@
           "xl",
           "2xl"
         ],
-        "tokenNameTemplate": "ob.c.header.<leaf>"
+        "tokenNameTemplate": "ob.c.header.<leaf>",
+      "leafDescriptions": {
+        "variant": "[FIGMA-ONLY] Pseudo / temporary. Selects the _pseudo_header component variant per viewport mode: mobile below lg, desktop from lg up. Delete it together with the _pseudo_header when the real header ships."
+      }
       },
       "section": {
         "tier": "C",

@@ -44,10 +44,10 @@ Tables are filtered by `stylePrefix` (registry). Anything matching a deeper
 
 | Table | subgroup | stylePrefix | Grouping |
 |---|---|---|---|
-| html-heading       | html      | `heading/`           | none |
-| html-body          | html      | `body/`               | none |
-| grouped-static     | authoring | `~authoring/static/`  | size_class (base xs–xl / extended 2xl–4xl) |
-| grouped-dynamic    | authoring | `~authoring/dynamic/` | size_class |
+| html-heading       | html      | `heading/`, `h/heading/` | none |
+| html-body          | html      | `body/`, `h/body/`    | none |
+| grouped-static     | authoring | `~authoring/static/`, `s/typography/authoring/static/` | size_class (base xs–xl / extended 2xl–4xl) |
+| grouped-dynamic    | authoring | `~authoring/dynamic/`, `s/typography/authoring/dynamic/` | size_class |
 
 (`stylePrefix` is the cosmetic, trimmed Figma style name, applied by
 `figma-utils/run-cosmetics.js` after every Token Studio export — not the
@@ -55,6 +55,11 @@ real token path, which keeps its tier letter, e.g. `ob.h.heading.H1` /
 `ob.s.typography.authoring.static.sm.normal`. See
 `figma-utils/_readme.md` for why the trim exists and
 `../../FIGMA-WORKFLOW.md` for where it runs in the pipeline.)
+
+`stylePrefix` can be a list, because the style names differ between the Figma
+files (the Oblique Next file has `h/heading/…` and `s/typography/authoring/…`).
+The builder takes the first prefix that a local style of the open file starts
+with.
 
 Registry / table order is the on-page order: **HTML subgroup on top,
 Authoring subgroup below.**
@@ -119,7 +124,7 @@ node scripts-custom/figma-doc-builders/typography/build-typography.js
 
 ## Prerequisites
 
-1. Figma Desktop running, with the file you want to build into open and active — typically **DesignSystem@Tokens V9.7** (file key `QpPWJjCglSlj9oNS5zGHkd`), but the builder runs against whatever file is active.
+1. Figma Desktop running, with the file you want to build into open and active — typically **DesignSystem@Tokens V9.9** (file key `7A7MvoktM02XVA7smntGvD`), but the builder runs against whatever file is active.
 2. `figma-ds-cli` connected — `figma-ds-cli connect` (Yolo) or `--safe`.
 3. Text styles authored in Figma (typically via Tokens Studio push of the
    `s/typography/grouped/...`, `h/typography/...`, `c/.../typography/...`
@@ -130,7 +135,7 @@ node scripts-custom/figma-doc-builders/typography/build-typography.js
 ## Components used
 
 All inside `_building_blocks/typography` (id `12184:1919821`) on the
-`🔧 Utilities` page, plus the shared foundation_bar / group_header:
+`🔧 Utilities` page, plus the shared foundation_intro / group_header:
 
 - `_docs/typography/section_bar` — per-table section header with tier
    letter, title, subtitle, purpose, guideline.
@@ -139,7 +144,8 @@ All inside `_building_blocks/typography` (id `12184:1919821`) on the
 - `_docs/shared/section_bar`     — shared badge-based guidance bar (COMPONENT_SET,
    in `_building_blocks/shared`) used for the Scales / HTML subgroup bars.
 - `_docs/shared/group_header`    — H4 group title above grouped rows.
-- `_building_blocks/shared/foundation_bar` — page-level foundation header.
+- `_building_blocks/shared/foundation_intro` — page header: foundation name, intro and two text
+   columns from `registry.json` → `pageIntro` (filled by `../_shared/page-intro.plugin.js`).
 
 ## Validation
 
