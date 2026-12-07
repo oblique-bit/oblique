@@ -116,15 +116,6 @@ Four tiers; the top one splits into two peer branches by component origin, not a
   - **`c`** — Custom Oblique component (`ob.c.*`) — tokens owned by components built specifically for Oblique.
   - **`h`** — Native HTML element (`ob.h.*`) — tokens for elements provided by HTML markup (button, link, typography).
 
----
-
-## Workflow Terminology
-
-### **Variables-First Approach**
-Figma variables control the systematic properties of a component (sizes, colors, modes). Variants are kept for Figma-specific functions (interaction states, prototyping).
-
-**Benefits:** Token traceability, developer alignment, system scalability
-
 ### **Aliasing**
 The practice of having one variable reference another variable, enabling hierarchical token relationships and systematic design token implementation.
 
