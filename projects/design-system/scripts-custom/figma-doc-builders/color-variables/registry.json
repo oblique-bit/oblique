@@ -1,6 +1,34 @@
 {
   "page": "Colors",
   "foundationName": "Colors",
+  "pageIntro": {
+    "intro": "We provide one shared, consistent set of colors for federal applications. It supports light and dark mode and is designed with accessibility and AI in mind.",
+    "column1": [
+      { "heading": "Primitive colors" },
+      { "text": "The color scales of the Swiss Confederation's corporate design, provided by the Federal Chancellery. They are extended with alpha palettes and with steel blue as an accent color." },
+      { "heading": "Semantic colors" },
+      { "text": "Semantic colors have a defined role:" },
+      { "list": [
+          "Neutral: backgrounds, text, borders and surfaces",
+          "Interaction: states of buttons, links and form controls",
+          "Status: system feedback",
+          "Free: no fixed meaning, intended for tags, badges and categories",
+          "Brand: the federal red, for official identity elements",
+          "Navigation: top navigation, side navigation and tabs"
+        ] },
+      { "text": "Token names and descriptions tell product designers and AI tools what a color is for." }
+    ],
+    "column2": [
+      { "heading": "Contrast levels" },
+      { "text": "Semantic colors come in contrast levels from lowest to highest. Each level has a normal and a flipped variant for inverted foreground and background. The contrast pairings show the WCAG 2.1 contrast ratio of each pair in light and dark mode. Use them to choose a pair, for example at least 4.5:1 for normal text (level AA).",
+        "links": { "contrast pairings": {"page": "Light mode"} } },
+      { "heading": "Which tokens are for product designers" },
+      { "text": "Use the semantic color tokens of tier S (ob.s.color…) in designs and components. The primitives and the tiers S1 and S2 make the modes work in the background and are not for direct use." },
+      { "heading": "Links" },
+      { "text": "Read more in the color documentation on GitHub.",
+        "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+    ]
+  },
   "tableWidths": {
     "primitive": 1000,
     "s1": 1500,
@@ -23,7 +51,7 @@
     "separatorComponent": "_docs/color-variables/separator_emphasis_partial",
     "setHeadingComponent": "_docs/color-variables/set_heading",
     "swatchSet": "_docs/color-variables/swatch",
-    "foundationBar": "_building_blocks/shared/foundation_bar"
+    "foundationIntro": "_building_blocks/shared/foundation_intro"
   },
   "tables": [
     {

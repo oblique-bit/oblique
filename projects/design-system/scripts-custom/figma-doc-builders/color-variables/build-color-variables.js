@@ -41,6 +41,8 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
+// Figma-side code shared by the builders (page intro); inlined into the eval script.
+const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
 // figma-ds-cli's `run` shim uses `process.cwd() + /src/figma-client.js` to import
 // its client; without this cwd it ENOENTs against the design-system tree.
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
@@ -128,7 +130,7 @@ async function discoverComponents() {
     cn.rowSet['2-mode'], cn.rowSet['4-mode'], cn.rowSet.rowLow, cn.rowSet.primitive,
     cn.headerSet['2-mode'], cn.headerSet['4-mode'], cn.headerSet.primitive,
     cn.groupHeaderSet, cn.separatorComponent, cn.setHeadingComponent, cn.swatchSet,
-    cn.foundationBar,
+    cn.foundationIntro,
     '_docs/shared/section_bar'
   ].filter(Boolean);
   const targetSet = new Set(targetNames);
@@ -173,7 +175,7 @@ async function discoverComponents() {
     separator:       setOrComp(cn.separatorComponent),
     setHeading:      setOrComp(cn.setHeadingComponent),
     swatchSet:       setOrComp(cn.swatchSet),
-    foundationBar:   setOrComp(cn.foundationBar),
+    foundationIntro: setOrComp(cn.foundationIntro),
     sectionBar: setOrComp('_docs/shared/section_bar')
   };
 }
@@ -1264,20 +1266,12 @@ function validateTableFrame(frame, tierWidth) {
 // ── validation ─────────────────────────────────────────────────────────────
 const DEFAULT_PLACEHOLDERS = ['Tier title', 'Group Title', 'Group description', 'Purpose: Description text', 'Guideline: Description text', '{token reference}'];
 
-// Foundation bar: instance of _building_blocks/shared/foundation_bar pinned
-// at the top of the build page. Holds the page identity (foundation name) +
-// per-page description + the provenance meta string ($build_generation_meta).
-// Replaces the older standalone __build_header TEXT.
+// Page header: instance of _building_blocks/shared/foundation_intro pinned at
+// the top of the build page. Holds the foundation name, the page intro
+// (registry.json pageIntro, filled by _shared/page-intro.plugin.js) and the
+// provenance meta string ($build_generation_meta).
 const _CV_OUTER_NAME              = 'Color Variables Output';
-const _CV_FOUNDATION_BAR_NAME     = '__foundation_bar';
 const _CV_FOUNDATION_NAME         = registry.foundationName || 'Colors';
-
-// Foundation description comes from PAYLOAD.foundationDescription (read
-// Node-side from compiled.json's token_family_docs umbrella; export:false on
-// that node means Tokens Studio doesn't push it to Figma variables).
-function _cvGetFoundationDescription() {
-  return (typeof PAYLOAD !== 'undefined' && PAYLOAD.foundationDescription) || null;
-}
 
 // SemiBold __sectionTitle = "Name of Foundation" slot; ExtraLight one is the
 // fixed 'Oblique Foundations' branding.
@@ -1316,28 +1310,21 @@ async function ensureCvHeaderAndOuter(page, container, metaText, components) {
     if (c.type === 'TEXT' && c.name === '__build_header') { try { c.remove(); } catch {} }
   }
 
-  // Foundation bar instance: find existing or create.
-  let bar = outer.children.find(c => c.type === 'INSTANCE' && c.name === _CV_FOUNDATION_BAR_NAME);
-  if (!bar) {
-    if (!components || !components.foundationBar) { L('foundationBar component missing — skipping header'); return outer; }
-    try { bar = components.foundationBar.createInstance(); }
-    catch (e) { L('foundationBar createInstance failed: ' + e.message); return outer; }
-    bar.name = _CV_FOUNDATION_BAR_NAME;
-    outer.insertChild(0, bar);
-  } else {
-    try { outer.insertChild(0, bar); } catch {}
-  }
-  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_bar FILL failed: ' + e.message); }
+  // Header instance: find (or swap the old __foundation_bar) or create.
+  if (!components || !components.foundationIntro) { pageIntroProblems.push('component ' + registry.componentNames.foundationIntro + ' not found'); return outer; }
+  let bar;
+  try { bar = await pageIntroEnsureInstance(outer, components.foundationIntro); }
+  catch (e) { pageIntroProblems.push('header instance failed: ' + e.message); return outer; }
+  try { outer.insertChild(0, bar); } catch {}
+  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_intro FILL failed: ' + e.message); }
   try { bar.layoutAlign = 'STRETCH'; } catch {}
 
-  // SemiBold __sectionTitle ← foundation name; $foundation_description ←
-  // family-doc umbrella from JSON (via PAYLOAD); $build_generation_meta ←
-  // meta. ExtraLight __sectionTitle (branding) stays at master default.
+  // SemiBold __sectionTitle ← foundation name; intro + two columns ←
+  // registry.pageIntro; $build_generation_meta ← meta. ExtraLight
+  // __sectionTitle (branding) stays at master default.
   const nameNode = _cvFindFoundationNameNode(bar);
   if (nameNode) await setText(nameNode, _CV_FOUNDATION_NAME);
-  const descNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$foundation_description');
-  const descText = _cvGetFoundationDescription();
-  if (descNode && descText) await setText(descNode, descText);
+  for (const p of await pageIntroFill(bar, registry.pageIntro)) pageIntroProblems.push(p);
   const metaNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$build_generation_meta');
   if (metaNode) await setText(metaNode, metaText);
   return outer;
@@ -1551,6 +1538,7 @@ async function main() {
   }
 
   return {
+    pageIntroProblems: pageIntroProblems,
     components: Object.fromEntries(Object.entries(components).map(([k, v]) => [k, v ? (Array.isArray(v) ? v.length : (v.id || '?')) : null])),
     collections: Object.keys(collections.aliases).filter(k => collections.aliases[k]),
     variableCount: varMap.list.length,
@@ -1619,26 +1607,11 @@ async function main() {
   const generatedAt = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}${tzPart ? ' ' + tzPart.value : ''}`;
   const pageTs = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
-  // Foundation description from compiled.json's token_family_docs umbrella.
-  // Tokens Studio doesn't push family-docs to Figma variables (export:false),
-  // so we read JSON directly and pass the string in PAYLOAD.
-  let foundationDescription = null;
-  try {
-    const repoRoot = path.resolve(__dirname, '..', '..', '..');
-    const tokJson = path.join(repoRoot, 'src', 'lib', 'themes', '03_semantic', 'color', 'compiled.json');
-    const tokens = JSON.parse(fs.readFileSync(tokJson, 'utf8'));
-    const desc = tokens && tokens.ob && tokens.ob.s && tokens.ob.s.color
-      && tokens.ob.s.color.token_family_docs
-      && tokens.ob.s.color.token_family_docs.description
-      && tokens.ob.s.color.token_family_docs.description.$value;
-    if (typeof desc === 'string' && desc.trim()) foundationDescription = desc.trim();
-  } catch {}
-
   // s1 lightness modify-map: a "reference + modify" token (e.g. cobalt.900 +
   // alpha 0.4) gets baked by Token Studio into a literal Figma color on push —
   // the modify metadata does not survive, so refTokenForVariable has no alias
-  // to walk and the reference column renders blank. Same narrow JSON-source
-  // exception as foundationDescription above, read once here.
+  // to walk and the reference column renders blank. Narrow JSON-source
+  // exception, read once here.
   const s1ModifyMap = { light: {}, dark: {} };
   try {
     const repoRoot = path.resolve(__dirname, '..', '..', '..');
@@ -1664,10 +1637,11 @@ async function main() {
 
   if (rowFilter && !pageOverride) { pageOverride = registry.page; console.log(`  Row refresh edits the canonical page in place: ${pageOverride} (no timestamped scratch page)`); }
   if (rowFilter) console.log(`  Row refresh: ${rowFilter.dotPath}`);
-  const payload = { registry, tableFilter, rowFilter, pageOverride, validateOnly, foundationDescription, s1ModifyMap, provenance: { gitSha, generatedAt, pageTs, scriptName: 'build-color-variables.js' } };
+  const payload = { registry, tableFilter, rowFilter, pageOverride, validateOnly, s1ModifyMap, provenance: { gitSha, generatedAt, pageTs, scriptName: 'build-color-variables.js' } };
   if (pageOverride) console.log(`  Page override: ${pageOverride}`);
   const script = `(async () => {
 const PAYLOAD = ${JSON.stringify(payload)};
+${PAGE_INTRO_CODE}
 ${PLUGIN_CODE}
 })()`;
 
@@ -1768,7 +1742,14 @@ ${PLUGIN_CODE}
     else { console.error('\nFAIL: ' + errCount + ' validation error(s)\n'); validateFailed = true; }
   }
 
-  if (failCount > 0 || validateFailed || rowNotRefreshed) process.exit(1);
+  // Page header: problems while filling the intro from registry.json pageIntro.
+  const introProblems = data.pageIntroProblems || [];
+  if (data.mode !== 'validate') {
+    if (introProblems.length) { console.error('Page intro:'); for (const p of introProblems) console.error('  ' + p); }
+    else console.log('Page intro: OK');
+  }
+
+  if (failCount > 0 || validateFailed || rowNotRefreshed || introProblems.length) process.exit(1);
 }
 
 main().catch(err => { console.error('Fatal:', err); process.exit(1); });

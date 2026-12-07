@@ -33,6 +33,8 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
+// Figma-side code shared by the builders (page intro); inlined into the eval script.
+const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
 // figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
 // `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
@@ -75,7 +77,7 @@ function extractResult(stdout) {
 }
 
 const PLUGIN_CODE = `
-const { registry, tableFilter, pageOverride, validateOnly, provenance, foundationDescription } = PAYLOAD;
+const { registry, tableFilter, pageOverride, validateOnly, provenance } = PAYLOAD;
 const log = [];
 function L(msg) { log.push(String(msg)); }
 const _startTime = Date.now();
@@ -129,6 +131,16 @@ let allStyles = null;
 async function discoverStyles() {
   allStyles = await figma.getLocalTextStylesAsync();
   L('styles: ' + allStyles.length);
+  // stylePrefix may list several prefixes, because the style names differ
+  // between the Figma files ("heading/" after rename-text-styles.js,
+  // "h/heading/" in the Oblique Next file). The first prefix that a local
+  // style starts with is used for the whole run.
+  for (const t of registry.tables) {
+    if (!Array.isArray(t.stylePrefix)) continue;
+    const hit = t.stylePrefix.find(p => allStyles.some(s => s.name.startsWith(p)));
+    t.stylePrefix = hit || t.stylePrefix[0];
+    L('stylePrefix ' + t.id + ': ' + t.stylePrefix);
+  }
 }
 
 // Preload every distinct fontName used across the styles. Without this each
@@ -352,9 +364,9 @@ async function whiteBgFill() {
   return fill;
 }
 
-// Foundation bar (shared component) — same pattern as build-dimension.js
+// Page header: instance of _building_blocks/shared/foundation_intro, filled from
+// registry.json pageIntro by _shared/page-intro.plugin.js (same pattern as build-dimension.js)
 const OUTER_NAME = 'Typography Output';
-const FOUNDATION_BAR_INSTANCE_NAME = '__foundation_bar';
 
 function findFoundationNameNode(inst) {
   if (!inst) return null;
@@ -386,23 +398,18 @@ async function ensureHeaderAndOuter(page, wrapper, metaText) {
 
   if (wrapper && wrapper.parent !== outer) { try { outer.appendChild(wrapper); } catch {} }
 
-  let bar = outer.children.find(c => c.type === 'INSTANCE' && c.name === FOUNDATION_BAR_INSTANCE_NAME);
-  if (!bar) {
-    if (!components.foundationBar) { L('foundationBar component missing — skipping header'); return outer; }
-    try { bar = components.foundationBar.createInstance(); }
-    catch (e) { L('foundationBar createInstance failed: ' + e.message); return outer; }
-    bar.name = FOUNDATION_BAR_INSTANCE_NAME;
-    outer.insertChild(0, bar);
-  } else {
-    try { outer.insertChild(0, bar); } catch {}
-  }
-  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_bar FILL failed: ' + e.message); }
+  // Header instance: find (or swap the old __foundation_bar) or create.
+  if (!components.foundationIntro) { pageIntroProblems.push('component ' + registry.componentNames.foundationIntro + ' not found'); return outer; }
+  let bar;
+  try { bar = await pageIntroEnsureInstance(outer, components.foundationIntro); }
+  catch (e) { pageIntroProblems.push('header instance failed: ' + e.message); return outer; }
+  try { outer.insertChild(0, bar); } catch {}
+  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_intro FILL failed: ' + e.message); }
   try { bar.layoutAlign = 'STRETCH'; } catch {}
 
   const nameNode = findFoundationNameNode(bar);
   if (nameNode) await setText(nameNode, registry.foundationName || 'Typography');
-  const descNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$foundation_description');
-  if (descNode && foundationDescription) await setText(descNode, foundationDescription);
+  for (const p of await pageIntroFill(bar, registry.pageIntro)) pageIntroProblems.push(p);
   const metaNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$build_generation_meta');
   if (metaNode) await setText(metaNode, metaText);
   return outer;
@@ -1078,7 +1085,10 @@ async function main() {
   const tablesBySubgroup = new Map();
   const standaloneTables = [];
   for (const spec of registry.tables) {
-    const t = page.findOne(c => c.type === 'FRAME' && c.name === spec.tableName)
+    // The table just built sits on page level (ensureTableFrame moves it
+    // there): take it first, not an older copy still inside the columns.
+    const t = page.children.find(c => c.type === 'FRAME' && c.name === spec.tableName)
+          || page.findOne(c => c.type === 'FRAME' && c.name === spec.tableName)
           || wrapper.findOne(c => c.type === 'FRAME' && c.name === spec.tableName);
     if (!t) continue;
     const sg = spec.subgroup;
@@ -1171,6 +1181,9 @@ async function main() {
         layoutFrame(colFrame, 'VERTICAL', SUBGROUP_TABLE_GAP);
         try { colsFrame.appendChild(colFrame); } catch {}
         for (const { frame: tf, spec: tSpec } of tables) {
+          // A rerun finds the clone of the last run still in this column:
+          // remove it, or the page holds one table frame too many (DUP).
+          if (ci > 0) for (const old of colFrame.children.filter(c => c.type === 'FRAME' && c.name === tf.name && c !== tf)) { try { old.remove(); } catch {} }
           const tableNode = ci === 0 ? tf : tf.clone();
           try { colFrame.appendChild(tableNode); } catch {}
           try { tableNode.layoutAlign = 'INHERIT'; } catch {}
@@ -1240,7 +1253,7 @@ async function main() {
   const outer = await ensureHeaderAndOuter(page, wrapper, headerText);
   try { outer.x = 0; outer.y = 0; } catch {}
 
-  return { results, validate, log };
+  return { results, validate, log, pageIntroProblems };
 }
 
 return await main();
@@ -1265,21 +1278,8 @@ function main() {
   const pageTs = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const scriptRel = 'scripts-custom/figma-doc-builders/typography/build-typography.js';
 
-  // Foundation description — read from the typography JSON's umbrella.
-  let foundationDescription = null;
-  try {
-    const repoRoot = path.resolve(HERE, '..', '..', '..');
-    const tokJson = path.join(repoRoot, 'src', 'lib', 'themes', '03_semantic', 'typography', 'single', 'static.json');
-    const tokens = JSON.parse(fs.readFileSync(tokJson, 'utf8'));
-    const desc = tokens && tokens.ob && tokens.ob.s && tokens.ob.s.typography
-      && tokens.ob.s.typography.token_family_docs
-      && tokens.ob.s.typography.token_family_docs.description
-      && tokens.ob.s.typography.token_family_docs.description.$value;
-    if (typeof desc === 'string' && desc.trim()) foundationDescription = desc.trim();
-  } catch (e) { /* leave null */ }
-
-  const payload = { registry, tableFilter: TABLE_FILTER, pageOverride: PAGE_OVER, validateOnly: VALIDATE_ONLY, foundationDescription, provenance: { gitSha, generatedAt, pageTs, scriptRel, scriptName: 'build-typography.js' } };
-  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PLUGIN_CODE}\n})()`;
+  const payload = { registry, tableFilter: TABLE_FILTER, pageOverride: PAGE_OVER, validateOnly: VALIDATE_ONLY, provenance: { gitSha, generatedAt, pageTs, scriptRel, scriptName: 'build-typography.js' } };
+  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PAGE_INTRO_CODE}\n${PLUGIN_CODE}\n})()`;
 
   const t0 = Date.now();
   const { stdout, stderr } = runEval(script);
@@ -1334,7 +1334,12 @@ function main() {
     else { console.error('\nFAIL: ' + errCount + ' validation error(s)\n'); validateFailed = true; }
   }
 
-  if (validateFailed) process.exit(1);
+  // Page header: problems while filling the intro from registry.json pageIntro.
+  const introProblems = data.pageIntroProblems || [];
+  if (introProblems.length) { console.error('Page intro:'); for (const p of introProblems) console.error('  ' + p); }
+  else if (data.results) console.log('Page intro: OK');
+
+  if (validateFailed || introProblems.length) process.exit(1);
 }
 
 main();

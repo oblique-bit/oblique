@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-icons.js — Icons docs builder: builds the whole "🧷 Icons" page of the design system file from a source.
+ * build-icons.js — Icons docs builder: builds the whole icon page ("Icon set" or "🧷 Icons") of the design system file.
  *
  * Case 0 of the icon workflow ("create a new set"). The builder ALWAYS asks where the icons come from and where the
  * page is built:
@@ -14,12 +14,13 @@
  *       files of the folder projects/oblique/icons are downloaded and checked with the validator of the icon workflow,
  *       the texts of the icons come from the gallery file of the same commit
  *   - the destination: the URL of the branch or the copy of the design system file where the page is built (it needs
- *     the variables and the page "Authoring Utilities")
+ *     the variables and the templates on the utilities page)
  * It opens the Figma files itself, reads the icons of the source, shows the plan, asks and builds in the destination:
  *
- *   - the building block `_building_blocks/icons/purpose_box` on the page "Authoring Utilities" (made when it is missing)
- *   - the page "🧷 Icons" with its section, the header (the foundation bar), the two purpose boxes
+ *   - the page with its section, the header (template _building_blocks/shared/foundation_intro, texts of registry.json)
+ *   - the icon size panel beside the section (template _building_blocks/icons/icon_size_panel, texts and variables of registry.json)
  *   - one component `icon/<name>` and one label (a plain text layer, no component) for every icon of the source
+ *   - the icons that exist move into the grid of registry.json with their labels
  *
  * The source must be readable and the destination writable by a script. Figma gives a script no access to a file that
  * you can only view (for example the live OB Library or a branch you may not edit): the builder stops and asks for an
@@ -32,8 +33,9 @@
  *   node build-icons.js --source-type git [--git-repo <owner/name>] [--git-ref <branch|tag|sha>] [--git-path <folder>] [--force]
  *                                            # --force goes on although the SVG files have validation errors
  *   node build-icons.js --yes                # no question before the build
- *   node build-icons.js --blocks-only        # asks only for the destination and makes only the building blocks for icons
- *                                            # (no source, no page, no icons): for a branch that is merged into the main file first
+ *   node build-icons.js --refresh [--destination <url>]
+ *                                            # no source: the page of the file that is open now gets the header, the panel
+ *                                            # and the grid of registry.json again (after a change of the texts); no new icons
  *   node build-icons.js --registry <file> --work <folder> --batch <n>
  *
  * Prerequisites: Figma Desktop running and connected to figma-ds-cli. Never call `figma-ds-cli connect` while this runs:
@@ -68,7 +70,7 @@ const OPTS = {
   gitPath: getArg('--git-path', null),
   force: args.includes('--force'),
   destination: getArg('--destination', null),
-  blocksOnly: args.includes('--blocks-only'),
+  refresh: args.includes('--refresh'),
   dryRun: args.includes('--dry-run'),
   yes: args.includes('--yes'),
   registry: getArg('--registry', path.join(HERE, 'registry.json')),
@@ -79,6 +81,19 @@ if (args.includes('--help') || args.includes('-h')) {
   const block = /\/\*\*([\s\S]*?)\*\//.exec(fs.readFileSync(__filename, 'utf8'))[1];
   console.log(block.split('\n').map((l) => l.replace(/^ ?\* ?/, '')).join('\n').trim());
   process.exit(0);
+}
+
+// the shared page intro code (also used by the other doc builders) goes in place of the PAGE_INTRO marker of build-page.js
+const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+
+// the provenance line of the header: date and time, git commit
+function provenance(source) {
+  let gitSha = null;
+  try { gitSha = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HERE, encoding: 'utf8' }).stdout.trim() || null; } catch (e) { /* not in a repo */ }
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const tz = new Intl.DateTimeFormat('en', { timeZoneName: 'short' }).formatToParts(now).find((p) => p.type === 'timeZoneName');
+  return { generatedAt: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}${tz ? ` ${tz.value}` : ''}`, gitSha, source };
 }
 
 const step = (n, text) => console.log(`\n[${n}] ${text}`);
@@ -120,7 +135,7 @@ function generate(templateFile, input, outName) {
   if (!marker.test(text)) throw new Error(`${templateFile} has no INPUT block`);
   fs.mkdirSync(OPTS.work, { recursive: true });
   const out = path.join(OPTS.work, outName);
-  fs.writeFileSync(out, text.replace(marker, () => JSON.stringify(input)));
+  fs.writeFileSync(out, text.replace(marker, () => JSON.stringify(input)).replace('/*__PAGE_INTRO__*/', () => PAGE_INTRO_CODE));
   return out;
 }
 
@@ -245,7 +260,8 @@ async function readFromGit(git) {
 // ================================================================ main
 (async () => {
   const registry = JSON.parse(fs.readFileSync(OPTS.registry, 'utf8'));
-  console.log('Icons builder: builds the page "' + registry.page + '" from a source');
+  const pageNames = Array.isArray(registry.page) ? registry.page : [registry.page];
+  console.log(`Icons builder: builds the page "${pageNames.join('" or "')}"${OPTS.refresh ? ' again, without a source' : ' from a source'}`);
 
   if (!(await cdpAlive())) fail(`Figma Desktop is not connected to figma-ds-cli (nothing answers on port ${CDP_PORT}). Start Figma Desktop and run \`figma-ds-cli connect\` once (it restarts Figma), then start the builder again.`);
 
@@ -269,7 +285,7 @@ async function readFromGit(git) {
   };
 
   // the source has no icons: the most likely cause is a source and a destination that were swapped
-  const sourceFail = (reason) => fail(`${reason}\nThe source is the file that holds the icons (the first URL you gave). The page "${registry.page}" in the destination is made by the builder when it does not exist. Did you swap the source and the destination?`);
+  const sourceFail = (reason) => fail(`${reason}\nThe source is the file that holds the icons (the first URL you gave). The page "${pageNames[0]}" in the destination is made by the builder when it does not exist. Did you swap the source and the destination?`);
 
   // runs one phase of build-page.js in the open file
   const makeRun = (base) => (phase, extra, name) => {
@@ -280,34 +296,54 @@ async function readFromGit(git) {
     for (const n of r.json.notes || []) console.log(`  note: ${n}`);
     return r.json;
   };
+  const printProblems = (list, count) => console.log(count ? `${count} problems:\n${list.map((p) => `  ${p}`).join('\n')}` : 'no problems');
 
-  // ---- only the building blocks (--blocks-only): no source, no page and no icons.
-  // For a branch that is merged into the main file first: a new branch made from the main file then has the building blocks.
-  if (OPTS.blocksOnly) {
-    const destination = await askUrl(OPTS.destination, '\nFigma URL of the destination (the branch or copy of the design system file where the building blocks are made): ', 'destination');
-    step(1, 'open the destination');
-    const dstOpen = await switchTo(destination, 'destination', 90);
-    if (!dstOpen.ok) cannotOpen('destination', dstOpen);
-    console.log(`destination file "${dstOpen.file}" (${destination.openKey}) is open`);
-    const runBlocks = makeRun({ mode: OPTS.dryRun ? 'scan' : 'apply', fileKeyGuard: destination.openKey, registry, restorePoint: true, label: 'Before icons builder', expected: {}, total: 0 });
+  // prepare, layout, (icons), finish: the same in a full run and in --refresh
+  const prepareAndLayout = (run) => {
+    const prep = run('prepare', {}, 'prepare');
+    console.log(`page "${prep.state.pageName || pageNames[0]}" ${prep.made.page ? 'made' : 'found'}, section ${prep.made.section ? 'made' : 'found'}; header ${Math.round(prep.header.w)} x ${Math.round(prep.header.h)} "${prep.header.title}"${prep.made.headerMovedOut ? ' (moved out of the section)' : ''}, section from y ${Math.round(prep.sectionTop)}; panel "${registry.iconSize.instanceName}" ${prep.made.panel ? 'made' : 'filled again'}${prep.removedLegacy.length ? `; removed from an earlier build: ${prep.removedLegacy.join(', ')}` : ''}`);
+    if (prep.problems.length) printProblems(prep.problems, prep.problems.length);
+    const lay = run('layout', {}, 'layout');
+    console.log(`grid: ${lay.icons} icons in ${lay.rows} rows of ${registry.grid.columns}, ${lay.moved} moved into the grid${lay.noLabelCount ? `, ${lay.noLabelCount} without a label beside them: ${lay.noLabel.join(', ')}` : ''}`);
+    return prep.problems.length;
+  };
+
+  // ---- --refresh: no source. The open file is the destination: the header, the panel and the grid of registry.json
+  // again, for example after a change of the texts. No icon is made; the labels are only checked to exist.
+  if (OPTS.refresh) {
+    const destination = await askUrl(OPTS.destination, '\nFigma URL of the DESTINATION (the file must be open in Figma: --refresh does not open it): ', 'destination');
+    step(1, 'check the open file');
+    reconnect();
+    const probe = evalFile(probeFile(), 45000);
+    if (probe.error || !probe.json.ok) fail(`no answer from Figma: ${probe.error || probe.json.reason}`);
+    if (probe.json.fileKey !== destination.openKey) fail(`the open file is "${probe.json.file}" (${probe.json.fileKey}), not the destination (${destination.openKey}). Open the destination in Figma and run the builder again.`);
+    console.log(`destination file "${probe.json.file}" (${destination.openKey}) is open`);
+    const run = makeRun({ mode: OPTS.dryRun ? 'scan' : 'apply', fileKeyGuard: destination.openKey, registry, restorePoint: true, label: 'Before icons builder', expected: null, total: 0, meta: provenance(probe.json.file) });
 
     step(2, 'check the destination');
-    const plan = runBlocks('blocks', { mode: 'scan' }, 'blocks-scan');
-    const st = plan.state;
-    console.log(`building blocks in "${plan.file}": section ${registry.blocksSection} ${st.blocksSection ? 'exists' : 'missing'}, ${registry.components.purposeBox} ${st.purposeBox ? 'exists' : 'missing'}`);
-    if (st.blocksSection && st.purposeBox) { console.log('\nThe building blocks exist already: nothing to do.'); process.exit(0); }
-    if (OPTS.dryRun) { console.log('\nDry run: nothing was written.'); process.exit(0); }
+    const plan = run('prepare', { mode: 'scan' }, 'scan');
+    const s = plan.state;
+    if (!s.page || !s.section) fail(`the destination has no icon page with a section: run the builder with a source first`);
+    console.log(`page "${s.pageName}": ${s.existingIcons} icon components, header ${s.header ? 'exists' : 'missing'}, panel ${s.panel ? 'exists' : 'missing'}`);
+    if (OPTS.dryRun) {
+      const lay = run('layout', { mode: 'scan' }, 'layout-scan');
+      console.log(`grid: ${lay.moved} of ${lay.icons} icons would move`);
+      console.log('\nDry run: nothing was written.');
+      process.exit(0);
+    }
     if (!OPTS.yes) {
-      const a = await ask(`\nMake the building blocks for icons in "${dstOpen.file}"? No page and no icons are made. [y/N] `);
+      const a = await ask(`\nFill the header and the panel of "${s.pageName}" in "${probe.json.file}" again and move the icons into the grid? [y/N] `);
       if (!/^y(es)?$/i.test(a)) { console.log('\nStopped, nothing was changed.'); process.exit(0); }
     }
 
-    step(3, 'make the building blocks');
-    const made = runBlocks('blocks', {}, 'blocks');
-    console.log(`made: ${made.made.blocks.join(', ') || 'nothing'}`);
-    console.log(made.problems.length ? `${made.problems.length} problems:\n${made.problems.map((p) => `  ${p}`).join('\n')}` : 'no problems');
-    console.log('\nNext: merge this branch into the main file in Figma. Then make a new branch from the main file and run the builder there without --blocks-only: it finds the building blocks and builds the page. The restore point is "Before icons builder" in the version history.');
-    process.exit(made.problems.length ? 1 : 0);
+    step(3, 'build the page');
+    const prepProblems = prepareAndLayout(run);
+    step(4, 'check the page');
+    const fin = run('finish', {}, 'finish');
+    console.log(`${fin.icons} icons in ${fin.rows} rows, section height ${fin.sectionHeight}, fills bound ${fin.boundFills}, aspect ratio locked ${fin.lockedAspect}, labels found ${fin.labelsOk}`);
+    printProblems(fin.problems, fin.problemCount);
+    console.log('\nThe restore point is "Before icons builder" in the version history.');
+    process.exit(fin.problemCount || prepProblems ? 1 : 0);
   }
 
   // ---- the source and the destination: both are always asked, the source as a Figma file or as a Git repo
@@ -380,30 +416,27 @@ async function readFromGit(git) {
   }
 
   const mode = OPTS.dryRun ? 'scan' : 'apply';
-  const base = { mode, fileKeyGuard: destination.openKey, registry, restorePoint: true, label: 'Before icons builder', expected: Object.fromEntries(icons.map((i) => [i.name, i.label])), total: icons.length };
+  const base = { mode, fileKeyGuard: destination.openKey, registry, restorePoint: true, label: 'Before icons builder', expected: Object.fromEntries(icons.map((i) => [i.name, i.label])), total: icons.length, meta: provenance(sourceName) };
   const run = makeRun(base);
 
   // ---- 3 the plan
   step(3, 'check the destination');
   const plan = run('prepare', { mode: 'scan' }, 'scan');
   const s = plan.state;
-  console.log(`destination "${plan.file}": page ${s.page ? 'exists' : 'missing'}, section ${s.section ? 'exists' : 'missing'}, ${s.existingIcons} icon components, building blocks ${s.blocksSection && s.purposeBox ? 'exist' : 'missing'}`);
+  console.log(`destination "${plan.file}": page ${s.page ? `"${s.pageName}" exists` : 'missing'}, section ${s.section ? 'exists' : 'missing'}, ${s.existingIcons} icon components`);
   const scanIcons = run('icons', { mode: 'scan', batch: icons.map((i) => ({ name: i.name })) }, 'scan-icons');
-  console.log(`plan: ${scanIcons.created} icons to create, ${scanIcons.kept} exist and stay as they are`);
-  if (!s.page) console.log(`The page "${registry.page}" does not exist in the destination: the builder makes it.`);
-  if (!(s.blocksSection && s.purposeBox)) console.log('The building block for icons is missing in the destination: the builder makes it.');
-  if (sameFile) console.log('Note: the source is the destination file itself. The icons stay as they are, the header and the two boxes are drawn again and missing building blocks are made.');
+  console.log(`plan: ${scanIcons.created} icons to create, ${scanIcons.kept} exist and keep their component ID`);
+  if (!s.page) console.log(`The page "${pageNames[0]}" does not exist in the destination: the builder makes it.`);
+  if (sameFile) console.log('Note: the source is the destination file itself. The icons stay the same components and move into the grid, the header and the panel are filled again.');
   if (OPTS.dryRun) { console.log('\nDry run: nothing was written.'); process.exit(0); }
   if (!OPTS.yes) {
-    const a = await ask(`\nBuild the page "${registry.page}" into "${destFile}" with the icons of "${sourceName}"? [y/N] `);
+    const a = await ask(`\nBuild the page "${s.pageName || pageNames[0]}" into "${destFile}" with the icons of "${sourceName}"? [y/N] `);
     if (!/^y(es)?$/i.test(a)) { console.log('\nStopped, nothing was changed.'); process.exit(0); }
   }
 
   // ---- 4 build
   step(4, 'build the page');
-  const prep = run('prepare', {}, 'prepare');
-  if (prep.made.blocks.length) console.log(`building blocks made: ${prep.made.blocks.join(', ')}`);
-  console.log(`page ${prep.made.page ? 'made' : 'found'}, section ${prep.made.section ? 'made' : 'found'}; header ${Math.round(prep.header.w)} x ${Math.round(prep.header.h)} "${prep.header.title}"; ${prep.removedChrome.length ? `drawn again: ${prep.removedChrome.join(', ')}` : 'the header and the boxes are new'}`);
+  const prepProblems = prepareAndLayout(run);
   let created = 0, kept = 0; const failed = [];
   for (let i = 0; i < icons.length; i += OPTS.batch) {
     const batch = icons.slice(i, i + OPTS.batch);
@@ -418,7 +451,7 @@ async function readFromGit(git) {
   step(5, 'check the page');
   const fin = run('finish', {}, 'finish');
   console.log(`${fin.icons} icons in ${fin.rows} rows, section height ${fin.sectionHeight}, fills bound ${fin.boundFills}, aspect ratio locked ${fin.lockedAspect}, labels right ${fin.labelsOk}`);
-  console.log(fin.problemCount ? `${fin.problemCount} problems:\n${fin.problems.map((p) => `  ${p}`).join('\n')}` : 'no problems');
+  printProblems(fin.problems, fin.problemCount);
   console.log('\nNext: compare the page with Git (icons.mjs in figma-utils/icon-workflow) and write the texts with write-metadata.mjs. The restore point is "Before icons builder" in the version history.');
-  process.exit(fin.problemCount || failed.length ? 1 : 0);
+  process.exit(fin.problemCount || failed.length || prepProblems ? 1 : 0);
 })().catch((e) => fail(e && e.stack || String(e)));

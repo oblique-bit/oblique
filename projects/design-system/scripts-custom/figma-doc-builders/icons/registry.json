@@ -1,18 +1,23 @@
 {
   "schema": "ob.icons.registry.v1",
-  "page": "🧷 Icons",
+  "page": [
+    "Icon set",
+    "🧷 Icons"
+  ],
   "namePrefix": "icon/",
-  "utilitiesPage": "Authoring Utilities",
-  "blocksSection": "_building_blocks/icons",
+  "utilitiesPage": [
+    "Internal utilities",
+    "Authoring Utilities"
+  ],
   "components": {
-    "foundationBar": "_building_blocks/shared/foundation_bar",
-    "purposeBox": "_building_blocks/icons/purpose_box"
+    "foundationIntro": "_building_blocks/shared/foundation_intro",
+    "iconSizePanel": "_building_blocks/icons/icon_size_panel"
   },
   "variables": {
-    "iconFill": "neutral/fg/contrast_high/inversity_normal",
-    "docText": "neutral/fg/contrast_high/inversity_normal",
-    "chipText": "neutral/fg/contrast_highest/inversity_flipped",
-    "link": "ob/p/color/blue/700"
+    "iconFill": [
+      "ob/s/color/neutral/fg/contrast_high/inversity_normal",
+      "neutral/fg/contrast_high/inversity_normal"
+    ]
   },
   "font": {
     "family": "Noto Sans",
@@ -27,7 +32,7 @@
     "name": "",
     "x": 0,
     "y": 0,
-    "width": 1637,
+    "width": 2400,
     "bottomMargin": 52,
     "fill": {
       "r": 1,
@@ -42,24 +47,136 @@
     }
   },
   "header": {
-    "instanceName": "__foundation_bar",
-    "title": "Icons",
-    "hide": [
-      "Separator",
-      "Foundation Info",
-      "$foundation_description",
-      "$build_generation_meta"
+    "instanceName": "__foundation_intro",
+    "title": "Icon set",
+    "gapBelow": 24
+  },
+  "pageIntro": {
+    "intro": "We provide a compact icon set for a familiar experience across federal applications. The icons use the semantic color tokens, so they adapt to light and dark mode.",
+    "column1": [
+      {
+        "heading": "Single-purpose icons"
+      },
+      {
+        "text": "Reserved for one function in federal applications. Check in the icon gallery that your use case matches this function. Example: the “home” icon is only for the homepage in the main navigation, not for a building or a location.",
+        "links": {
+          "icon gallery": "https://oblique.bit.admin.ch/foundations/icons/examples#icons-examples--icons-gallery"
+        }
+      },
+      {
+        "heading": "Multi-purpose icons"
+      },
+      {
+        "text": "Can be used in different contexts. Check the icon gallery for usage recommendations. Example: the “antique-building” icon can stand for a museum, a university or a heritage site.",
+        "links": {
+          "icon gallery": "https://oblique.bit.admin.ch/foundations/icons/examples#icons-examples--icons-gallery"
+        }
+      }
     ],
-    "empty": [
-      "$foundation_description",
-      "$build_generation_meta"
+    "column2": [
+      {
+        "heading": "Icon color"
+      },
+      {
+        "text": "The default color comes from a neutral color token and changes with light and dark mode. Next to text, an icon takes the color of that text: an icon in a link gets the link color."
+      },
+      {
+        "heading": "Links"
+      },
+      {
+        "text": "See all icons and how to use them in the icon gallery.",
+        "links": {
+          "icon gallery": "https://oblique.bit.admin.ch/foundations/icons/examples#icons-examples--icons-gallery"
+        }
+      }
+    ]
+  },
+  "legacyChrome": [
+    "Single-purpose icons",
+    "Multi-purpose icons"
+  ],
+  "iconSize": {
+    "instanceName": "Icon size",
+    "gap": 24,
+    "title": "Icon size",
+    "description": "Icon size must be set with semantic dimension variables. The section Icon size next to the icon set shows the three options.",
+    "examples": [
+      {
+        "frame": "static",
+        "title": "A) Icon with static size",
+        "description": "The size stays the same in every mode.",
+        "variableLine": {
+          "label": "Example variable (md):",
+          "variable": "ob/s/dimension/static/ui_scale/spacing/md/px"
+        },
+        "samples": [
+          {
+            "label": "xs",
+            "variable": "ob/s/dimension/static/ui_scale/spacing/xs/px"
+          },
+          {
+            "label": "sm",
+            "variable": "ob/s/dimension/static/ui_scale/spacing/sm/px"
+          },
+          {
+            "label": "md",
+            "variable": "ob/s/dimension/static/ui_scale/spacing/md/px"
+          },
+          {
+            "label": "lg",
+            "variable": "ob/s/dimension/static/ui_scale/spacing/xl/px"
+          }
+        ]
+      },
+      {
+        "frame": "ui_scale",
+        "title": "B) Icon that follows UI scale",
+        "description": "The size follows the UI scale mode (sm, md, lg).",
+        "variableLine": {
+          "label": "Example variable (md):",
+          "variable": "ob/s/dimension/dynamic/ui_scale/spacing/md/px"
+        },
+        "samples": [
+          {
+            "label": "xs",
+            "variable": "ob/s/dimension/dynamic/ui_scale/spacing/xs/px"
+          },
+          {
+            "label": "sm",
+            "variable": "ob/s/dimension/dynamic/ui_scale/spacing/sm/px"
+          },
+          {
+            "label": "md",
+            "variable": "ob/s/dimension/dynamic/ui_scale/spacing/md/px"
+          },
+          {
+            "label": "lg",
+            "variable": "ob/s/dimension/dynamic/ui_scale/spacing/xl/px"
+          }
+        ]
+      },
+      {
+        "frame": "inline",
+        "title": "C) Icon inline with text",
+        "description": "The size follows the typography context mode: 16 px in interface, 20 px in prose.",
+        "variableLine": {
+          "label": "Variable:",
+          "variable": "ob/s/dimension/dynamic/typography_context/md"
+        },
+        "samples": [
+          {
+            "label": "Text with an inline icon",
+            "variable": "ob/s/dimension/dynamic/typography_context/md"
+          }
+        ]
+      }
     ]
   },
   "grid": {
-    "columns": 6,
-    "originX": 44,
-    "originY": 865,
-    "pitchX": 272,
+    "columns": 8,
+    "originX": 68,
+    "originY": 52,
+    "pitchX": 293,
     "pitchY": 72,
     "iconSize": 24,
     "labelOffsetX": 32
@@ -75,101 +192,6 @@
       "r": 0,
       "g": 0,
       "b": 0
-    }
-  },
-  "box": {
-    "width": 749.5,
-    "height": 312,
-    "gap": 24,
-    "padding": 32,
-    "fill": {
-      "r": 0.592156862745098,
-      "g": 0.2784313725490196,
-      "b": 1,
-      "opacity": 0.1
-    },
-    "chip": {
-      "height": 32,
-      "radius": 22,
-      "gap": 8,
-      "paddingY": 7,
-      "paddingX": 12,
-      "textSize": 14,
-      "lineHeightPx": 20,
-      "letterSpacingPercent": 0.25
-    },
-    "body": {
-      "size": 16,
-      "lineHeightPx": 24,
-      "letterSpacingPercent": 0.1
-    }
-  },
-  "boxes": [
-    {
-      "purpose": "single",
-      "name": "Single-purpose icons",
-      "x": 44,
-      "y": 416,
-      "chip": {
-        "text": "Single purpose",
-        "variable": "ob/p/color/blue/800"
-      },
-      "segments": [
-        {
-          "text": "Single-purpose icons are reserved for \u2028a specific function in the Oblique interface. \u2028\u2028Check in the ",
-          "variable": "neutral/fg/contrast_high/inversity_normal"
-        },
-        {
-          "text": "Oblique Icon Gallery",
-          "variable": "ob/p/color/blue/700",
-          "hyperlink": "https://oblique.bit.admin.ch/foundations/icons/examples#icons-examples--icons-gallery",
-          "underline": true
-        },
-        {
-          "text": " that your use case matches the icon’s intended function. If not, use a different icon.\u2028\u2028Example: The “home” icon is used only for the homepage in the main navigation. It must not be used to represent a building or location.",
-          "variable": "neutral/fg/contrast_high/inversity_normal"
-        }
-      ]
-    },
-    {
-      "purpose": "multi",
-      "name": "Multi-purpose icons",
-      "x": 841.5,
-      "y": 416,
-      "chip": {
-        "text": "Multi purpose",
-        "variable": "ob/p/color/green/700"
-      },
-      "segments": [
-        {
-          "text": "Multi-purpose icons can be used in different contexts within the Oblique interface. \u2028\u2028Check the ",
-          "variable": "neutral/fg/contrast_high/inversity_normal"
-        },
-        {
-          "text": "Oblique Icon Gallery",
-          "variable": "ob/p/color/blue/700",
-          "hyperlink": "https://oblique.bit.admin.ch/foundations/icons/examples#icons-examples--icons-gallery",
-          "underline": true
-        },
-        {
-          "text": " for usage recommendations.\u2028\u2028Example: The “antique-building” icon can be used to represent a museum, university, or  heritage sites.",
-          "variable": "neutral/fg/contrast_high/inversity_normal"
-        }
-      ]
-    }
-  ],
-  "blockLayout": {
-    "gapBetweenSections": 322,
-    "paddingX": 45,
-    "paddingTop": 84,
-    "gapBetweenBlocks": 80,
-    "sectionFillFrom": "_building_blocks/typography",
-    "setPadding": 20,
-    "setGap": 20,
-    "setStroke": {
-      "r": 0.592156862745098,
-      "g": 0.2784313725490196,
-      "b": 1
     }
   }
 }

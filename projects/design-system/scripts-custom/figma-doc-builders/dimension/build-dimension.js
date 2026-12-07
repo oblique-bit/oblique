@@ -33,6 +33,8 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
+// Figma-side code shared by the builders (page intro); inlined into the eval script.
+const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
 // figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
 // `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
@@ -505,20 +507,13 @@ function configureColumn(col) {
   col.opacity = 1;
 }
 
-// Foundation bar: instance of _building_blocks/shared/foundation_bar pinned
+// Page header: instance of _building_blocks/shared/foundation_intro pinned
 // at the top of the build page. Holds the page identity (foundation name) +
-// per-page description + the provenance meta string ($build_generation_meta).
+// the page intro (registry.json pageIntro, filled by
+// _shared/page-intro.plugin.js) + the provenance meta string ($build_generation_meta).
 // Replaces the older standalone __build_header TEXT.
 const OUTER_NAME = 'Dimension Output';
-const FOUNDATION_BAR_INSTANCE_NAME = '__foundation_bar';
 const FOUNDATION_NAME = 'Dimension';
-
-// Foundation description comes from PAYLOAD.foundationDescription (read
-// Node-side from density/static.json's token_family_docs umbrella, since that
-// node has export:false and isn't pushed to Figma variables by Tokens Studio).
-function getFoundationDescription() {
-  return (typeof PAYLOAD !== 'undefined' && PAYLOAD.foundationDescription) || null;
-}
 
 // Find the SemiBold-styled __sectionTitle (the "Name of Foundation" slot —
 // the ExtraLight one carries the fixed 'Oblique Foundations' branding).
@@ -560,30 +555,22 @@ async function ensureHeaderAndOuter(page, wrapper, metaText) {
     if (c.type === 'TEXT' && c.name === '__build_header') { try { c.remove(); } catch {} }
   }
 
-  // Foundation bar instance: find existing or create.
-  let bar = outer.children.find(c => c.type === 'INSTANCE' && c.name === FOUNDATION_BAR_INSTANCE_NAME);
-  if (!bar) {
-    if (!components.foundationBar) { L('foundationBar component missing — skipping header'); return outer; }
-    try { bar = components.foundationBar.createInstance(); }
-    catch (e) { L('foundationBar createInstance failed: ' + e.message); return outer; }
-    bar.name = FOUNDATION_BAR_INSTANCE_NAME;
-    outer.insertChild(0, bar);
-  } else {
-    try { outer.insertChild(0, bar); } catch {}
-  }
-  // Always fill the page width.
-  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_bar FILL failed: ' + e.message); }
+  // Header instance: find (or swap the old __foundation_bar) or create.
+  if (!components.foundationIntro) { pageIntroProblems.push('component ' + registry.componentNames.foundationIntro + ' not found'); return outer; }
+  let bar;
+  try { bar = await pageIntroEnsureInstance(outer, components.foundationIntro); }
+  catch (e) { pageIntroProblems.push('header instance failed: ' + e.message); return outer; }
+  try { outer.insertChild(0, bar); } catch {}
+  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_intro FILL failed: ' + e.message); }
   try { bar.layoutAlign = 'STRETCH'; } catch {}
 
   // Populate the SemiBold __sectionTitle ("Name of Foundation" slot), the
-  // $foundation_description (umbrella family-doc description from JSON), and
+  // intro and the two columns (registry.pageIntro), and
   // $build_generation_meta. ExtraLight __sectionTitle ("Oblique Foundations")
   // stays at master default.
   const nameNode = findFoundationNameNode(bar);
   if (nameNode) await setText(nameNode, FOUNDATION_NAME);
-  const descNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$foundation_description');
-  const descText = getFoundationDescription();
-  if (descNode && descText) await setText(descNode, descText);
+  for (const p of await pageIntroFill(bar, registry.pageIntro)) pageIntroProblems.push(p);
   const metaNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$build_generation_meta');
   if (metaNode) await setText(metaNode, metaText);
   return outer;
@@ -1233,7 +1220,7 @@ async function main() {
   // Pin the outer frame at origin (replaces the previous wrapper pin).
   try { outer.x = 0; outer.y = 0; } catch {}
 
-  return { results, validate, log };
+  return { results, validate, log, pageIntroProblems };
 }
 
 return await main();
@@ -1267,24 +1254,8 @@ function main() {
   const pageTs = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const scriptRel = 'scripts-custom/figma-doc-builders/dimension/build-dimension.js';
 
-  // Foundation description — umbrella family-doc text from
-  // src/lib/themes/03_semantic/dimension/density/static.json. Tokens Studio
-  // doesn't push family-docs to Figma variables (export:false), so we read the
-  // JSON directly and pass the string in PAYLOAD.
-  let foundationDescription = null;
-  try {
-    const repoRoot = path.resolve(HERE, '..', '..', '..');
-    const tokJson = path.join(repoRoot, 'src', 'lib', 'themes', '03_semantic', 'dimension', 'density', 'static.json');
-    const tokens = JSON.parse(fs.readFileSync(tokJson, 'utf8'));
-    const desc = tokens && tokens.ob && tokens.ob.s && tokens.ob.s.dimension
-      && tokens.ob.s.dimension.token_family_docs
-      && tokens.ob.s.dimension.token_family_docs.description
-      && tokens.ob.s.dimension.token_family_docs.description.$value;
-    if (typeof desc === 'string' && desc.trim()) foundationDescription = desc.trim();
-  } catch (e) { /* leave null — bar keeps master default */ }
-
-  const payload = { registry, rowFilter: ROW_FILTER, tableFilter: TABLE_FILTER, pageOverride: PAGE_OVER || (ROW_FILTER ? registry.page : null), validateOnly: VALIDATE_ONLY, foundationDescription, provenance: { gitSha, generatedAt, pageTs, scriptRel, scriptName: 'build-dimension.js' } };
-  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PLUGIN_CODE}\n})()`;
+  const payload = { registry, rowFilter: ROW_FILTER, tableFilter: TABLE_FILTER, pageOverride: PAGE_OVER || (ROW_FILTER ? registry.page : null), validateOnly: VALIDATE_ONLY, provenance: { gitSha, generatedAt, pageTs, scriptRel, scriptName: 'build-dimension.js' } };
+  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PAGE_INTRO_CODE}\n${PLUGIN_CODE}\n})()`;
 
   const t0 = Date.now();
   const { stdout, stderr } = runEval(script);
@@ -1340,7 +1311,12 @@ function main() {
     else { console.error('\nFAIL: ' + errCount + ' validation error(s)\n'); validateFailed = true; }
   }
 
-  if (validateFailed) process.exit(1);
+  // Page header: problems while filling the intro from registry.json pageIntro.
+  const introProblems = data.pageIntroProblems || [];
+  if (introProblems.length) { console.error('Page intro:'); for (const p of introProblems) console.error('  ' + p); }
+  else if (data.results) console.log('Page intro: OK');
+
+  if (validateFailed || introProblems.length) process.exit(1);
 }
 
 main();

@@ -1,37 +1,41 @@
 (async () => {
   /**
-   * build-page.js — build the Icons page of the design system file (Figma side of build-icons.js)
+   * build-page.js — build the icon page of the design system file (Figma side of build-icons.js)
    * ----------------------------------------------------------------------------
    * WHY: Case 0 of the icon workflow creates a new icon set. The icons come from a source file (read-source.js),
-   * everything around them except the labels comes from building blocks: components in the section
-   * `_building_blocks/icons` of the page "Authoring Utilities" (the header is the existing
-   * `_building_blocks/shared/foundation_bar`). This script makes the page the way the design system file has it today.
+   * everything around them except the labels comes from templates: components on the utilities page
+   * ("🔒 Internal utilities" or "Authoring Utilities"). The templates hold the look, registry.json the texts and
+   * the variable names, this script places and fills them.
    *
-   *   page "🧷 Icons"            background colour of the registry
-   *   └ section (no name)        white, 1637 px wide, grows with the rows
-   *       __foundation_bar       instance of the foundation bar, title "Icons", the info part hidden
-   *       Single-purpose icons   instance of `_building_blocks/icons/purpose_box`, purpose=single
-   *       Multi-purpose icons    instance of `_building_blocks/icons/purpose_box`, purpose=multi
-   *       icon/<name> × N        components 24 x 24, one vector, fill bound to the icon variable, aspect ratio locked
-   *       <label> × N            plain text layers beside the icons, no component (user decision 2026-11-13, as in the OB Library)
+   *   page "Icon set" (or "🧷 Icons")   background colour of the registry
+   *   ├ __foundation_intro             instance of `_building_blocks/shared/foundation_intro`, 2400 px wide: title, intro and two columns of registry.json
+   *   ├ section (no name)              white, 2400 px wide, header.gapBelow under the header (the page background shows between them,
+   *   │   │                            as on the other foundation pages), grows with the rows
+   *   │   icon/<name> × N              components 24 x 24, one vector, fill bound to the icon variable, aspect ratio locked
+   *   │   <label> × N                  plain text layers beside the icons, no component (user decision 2026-11-13, as in the OB Library)
+   *   └ Icon size                      instance of `_building_blocks/icons/icon_size_panel` beside the header: texts and size variables of registry.json
    *
-   * Layer order (as in the OB Library): from the top of the layers panel one block of the labels, one block of the icons,
-   * then the two boxes and the header. Each block reads a to z, so a label is never listed next to its icon.
+   * The header is the anchor: the section and the panel follow it, so a longer intro text moves the section down.
+   * Layer order of the section (as in the OB Library): from the top of the layers panel one block of the labels, then one block
+   * of the icons. Each block reads a to z, so a label is never listed next to its icon.
    *
    * It never deletes or replaces an icon component (the Figma component ID of an icon never changes). Icons that exist
-   * stay as they are; icons that are missing are created in the first free slot of the grid. The header and the two boxes
-   * are drawn again on every run. Building blocks that exist are not changed.
+   * move into the grid with their labels and keep their order; icons that are missing are created in the first free slot.
+   * The header and the panel are filled again on every run. The templates are never changed.
    *
-   * HOW TO RUN: not by hand. build-icons.js fills INPUT between the markers below and runs the result with
-   * `figma-ds-cli eval -f`, once per phase:
-   *   prepare   checks, restore point, building blocks, page, section, header, boxes
-   *   icons     one batch of icons and their labels (batches keep a call short)
-   *   finish    size of the section and the check of the whole page
+   * HOW TO RUN: not by hand. build-icons.js fills INPUT between the markers below, puts the shared page intro code
+   * (../_shared/page-intro.plugin.js) in place of the PAGE_INTRO marker and runs the result with `figma-ds-cli eval -f`,
+   * once per phase:
+   *   prepare   checks, restore point, page, section, header, icon size panel
+   *   layout    the icons that exist move into the grid, each with its label
+   *   icons     one batch of new icons and their labels (batches keep a call short)
+   *   finish    size of the section, the provenance line and the check of the whole page
    * Mode `scan` writes nothing and reports what exists and what would be made.
    * ----------------------------------------------------------------------------
    */
 
-  const INPUT = /*__INPUT__*/ { mode: 'scan', phase: 'prepare', fileKeyGuard: null, registry: {}, restorePoint: true, label: 'Before icons builder', batch: [], expected: {}, total: 0 } /*__END__*/;
+  const INPUT = /*__INPUT__*/ { mode: 'scan', phase: 'prepare', fileKeyGuard: null, registry: {}, restorePoint: true, label: 'Before icons builder', batch: [], expected: {}, total: 0, meta: {} } /*__END__*/;
+  /*__PAGE_INTRO__*/
 
   const R = INPUT.registry;
   const apply = INPUT.mode === 'apply';
@@ -48,24 +52,29 @@
   // ---------------------------------------------------------------- lookups
   const prefix = R.namePrefix;
   const isIcon = (n) => n.type === 'COMPONENT' && n.name.toLowerCase().startsWith(prefix.toLowerCase());
-  const pageByName = (name) => figma.root.children.find((p) => p.name === name);
+  // a name in registry.json can be a list: the names differ between the Figma files (the first one that exists is used)
+  const names = (v) => (Array.isArray(v) ? v : [v]);
+  const pageByNames = (list) => { for (const n of names(list)) { const p = figma.root.children.find((x) => x.name === n); if (p) return p; } return null; };
   const absX = (n) => n.absoluteTransform[0][2];
   const absY = (n) => n.absoluteTransform[1][2];
   const G = R.grid;
-  const slotXY = (col, row) => ({ x: G.originX + col * G.pitchX, y: G.originY + row * G.pitchY });
 
-  const util = figma.root.children.find((p) => p.name.includes(R.utilitiesPage));
-  if (!util) return stop(`the file has no page "${R.utilitiesPage}": the destination must be a branch or a copy of the design system file`);
+  let util = null;
+  for (const n of names(R.utilitiesPage)) { util = figma.root.children.find((p) => p.name.includes(n)); if (util) break; }
+  if (!util) return stop(`the file has no page "${names(R.utilitiesPage).join('" or "')}": the destination must be a branch or a copy of the design system file`);
   await util.loadAsync();
-  const findBlock = (name) => util.findAll((n) => (n.type === 'COMPONENT' || n.type === 'COMPONENT_SET') && n.name === name)[0] || null;
-  const foundationBar = findBlock(R.components.foundationBar);
-  if (!foundationBar) return stop(`the component ${R.components.foundationBar} does not exist on "${R.utilitiesPage}": the destination must be a branch or a copy of the design system file`);
+  const findBlock = (name) => util.findAllWithCriteria({ types: ['COMPONENT', 'COMPONENT_SET'] }).find((n) => n.name === name) || null;
+  const introTemplate = findBlock(R.components.foundationIntro);
+  const panelTemplate = findBlock(R.components.iconSizePanel);
+  const missingTemplates = [[R.components.foundationIntro, introTemplate], [R.components.iconSizePanel, panelTemplate]].filter(([, c]) => !c).map(([n]) => n);
+  if (missingTemplates.length) return stop(`the template ${missingTemplates.join(' and ')} does not exist on "${util.name}": the destination must be a branch or a copy of the design system file that has the templates`);
 
   // variables by name
   const localVars = await figma.variables.getLocalVariablesAsync();
   const varByName = new Map(localVars.map((v) => [v.name, v]));
-  const needed = [...new Set([...Object.values(R.variables), ...R.boxes.map((b) => b.chip.variable)])];
-  const missingVars = needed.filter((n) => !varByName.has(n));
+  const iconVar = names(R.variables.iconFill).map((n) => varByName.get(n)).find(Boolean) || null;
+  const panelVarNames = [...new Set(R.iconSize.examples.flatMap((e) => [e.variableLine.variable, ...e.samples.map((s) => s.variable)]))];
+  const missingVars = [...(iconVar ? [] : [names(R.variables.iconFill).join(' or ')]), ...panelVarNames.filter((n) => !varByName.has(n))];
   if (missingVars.length) return stop(`the file lacks ${missingVars.length} variables the page is bound to`, { missingVariables: missingVars });
   try { await figma.loadFontAsync(R.font); } catch (e) { return stop(`the font ${R.font.family} ${R.font.style} cannot be loaded: ${e.message}`); }
 
@@ -79,205 +88,181 @@
     return paint;
   };
 
+  const setChars = async (t, s) => {
+    for (const f of (t.characters.length ? t.getRangeAllFontNames(0, t.characters.length) : [t.fontName])) await figma.loadFontAsync(f);
+    t.characters = s;
+  };
+
   // ---------------------------------------------------------------- the state of the file
-  const blocksSection = util.children.find((c) => c.type === 'SECTION' && c.name === R.blocksSection) || null;
-  const boxBlock = findBlock(R.components.purposeBox);
-  const iconsPage = pageByName(R.page) || null;
+  const iconsPage = pageByNames(R.page);
   if (iconsPage) await iconsPage.loadAsync();
   const holder = iconsPage ? (iconsPage.children.filter((n) => n.type === 'SECTION').find((s) => s.findAll(isIcon).length) || iconsPage.children.find((n) => n.type === 'SECTION') || null) : null;
   const existing = new Map();
   if (iconsPage) for (const c of iconsPage.findAll(isIcon)) existing.set(c.name.slice(prefix.length), c);
-  const state = { blocksSection: !!blocksSection, purposeBox: !!boxBlock, page: !!iconsPage, section: !!holder, existingIcons: existing.size };
+  const headerOf = (page) => page.children.find((n) => n.type === 'INSTANCE' && n.name === R.header.instanceName) || null;
+  // the header of an earlier build: inside the section, named __foundation_bar or __foundation_intro
+  const oldHeaderIn = (section) => section.children.find((n) => n.type === 'INSTANCE' && (n.name === R.header.instanceName || n.name === '__foundation_bar')) || null;
+  const panelOf = (page) => page.children.find((n) => n.type === 'INSTANCE' && n.name === R.iconSize.instanceName) || null;
+  const state = { page: !!iconsPage, pageName: iconsPage ? iconsPage.name : null, section: !!holder, existingIcons: existing.size, header: !!(iconsPage && headerOf(iconsPage)), panel: !!(iconsPage && panelOf(iconsPage)) };
 
-  if (INPUT.mode === 'scan' && INPUT.phase !== 'icons') {
-    return done({ state, wouldMake: { blocksSection: !blocksSection, purposeBox: !boxBlock, page: !iconsPage, section: !holder, header: true, boxes: R.boxes.length }, requirementsOk: true });
+  if (INPUT.mode === 'scan' && INPUT.phase === 'prepare') {
+    return done({ state, wouldMake: { page: !iconsPage, section: !holder, header: true, panel: true }, requirementsOk: true });
   }
 
-  // ================================================================ phase prepare
-  const textOf = async (parent, props) => { const t = figma.createText(); parent.appendChild(t); Object.assign(t, props); return t; };
-
-  const makeBoxVariant = async (box) => {
-    const B = R.box;
-    const c = figma.createComponent();
-    c.name = `purpose=${box.purpose}`;
-    c.layoutMode = 'VERTICAL'; c.primaryAxisSizingMode = 'FIXED'; c.counterAxisSizingMode = 'FIXED';
-    c.primaryAxisAlignItems = 'MIN'; c.counterAxisAlignItems = 'MIN';
-    c.itemSpacing = B.gap; c.paddingTop = c.paddingRight = c.paddingBottom = c.paddingLeft = B.padding;
-    c.resizeWithoutConstraints(B.width, B.height);
-    c.clipsContent = true; c.cornerRadius = 0;
-    c.fills = [{ type: 'SOLID', color: { r: B.fill.r, g: B.fill.g, b: B.fill.b }, opacity: B.fill.opacity }];
-    // the chip
-    const chip = figma.createFrame();
-    c.appendChild(chip);
-    chip.name = 'chip';
-    chip.layoutMode = 'HORIZONTAL'; chip.primaryAxisSizingMode = 'AUTO'; chip.counterAxisSizingMode = 'FIXED';
-    chip.primaryAxisAlignItems = 'MIN'; chip.counterAxisAlignItems = 'CENTER';
-    chip.itemSpacing = B.chip.gap; chip.paddingTop = chip.paddingBottom = B.chip.paddingY; chip.paddingLeft = chip.paddingRight = B.chip.paddingX;
-    chip.resizeWithoutConstraints(chip.width, B.chip.height);
-    chip.cornerRadius = B.chip.radius; chip.clipsContent = true;
-    chip.fills = [boundPaint(varByName.get(box.chip.variable), chip)];
-    const ct = figma.createText();
-    chip.appendChild(ct);
-    ct.name = box.chip.text;
-    ct.fontName = R.font; ct.fontSize = B.chip.textSize;
-    ct.lineHeight = { unit: 'PIXELS', value: B.chip.lineHeightPx };
-    ct.letterSpacing = { unit: 'PERCENT', value: B.chip.letterSpacingPercent };
-    ct.textAlignVertical = 'CENTER'; ct.textAutoResize = 'WIDTH_AND_HEIGHT';
-    ct.characters = box.chip.text;
-    ct.fills = [boundPaint(varByName.get(R.variables.chipText), ct)];
-    // the text with the link
-    const body = figma.createText();
-    c.appendChild(body);
-    body.name = 'Link';
-    body.fontName = R.font; body.fontSize = B.body.size;
-    body.lineHeight = { unit: 'PIXELS', value: B.body.lineHeightPx };
-    body.letterSpacing = { unit: 'PERCENT', value: B.body.letterSpacingPercent };
-    body.characters = box.segments.map((s) => s.text).join('');
-    body.layoutAlign = 'STRETCH';
-    body.textAutoResize = 'HEIGHT';
-    let at = 0;
-    for (const s of box.segments) {
-      const end = at + s.text.length;
-      body.setRangeFills(at, end, [boundPaint(varByName.get(s.variable), body)]);
-      if (s.hyperlink) body.setRangeHyperlink(at, end, { type: 'URL', value: s.hyperlink });
-      if (s.underline) body.setRangeTextDecoration(at, end, 'UNDERLINE');
-      at = end;
-    }
-    return c;
-  };
-
-  const ensureBlocks = async () => {
-    await figma.setCurrentPageAsync(util);
-    const made = [];
-    let sec = blocksSection;
-    if (!sec) {
-      sec = figma.createSection();
-      sec.name = R.blocksSection;
-      const sections = util.children.filter((c) => c.type === 'SECTION' && c !== sec);
-      const refName = R.blockLayout.sectionFillFrom;
-      const ref = sections.find((s) => s.name === refName) || sections[0];
-      sec.fills = ref ? JSON.parse(JSON.stringify(ref.fills)) : [{ type: 'SOLID', color: { r: 0.67, g: 0.71, b: 0.74 } }];
-      sec.x = sections.length ? Math.max(...sections.map((s) => s.x + s.width)) + R.blockLayout.gapBetweenSections : 0;
-      sec.y = sections.length ? Math.min(...sections.map((s) => s.y)) : 0;
-      sec.resizeWithoutConstraints(1000, 800);
-      made.push(`section ${R.blocksSection}`);
-    }
-    const L = R.blockLayout;
-    // the purpose box goes below whatever the section holds already (an earlier version of the builder also made a `label` block here)
-    const held = sec.children;
-    const y = held.length ? Math.max(...held.map((k) => k.y + k.height)) + L.gapBetweenBlocks : L.paddingTop;
-    let bb = boxBlock;
-    if (!bb) {
-      const variants = [];
-      for (const box of R.boxes) variants.push(await makeBoxVariant(box));
-      bb = figma.combineAsVariants(variants, sec);
-      bb.name = R.components.purposeBox;
-      // the variants are all made at the same spot: stack them with padding and gap, as the other component sets of the page do
-      let vy = L.setPadding;
-      for (const box of R.boxes) {
-        const v = bb.children.find((c) => c.name === `purpose=${box.purpose}`);
-        if (!v) continue;
-        v.x = L.setPadding; v.y = vy;
-        vy += v.height + L.setGap;
+  // ---------------------------------------------------------------- the icon size panel
+  // The pairs (text layer, text of registry.json) and (icon instance, size variable) of the panel, and what the template lacks.
+  const panelPlan = (panel) => {
+    const P = R.iconSize;
+    const texts = [], icons = [], problems = [];
+    const text = (parent, name) => parent.findOne((n) => n.type === 'TEXT' && n.name === name);
+    const want = (parent, name, value, where) => { const t = text(parent, name); if (t) texts.push([t, value]); else problems.push(`${where}: the template has no ${name} text`); };
+    want(panel, '__sectionTitle', P.title, 'panel');
+    want(panel, '$panel_description', P.description, 'panel');
+    const frames = panel.children.filter((n) => n.type === 'FRAME');
+    for (const f of frames) if (!P.examples.some((e) => e.frame === f.name)) problems.push(`panel: the template has a frame "${f.name}" that registry.json does not fill`);
+    for (const ex of P.examples) {
+      const f = frames.find((k) => k.name === ex.frame);
+      if (!f) { problems.push(`panel: the template has no frame "${ex.frame}"`); continue; }
+      want(f, '$example_title', ex.title, ex.frame);
+      want(f, '$example_description', ex.description, ex.frame);
+      want(f, '$example_variable', `${ex.variableLine.label} ${ex.variableLine.variable}`, ex.frame);
+      const box = f.findOne((n) => n.name === 'samples');
+      const samples = box ? box.children.filter((n) => n.name === 'sample') : [];
+      if (samples.length !== ex.samples.length) problems.push(`${ex.frame}: the template has ${samples.length} samples, registry.json ${ex.samples.length}`);
+      for (let i = 0; i < Math.min(samples.length, ex.samples.length); i++) {
+        const s = samples[i], w = ex.samples[i];
+        want(s, '$sample_label', w.label, `${ex.frame} ${w.label}`);
+        const icon = s.children.find((n) => n.type === 'INSTANCE');
+        if (icon) icons.push([icon, varByName.get(w.variable), `${ex.frame} ${w.label}`]); else problems.push(`${ex.frame} ${w.label}: the template has no icon instance`);
       }
-      bb.resizeWithoutConstraints(Math.max(...bb.children.map((v) => v.width)) + 2 * L.setPadding, vy - L.setGap + L.setPadding);
-      // the purple dashed border Figma gives a component set made in the editor (a set made by a script has none)
-      bb.strokes = [{ type: 'SOLID', color: L.setStroke }];
-      bb.strokeWeight = 1; bb.dashPattern = [10, 5]; bb.cornerRadius = 5;
-      bb.x = L.paddingX; bb.y = y;
-      made.push(R.components.purposeBox);
     }
-    // the section is as large as its blocks
-    const kids = sec.children;
-    sec.resizeWithoutConstraints(Math.max(...kids.map((k) => k.x + k.width)) + L.paddingX, Math.max(...kids.map((k) => k.y + k.height)) + L.paddingX);
-    return { sec, bb, made };
+    return { texts, icons, problems };
+  };
+  const fillPanel = async (panel) => {
+    const plan = panelPlan(panel);
+    for (const [t, s] of plan.texts) if (t.characters !== s) await setChars(t, s);
+    for (const [icon, v, where] of plan.icons) {
+      const cur = icon.boundVariables && icon.boundVariables.height;
+      if (!cur || cur.id !== v.id) { try { icon.setBoundVariable('height', v); } catch (e) { plan.problems.push(`${where}: the height was not bound: ${e.message}`); } }
+    }
+    return plan.problems;
+  };
+  const checkPanel = (panel) => {
+    const plan = panelPlan(panel);
+    for (const [t, s] of plan.texts) if (t.characters !== s) plan.problems.push(`panel: ${t.name} is ${JSON.stringify(t.characters.slice(0, 40))}`);
+    for (const [icon, v, where] of plan.icons) {
+      const cur = icon.boundVariables && icon.boundVariables.height;
+      if (!cur || cur.id !== v.id) plan.problems.push(`${where}: the height is not bound to ${v.name}`);
+      if (Math.abs(icon.width - icon.height) > 0.01) plan.problems.push(`${where}: the icon is ${icon.width} x ${icon.height}`);
+    }
+    return plan.problems;
   };
 
-  const clearChrome = (section) => {
-    const chromeNames = new Set([R.header.instanceName, ...R.boxes.map((b) => b.name)]);
+  // ================================================================ phase prepare
+  // nodes of earlier builds that the page no longer has (the two purpose boxes); the header is swapped, not removed
+  const clearLegacy = (section) => {
+    const legacy = new Set(R.legacyChrome || []);
     const removed = [];
-    for (const n of [...section.children]) if (chromeNames.has(n.name) && !isIcon(n)) { removed.push(n.name); n.remove(); }
+    for (const n of [...section.children]) if (legacy.has(n.name) && !isIcon(n)) { removed.push(n.name); n.remove(); }
     return removed;
   };
 
-  // the building blocks must exist and the variants of a block must not lie on top of each other
-  const blockProblems = () => {
-    const problems = [];
-    for (const name of [R.components.purposeBox]) if (!findBlock(name)) problems.push(`the building block ${name} does not exist`);
-    const blockSet = findBlock(R.components.purposeBox);
-    if (blockSet && blockSet.type === 'COMPONENT_SET') {
-      const vs = blockSet.children;
-      for (let i = 0; i < vs.length; i++) for (let j = i + 1; j < vs.length; j++) {
-        const a = vs[i], b = vs[j];
-        if (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height) problems.push(`${R.components.purposeBox}: the variants "${a.name}" and "${b.name}" overlap`);
-      }
-    }
-    return problems;
-  };
-
-  // ================================================================ phase blocks: only the building blocks, no page and no icons
-  if (INPUT.phase === 'blocks') {
-    const missing = !(state.blocksSection && state.purposeBox);
-    if (missing && INPUT.restorePoint) await figma.saveVersionHistoryAsync(INPUT.label, 'Restore point before the icons builder makes the building blocks');
-    const blocks = await ensureBlocks();
-    return done({ state, made: { blocks: blocks.made }, problems: blockProblems() });
-  }
-
   if (INPUT.phase === 'prepare') {
-    if (INPUT.restorePoint) await figma.saveVersionHistoryAsync(INPUT.label, 'Restore point before the icons builder writes the Icons page and its building blocks');
-    const blocks = await ensureBlocks();
+    if (INPUT.restorePoint) await figma.saveVersionHistoryAsync(INPUT.label, 'Restore point before the icons builder writes the icon page');
     // the page
     let page = iconsPage, pageMade = false;
-    if (!page) { page = figma.createPage(); page.name = R.page; pageMade = true; }
+    if (!page) { page = figma.createPage(); page.name = names(R.page)[0]; pageMade = true; }
     await page.loadAsync();
     await figma.setCurrentPageAsync(page);
     page.backgrounds = [{ type: 'SOLID', color: R.pageBackground, opacity: 1 }];
-    // the section
+    // the section: a new one goes to the place of registry.json, one that exists stays where it is
     let sec = holder, secMade = false;
     if (!sec) {
       sec = figma.createSection();
       sec.x = R.section.x; sec.y = R.section.y;
+      sec.resizeWithoutConstraints(R.section.width, 1000);
       secMade = true;
     }
     sec.name = R.section.name;
     sec.fills = [{ type: 'SOLID', color: R.section.fill, opacity: 1 }];
     try { sec.strokes = [{ type: 'SOLID', color: { r: R.section.stroke.r, g: R.section.stroke.g, b: R.section.stroke.b }, opacity: R.section.stroke.opacity }]; } catch (e) { note(`the border of the section was not set: ${e.message}`); }
-    if (secMade) sec.resizeWithoutConstraints(R.section.width, 1000);
-    // the header and the boxes are drawn again
-    const removed = clearChrome(sec);
-    const header = foundationBar.createInstance();
-    sec.insertChild(0, header); // the header and the boxes are the bottom layers: the layers panel lists them after the labels and the icons
-    header.name = R.header.instanceName;
-    header.x = 0; header.y = 0;
-    header.resize(R.section.width, header.height);
+    const removed = clearLegacy(sec);
+
+    // the header: an instance of foundation_intro on the page, above the section (the __foundation_bar of earlier builds is
+    // swapped). An earlier build had it inside the section: it moves out and keeps its place on the canvas.
+    const old = oldHeaderIn(sec);
+    if (old) { const x = absX(old), y = absY(old); page.appendChild(old); old.x = x; old.y = y; }
+    const headerMade = !page.children.some((n) => n.type === 'INSTANCE' && (n.name === R.header.instanceName || n.name === '__foundation_bar'));
+    const header = await pageIntroEnsureInstance(page, introTemplate);
+    header.resetOverrides(); // the old foundation_bar hid layers; the builder fills every text again
+    header.name = R.header.instanceName; // resetOverrides also resets the name
+    if (headerMade) { header.x = R.section.x; header.y = R.section.y; }
     const titles = header.findAll((n) => n.type === 'TEXT' && n.name === '__sectionTitle');
-    const titleNode = titles.find((t) => /semi/i.test(String(t.fontName && t.fontName.style))) || titles[titles.length - 1];
-    if (titleNode) { await figma.loadFontAsync(titleNode.fontName); titleNode.characters = R.header.title; } else note('the header has no __sectionTitle text: the title was not set');
-    // the info part of the bar is not used on this page: its texts are empty and everything in it is hidden
-    for (const t of header.findAll((x) => x.type === 'TEXT' && (R.header.empty || []).includes(x.name))) { await figma.loadFontAsync(t.fontName); t.characters = ''; }
-    for (const n of header.findAll((x) => R.header.hide.includes(x.name))) n.visible = false;
-    const boxSet = blocks.bb;
-    let boxIndex = 1;
-    for (const box of R.boxes) {
-      const variant = boxSet.children.find((v) => v.name === `purpose=${box.purpose}`);
-      if (!variant) { note(`no variant purpose=${box.purpose} in ${boxSet.name}`); continue; }
-      const inst = variant.createInstance();
-      sec.insertChild(boxIndex++, inst);
-      inst.name = box.name; inst.x = box.x; inst.y = box.y;
+    const titleNode = titles.find((t) => t.fontName !== figma.mixed && /semi/i.test(String(t.fontName.style))) || titles[titles.length - 1];
+    if (titleNode) await setChars(titleNode, R.header.title); else pageIntroProblems.push('the template has no __sectionTitle text: the title was not set');
+    for (const p of await pageIntroFill(header, R.pageIntro)) pageIntroProblems.push(p);
+    const metaNode = header.findOne((n) => n.type === 'TEXT' && n.name === '$build_generation_meta');
+    if (metaNode) await setChars(metaNode, 'Built by build-icons.js');
+    header.resize(R.section.width, header.height);
+    header.primaryAxisSizingMode = 'AUTO'; // the height follows the texts
+    // the section follows the header, with the page background between them
+    sec.x = header.x; sec.y = header.y + header.height + R.header.gapBelow;
+
+    // the icon size panel: an instance of icon_size_panel beside the header, filled from registry.json
+    let panel = panelOf(page), panelMade = false;
+    if (!panel) { panel = panelTemplate.createInstance(); page.appendChild(panel); panelMade = true; }
+    else {
+      const main = await panel.getMainComponentAsync();
+      if (!main || main.id !== panelTemplate.id) panel.swapComponent(panelTemplate);
+      panel.resetOverrides();
     }
-    return done({ state, made: { blocks: blocks.made, page: pageMade, section: secMade }, removedChrome: removed, header: { w: header.width, h: header.height, title: titleNode ? titleNode.characters : null }, sectionId: sec.id });
+    panel.name = R.iconSize.instanceName;
+    const panelProblems = await fillPanel(panel);
+    panel.x = header.x + R.section.width + R.iconSize.gap; panel.y = header.y;
+
+    return done({ state, made: { page: pageMade, section: secMade, header: headerMade, headerMovedOut: !!old, panel: panelMade }, removedLegacy: removed, header: { w: header.width, h: header.height, title: titleNode ? titleNode.characters : null }, sectionTop: sec.y, panel: { x: panel.x, y: panel.y, w: panel.width, h: panel.height }, problems: [...pageIntroProblems, ...panelProblems], sectionId: sec.id });
   }
 
-  // ================================================================ phase icons
+  // the plan of the icons: which exist, which would be made
   if (INPUT.phase === 'icons' && !apply) {
     const kept = INPUT.batch.filter((it) => existing.has(it.name)).length;
     return done({ created: INPUT.batch.length - kept, kept, failed: [] });
   }
-  if (!iconsPage || !holder) return stop('the Icons page and its section do not exist yet: run the phase prepare first');
+
+  if (!iconsPage || !holder) return stop('the icon page and its section do not exist yet: run the phase prepare first');
   const section = holder;
-  const iconVar = varByName.get(R.variables.iconFill);
+  const OY = G.originY; // the first row of the grid, from the top of the section
+  const slotXY = (col, row) => ({ x: G.originX + col * G.pitchX, y: OY + row * G.pitchY });
+  const relX = (n) => absX(n) - absX(section);
+  const relY = (n) => absY(n) - absY(section);
+
+  // ================================================================ phase layout: the icons that exist move into the grid
+  // The order stays: row by row as they are now, left to right. Each label moves with its icon (it is found beside the icon
+  // before anything moves). The components stay the same nodes, so their IDs never change.
+  if (INPUT.phase === 'layout') {
+    const comps = [...existing.values()].filter((c) => c.parent === section);
+    const texts = section.children.filter((n) => n.type === 'TEXT').map((t) => ({ t, x: relX(t), y: relY(t) }));
+    const items = comps.map((c) => {
+      const x = relX(c), y = relY(c);
+      const hit = texts.find((l) => Math.abs(l.x - (x + G.labelOffsetX)) <= 1.5 && Math.abs(l.y - y) <= 12);
+      return { c, x, y, label: hit ? hit.t : null, dy: hit ? hit.y - y : 0 };
+    });
+    items.sort((a, b) => Math.round(a.y) - Math.round(b.y) || a.x - b.x);
+    let moved = 0;
+    items.forEach((it, i) => {
+      const slot = slotXY(i % G.columns, Math.floor(i / G.columns));
+      if (Math.abs(it.x - slot.x) > 0.01 || Math.abs(it.y - slot.y) > 0.01) moved++;
+      if (!apply) return;
+      it.c.x = slot.x; it.c.y = slot.y;
+      if (it.label) { it.label.x = slot.x + G.labelOffsetX; it.label.y = slot.y + it.dy; }
+    });
+    const noLabel = items.filter((it) => !it.label).map((it) => it.c.name.slice(prefix.length));
+    return done({ icons: items.length, moved, rows: Math.ceil(items.length / G.columns), originY: OY, noLabel: noLabel.slice(0, 20), noLabelCount: noLabel.length });
+  }
+
+  // ================================================================ phase icons
   const occupied = new Set();
-  for (const c of existing.values()) occupied.add(`${Math.round((absX(c) - absX(section) - G.originX) / G.pitchX)},${Math.round((absY(c) - absY(section) - G.originY) / G.pitchY)}`);
+  for (const c of existing.values()) occupied.add(`${Math.round((relX(c) - G.originX) / G.pitchX)},${Math.round((relY(c) - OY) / G.pitchY)}`);
   const nextSlot = () => { for (let i = 0; ; i++) { const col = i % G.columns, row = Math.floor(i / G.columns); const k = `${col},${row}`; if (!occupied.has(k)) { occupied.add(k); return { col, row, ...slotXY(col, row) }; } } };
 
   // An icon from a Git SVG file: the SVG is imported (one vector, flattened when it has several shapes) and the vector moves into the component.
@@ -356,13 +341,15 @@
   if (INPUT.phase === 'finish') {
     const comps = iconsPage.findAll(isIcon);
     let maxRow = 0;
-    for (const c of comps) maxRow = Math.max(maxRow, Math.round((absY(c) - absY(section) - G.originY) / G.pitchY));
-    const height = G.originY + maxRow * G.pitchY + G.iconSize + R.section.bottomMargin;
-    if (apply) { section.resizeWithoutConstraints(R.section.width, height); section.x = R.section.x; section.y = R.section.y; }
+    for (const c of comps) maxRow = Math.max(maxRow, Math.round((relY(c) - OY) / G.pitchY));
+    const height = OY + maxRow * G.pitchY + G.iconSize + R.section.bottomMargin;
+    if (apply) section.resizeWithoutConstraints(R.section.width, height); // the section stays where it is
 
     // the check of the whole page
     const problems = [];
-    const labelBy = (c) => iconsPage.findAll((n) => (n.type === 'TEXT' || n.type === 'INSTANCE') && Math.abs(absX(n) - (absX(c) + G.labelOffsetX)) <= 1.5 && Math.abs(absY(n) - absY(c)) <= 12 && (n.type === 'INSTANCE' ? n.name !== R.header.instanceName : true))[0];
+    // a label is a text (or a label instance of an earlier build) beside the icon
+    const cands = section.children.filter((n) => n.type === 'TEXT' || (n.type === 'INSTANCE' && n.name !== R.header.instanceName)).map((n) => ({ n, x: absX(n), y: absY(n) }));
+    const labelBy = (c) => { const x = absX(c) + G.labelOffsetX, y = absY(c); const hit = cands.find((k) => Math.abs(k.x - x) <= 1.5 && Math.abs(k.y - y) <= 12); return hit ? hit.n : null; };
     let labelsOk = 0, bound = 0, locked = 0;
     for (const c of comps) {
       const short = c.name.slice(prefix.length);
@@ -374,15 +361,36 @@
       if (c.targetAspectRatio) locked++; else problems.push(`${short}: the aspect ratio is not locked`);
       const l = labelBy(c);
       const text = l ? (l.type === 'TEXT' ? l.characters : (l.findAll((n) => n.type === 'TEXT')[0] || {}).characters) : null;
-      const want = INPUT.expected[short] !== undefined && INPUT.expected[short] !== null ? INPUT.expected[short] : short;
-      if (text === want) labelsOk++; else problems.push(`${short}: label ${JSON.stringify(text)} instead of ${JSON.stringify(want)}`);
+      // without a source (--refresh) there is no expected text: the label must only exist
+      const want = INPUT.expected ? (INPUT.expected[short] !== undefined && INPUT.expected[short] !== null ? INPUT.expected[short] : short) : null;
+      if (want === null ? text : text === want) labelsOk++; else problems.push(`${short}: label ${JSON.stringify(text)}${want === null ? '' : ` instead of ${JSON.stringify(want)}`}`);
     }
-    const header = section.children.find((n) => n.type === 'INSTANCE' && n.name === R.header.instanceName);
-    if (!header) problems.push('the header instance is missing');
-    for (const box of R.boxes) if (!section.children.find((n) => n.type === 'INSTANCE' && n.name === box.name)) problems.push(`the box "${box.name}" is missing`);
-    problems.push(...blockProblems());
+    const header = headerOf(iconsPage);
+    if (!header) problems.push(`the page has no ${R.header.instanceName}`);
+    else if (Math.abs(section.x - header.x) > 0.5 || Math.abs(section.y - (header.y + header.height + R.header.gapBelow)) > 0.5) problems.push(`the section is not ${R.header.gapBelow} px below the header`);
+    if (oldHeaderIn(section)) problems.push('a header of an earlier build is still inside the section');
+    const headerMain = header ? await header.getMainComponentAsync() : null;
+    if (!headerMain || headerMain.id !== introTemplate.id) problems.push(`the header is not an instance of ${R.components.foundationIntro}`);
+    const panel = panelOf(iconsPage);
+    const panelMain = panel ? await panel.getMainComponentAsync() : null;
+    if (!panelMain || panelMain.id !== panelTemplate.id) problems.push(`the page has no instance "${R.iconSize.instanceName}" of ${R.components.iconSizePanel}`);
+    else problems.push(...checkPanel(panel));
+    for (const n of section.children) if ((R.legacyChrome || []).includes(n.name)) problems.push(`"${n.name}" of an earlier build is still in the section`);
     if (INPUT.total && comps.length !== INPUT.total) problems.push(`${comps.length} icon components on the page, the source has ${INPUT.total}`);
-    return done({ icons: comps.length, rows: maxRow + 1, sectionHeight: Math.round(section.height), sectionName: section.name, boundFills: bound, lockedAspect: locked, labelsOk, header: header ? { w: header.width, h: header.height } : null, problems: problems.slice(0, 40), problemCount: problems.length });
+
+    // the provenance line of the header
+    const M = INPUT.meta || {};
+    const metaNode = header && header.findOne((n) => n.type === 'TEXT' && n.name === '$build_generation_meta');
+    if (apply && metaNode) {
+      const parts = [];
+      if (M.generatedAt) parts.push(`Generated ${M.generatedAt}`);
+      parts.push(`build-icons.js${M.gitSha ? `@${M.gitSha}` : ''}`);
+      parts.push(`Source: ${M.source || figma.root.name}`);
+      parts.push(`${comps.length} icons`);
+      parts.push(`${problems.length} error${problems.length === 1 ? '' : 's'}`);
+      await setChars(metaNode, parts.join(' · '));
+    }
+    return done({ icons: comps.length, rows: maxRow + 1, originY: OY, sectionHeight: Math.round(section.height), sectionName: section.name, boundFills: bound, lockedAspect: locked, labelsOk, header: header ? { w: header.width, h: header.height } : null, panel: panel ? { x: panel.x, y: panel.y, w: panel.width, h: panel.height } : null, problems: problems.slice(0, 40), problemCount: problems.length });
   }
 
   return stop(`unknown phase ${INPUT.phase}`);

@@ -2,6 +2,26 @@
   "schema": "ob.dimension.registry.v1",
   "page": "📐 Dimension – Spacing & Sizing",
   "allowedFiles": [],
+  "pageIntro": {
+    "intro": "We provide one shared set of sizes and spacing for federal applications. It adapts to the UI scale, density and typography context modes.",
+    "column1": [
+      { "heading": "Sizing and spacing" },
+      { "text": "Dimension tokens hold the lengths of the system:" },
+      { "list": [
+          "Sizing: the size of an element, mainly set by the UI scale mode",
+          "Spacing: the space between or around elements, mainly set by the density and typography context modes"
+        ] },
+      { "heading": "Dynamic and static tokens" },
+      { "text": "Dynamic tokens change with their mode: UI scale (sm, md, lg), density (compact, standard, spacious) and typography context (interface, prose). Static tokens keep the same value in every mode." }
+    ],
+    "column2": [
+      { "heading": "Which tokens are for product designers" },
+      { "text": "Use the semantic dimension tokens (ob.s.dimension…) in designs and components. Use a dynamic token when the size or space should follow the mode, and a static token when it must stay fixed." },
+      { "heading": "Links" },
+      { "text": "Read more in the dimension documentation on GitHub.",
+        "links": { "dimension documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/00-dimension.md" } }
+    ]
+  },
   "componentNames": {
     "sectionBar":     "_docs/shared/section_bar",
     "headerRow":      "_docs/dimension/header_row",
@@ -12,7 +32,7 @@
     "row3mode":       "_docs/dimension/row_3mode",
     "previewBar":     "_docs/dimension/preview_bar",
     "groupHeader":    "_docs/shared/group_header",
-    "foundationBar":  "_building_blocks/shared/foundation_bar"
+    "foundationIntro": "_building_blocks/shared/foundation_intro"
   },
   "tables": [
     {

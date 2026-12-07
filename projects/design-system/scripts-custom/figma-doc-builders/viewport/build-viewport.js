@@ -42,6 +42,8 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
+// Figma-side code shared by the builders (page intro); inlined into the eval script.
+const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
 // figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
 // `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
@@ -241,9 +243,9 @@ function runEval(scriptText) {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
       cwd: FIG_CLI_DIR,
-      // FIGMA_TAB makes figma-ds-cli pick the tab whose title contains this text.
+      // FIGMA_FILE makes figma-ds-cli pick the open file whose title or file key contains this text.
       // Without it the CLI takes the first open design file, which can be another file.
-      env: { ...process.env, FIG_EVAL_TIMEOUT_MS: process.env.FIG_EVAL_TIMEOUT_MS, FIGMA_TAB: process.env.FIGMA_TAB || registry.figmaFile || '' }
+      env: { ...process.env, FIG_EVAL_TIMEOUT_MS: process.env.FIG_EVAL_TIMEOUT_MS, FIGMA_FILE: process.env.FIGMA_FILE || registry.figmaFile || '' }
     });
     if (res.error) throw res.error;
     return { status: res.status, stdout: res.stdout || '', stderr: res.stderr || '' };
@@ -263,7 +265,7 @@ function extractResult(stdout) {
 // ── plugin code (runs inside Figma) ───────────────────────────────────────────
 
 const PLUGIN_CODE = `
-const { registry, tables, tableFilter, rowFilter, pageOverride, validateOnly, foundationDescription, provenance } = PAYLOAD;
+const { registry, tables, tableFilter, rowFilter, pageOverride, validateOnly, provenance } = PAYLOAD;
 const _startTime = Date.now();
 const log = [];
 function L(m) { log.push(String(m)); }
@@ -351,19 +353,21 @@ async function ensurePage() {
 
 const TABLE_WIDTH = 1580;
 // Horizontal gap between tier columns / single-table tiers; also the vertical
-// gap between the tier-header bar and tables inside a column. Matches the
-// hand-built "reference for build" layout.
-const WRAPPER_GAP = 64;
-const COLUMN_GAP  = 64;
-// Vertical gap inside the outer frame between [foundation_bar, tables, applied].
-const OUTER_GAP   = 64;
+// gap between the tables inside a column. 24 px, as set by hand on the page
+// (2026-12-07), like the other foundation pages.
+const WRAPPER_GAP = 24;
+const COLUMN_GAP  = 24;
+// Vertical gap inside the outer frame between [foundation_intro, tables].
+const OUTER_GAP   = 24;
+// Gap between the outer frame and the applied viewport modes below it.
+const APPLIED_GAP = 64;
 const BG_VAR_NAME = 'ob/s1/color/neutral/bg/contrast_highest/inversity_normal';
 const BG_VAR_COLLECTION_NAMES = ['lightness', 's1_lightness', 's1-lightness', 'Lightness'];
 
 // Builder-managed instance names — the page-chrome instance the outer frame
 // owns alongside the "Viewport Tables" wrapper. The applied-modes instance is
 // only a temporary name: it is detached and flattened (see below).
-const FOUNDATION_BAR_NAME = '__foundation_bar';
+const FOUNDATION_BAR_NAME = '__foundation_intro';
 const APPLIED_MODES_NAME  = '__applied_viewport_modes';
 const APPLIED_FRAME_NAME  = 'template/app1';
 const MIN_WIDTH_VAR_NAME  = 'ob/s/dimension/viewport/min_width';
@@ -445,22 +449,18 @@ async function ensureWrapper(outer) {
   return wrapper;
 }
 
-// Foundation bar — instance of _building_blocks/shared/foundation_bar pinned at
+// Page header — instance of _building_blocks/shared/foundation_intro pinned at
 // the top of the outer frame. Carries the page identity (foundation name), the
-// per-foundation description (umbrella family-doc text from viewport.json), and
-// the $build_generation_meta provenance string. Same shared master the
+// page intro (registry.json pageIntro, filled by _shared/page-intro.plugin.js)
+// and the $build_generation_meta provenance string. Same shared template the
 // dimension / typography / colour builders populate.
 async function ensureFoundationBar(outer, metaText) {
-  let bar = outer.children.find(c => c.type === 'INSTANCE' && c.name === FOUNDATION_BAR_NAME);
-  if (!bar) {
-    if (!components.foundationBar) { L('foundationBar component missing — skipping header'); return null; }
-    try { bar = components.foundationBar.createInstance(); }
-    catch (e) { L('foundationBar createInstance failed: ' + e.message); return null; }
-    bar.name = FOUNDATION_BAR_NAME;
-    outer.insertChild(0, bar);
-  }
+  if (!components.foundationIntro) { pageIntroProblems.push('component ' + registry.componentNames.foundationIntro + ' not found'); return null; }
+  let bar;
+  try { bar = await pageIntroEnsureInstance(outer, components.foundationIntro); }
+  catch (e) { pageIntroProblems.push('header instance failed: ' + e.message); return null; }
   // Always fill the outer-frame width.
-  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_bar FILL failed: ' + e.message); }
+  try { bar.layoutSizingHorizontal = 'FILL'; } catch (e) { L('foundation_intro FILL failed: ' + e.message); }
   try { bar.layoutAlign = 'STRETCH'; } catch {}
 
   // Two __sectionTitle nodes: the ExtraLight one carries fixed 'Oblique
@@ -474,8 +474,7 @@ async function ensureFoundationBar(outer, metaText) {
   if (!nameNode && titles.length) nameNode = titles[titles.length - 1];
   if (nameNode) setText(nameNode, registry.foundationName || 'Responsiveness');
 
-  const descNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$foundation_description');
-  if (descNode && foundationDescription) setText(descNode, foundationDescription);
+  for (const p of await pageIntroFill(bar, registry.pageIntro)) pageIntroProblems.push(p);
 
   const metaNode = bar.findOne(n => n.type === 'TEXT' && n.name === '$build_generation_meta');
   if (metaNode) setText(metaNode, metaText);
@@ -603,12 +602,13 @@ async function ensureSectionBarSubtitleLayer() {
 // The builder places an instance, detaches it and keeps only the layers a user
 // needs to reach: the template/app1 frames with their viewport mode, their
 // labels and the section bar, as plain page layers (canvas and layers panel).
-// All wrapper frames are removed. The page layers are left alone on later
-// runs; a run only repairs the width binding.
+// All wrapper frames are removed. On later runs the page layers are not made
+// again: a run repairs the width binding and moves them, as one group, below
+// the outer frame (it grows with the page intro and the tables).
 async function ensureAppliedViewportModes(page, outer) {
   const mw = await getMinWidthVar();
   let frames = appliedModeFrames(page, mw);
-  if (frames.length) { bindAppliedModeWidths(frames, mw); return frames; }
+  if (frames.length) { bindAppliedModeWidths(frames, mw); keepAppliedBelowOuter(page, outer); return frames; }
 
   // A leftover instance from the earlier build (inside the outer frame) is
   // flattened the same way.
@@ -622,7 +622,7 @@ async function ensureAppliedViewportModes(page, outer) {
   // Below the outer frame, outside its auto layout.
   page.appendChild(inst);
   inst.x = outer.x;
-  inst.y = outer.y + outer.height + OUTER_GAP;
+  inst.y = outer.y + outer.height + APPLIED_GAP;
 
   // The master (on the Utilities page) still carries a nested
   // _docs/shared/section_bar_deprecated. Swap it for the live section_bar on
@@ -668,7 +668,21 @@ async function ensureAppliedViewportModes(page, outer) {
   return frames;
 }
 
-// Enforce the [foundation_bar, tables] child order in the outer frame.
+// The applied layers (template/app1 frames, labels, note, section bar) stay
+// APPLIED_GAP below the outer frame. They move as one group, so their own
+// layout is kept; without this a taller outer frame would cover them.
+function keepAppliedBelowOuter(page, outer) {
+  const group = page.children.filter(c => c !== outer
+    && ((c.type === 'FRAME' && c.name === APPLIED_FRAME_NAME) || c.type === 'TEXT' || sectionBarName(c)));
+  if (!group.length) return 0;
+  const dy = Math.round(outer.y + outer.height + APPLIED_GAP - Math.min(...group.map(c => c.y)));
+  if (Math.abs(dy) < 1) return 0;
+  for (const c of group) c.y += dy;
+  L('applied modes: moved ' + group.length + ' layers by ' + dy + ' px to stay below the outer frame');
+  return dy;
+}
+
+// Enforce the [foundation_intro, tables] child order in the outer frame.
 function enforceOuterOrder(outer) {
   const bar     = outer.children.find(c => c.type === 'INSTANCE' && c.name === FOUNDATION_BAR_NAME);
   const wrapper = outer.children.find(c => c.type === 'FRAME'    && c.name === registry.wrapperName);
@@ -1141,7 +1155,7 @@ let result;
 if (validateOnly) {
   const v = validatePage(page, wrapper);
   const s = await validateStructure(page, outer);
-  const errors = v.errors.concat(s.errors);
+  const errors = v.errors.concat(s.errors).concat(pageIntroProblems.map(p => ({ code: 'INTRO', id: 'page', msg: p })));
   const warns  = v.warns.concat(s.warns);
   result = { ok: errors.length === 0, errors, warns, log };
 } else if (rowFilter) {
@@ -1192,7 +1206,7 @@ if (validateOnly) {
   enforceOuterOrder(outer);
   await flushTextWrites();
   const s = await validateStructure(page, outer);
-  const errors = v.errors.concat(s.errors);
+  const errors = v.errors.concat(s.errors).concat(pageIntroProblems.map(p => ({ code: 'INTRO', id: 'page', msg: p })));
   const warns  = v.warns.concat(s.warns);
   result = { ok: built.every(b => b.ok) && errors.length === 0, built, errors, warns, log };
 }
@@ -1237,18 +1251,6 @@ function main() {
     }
   }
 
-  // Foundation description — umbrella family-doc text from viewport.json. Token
-  // Studio doesn't push family-docs to Figma variables (export:false on
-  // kind:family_docs), so we read the JSON directly and pass the string in.
-  let foundationDescription = null;
-  try {
-    const vp = loadJson('src/lib/themes/01_global/mode_collection/viewport.json');
-    const d = vp && vp.ob && vp.ob.g && vp.ob.g.mode_collection && vp.ob.g.mode_collection.viewport
-      && vp.ob.g.mode_collection.viewport.token_family_docs
-      && vp.ob.g.mode_collection.viewport.token_family_docs.$description;
-    if (typeof d === 'string' && d.trim()) foundationDescription = d.trim();
-  } catch (e) { /* leave null — bar keeps master default */ }
-
   // Provenance for the foundation bar's $build_generation_meta — git SHA +
   // ISO-ish timestamp with TZ. Soft failures: meta still renders without git
   // info if not in a repo.
@@ -1268,10 +1270,9 @@ function main() {
     rowFilter: ROW_FILTER,
     pageOverride: PAGE_OVER,
     validateOnly: VALIDATE_ONLY,
-    foundationDescription,
     provenance: { gitSha, generatedAt, scriptName: 'build-viewport.js' }
   };
-  const script = '(async () => {\nconst PAYLOAD = ' + JSON.stringify(payload) + ';\n' + PLUGIN_CODE + '\n})()';
+  const script = '(async () => {\nconst PAYLOAD = ' + JSON.stringify(payload) + ';\n' + PAGE_INTRO_CODE + '\n' + PLUGIN_CODE + '\n})()';
   const r = runEval(script);
 
   if (r.stderr) process.stderr.write(r.stderr);
