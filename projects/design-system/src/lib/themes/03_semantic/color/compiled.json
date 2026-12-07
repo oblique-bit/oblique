@@ -5,7 +5,7 @@
         "token_family_docs": {
           "description": {
             "$type": "other",
-            "$value": "The Oblique Next Design System provides one shared, consistent set of colors for federal applications. It supports light and dark mode and meets accessibility requirements such as text contrast of at least 4.5:1, WCAG AA. Colors travel through four reference tiers: P (primitives), S1 (light/dark), S2 (emphasis) and S (projects use only this!). Semantic tokens are grouped into categories: neutral, interaction, status, brand, free and navigation. Clear token names and descriptions give product designers and AI tools the usage context. Read more: https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md"
+            "$value": "The Oblique Next Design System provides one shared, consistent set of colors for federal applications. It supports light and dark mode and is designed with accessibility in mind. Colors travel through four reference tiers: P (primitives), S1 (light/dark), S2 (emphasis) and S (projects use only this!). Semantic tokens are grouped into categories: neutral, interaction, status, brand, free and navigation. Clear token names and descriptions give product designers and AI tools the usage context. Read more: https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/colors/00-overview.md"
           }
         },
         "_docs": {
