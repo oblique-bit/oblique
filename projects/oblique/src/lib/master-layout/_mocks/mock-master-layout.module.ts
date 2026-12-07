@@ -40,7 +40,7 @@ export {ObMockAriaMenuButtonDirective} from './mock-aria-menu-button.directive';
  *  @deprecated since Oblique 11. No removal version is planned. Use the real instances instead
  */
 @NgModule({
-	declarations: [
+	imports: [
 		ObMockAriaMenuButtonDirective,
 		ObMockMasterLayoutComponent,
 		ObMockMasterLayoutFooterComponent,
@@ -51,6 +51,7 @@ export {ObMockAriaMenuButtonDirective} from './mock-aria-menu-button.directive';
 		ObMockMasterLayoutNavigationMenuDirective,
 		ObMockMasterLayoutNavigationToggleDirective,
 	],
+	declarations: [],
 	providers: [
 		{provide: ObMasterLayoutFooterService, useClass: ObMockMasterLayoutFooterService},
 		{provide: ObMasterLayoutHeaderService, useClass: ObMockMasterLayoutHeaderService},

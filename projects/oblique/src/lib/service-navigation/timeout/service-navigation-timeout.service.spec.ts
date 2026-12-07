@@ -9,7 +9,7 @@ import Cookies from 'js-cookie';
 import {ObServiceNavigationTimeoutCookieActivityService} from './service-navigation-timeout-cookie-activity.service';
 import {ObServiceNavigationTimeoutRedirectorService} from './service-navigation-timeout-redirector.service';
 import {ObServiceNavigationTimeoutCookieService} from './service-navigation-timeout-cookie.service';
-import {ObEPamsEnvironment} from '../service-navigation.model';
+import {ObEPamsEnvironment, ObEQualityOfAuthentication} from '../service-navigation.model';
 import {ObServiceNavigationTimeoutApiService} from '../api/service-navigation-timeout-api.service';
 import {ObServiceNavigationTimeoutReturnUrlService} from './service-navigation-timeout-return-url.service';
 
@@ -82,7 +82,7 @@ describe('ServiceNavigationTimeout', () => {
 	describe('With service initialised in the beforeEach', () => {
 		beforeEach(() => {
 			service = TestBed.inject(ObServiceNavigationTimeoutService);
-			service.loginState = 'S3OK';
+			service.qualityOfAuthentication = ObEQualityOfAuthentication.STRONG;
 			service.logoutUrl = fakeLogoutUrl;
 			service.rootUrl = fakeRootUrl;
 			service.initialize(ObEPamsEnvironment.DEV);
@@ -103,7 +103,7 @@ describe('ServiceNavigationTimeout', () => {
 
 		describe('User not logged in', () => {
 			beforeEach(() => {
-				service.loginState = 'SA';
+				service.qualityOfAuthentication = ObEQualityOfAuthentication.ANONYMOUS;
 			});
 
 			it('should not be redirected', () => {
@@ -196,7 +196,7 @@ describe('ServiceNavigationTimeout', () => {
 			Cookies.set(logoutReminderCookieName, newUrl);
 			service = TestBed.inject(ObServiceNavigationTimeoutService);
 			service.initialize(ObEPamsEnvironment.DEV);
-			service.loginState = 'S3OK';
+			service.qualityOfAuthentication = ObEQualityOfAuthentication.STRONG;
 			vi.advanceTimersByTime(10000);
 		});
 
@@ -216,7 +216,7 @@ describe('ServiceNavigationTimeout', () => {
 			Cookies.set(logoutReminderCookieName, unsafeUrl);
 			service = TestBed.inject(ObServiceNavigationTimeoutService);
 			service.initialize(ObEPamsEnvironment.DEV);
-			service.loginState = 'S3OK';
+			service.qualityOfAuthentication = ObEQualityOfAuthentication.STRONG;
 			vi.advanceTimersByTime(10000);
 		});
 

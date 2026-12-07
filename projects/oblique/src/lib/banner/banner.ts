@@ -1,5 +1,11 @@
-import {ObEEnvironment, ObIBanner, ObTBanner} from './banner.model';
+import {Signal, computed, isSignal, signal} from '@angular/core';
+import {ObBannerConfig, ObEEnvironment, ObIBanner, ObTBanner} from './banner.model';
 import {ObEColor} from '../style/colors.model';
+
+export function getBanner(bannerConfig: ObBannerConfig, legacyBanner?: ObTBanner | null): Signal<ObIBanner> {
+	const banner = legacyBanner ?? bannerConfig;
+	return isSignal(banner) ? computed(() => buildBannerObject(banner())) : signal(buildBannerObject(banner));
+}
 
 export function buildBannerObject(bannerToken: ObTBanner): ObIBanner {
 	const obIBanner = typeof bannerToken === 'string' ? {text: bannerToken} : bannerToken;

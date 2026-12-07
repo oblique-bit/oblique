@@ -6,7 +6,6 @@ import {isNotKeyboardEventOnButton} from '../utilities';
 
 @Directive({
 	selector: '[obAriaMenuButton]',
-	standalone: false,
 	host: {
 		'(click)': 'onClick($event)',
 		'(keyup.enter)': 'onClick($event)',

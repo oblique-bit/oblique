@@ -5,7 +5,8 @@
 /* stylelint-disable-next-line selector-id-pattern */
 #text-page--html-container,
 #tabbed-page--ui-ux-tab,
-#tabbed-page--api-tab {
+#tabbed-page--api-tab,
+.directus-page {
 	table {
 		border-collapse: collapse;
 		background-color: #fafafa;
@@ -32,8 +33,16 @@
 			}
 		}
 
-		thead tr {
+		// assume the first row is a header row if it contains no data celle
+		// can't rely on thead  because Directus removes them
+		tr:first-child:not(:has(td)) {
+			position: sticky;
+			top: 0;
 			background-color: palette.$ob-secondary-50;
+			// recreate collapsed borders that are not rendered on sticky elements
+			box-shadow:
+				inset 0 1px 0 palette.$ob-secondary-200,
+				inset 0 -1px 0 palette.$ob-secondary-200;
 		}
 
 		th,
@@ -71,5 +80,13 @@
 			caption-side: bottom;
 			font-weight: normal;
 		}
+	}
+}
+
+#text-page--html-container,
+.directus-page {
+	table tr:first-child:not(:has(td)) {
+		// cancel the padding-top on the page
+		top: -1 * variables.$ob-spacing-default;
 	}
 }

@@ -69,6 +69,10 @@
 	.ob-viewport.ob-fixed-layout .ob-fixed-scroll-wrapper {
 		height: 100%;
 		overflow-y: auto; // shows scrollbars as necessary in fixed layout
+
+		#content {
+			height: 100%;
+		}
 	}
 
 	&.ob-layout-collapsed {

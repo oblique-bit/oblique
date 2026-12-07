@@ -22,7 +22,9 @@
 			[displayLanguages]="displayLanguages"
 			[eportalLanguageSynchronization]="eportalLanguageSynchronization"
 			[handleLogout]="handleLogout"
-			(loginStateChange)="loginState = $event"
+			[replaceLoginUrl]="replaceLoginUrl"
+			[replaceLogoutUrl]="replaceLogoutUrl"
+			(qualityOfAuthentication)="qualityOfAuthentication = $event"
 			(logoutTriggered)="logoutURL = $event"
 		>
 			@if (hasCustomWidgets) {
@@ -39,7 +41,7 @@
 			}
 		</ob-service-navigation>
 		<p>
-			Current login state: <output>{{ loginState }}</output>
+			Current quality of authentication: <output>{{ qualityOfAuthentication }}</output>
 		</p>
 		<p>
 			Logout triggered with this logoutURL: <output>{{ logoutURL }}</output>
@@ -65,14 +67,20 @@
 		</fieldset>
 		<fieldset class="toggles">
 			<legend>Profile widget settings</legend>
-			<mat-slide-toggle [disabled]="loginState === 'SA'" [(ngModel)]="displayProfile">toggle profile</mat-slide-toggle>
-			<mat-slide-toggle [disabled]="!displayProfile || loginState === 'SA'" [(ngModel)]="hasProfileLinks"
+			<mat-slide-toggle [disabled]="qualityOfAuthentication === anonymous" [(ngModel)]="displayProfile"
+				>toggle profile</mat-slide-toggle
+			>
+			<mat-slide-toggle
+				[disabled]="!displayProfile || qualityOfAuthentication === anonymous"
+				[(ngModel)]="hasProfileLinks"
 				>toggle profile links</mat-slide-toggle
 			>
 		</fieldset>
 		<fieldset class="toggles">
 			<legend>Messages widget settings</legend>
-			<mat-slide-toggle [disabled]="loginState === 'SA'" [(ngModel)]="displayMessage">toggle message</mat-slide-toggle>
+			<mat-slide-toggle [disabled]="qualityOfAuthentication === anonymous" [(ngModel)]="displayMessage"
+				>toggle message</mat-slide-toggle
+			>
 		</fieldset>
 		<fieldset class="toggles">
 			<legend>Authentication widget settings</legend>
@@ -94,6 +102,17 @@
 		<fieldset class="toggles">
 			<legend>ePortal language synchronization</legend>
 			<mat-slide-toggle [(ngModel)]="eportalLanguageSynchronization">toggle synchronization</mat-slide-toggle>
+		</fieldset>
+		<fieldset>
+			<legend>Replace login/logout urls</legend>
+			<mat-form-field>
+				<mat-label>Replace login url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLoginUrl" />
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Replace logout url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLogoutUrl" />
+			</mat-form-field>
 		</fieldset>
 	</ng-container>
 </ob-column-layout>

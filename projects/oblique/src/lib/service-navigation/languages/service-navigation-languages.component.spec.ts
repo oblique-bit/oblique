@@ -3,7 +3,8 @@ import {TestbedHarnessEnvironment} from '@angular/cdk/testing/testbed';
 import {Component, NO_ERRORS_SCHEMA, NgModule} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {By} from '@angular/platform-browser';
-import {ObMockTranslatePipe} from '../../_mocks/mock-translate.pipe';
+import {TranslatePipe, TranslateService, provideTranslateService} from '@ngx-translate/core';
+import obliqueEn from '../../../assets/i18n/oblique-en.json';
 import {ObServiceNavigationLanguagesHarness} from './service-navigation-languages.harness';
 import {ObServiceNavigationLanguagesComponent} from './service-navigation-languages.component';
 import {MatFormFieldModule} from '@angular/material/form-field';
@@ -37,8 +38,12 @@ describe('ObServiceNavigationLanguagesComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			declarations: [ObServiceNavigationLanguagesComponent, TestHostComponent],
-			imports: [ObMockTranslatePipe, MatFormFieldModule, MatSelectModule, MatIcon],
+			imports: [TranslatePipe, MatFormFieldModule, MatSelectModule, MatIcon],
+			providers: [provideTranslateService()],
 		}).compileComponents();
+		const translate = TestBed.inject(TranslateService);
+		translate.setTranslation('en', obliqueEn, true);
+		translate.use('en');
 
 		fixture = TestBed.createComponent(ObServiceNavigationLanguagesComponent);
 		component = fixture.componentInstance;
@@ -67,6 +72,10 @@ describe('ObServiceNavigationLanguagesComponent', () => {
 		expect(await host.hasClass('ob-service-navigation-languages')).toBe(true);
 	});
 
+	test('that it has no screen reader only label', () => {
+		expect(fixture.debugElement.query(By.css('.ob-screen-reader-only'))).toBeNull();
+	});
+
 	describe('languageChange', () => {
 		beforeEach(() => {
 			fixture.componentRef.setInput('languages', [
@@ -85,13 +94,13 @@ describe('ObServiceNavigationLanguagesComponent', () => {
 			languagesComponent.changeLanguage('de');
 			expect(hostComponent.languageChanges).toEqual(['de']);
 		});
-		test('aria label is correct', () => {
-			const languagesComponent = fixture.componentInstance;
-			languagesComponent.changeLanguage('de');
-			fixture.detectChanges();
 
-			const matSelect = fixture.debugElement.query(By.css('mat-select'));
-			expect(matSelect.nativeElement.getAttribute('aria-label')).toEqual('Deutsch');
+		test('that it announces the purpose and the selected language', () => {
+			fixture.componentRef.setInput('language', 'de');
+			fixture.componentRef.changeDetectorRef.detectChanges();
+
+			const ariaLabel = fixture.debugElement.query(By.css('mat-select')).nativeElement.getAttribute('aria-label');
+			expect(ariaLabel).toEqual('Language selection: Deutsch');
 		});
 	});
 

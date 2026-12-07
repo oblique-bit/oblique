@@ -2,8 +2,8 @@
 
 ## <a name="commit"></a> Commit Message Guidelines
 
-`docs`, `feat`, `fix`, `test`, and `refactor` commits affecting the Service Navigation Web Component package
-must use the **service-navigation** package and one of the following scopes:
+`docs`, `feat`, `fix`, `test`, and `refactor` commits affecting the Oblique package must use the **oblique** package and
+one of the following scopes:
 
 ### <a name="scope"></a> Scope
 

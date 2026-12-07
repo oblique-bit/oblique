@@ -27,9 +27,7 @@ export class ObSpinnerService {
 	}
 
 	public activate(channel = ObSpinnerService.CHANNEL): void {
-		if (!this.spinnerRegistry.hasChannel(channel)) {
-			this.obConsole.warn('ObSpinnerService activate()', 'Attempt to activate a channel that does not exist:', channel);
-		}
+		this.warnOnUnknownChannel('activate', channel);
 
 		if (this.increase(channel) === 1) {
 			this.broadcast({
@@ -40,13 +38,7 @@ export class ObSpinnerService {
 	}
 
 	public deactivate(channel = ObSpinnerService.CHANNEL): void {
-		if (!this.spinnerRegistry.hasChannel(channel)) {
-			this.obConsole.warn(
-				'ObSpinnerService deactivate()',
-				'Attempt to deactivate a channel that does not exist:',
-				channel
-			);
-		}
+		this.warnOnUnknownChannel('deactivate', channel);
 
 		if (this.decrease(channel) === 0) {
 			this.broadcast({
@@ -59,6 +51,19 @@ export class ObSpinnerService {
 	public forceDeactivate(channel = ObSpinnerService.CHANNEL): void {
 		this.calls[channel] = 0;
 		this.deactivate(channel);
+	}
+
+	// Only warn once spinner infrastructure exists: startup requests, such as translations, activate channels before
+	// the first <ob-spinner> is created.
+	private warnOnUnknownChannel(action: 'activate' | 'deactivate', channel: string): void {
+		if (this.spinnerRegistry.hasAnyChannel() && !this.spinnerRegistry.hasChannel(channel)) {
+			this.obConsole.warn(
+				`ObSpinnerService ${action}()`,
+				`Attempt to ${action} a channel that does not exist:`,
+				`components/spinner/api#ob-spinner-${action}`,
+				channel
+			);
+		}
 	}
 
 	private broadcast(event: ObISpinnerEvent): void {

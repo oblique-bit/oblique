@@ -19,6 +19,6 @@ describe(ObSpawnSignalError.name, () => {
 	});
 
 	test('has correct message', () => {
-		expect(error.message).toBe('ObExecError - Process was terminated by "SIGKILL" signal');
+		expect(error.message).toBe('Process was terminated by "SIGKILL" signal');
 	});
 });

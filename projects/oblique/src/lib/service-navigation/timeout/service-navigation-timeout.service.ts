@@ -1,7 +1,7 @@
 import {Injectable, NgZone, SecurityContext, inject} from '@angular/core';
 import Cookies from 'js-cookie';
 import {ObIsUserLoggedInPipe} from '../shared/is-user-logged-in.pipe';
-import {ObEPamsEnvironment, ObLoginState} from '../service-navigation.model';
+import {ObEPamsEnvironment, ObEQualityOfAuthentication} from '../service-navigation.model';
 import {ObServiceNavigationTimeoutApiService} from '../api/service-navigation-timeout-api.service';
 import {WINDOW} from '../../window/window.provider';
 import {ObWindow} from '../../window/window.provider.model';
@@ -13,7 +13,7 @@ import {DomSanitizer} from '@angular/platform-browser';
 
 @Injectable()
 export class ObServiceNavigationTimeoutService {
-	public loginState: ObLoginState = 'SA';
+	public qualityOfAuthentication = ObEQualityOfAuthentication.ANONYMOUS;
 	public logoutUrl: string;
 	public rootUrl: string;
 	private eportalUrl: string;
@@ -67,7 +67,7 @@ export class ObServiceNavigationTimeoutService {
 			this.window.setInterval(() => {
 				const logoutCheck = Cookies.get(this.redirectorService.logoutCookieName) !== undefined;
 				const logoutCookieAppears = !doesLogoutCookieExist && logoutCheck;
-				const isUserLoggedIn = this.isUserLoggedInPipe.transform(this.loginState);
+				const isUserLoggedIn = this.isUserLoggedInPipe.transform(this.qualityOfAuthentication);
 				if (logoutCookieAppears && isUserLoggedIn && this.redirectorService.shouldRedirect()) {
 					this.redirectorService.redirectOrEmit(this.returnUrlService.getRedirectUrl('logout', this.eportalUrl));
 				}
@@ -94,7 +94,7 @@ export class ObServiceNavigationTimeoutService {
 
 		this.ngZone.runOutsideAngular(() => {
 			this.window.setInterval(() => {
-				const isUserLoggedIn = this.isUserLoggedInPipe.transform(this.loginState);
+				const isUserLoggedIn = this.isUserLoggedInPipe.transform(this.qualityOfAuthentication);
 				if (!isUserLoggedIn) {
 					return;
 				}

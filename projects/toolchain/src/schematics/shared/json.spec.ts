@@ -1,6 +1,6 @@
 import {HostTree, type Tree} from '@angular-devkit/schematics';
 import {UnitTestTree} from '@angular-devkit/schematics/testing';
-import {addPropertyToJsonFile, deletePropertyFromJsonFile, readJson} from './json';
+import {addOrOverwritePropertyToJsonFile, deletePropertyFromJsonFile, readJson} from './json';
 
 describe('json', () => {
 	const packageJson = 'package.json';
@@ -13,20 +13,20 @@ describe('json', () => {
 		});
 
 		test('throws and logs error when package.json do not exists', () => {
-			expect(() => readJson(inputTree, packageJson)).toThrow('ObSchematicsError - Path "package.json" does not exist');
+			expect(() => readJson(inputTree, packageJson)).toThrow('Path "package.json" does not exist');
 		});
 
 		test('throws and logs error when package.json is not json', () => {
 			inputTree.create(packageJson, '');
 			expect(() => readJson(inputTree, packageJson)).toThrow(
-				'ObSchematicsError - Failed to parse "package.json" as JSON. ValueExpected at offset: 0'
+				'Failed to parse "package.json" as JSON. ValueExpected at offset: 0'
 			);
 		});
 
 		test.each([[], null, 42, 'string'])('throws and logs error when package.json is invalid "%s"', value => {
 			inputTree.create(packageJson, JSON.stringify(value));
 			expect(() => readJson(inputTree, packageJson)).toThrow(
-				'ObSchematicsError - Failed to parse "package.json" as JSON. Object expected at offset: 0'
+				'Failed to parse "package.json" as JSON. Object expected at offset: 0'
 			);
 		});
 
@@ -47,11 +47,11 @@ describe('json', () => {
 					} as unknown as Tree,
 					packageJson
 				)
-			).toThrow('ObSchematicsError - Failed to parse "package.json" as JSON. Object expected at offset: 0');
+			).toThrow('Failed to parse "package.json" as JSON. Object expected at offset: 0');
 		});
 	});
 
-	describe(addPropertyToJsonFile.name, () => {
+	describe(addOrOverwritePropertyToJsonFile.name, () => {
 		let inputTree: UnitTestTree;
 
 		beforeEach(() => {
@@ -60,35 +60,35 @@ describe('json', () => {
 
 		test('overwrite existing root property', () => {
 			inputTree.create(packageJson, '{"overwrite": true, "keep": true}');
-			addPropertyToJsonFile(inputTree, packageJson, {key: 'overwrite', value: false});
+			addOrOverwritePropertyToJsonFile(inputTree, packageJson, {key: 'overwrite', value: false});
 
 			expect(inputTree.readContent(packageJson)).toBe('{"overwrite": false, "keep": true}');
 		});
 
 		test('add new root property', () => {
 			inputTree.create(packageJson, '{"keep": true}');
-			addPropertyToJsonFile(inputTree, packageJson, {key: 'add', value: true});
+			addOrOverwritePropertyToJsonFile(inputTree, packageJson, {key: 'add', value: true});
 
 			expect(inputTree.readContent(packageJson)).toBe('{"keep": true,"add": true}');
 		});
 
 		test('overwrite existing nested property', () => {
 			inputTree.create(packageJson, '{"nested": {"keep": true, "overwrite": true},"keep": true}');
-			addPropertyToJsonFile(inputTree, packageJson, {key: 'nested.overwrite', value: false});
+			addOrOverwritePropertyToJsonFile(inputTree, packageJson, {key: 'nested.overwrite', value: false});
 
 			expect(inputTree.readContent(packageJson)).toBe('{"nested": {"keep": true, "overwrite": false},"keep": true}');
 		});
 
 		test('add new nested property', () => {
 			inputTree.create(packageJson, '{"nested": {"keep": true}, "keep": true}');
-			addPropertyToJsonFile(inputTree, packageJson, {key: 'nested.add', value: true});
+			addOrOverwritePropertyToJsonFile(inputTree, packageJson, {key: 'nested.add', value: true});
 
 			expect(inputTree.readContent(packageJson)).toBe('{"nested": {"keep": true,"add": true}, "keep": true}');
 		});
 
 		test('add property in non existing parent', () => {
 			inputTree.create(packageJson, '{"nested": {"keep": true}, "keep": true}');
-			addPropertyToJsonFile(inputTree, packageJson, {key: 'nested.overwrite.property', value: true});
+			addOrOverwritePropertyToJsonFile(inputTree, packageJson, {key: 'nested.overwrite.property', value: true});
 
 			expect(inputTree.readContent(packageJson)).toBe(
 				'{"nested": {"keep": true,"overwrite": {"property":true}}, "keep": true}'
@@ -97,8 +97,8 @@ describe('json', () => {
 
 		test('inexistent package.json', () => {
 			expect(() => {
-				addPropertyToJsonFile(inputTree, packageJson, {key: 'property', value: 'hello'});
-			}).toThrow('ObSchematicsError - Path "package.json" does not exist');
+				addOrOverwritePropertyToJsonFile(inputTree, packageJson, {key: 'property', value: 'hello'});
+			}).toThrow('Path "package.json" does not exist');
 		});
 	});
 
@@ -147,7 +147,7 @@ describe('json', () => {
 		test('inexistent package.json', () => {
 			expect(() => {
 				deletePropertyFromJsonFile(inputTree, packageJson, 'property');
-			}).toThrow('ObSchematicsError - Path "package.json" does not exist');
+			}).toThrow('Path "package.json" does not exist');
 		});
 	});
 });

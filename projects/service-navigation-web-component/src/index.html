@@ -26,6 +26,9 @@
 		><br />
 		<button type="button" id="navigate">navigate url</button> to test the login button href update
 		<br />
+		<input type="input" id="replaceLoginUrl" /><label for="replaceLoginUrl">Replace Login URL</label>
+		<br />
+		<input type="input" id="replaceLogoutUrl" /><label for="replaceLogoutUrl">Replace Logout URL</label>
 		<hr />
 		<select id="languageSelect">
 			<option value="en">EN</option>
@@ -95,6 +98,16 @@
 					.querySelector("ob-service-navigation-web-component")
 					.setAttribute("display-profile", event.srcElement.checked);
 			});
+			document.querySelector("#replaceLoginUrl").addEventListener("input", (event) => {
+				document
+					.querySelector("ob-service-navigation-web-component")
+					.setAttribute("replace-login-url", event.srcElement.value);
+			});
+			document.querySelector("#replaceLogoutUrl").addEventListener("input", (event) => {
+				document
+					.querySelector("ob-service-navigation-web-component")
+					.setAttribute("replace-logout-url", event.srcElement.value);
+			});
 			document.querySelector("#showAuthentication").addEventListener("change", (event) => {
 				document
 					.querySelector("ob-service-navigation-web-component")
@@ -112,7 +125,7 @@
 			});
 			document
 				.querySelector("ob-service-navigation-web-component")
-				.addEventListener("loginState", (event) => console.log("loginState", event.detail));
+				.addEventListener("qualityOfAuthentication", (event) => console.log("quality of authentication", event.detail));
 			document
 				.querySelector("ob-service-navigation-web-component")
 				.addEventListener("buttonClickedEmitter", (event) => console.log("button clicked", event.detail));

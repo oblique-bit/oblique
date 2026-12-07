@@ -43,8 +43,15 @@ describe(ObSpinnerService.name, () => {
 		expect(obConsoleService.warn).toHaveBeenCalledWith(
 			'ObSpinnerService activate()',
 			'Attempt to activate a channel that does not exist:',
+			'components/spinner/api#ob-spinner-activate',
 			'foobarbaz'
 		);
+	});
+
+	it('should not log a warning if activated while no spinner is registered', () => {
+		registry.unregister(spinner);
+		service.activate('foobarbaz');
+		expect(obConsoleService.warn).not.toHaveBeenCalled();
 	});
 
 	it('should log a warning if deactivated with a non-registered channel', () => {
@@ -52,8 +59,15 @@ describe(ObSpinnerService.name, () => {
 		expect(obConsoleService.warn).toHaveBeenCalledWith(
 			'ObSpinnerService deactivate()',
 			'Attempt to deactivate a channel that does not exist:',
+			'components/spinner/api#ob-spinner-deactivate',
 			'foobarbaz'
 		);
+	});
+
+	it('should not log a warning if deactivated while no spinner is registered', () => {
+		registry.unregister(spinner);
+		service.deactivate('foobarbaz');
+		expect(obConsoleService.warn).not.toHaveBeenCalled();
 	});
 
 	it('should not log a warning if activated with a registered channel', () => {

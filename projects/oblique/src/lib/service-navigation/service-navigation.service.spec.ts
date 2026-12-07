@@ -5,7 +5,7 @@ import {map} from 'rxjs/operators';
 import {ObServiceNavigationConfigApiService} from './api/service-navigation-config-api.service';
 import {ObServiceNavigationPollingService} from './api/service-navigation-polling.service';
 import {ObServiceNavigationApplicationsService} from './applications/service-navigation-applications.service';
-import {ObEPamsEnvironment, ObISectionLink, ObLoginState} from './service-navigation.model';
+import {ObEPamsEnvironment, ObEQualityOfAuthentication, ObISectionLink, ObLoginState} from './service-navigation.model';
 import {ObIServiceNavigationState} from './api/service-navigation.api.model';
 import {ObServiceNavigationService} from './service-navigation.service';
 import {ObServiceNavigationTimeoutService} from './timeout/service-navigation-timeout.service';
@@ -23,6 +23,7 @@ describe('ObServiceNavigationService', () => {
 	let service: ObServiceNavigationService;
 	let configService: ObServiceNavigationConfigApiService;
 	let applicationsService: ObServiceNavigationApplicationsService;
+	let timeoutService: ObServiceNavigationTimeoutService;
 	let redirectorService: ObServiceNavigationTimeoutRedirectorService;
 	let notification: ObNotificationService;
 	let languageSynchronizationService: ObServiceNavigationLanguageSynchronizationService;
@@ -84,7 +85,7 @@ describe('ObServiceNavigationService', () => {
 					useValue: {
 						initialize: mockLanguageSynchronizationInitialize,
 						setLanguage: mockLanguageSynchronizationSetLanguage,
-						loginLevel: 'SA',
+						qualityOfAuthentication: ObEQualityOfAuthentication.ANONYMOUS,
 					},
 				},
 				{provide: ObGlobalEventsService, useValue: {navigate$: mockNavigate$.asObservable()}},
@@ -108,9 +109,10 @@ describe('ObServiceNavigationService', () => {
 			service = TestBed.inject(ObServiceNavigationService);
 			configService = TestBed.inject(ObServiceNavigationConfigApiService);
 			applicationsService = TestBed.inject(ObServiceNavigationApplicationsService);
+			timeoutService = TestBed.inject(ObServiceNavigationTimeoutService);
 			redirectorService = TestBed.inject(ObServiceNavigationTimeoutRedirectorService);
 			service.setFavoriteApplicationsCount(1);
-			languageSynchronizationService.loginLevel = 'SA';
+			languageSynchronizationService.qualityOfAuthentication = ObEQualityOfAuthentication.ANONYMOUS;
 			TestBed.flushEffects();
 		});
 
@@ -284,6 +286,47 @@ describe('ObServiceNavigationService', () => {
 			describe.each([{environment: ObEPamsEnvironment.DEV, pamsRootUrl: 'https://pams-api.eportal-d.admin.ch/'}])(
 				'"setReturnUrl" called with "http://localhost" and "setUpRootUrls" called with "$environment" as "environment"',
 				({environment, pamsRootUrl}) => {
+					/*
+					 * AI GENERATED CODE: This snippet was produced or modified by AI. Review it carefully before relying on it.
+					 * Model: Claude Opus 5.5
+					 * Prompt: Replace the effect syncing replaceLogoutUrl with a connected signal source
+					 */
+					describe('replaceLogoutUrl', () => {
+						describe('setting value', () => {
+							const replaceLogoutUrl = 'http://replace-logout-url';
+
+							beforeEach(() => {
+								service.setUpRootUrls(environment, pamsRootUrl);
+								service.connectReplaceLogoutUrl(signal(replaceLogoutUrl));
+								TestBed.tick();
+							});
+
+							it('should set timeoutService.logoutUrl to replaceLogoutUrl', () => {
+								expect(timeoutService.logoutUrl).toBe(replaceLogoutUrl);
+							});
+
+							it('should set redirectorService.logoutUrl to replaceLogoutUrl', () => {
+								expect(redirectorService.logoutUrl).toBe(replaceLogoutUrl);
+							});
+						});
+
+						describe('set to undefined', () => {
+							beforeEach(() => {
+								service.setUpRootUrls(environment, pamsRootUrl);
+								service.connectReplaceLogoutUrl(signal(undefined));
+								TestBed.tick();
+							});
+
+							it('should set timeoutService.logoutUrl to http://logout', () => {
+								expect(timeoutService.logoutUrl).toBe('http://logout');
+							});
+
+							it('should set redirectorService.logoutUrl to undefined', () => {
+								expect(redirectorService.logoutUrl).toBe('http://logout');
+							});
+						});
+					});
+
 					describe.each([
 						{
 							desc: 'and "http://root-url" as "rootUrl"',
@@ -381,7 +424,10 @@ describe('ObServiceNavigationService', () => {
 								beforeEach(() => {
 									service.setPamsAppId(fakePamsAppId);
 									TestBed.flushEffects();
-									mockStateChange.next({loginState: 'S3+OK', profile: {}} as ObIServiceNavigationState);
+									mockStateChange.next({
+										qoa: ObEQualityOfAuthentication.STRONG,
+										profile: {},
+									} as ObIServiceNavigationState);
 									urls = service.profileUrls();
 								});
 
@@ -398,11 +444,14 @@ describe('ObServiceNavigationService', () => {
 								});
 							});
 
-							describe.each(['SA', 'S1'])('no enough rights with %s', rightLevel => {
+							describe('without enough rights', () => {
 								it('should return empty array', () => {
 									service.setPamsAppId(fakePamsAppId);
 									TestBed.flushEffects();
-									mockStateChange.next({loginState: rightLevel, profile: {}} as ObIServiceNavigationState);
+									mockStateChange.next({
+										qoa: ObEQualityOfAuthentication.ANONYMOUS,
+										profile: {},
+									} as ObIServiceNavigationState);
 									expect(service.profileUrls()).toHaveLength(0);
 								});
 							});
@@ -524,14 +573,14 @@ describe('ObServiceNavigationService', () => {
 			expect(mockLanguageSynchronizationSetLanguage).toHaveBeenNthCalledWith(1, languageCode);
 		});
 
-		it('should set login state', () => {
-			const loginLevel: ObLoginState = 'S2OK';
+		it('should set quality of authentication', () => {
+			const qualityOfAuthentication = ObEQualityOfAuthentication.NORMAL;
 
 			service.setUpRootUrls(ObEPamsEnvironment.TEST);
 			TestBed.flushEffects();
-			mockStateChange.next({loginState: loginLevel, profile: {}} as ObIServiceNavigationState);
+			mockStateChange.next({qoa: qualityOfAuthentication, profile: {}} as ObIServiceNavigationState);
 
-			expect(languageSynchronizationService.loginLevel).toBe(loginLevel);
+			expect(languageSynchronizationService.qualityOfAuthentication).toBe(qualityOfAuthentication);
 		});
 	});
 

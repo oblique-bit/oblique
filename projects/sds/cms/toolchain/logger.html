@@ -1,0 +1,66 @@
+<!--
+name: logger functions
+slug: logger
+order: 5
+min_version: 15
+max_version: null
+-->
+<h1>logger functions</h1><p>On this page you will learn how to use the structured logger provided by the Toolchain.</p>
+<h2>Structured logging for schematics and Node.js tools</h2>
+<p>The <code>logger</code> export of <code>@oblique/toolchain</code> provides structured, formatted logging with level-based message formatting, symbol and label prefixes, consistent label alignment and colorized output. Consumers should not instantiate a logger directly, but create one through one of the factory functions.</p>
+<h2>Creating a logger</h2>
+<h3>Using the general logger</h3>
+<p><code>obCreateLogger()</code> creates a logger that writes to the global console methods. It is suitable for general runtime usage in a Node.js environment. The following example groups the steps of a build. A step is completed automatically when the next step starts, and <code>end()</code> writes the final duration:</p>
+<!--
+AI GENERATED CODE: This snippet was produced or modified by AI. Review it carefully before relying on it.
+Model: GLM 5.3 Flash
+Prompt: OUI-4570 add a concrete logger usage example and representative output
+-->
+<h3>Code</h3>
+<pre><code>const logger = obCreateLogger();
+const build = logger.group('Build project');
+build.step('Transpile code');
+build.step('Copy assets');
+build.end();</code></pre>
+<h3>Output</h3>
+<p>The colored symbols and labels are part of the logger output. The durations depend on the work performed. A duration is only displayed when the start time is set, which is the case for completed steps and groups:</p>
+<pre><code>ℹ INFO    Build project
+  ℹ INFO    Transpile code
+  ✔ SUCCESS Transpile code (12.34ms)
+  ℹ INFO    Copy assets
+  ✔ SUCCESS Copy assets (6.78ms)
+✔ SUCCESS Build project (25.79ms)</code></pre>
+  <h3>Using the schematics logger</h3>
+<p><code>obCreateSchematicsLogger(context)</code> creates a logger that writes through an Angular <code>SchematicContext</code> logger, ensuring that log messages integrate properly with the schematics execution environment:</p>
+<pre><code>return (tree: Tree, context: SchematicContext) => {
+  const logger = obCreateSchematicsLogger(context).group('Start Schematics');
+  return chain([doSomething(logger.group('DoSomething')), () => logger.end()])(tree, context);
+};</code></pre>
+<p>Both factories accept an optional <code>silent</code> parameter that suppresses all log output.</p>
+<h2>Log levels</h2>
+<p>A logger provides the following methods:</p>
+<table class="ob-table">
+<colgroup><col style="min-width: 110px;"><col style="min-width: 200px;"><col></colgroup>
+<tbody>
+<tr><th><p>Method</p></th><th><p>Routes to</p></th><th><p>Description</p></th></tr>
+<tr><td><p>info</p></td><td><p>console.info / context.logger.info</p></td><td><p>Logs an informational message.</p></td></tr>
+<tr><td><p>success</p></td><td><p>console.info / context.logger.info</p></td><td><p>Logs a successful operation message.</p></td></tr>
+<tr><td><p>warn</p></td><td><p>console.warn / context.logger.warn</p></td><td><p>Logs a warning message.</p></td></tr>
+<tr><td><p>error</p></td><td><p>console.error / context.logger.error</p></td><td><p>Logs an error message.</p></td></tr>
+<tr><td><p>raw</p></td><td><p>console.info / context.logger.info</p></td><td><p>Logs a raw message without any formatting, typically used for blocks of text or command output.</p></td></tr>
+<tr><td><p>group</p></td><td><p>-</p></td><td><p>Starts a log group and returns an <code>ObGroupLogger</code> for writing messages within the group.</p></td></tr>
+</tbody>
+</table>
+<h2>Log groups</h2>
+<p><code>group(message)</code> starts a log group: the group message is logged immediately, and all messages written through the returned <code>ObGroupLogger</code> are indented under it. A group must be closed by calling <code>end()</code>.</p>
+<p>An <code>ObGroupLogger</code> extends the log levels above with:</p>
+<ul>
+<li><code>step(message)</code>: starts a new step within the group. If a previous step is active, it is automatically completed with a success message including duration.</li>
+<li><code>stepError(message?)</code>: marks the current step as failed, logging an error message with duration. Defaults to the current step message.</li>
+<li><code>logRawOutput(output)</code>: logs a block of raw output, preserving the current indentation level.</li>
+<li><code>end(message?)</code>: ends the group, logging a summary message with duration. The summary is logged as success if no step failed, or as error if any step failed.</li>
+<li><code>group(message)</code>: starts a nested group with increased indentation.</li>
+</ul>
+<p>Calling any group method after <code>end()</code> throws an <code>ObLoggerInactiveGroupError</code>. Calling <code>stepError</code> before <code>step</code> throws an <code>ObLoggerNoActiveStepError</code>.</p>
+<h2>Testing</h2>
+<p>The package exports a mock through <code>@oblique/toolchain/logger/mock</code> that can be used to assert log output in tests.</p>

@@ -17,6 +17,7 @@ import {ObINavigationLink} from '../master-layout.module';
 import {Observable, of} from 'rxjs';
 import {
 	ObEPamsEnvironment,
+	ObEQualityOfAuthentication,
 	ObIPamsConfiguration,
 	ObLoginState,
 } from '../../service-navigation/service-navigation.model';
@@ -28,7 +29,6 @@ import {ObIServiceNavigationConfig} from '../master-layout.model';
  */
 @Component({
 	selector: 'ob-master-layout-header',
-	standalone: false,
 	template: '',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	exportAs: 'obMasterLayoutHeader',
@@ -55,7 +55,11 @@ export class ObMockMasterLayoutHeaderComponent {
 	readonly isSmall: Signal<boolean> = signal(false);
 	readonly pamsConfiguration: ObIPamsConfiguration | null = null;
 
+	/**
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use emitQualityOfAuthentication instead
+	 */
 	emitLoginState(loginState: ObLoginState): void {}
+	emitQualityOfAuthentication(qualityOfAuthentication: ObEQualityOfAuthentication): void {}
 	emitLogoutUrl(logoutUrl: string): void {}
 	emitNavigation(navigation: ObINavigationLink[]): void {}
 }

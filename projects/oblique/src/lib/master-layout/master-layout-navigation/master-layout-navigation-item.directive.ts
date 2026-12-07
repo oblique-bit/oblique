@@ -10,7 +10,6 @@ import {obMasterLayoutNavigationSubMenuFilter} from './master-layout-navigation-
 
 @Directive({
 	selector: '[obMasterLayoutNavigationItem]',
-	standalone: false,
 	host: {
 		'[class.ob-expanded]': 'isExpanded',
 		class: 'ob-master-layout-navigation-item',

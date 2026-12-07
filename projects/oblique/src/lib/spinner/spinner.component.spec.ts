@@ -1,5 +1,5 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, DebugElement} from '@angular/core';
+import {ChangeDetectorRef, Component, DebugElement, signal} from '@angular/core';
 import {By} from '@angular/platform-browser';
 import {LiveAnnouncer} from '@angular/cdk/a11y';
 import {Observable, Subject, firstValueFrom} from 'rxjs';
@@ -15,13 +15,12 @@ import {provideObliqueTestingConfiguration} from '../utilities';
 		<button type="button" id="outside">outside</button>
 		<div>
 			<button type="button" id="inside">inside</button>
-			<ob-spinner [fixed]="fixed" />
+			<ob-spinner [fixed]="fixed()" />
 		</div>
 	`,
-	changeDetection: ChangeDetectionStrategy.Eager,
 })
 class MockComponent {
-	fixed = false;
+	readonly fixed = signal(false);
 }
 
 describe('ObSpinnerComponent', () => {
@@ -55,6 +54,19 @@ describe('ObSpinnerComponent', () => {
 		spinnerChangeDetector = spinnerElement.injector.get(ChangeDetectorRef);
 		fixture.detectChanges();
 	});
+
+	/**
+	 * Sets the host's "fixed" signal and refreshes both views.
+	 *
+	 * The host is an `OnPush` component: assigning a plain property no longer reaches the spinner's
+	 * "fixed" input, only a signal read in the host template marks the host for check.
+	 * @param fixed The value to set
+	 */
+	function setFixed(fixed: boolean): void {
+		fixture.componentInstance.fixed.set(fixed);
+		fixture.changeDetectorRef.detectChanges();
+		spinnerChangeDetector.detectChanges();
+	}
 
 	it('should create', () => {
 		expect(component).toBeTruthy();
@@ -97,9 +109,7 @@ describe('ObSpinnerComponent', () => {
 			{description: 'should remove "ob-overlay-fixed" class when set to false', state: false, result: undefined},
 			{description: 'should remove "ob-overlay-fixed" class when not provided', state: undefined, result: undefined},
 		])('$description', ({state, result}) => {
-			fixture.componentInstance.fixed = state;
-			fixture.changeDetectorRef.detectChanges();
-			spinnerChangeDetector.detectChanges();
+			setFixed(state);
 			expect(spinnerElement.query(By.css('.ob-overlay')).classes['ob-overlay-fixed']).toBe(result);
 		});
 	});
@@ -164,8 +174,7 @@ describe('ObSpinnerComponent', () => {
 			beforeEach(async () => {
 				announcer = TestBed.inject(LiveAnnouncer);
 				vi.spyOn(announcer, 'announce');
-				fixture.componentInstance.fixed = fixed;
-				fixture.changeDetectorRef.detectChanges();
+				setFixed(fixed);
 
 				const value = firstValueFrom(component.isActive$);
 				mockObSpinnerService.events$.next({active, channel: ObSpinnerService.CHANNEL});
@@ -223,8 +232,7 @@ describe('ObSpinnerComponent', () => {
 				outsideButton = fixture.debugElement.query(By.css('#outside')).nativeElement;
 				insideButton = fixture.debugElement.query(By.css('#inside')).nativeElement;
 				insideButton.focus();
-				fixture.componentInstance.fixed = fixed;
-				fixture.changeDetectorRef.detectChanges();
+				setFixed(fixed);
 
 				const value = firstValueFrom(component.isActive$);
 				mockObSpinnerService.events$.next({active: true, channel: ObSpinnerService.CHANNEL});

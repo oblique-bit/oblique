@@ -4,3 +4,6 @@
 projects/design-system/src/lib/**/*-tokens.css
 
 **/.vitecache/**
+
+# CMS documentation sources: hand-authored HTML that must not be reformatted
+projects/sds/cms/toolchain/*.html

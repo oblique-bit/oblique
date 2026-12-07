@@ -4,9 +4,9 @@ import {NodeDependencyType, addPackageJsonDependency} from '@schematics/angular/
 import {type Change, InsertChange} from '@schematics/angular/utility/change';
 import {ScriptTarget, type SourceFile, createSourceFile} from 'typescript';
 import type {ObGroupLogger} from '../../../logger';
+import {ngxTranslateVersion} from '../../shared/versions';
 
 const appModulePath = 'src/app/app-module.ts';
-const ngxTranslateVersion = '^18.0.0';
 
 /**
  * Creates a TypeScript SourceFile from a tree file for AST manipulation.

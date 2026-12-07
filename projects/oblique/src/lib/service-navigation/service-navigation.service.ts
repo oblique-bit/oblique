@@ -27,7 +27,12 @@ import {
 } from './api/service-navigation.api.model';
 import {ObServiceNavigationApplicationsService} from './applications/service-navigation-applications.service';
 import {ObConsoleService} from '../console/ob-console.service';
-import {ObEPamsEnvironment, ObISectionLink, ObIServiceNavigationApplication} from './service-navigation.model';
+import {
+	ObEPamsEnvironment,
+	ObEQualityOfAuthentication,
+	ObISectionLink,
+	ObIServiceNavigationApplication,
+} from './service-navigation.model';
 import {ObServiceNavigationTimeoutRedirectorService} from './timeout/service-navigation-timeout-redirector.service';
 import {ObServiceNavigationTimeoutService} from './timeout/service-navigation-timeout.service';
 import {ObNotificationService} from '../notification/notification.service';
@@ -45,6 +50,8 @@ export class ObServiceNavigationService {
 		it: 'Italiano',
 		en: 'English',
 	};
+	private readonly replaceLogoutUrlSource = signal<Signal<string | undefined> | null>(null);
+	private readonly replaceLogoutUrl = computed(() => this.replaceLogoutUrlSource()?.() ?? undefined);
 	private readonly rootUrl = signal<string | undefined>(undefined);
 	private readonly rootUrl$ = toObservable(this.rootUrl).pipe(filter((rootUrl): rootUrl is string => !!rootUrl));
 	private readonly returnUrlSource = signal<Signal<string | undefined> | null>(null);
@@ -56,8 +63,8 @@ export class ObServiceNavigationService {
 	);
 
 	private readonly config$ = this.rootUrl$.pipe(
-		combineLatestWith(toObservable(this.favoriteApplicationsCount)),
-		switchMap(([rootUrl, favoriteApplicationsCount]) => {
+		combineLatestWith(toObservable(this.favoriteApplicationsCount), toObservable(this.replaceLogoutUrl)),
+		switchMap(([rootUrl, favoriteApplicationsCount, replaceLogoutUrl]) => {
 			this.httpApiInterceptorEvents.deactivateNotificationOnNextAPICalls(1);
 			return this.configService.fetchUrls(rootUrl).pipe(
 				catchError(() => {
@@ -82,10 +89,10 @@ export class ObServiceNavigationService {
 					this.timeoutService.rootUrl = rootUrl;
 				}),
 				tap(data => {
-					this.timeoutService.logoutUrl = data.logout.url;
+					this.timeoutService.logoutUrl = replaceLogoutUrl ?? data.logout.url;
 				}),
 				tap(data => {
-					this.redirectorService.logoutUrl = data.logout.url;
+					this.redirectorService.logoutUrl = replaceLogoutUrl ?? data.logout.url;
 				})
 			);
 		}),
@@ -114,11 +121,11 @@ export class ObServiceNavigationService {
 
 	private readonly state$ = this.pollingService.state$.pipe(
 		tap(state => {
-			this.timeoutService.loginState = state.loginState;
+			this.timeoutService.qualityOfAuthentication = state.qoa;
 		}),
 		tap(state => {
 			this.languageSynchronizationService.setLanguage(state.profile.language);
-			this.languageSynchronizationService.loginLevel = state.loginState;
+			this.languageSynchronizationService.qualityOfAuthentication = state.qoa;
 		}),
 		shareReplay({bufferSize: 1, refCount: true})
 	);
@@ -142,6 +149,14 @@ export class ObServiceNavigationService {
 	 */
 	connectReturnUrl(source: Signal<string | undefined>): void {
 		this.returnUrlSource.set(source);
+	}
+
+	/**
+	 * Connects the replace logout URL signal so it overrides the logout URL provided by the backend.
+	 * @param source the signal providing the replacement logout URL
+	 */
+	connectReplaceLogoutUrl(source: Signal<string | undefined>): void {
+		this.replaceLogoutUrlSource.set(source);
 	}
 
 	/**
@@ -213,7 +228,8 @@ export class ObServiceNavigationService {
 				if (!pamsAppId && isDevMode()) {
 					this.obConsole.error(
 						'ObServiceNavigationService loginUrl()',
-						'Service Navigation requires an appId for step-up logins to work. The appId can be found on the application configuration page on ePortal.'
+						'Service Navigation requires an appId for step-up logins to work. The appId can be found on the application configuration page on ePortal.',
+						'guidelines/service-navigation#ob-service-navigation-login-url'
 					);
 				}
 			}),
@@ -227,7 +243,7 @@ export class ObServiceNavigationService {
 		this.config$.pipe(
 			combineLatestWith(this.state$, this.returnAppIdUrlParameter$),
 			map(([config, state, returnAppId]): ObISectionLink[] => {
-				if (state.loginState === 'SA' || state.loginState === 'S1') {
+				if (state.qoa === ObEQualityOfAuthentication.ANONYMOUS) {
 					return [];
 				}
 
@@ -269,12 +285,24 @@ export class ObServiceNavigationService {
 	);
 	/** The URL of the applications overview page. */
 	readonly applicationsUrl = this.toSignalWithFallback(this.config$.pipe(map(config => config.allServices.url)), '');
-	/** The current login state of the user. */
+	/**
+	 * The current login state of the user.
+	 * @deprecated since version 16.1 It will be removed with Oblique 17. Use new qualityOfAuthentication instead
+	 */
 	readonly loginState = toSignal(
 		this.config$.pipe(
 			switchMap(() => this.state$),
 			catchError(() => of({loginState: undefined})),
 			map(state => state.loginState),
+			distinctUntilChanged((previousState, newState) => previousState === newState)
+		),
+		{initialValue: undefined}
+	);
+	readonly qualityOfAuthentication = toSignal(
+		this.config$.pipe(
+			switchMap(() => this.state$),
+			catchError(() => of({qoa: ObEQualityOfAuthentication.ANONYMOUS})),
+			map(state => state.qoa),
 			distinctUntilChanged((previousState, newState) => previousState === newState)
 		),
 		{initialValue: undefined}

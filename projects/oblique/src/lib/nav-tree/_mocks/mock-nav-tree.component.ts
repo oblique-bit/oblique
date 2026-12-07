@@ -33,8 +33,26 @@ export class ObMockNavTreeComponent {
 	}
 
 	itemKey(item: ObNavTreeItemModel): string {
-		return `${this.prefix()}-${item.id}`;
+		return `${this.prefix()}-${item.id || 'item'}`;
 	}
+
+	isCollapsed(item: ObNavTreeItemModel): boolean {
+		return item.collapsed ?? true;
+	}
+
+	isActive(item: ObNavTreeItemModel): boolean {
+		return true;
+	}
+
+	isCurrent(item: ObNavTreeItemModel): boolean {
+		return true;
+	}
+
+	toggleCollapsed(item: ObNavTreeItemModel): void {
+		item.collapsed = !this.isCollapsed(item);
+	}
+
+	setCollapsed(id: string, collapsed: boolean): void {}
 
 	isLinkActive(rla: RouterLinkActive, item: ObNavTreeItemModel): boolean {
 		return true;

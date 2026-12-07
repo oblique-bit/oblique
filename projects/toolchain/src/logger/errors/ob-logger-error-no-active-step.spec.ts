@@ -19,6 +19,6 @@ describe(ObLoggerNoActiveStepError.name, () => {
 	});
 
 	test('has correct message', () => {
-		expect(error.message).toBe('ObLoggerError - Cannot call "step" before calling "step"');
+		expect(error.message).toBe('Cannot call "step" before calling "step"');
 	});
 });

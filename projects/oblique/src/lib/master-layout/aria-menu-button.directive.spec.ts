@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {Component} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {By} from '@angular/platform-browser';
 import {Subject} from 'rxjs';
@@ -6,9 +6,8 @@ import {ObGlobalEventsService} from '../global-events/global-events.service';
 import {ObAriaMenuButtonDirective} from './aria-menu-button.directive';
 
 @Component({
-	standalone: false,
+	imports: [ObAriaMenuButtonDirective],
 	template: `<div obAriaMenuButton="test"></div>`,
-	changeDetection: ChangeDetectionStrategy.Eager,
 })
 class TestComponent {}
 
@@ -23,7 +22,7 @@ describe(ObAriaMenuButtonDirective.name, () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TestComponent, ObAriaMenuButtonDirective],
+			imports: [TestComponent, ObAriaMenuButtonDirective],
 			providers: [{provide: ObGlobalEventsService, useValue: mock}],
 		});
 

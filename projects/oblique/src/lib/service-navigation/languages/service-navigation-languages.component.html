@@ -1,12 +1,9 @@
-<span class="ob-screen-reader-only" id="ob-language-change">{{
-	"i18n.oblique.header.languages.title" | translate
-}}</span>
 <mat-form-field class="ob-language-dropdown">
 	<mat-select
 		id="ob-language-dropdown"
 		[value]="language()"
 		(selectionChange)="changeLanguage($event.value)"
-		[aria-label]="languageLabel()"
+		[aria-label]="'i18n.oblique.header.languages.title' | translate: { lang: languageLabel() }"
 		(openedChange)="changeChevron()"
 		panelClass="ob-language-dropdown"
 	>

@@ -1,4 +1,5 @@
 import {TestBed} from '@angular/core/testing';
+import {Signal, signal} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {HttpClient, provideHttpClient} from '@angular/common/http';
 import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from '@angular/material/form-field';
@@ -41,6 +42,10 @@ import {OB_TRANSLATION_CONFIGURATION, provideObliqueTranslations} from './transl
 import {ObDateAdapter} from './language/date-adapter/date-adapter';
 import {OB_CONSOLE_CONFIGURATION} from './console/ob-console.provider';
 import {OB_HAS_LANGUAGE_IN_URL} from './language/language.provider';
+import {ObTBanner} from './banner/banner.model';
+import {OB_BANNER, OB_BANNER_CONFIG} from './banner/banner.provider';
+import {getBanner} from './banner';
+import {vi} from 'vitest';
 
 const translations: any = {};
 const accessibilityStatement: ObIAccessibilityStatementConfiguration = {
@@ -127,6 +132,41 @@ describe('utilities', () => {
 	});
 
 	describe('provideObliqueConfiguration', () => {
+		it('should pass a signal-valued banner config through the internal token', () => {
+			const banner = signal<ObTBanner>(undefined);
+			TestBed.configureTestingModule({
+				providers: [
+					{provide: ObIconService, useValue: {registerOnAppInit: vi.fn()} as unknown as ObIconService},
+					{provide: ObLanguageService, useValue: {initialize: vi.fn()} as unknown as ObLanguageService},
+					provideHttpClient(),
+					provideObliqueConfiguration({accessibilityStatement, banner}),
+				],
+			});
+
+			const bannerConfig = TestBed.inject(OB_BANNER_CONFIG);
+			expect(bannerConfig).toBe(banner);
+			banner.set({text: 'DEV'});
+			expect((bannerConfig as Signal<ObTBanner>)()).toEqual({text: 'DEV'});
+		});
+
+		it('should resolve a banner configured through the OB_BANNER token', () => {
+			const legacyBanner: ObTBanner = {text: 'TOKEN'};
+			TestBed.configureTestingModule({
+				providers: [
+					{provide: ObIconService, useValue: {registerOnAppInit: vi.fn()} as unknown as ObIconService},
+					{provide: ObLanguageService, useValue: {initialize: vi.fn()} as unknown as ObLanguageService},
+					provideHttpClient(),
+					provideObliqueConfiguration({accessibilityStatement}),
+					{provide: OB_BANNER, useValue: legacyBanner},
+				],
+			});
+
+			const banner = getBanner(TestBed.inject(OB_BANNER_CONFIG), TestBed.inject(OB_BANNER));
+
+			expect(TestBed.inject(OB_BANNER)).toBe(legacyBanner);
+			expect(banner()).toMatchObject({text: 'TOKEN'});
+		});
+
 		describe('with minimal required configuration', () => {
 			beforeEach(() => {
 				TestBed.configureTestingModule({

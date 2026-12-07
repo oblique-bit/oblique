@@ -19,6 +19,6 @@ describe(ObFileNotFoundError.name, () => {
 	});
 
 	test('has correct message', () => {
-		expect(error.message).toBe('ObSchematicsError - Path "file.txt" does not exist');
+		expect(error.message).toBe('Path "file.txt" does not exist');
 	});
 });

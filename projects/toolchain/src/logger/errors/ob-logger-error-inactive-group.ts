@@ -18,7 +18,5 @@ import {ObLoggerError} from './ob-logger-error.js';
 export class ObLoggerInactiveGroupError extends ObLoggerError {
 	constructor(method: string) {
 		super(`Cannot call "${method}" after calling "end"`);
-		this.name = 'ObLoggerInactiveGroupError';
-		Object.setPrototypeOf(this, ObLoggerInactiveGroupError.prototype);
 	}
 }

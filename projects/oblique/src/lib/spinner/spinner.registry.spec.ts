@@ -24,6 +24,16 @@ describe(ObSpinnerRegistry.name, () => {
 		expect(() => service.unregister({} as ObSpinnerComponent)).not.toThrow();
 	});
 
+	describe(ObSpinnerRegistry.prototype.hasAnyChannel.name, () => {
+		test('with a registered spinner', () => {
+			expect(service.hasAnyChannel()).toBe(true);
+		});
+
+		test('without any registered spinner', () => {
+			expect(new ObSpinnerRegistry().hasAnyChannel()).toBe(false);
+		});
+	});
+
 	describe(ObSpinnerRegistry.prototype.hasChannel.name, () => {
 		test('registered channel', () => {
 			fixture.componentRef.setInput('channel', 'test');

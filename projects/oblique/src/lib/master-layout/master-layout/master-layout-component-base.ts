@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/member-ordering */
 import {inject} from '@angular/core';
 import {filter, map} from 'rxjs/operators';
-import {Subject} from 'rxjs';
-
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent} from '../master-layout.model';
 import {ObMasterLayoutService} from '../master-layout.service';
 import {ObMasterLayoutConfig} from '../master-layout.config';
@@ -68,8 +66,6 @@ export class MasterLayoutComponentBase {
 		),
 		{initialValue: this.masterLayout.footer.isSticky}
 	);
-
-	protected readonly unsubscribe = new Subject<void>();
 
 	private readonly config = inject(ObMasterLayoutConfig);
 

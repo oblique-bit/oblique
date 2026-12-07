@@ -8,6 +8,7 @@ import {
 	getHelpText,
 	ngAddOblique,
 	nonUpdatableDependencies,
+	spawnCommand,
 	startObCommand,
 } from '../utils/cli-utils.js';
 import {
@@ -18,7 +19,6 @@ import {
 	updateDescriptions,
 } from './ob-update.model.js';
 import chalk from 'chalk';
-import {execSync} from 'child_process';
 import {addObUpdateCommandOptions} from '../utils/ob-configure-command.js';
 import type {ObOptions} from '../utils/ob-cli.model.js';
 
@@ -86,7 +86,8 @@ export function addSchematicsAngular(): void {
 		const pkg = findPackage();
 		if (pkg.dependencies) {
 			const groups = /[^~](?<major>\d+)\.\d+\.\d+"/u.exec(pkg.dependencies['@angular/core'])?.groups ?? {major: '18'};
-			execSync(`npm i @schematics/angular@${groups['major']} --save-dev`, {stdio: 'inherit'});
+
+			spawnCommand('npm', ['i', `@schematics/angular@${groups['major']}`, '--save-dev'], {stdio: 'inherit'});
 		}
 	}
 }

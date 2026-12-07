@@ -1,0 +1,29 @@
+<!--
+name: exec functions
+slug: exec
+order: 6
+min_version: 15
+max_version: 15
+-->
+<h1>exec functions</h1><p>On this page you will learn how to execute shell commands with logging using the exec utilities.</p>
+<h2>Executing shell commands with logging</h2>
+<p>The <code>exec</code> export of <code>@oblique/toolchain</code> executes shell commands synchronously and logs their execution within a logger step. The command is executed using <code>execSync</code>.</p>
+<p>If the command succeeds, the step is started, the command output is logged and the trimmed output is returned. If the command fails, the parsed error output is logged, the step is marked as failed and, depending on the function used, the process is killed or <code>undefined</code> is returned.</p>
+<h2>Functions</h2>
+<p><code>obExecWithLogging</code> returns the trimmed command output if execution succeeds, otherwise <code>undefined</code>:</p>
+<pre><code>const group = logger.group('Build');
+const output = obExecWithLogging(group, 'npm run build');
+group.end();</code></pre>
+<p><code>obExecWithLoggingOrExit</code> kills the process when the command fails:</p>
+<pre><code>const group = logger.group('Build');
+const output = obExecWithLoggingOrExit(group, 'npm run build');
+group.end();</code></pre>
+<h2>Options</h2>
+<p>Both functions accept an optional <code>options</code> object passed to <code>execSync</code>, merged over the following defaults:</p>
+<ul>
+<li><code>encoding: 'utf-8'</code>: ensures the output is returned as a string.</li>
+<li><code>stdio: 'pipe'</code>: captures stdout/stderr for logging.</li>
+<li><code>timeout: 60_000</code>: kills the command if it runs longer than 60 seconds.</li>
+<li><code>killSignal: 'SIGKILL'</code>: signal used if the timeout is reached.</li>
+</ul>
+<p>Both functions throw an <code>ObLoggerInactiveGroupError</code> if the provided logger group has already ended.</p>

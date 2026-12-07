@@ -1,1 +1,1 @@
-export const latest = '16.0.5';
+export const latest = '16.1.0';

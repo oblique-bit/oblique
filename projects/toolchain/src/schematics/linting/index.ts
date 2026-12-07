@@ -9,6 +9,9 @@ import type {ObLintingSchemaOptions} from './types';
 
 export function linting(options: ObLintingSchemaOptions): Rule {
 	return (tree: Tree, context: SchematicContext) => {
+		if (options.eslint === false) {
+			return tree;
+		}
 		const logger = obCreateSchematicsLogger(context, options.silent).group('Add linting solution');
 		return chain([
 			removeExistingLinting(logger),

@@ -1,14 +1,16 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {CUSTOM_ELEMENTS_SCHEMA, Component, Pipe, PipeTransform} from '@angular/core';
-import {Router, RouterLink, provideRouter} from '@angular/router';
+import {NavigationSkipped, Router, RouterLink, provideRouter} from '@angular/router';
 import {HighContrastMode, HighContrastModeDetector} from '@angular/cdk/a11y';
 import {outputToObservable} from '@angular/core/rxjs-interop';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {TranslatePipe} from '@ngx-translate/core';
-import {Subject, firstValueFrom} from 'rxjs';
+import {Subject, filter, firstValueFrom} from 'rxjs';
 import {provideObliqueTestingConfiguration} from '../../utilities';
 import {ObMockGlobalEventsService} from '../../global-events/_mocks/mock-global-events.service';
 import {ObMasterLayoutComponent} from './master-layout.component';
+import {ObMasterLayoutHeaderComponent} from '../master-layout-header/master-layout-header.component';
+import {ObMasterLayoutFooterComponent} from '../master-layout-footer/master-layout-footer.component';
 import {ObGlobalEventsService} from '../../global-events/global-events.service';
 import {ObMockMasterLayoutConfig} from '../_mocks/mock-master-layout.config';
 import {ObMasterLayoutService} from '../master-layout.service';
@@ -17,9 +19,9 @@ import {ObOffCanvasService} from '../../off-canvas/off-canvas.service';
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent, ObINavigationLink} from '../master-layout.model';
 import {appVersion} from '../../version';
 import {ObConsoleService} from '../../console/ob-console.service';
+import {ObMasterLayoutFocusService} from './helper/master-layout-focus.service';
 
 @Component({
-	standalone: false,
 	template: '',
 })
 export class MockComponent {}
@@ -61,9 +63,12 @@ describe('ObMasterLayoutComponent', () => {
 
 	beforeEach(async () => {
 		offCanvasOpened$ = new Subject<boolean>();
+		TestBed.overrideComponent(ObMasterLayoutComponent, {
+			add: {schemas: [CUSTOM_ELEMENTS_SCHEMA]},
+			remove: {imports: [ObMasterLayoutFooterComponent, ObMasterLayoutHeaderComponent]},
+		});
 		await TestBed.configureTestingModule({
-			imports: [RouterLink, TranslatePipe, ObMockLocalizePipe, MatTooltipModule],
-			declarations: [ObMasterLayoutComponent],
+			imports: [ObMasterLayoutComponent, RouterLink, TranslatePipe, ObMockLocalizePipe, MatTooltipModule],
 			providers: [
 				provideObliqueTestingConfiguration(),
 				provideRouter([
@@ -74,6 +79,7 @@ describe('ObMasterLayoutComponent', () => {
 				{provide: ObMasterLayoutConfig, useClass: ObMockMasterLayoutConfig},
 				{provide: ObOffCanvasService, useValue: {opened$: offCanvasOpened$}},
 				{provide: ObGlobalEventsService, useClass: ObMockGlobalEventsService},
+				{provide: ObMasterLayoutFocusService},
 			],
 			schemas: [CUSTOM_ELEMENTS_SCHEMA],
 		}).compileComponents();
@@ -100,7 +106,7 @@ describe('ObMasterLayoutComponent', () => {
 	});
 
 	describe('initialization', () => {
-		describe('focusMainAfterNavigation', () => {
+		describe('main content focus', () => {
 			it('should focus main content only from the second NavigationEnd event', async () => {
 				vi.spyOn(component, 'focusElementById');
 				const router = TestBed.inject(Router);
@@ -133,6 +139,10 @@ describe('ObMasterLayoutComponent', () => {
 			it('should call focusElementById with "someFragment"', () => {
 				expect(component.focusElementById).toHaveBeenCalledWith('someFragment');
 			});
+
+			it('should focus only once', () => {
+				expect(component.focusElementById).toHaveBeenCalledTimes(1);
+			});
 		});
 
 		describe('without fragment', () => {
@@ -153,6 +163,120 @@ describe('ObMasterLayoutComponent', () => {
 
 			it('should not call focusElementById', () => {
 				expect(component.focusElementById).not.toHaveBeenCalled();
+			});
+		});
+	});
+
+	describe('focus after navigation', () => {
+		let router: Router;
+		let fragmentElement: HTMLElement;
+
+		beforeEach(() => {
+			router = TestBed.inject(Router);
+			fragmentElement = document.createElement('div');
+			fragmentElement.id = 'someFragment';
+			document.body.appendChild(fragmentElement);
+			vi.spyOn(component, 'focusElementById');
+		});
+
+		afterEach(() => {
+			fragmentElement.remove();
+			vi.clearAllMocks();
+		});
+
+		describe('when the router skips a navigation with a fragment', () => {
+			beforeEach(async () => {
+				router.initialNavigation();
+				await router.navigate(['some/path'], {fragment: 'someFragment'});
+				vi.clearAllMocks();
+			});
+
+			it('should focus the fragment again', async () => {
+				const skipped = firstValueFrom(router.events.pipe(filter(event => event instanceof NavigationSkipped)));
+
+				await router.navigate(['some/path'], {fragment: 'someFragment'});
+
+				await expect(skipped).resolves.toBeInstanceOf(NavigationSkipped);
+				expect(component.focusElementById).toHaveBeenCalledTimes(1);
+				expect(component.focusElementById).toHaveBeenCalledWith('someFragment');
+			});
+		});
+
+		describe('when the router skips a navigation without a fragment', () => {
+			beforeEach(async () => {
+				router.initialNavigation();
+				await router.navigate(['some/path']);
+				vi.clearAllMocks();
+			});
+
+			it('should not change the focus', async () => {
+				const skipped = firstValueFrom(router.events.pipe(filter(event => event instanceof NavigationSkipped)));
+
+				await router.navigate(['some/path']);
+
+				await expect(skipped).resolves.toBeInstanceOf(NavigationSkipped);
+				expect(component.focusElementById).not.toHaveBeenCalled();
+			});
+		});
+
+		describe('when navigating to another page with a fragment', () => {
+			it('should focus the fragment without focusing the main content first', async () => {
+				router.initialNavigation();
+				await router.navigate(['some/path']);
+				vi.clearAllMocks();
+
+				await router.navigate(['some/path2'], {fragment: 'someFragment'});
+
+				expect(component.focusElementById).toHaveBeenCalledTimes(1);
+				expect(component.focusElementById).toHaveBeenCalledWith('someFragment');
+			});
+		});
+
+		describe('on the initial navigation with a fragment', () => {
+			it('should focus the fragment', async () => {
+				router.initialNavigation();
+				await router.navigate(['some/path'], {fragment: 'someFragment'});
+
+				expect(component.focusElementById).toHaveBeenCalledTimes(1);
+				expect(component.focusElementById).toHaveBeenCalledWith('someFragment');
+			});
+		});
+
+		describe('on the initial navigation with a broken fragment', () => {
+			it('should not focus anything', async () => {
+				router.initialNavigation();
+				await router.navigate(['some/path'], {fragment: 'missing'});
+
+				expect(component.focusElementById).toHaveBeenCalledTimes(1);
+				expect(component.focusElementById).toHaveBeenCalledWith('missing');
+			});
+		});
+
+		describe('when a broken fragment is handled twice for the same URL', () => {
+			it('should not fall back to the main content', async () => {
+				router.initialNavigation();
+				await router.navigate(['some/path'], {fragment: 'missing'});
+				vi.clearAllMocks();
+
+				const skipped = firstValueFrom(router.events.pipe(filter(event => event instanceof NavigationSkipped)));
+				await router.navigate(['some/path'], {fragment: 'missing'});
+
+				await expect(skipped).resolves.toBeInstanceOf(NavigationSkipped);
+				expect(component.focusElementById).toHaveBeenCalledTimes(1);
+				expect(component.focusElementById).toHaveBeenCalledWith('missing');
+			});
+		});
+
+		describe('when navigating to a fragment whose element does not exist', () => {
+			it('should not focus the main content', async () => {
+				router.initialNavigation();
+				await router.navigate(['some/path']);
+				vi.clearAllMocks();
+
+				await router.navigate(['some/path2'], {fragment: 'missing'});
+
+				expect(component.focusElementById).toHaveBeenCalledTimes(1);
+				expect(component.focusElementById).toHaveBeenCalledWith('missing');
 			});
 		});
 	});
@@ -460,6 +584,20 @@ describe('ObMasterLayoutComponent', () => {
 			});
 		});
 
+		describe('with prefersReducedMotion true', () => {
+			beforeEach(() => {
+				element = document.getElementById('content');
+				vi.spyOn(element, 'scrollIntoView');
+				vi.spyOn(element, 'focus');
+				component.prefersReducedMotion.set(true);
+				component.focusElementById('content');
+			});
+
+			it('should scroll to the element', () => {
+				expect(element.scrollIntoView).toHaveBeenCalledWith({behavior: 'instant'});
+			});
+		});
+
 		describe('targeting an id that is corresponding to an non-existing dom element', () => {
 			beforeEach(() => {
 				content = document.getElementById('content');
@@ -480,7 +618,8 @@ describe('ObMasterLayoutComponent', () => {
 			it('should console.error that the targeted element does not correspond to an existing dom element', () => {
 				expect(obConsoleService.error).toHaveBeenCalledWith(
 					'ObMasterLayoutComponent focusElementById() !(element instanceof Element)',
-					'not_existing_element does not correspond to an existing DOM element.'
+					'not_existing_element does not correspond to an existing DOM element.',
+					'components/master-layout/api#ob-master-layout-focus-element-by-id-no-element'
 				);
 			});
 			afterEach(() => {
@@ -510,7 +649,8 @@ describe('ObMasterLayoutComponent', () => {
 				component.focusElementById('not_focusable_element');
 				expect(obConsoleService.info).toHaveBeenCalledWith(
 					'ObMasterLayoutComponent focusElementById() (document.activeElement !== element)',
-					'The element: input#not_focusable_element.foo.bar is not focusable. Oblique added a tabindex in order to make it focusable.'
+					'The element: input#not_focusable_element.foo.bar is not focusable. Oblique added a tabindex in order to make it focusable.',
+					'components/master-layout/api#ob-master-layout-focus-element-by-id-not-focusable'
 				);
 			});
 			it(`should give it a tabindex="-1" to make it focusable again`, () => {
@@ -550,23 +690,6 @@ describe('ObMasterLayoutComponent', () => {
 	});
 
 	describe('route helpers', () => {
-		it('should extract an empty path from an empty url', () => {
-			expect(
-				(component as unknown as {extractUrlPart: (url: string, regex: RegExp) => string}).extractUrlPart(
-					'',
-					/^[^?&#]*/
-				)
-			).toBe('');
-		});
-
-		it('should return undefined query parameters without parameters', () => {
-			expect(
-				(component as unknown as {formatQueryParameters: (parameters: string) => unknown}).formatQueryParameters(
-					undefined
-				)
-			).toBeUndefined();
-		});
-
 		it('should fall back to an undefined path without a route match', async () => {
 			const originalExec = RegExp.prototype.exec;
 			const exec = vi.spyOn(RegExp.prototype, 'exec').mockImplementation(function (url: string) {

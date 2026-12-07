@@ -5,7 +5,6 @@ import {Directive} from '@angular/core';
  */
 @Directive({
 	selector: '[obMasterLayoutNavigationToggle]',
-	standalone: false,
 	exportAs: 'obMasterLayoutNavigationToggle',
 })
 export class ObMockMasterLayoutNavigationToggleDirective {

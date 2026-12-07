@@ -1,4 +1,5 @@
 import {ContentContainerComponentHarness, TestElement} from '@angular/cdk/testing';
+import {ObServiceNavigationAuthenticationHarness} from './authentication/service-navigation-authentication.harness';
 
 export class ObServiceNavigationHarness extends ContentContainerComponentHarness {
 	static hostSelector = 'ob-service-navigation';
@@ -17,5 +18,9 @@ export class ObServiceNavigationHarness extends ContentContainerComponentHarness
 
 	getInfoElement(): Promise<TestElement> {
 		return this.locatorFor('ob-service-navigation-info')();
+	}
+
+	getAuthenticationHarness(): Promise<ObServiceNavigationAuthenticationHarness> {
+		return this.locatorFor(ObServiceNavigationAuthenticationHarness)();
 	}
 }

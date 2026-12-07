@@ -18,17 +18,23 @@ export class SchemaValidationExampleTemplateDrivenFormPreviewComponent {
 	schema = {
 		title: 'SampleSchemaValidation',
 		type: 'object',
-		required: ['firstName', 'lastName'],
+		required: [],
 		properties: {
-			firstName: {
-				type: 'string',
-				minLength: 2,
-				maxLength: 30,
-			},
-			lastName: {
-				type: 'string',
-				minLength: 2,
-				maxLength: 30,
+			name: {
+				type: 'object',
+				required: ['firstName', 'lastName'],
+				properties: {
+					firstName: {
+						type: 'string',
+						minLength: 2,
+						maxLength: 30,
+					},
+					lastName: {
+						type: 'string',
+						minLength: 2,
+						maxLength: 30,
+					},
+				},
 			},
 			age: {
 				type: 'number',

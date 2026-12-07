@@ -1,6 +1,6 @@
 {
   "name": "@oblique/sandbox-e2e",
-  "version": "16.0.5",
+  "version": "16.1.0",
   "type": "module",
   "description": "Playwright E2E tests for the Oblique sandbox",
   "scripts": {
@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "@axe-core/playwright": "^4.14.0",
     "@types/node": "^22.20.0"
   }
 }

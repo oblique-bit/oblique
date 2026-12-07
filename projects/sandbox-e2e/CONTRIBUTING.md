@@ -14,24 +14,15 @@ package must use the **sandbox-e2e** package and one of the following scopes:
 
 ## <a name="scripts"></a> Scripts
 
-| Script | Description
-|
-| ------------------ | --------------------------------------------------------------
---------------------------------- |
-| **test** | Runs the Playwright e2e tests against a locally served sandbox
-|
-| **test-ci** | No-op placeholder; e2e is disabled in CI until a supported browser image is available |
-|
-| **build** | No-op placeholder; the e2e package has nothing to build |
-|
-| **test:headed** | Runs the e2e tests in a visible browser
-|
-| **test:debug** | Runs a single e2e test with the Playwright inspector
-|
-| **install:browsers** | Installs the Chromium browser required by Playwright
-|
-| **display:report** | Opens the last Playwright HTML report
-|
-| **lint** | Lints the project with ESLint and Prettier; automatically run on the CI pipeline |
-| **format** | Same as lint, but tries to fix the code with ESLint/Prettier
-|
+| Script               | Description                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| **test**             | Runs the Playwright e2e tests against a locally served sandbox                        |
+| **test-ci**          | No-op placeholder; e2e is disabled in CI until a supported browser image is available |
+| **build**            | No-op placeholder; the e2e package has nothing to build                               |
+| **release**          | Creates a new release, i.e. bumps the version number and updates the changelog        |
+| **test:headed**      | Runs the e2e tests in a visible browser                                               |
+| **test:debug**       | Runs a single e2e test with the Playwright inspector                                  |
+| **install:browsers** | Installs the Chromium browser required by Playwright                                  |
+| **display:report**   | Opens the last Playwright HTML report                                                 |
+| **lint**             | Lints the project with ESLint and Prettier; automatically run on the CI pipeline      |
+| **format**           | Same as lint, but tries to fix the code with ESLint/Prettier                          |

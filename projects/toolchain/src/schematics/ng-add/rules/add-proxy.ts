@@ -2,7 +2,7 @@ import {type Rule, type Tree, chain, noop, template} from '@angular-devkit/schem
 import {getWorkspace} from '@schematics/angular/utility/workspace';
 import type {ObGroupLogger} from '../../../logger';
 import {createFromTemplate} from '../../shared/template/template';
-import {addPropertyToJsonFile} from '../../shared/json';
+import {addOrOverwritePropertyToJsonFile} from '../../shared/json';
 
 const proxyFile = 'proxy.conf.json';
 
@@ -34,7 +34,7 @@ async function updateAngularJson(tree: Tree, logger: ObGroupLogger): Promise<Tre
 	const projects = Array.from(workspace.projects.keys());
 	for (const projectName of projects) {
 		const proxyConfigPath = `projects.${projectName}.architect.serve.options.proxyConfig`;
-		addPropertyToJsonFile(tree, 'angular.json', {key: proxyConfigPath, value: proxyFile});
+		addOrOverwritePropertyToJsonFile(tree, 'angular.json', {key: proxyConfigPath, value: proxyFile});
 	}
 
 	return tree;

@@ -268,7 +268,8 @@ describe(ObButtonDirective.name, () => {
 		it('should output an error message', () => {
 			expect(obConsoleService.error).toHaveBeenCalledWith(
 				'ObButtonDirective validateButtonVariant()',
-				'The obButton directive is meant to be used with mat-button or mat-icon-button exclusively. An instance of mat-raised-button, which can lead to unexpected effects, has been detected, please change it to one of the supported variant.'
+				'The obButton directive is meant to be used with mat-button or mat-icon-button exclusively. An instance of mat-raised-button, which can lead to unexpected effects, has been detected, please change it to one of the supported variant.',
+				'components/button/api#ob-button-validate-button-variant'
 			);
 		});
 

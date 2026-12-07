@@ -1,4 +1,5 @@
 import {
+	ObEQualityOfAuthentication,
 	ObIServiceNavigationContact,
 	ObIServiceNavigationLink,
 	ObLoginState,
@@ -81,7 +82,11 @@ interface ObIPamsRequestUrl {
 export interface ObIServiceNavigationState {
 	favoriteApps: ObIServiceNavigationRawApplication[];
 	lastUsedApps: ObIServiceNavigationRawApplication[];
+	/**
+	 * @deprecated since version 16.1. It will be removed with Oblique 17. Use qoa instead
+	 */
 	loginState: ObLoginState;
+	qoa: ObEQualityOfAuthentication;
 	messageCount: number;
 	profile: ObIProfileState;
 }

@@ -64,7 +64,7 @@
 			<legend>Authentication settings</legend>
 			<mat-slide-toggle [(ngModel)]="handleLogout">let service navigation handle logout</mat-slide-toggle>
 			<p>
-				current login state: <output>{{ loginState$ | async }}</output>
+				current quality of authentication: <output>{{ qualityOfAuthentication$ | async }}</output>
 			</p>
 			<p
 				matTooltip="Will only emit if the service navigation don't handle the logout and the logout button has been clicked"
@@ -95,6 +95,17 @@
 		<fieldset>
 			<legend>ePortal language synchronization</legend>
 			<mat-slide-toggle [(ngModel)]="hasEportalLanguageSynchronization">has synchronization</mat-slide-toggle>
+		</fieldset>
+		<fieldset>
+			<legend>Login/logout url replacement</legend>
+			<mat-form-field>
+				<mat-label>Replace login url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLoginUrl" />
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Replace logout url</mat-label>
+				<input matInput type="text" [(ngModel)]="replaceLogoutUrl" />
+			</mat-form-field>
 		</fieldset>
 	</mat-card-content>
 </mat-card>

@@ -53,9 +53,13 @@ export class ObMultiTranslateLoader implements TranslateLoader {
 		const text = `The "${language.toUpperCase()}" language has been selected but ${
 			/oblique-\w\w\.json$/.test(url)
 				? `Oblique doesn't provide a translation file for that language. The file "oblique-${language}.json" needs to be created in the project's "assets/i18n" directory. Each project is responsible for providing the files to enable Oblique's translation of additional languages.`
-				: `the project does not provide a translation file for that language. Please make sure that the "${language}.json" file exists in the project's "assets/i18n" directory. Each project is responsible for its own translations`
+				: `the project does not provide a translation file for that language. Please make sure that the "${language}.json" file exists in the project's "assets/i18n" directory. Each project is responsible for its own translations.`
 		}`;
-		obConsole.warn('ObMultiTranslateLoader handleError()', text);
+		obConsole.warn(
+			'ObMultiTranslateLoader handleError()',
+			text,
+			'components/translations/api#ob-multi-translate-loader-handle-error'
+		);
 		return of({});
 	}
 }

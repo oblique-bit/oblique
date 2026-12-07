@@ -8,15 +8,20 @@ import {
 	inject,
 	input,
 } from '@angular/core';
+import {NgTemplateOutlet} from '@angular/common';
+import {MatTooltip} from '@angular/material/tooltip';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {RouterLink} from '@angular/router';
+import {TranslatePipe} from '@ngx-translate/core';
 import {filter, map} from 'rxjs/operators';
+import {ObLocalizePipe} from '../../router/ob-localize.pipe';
 import {ObMasterLayoutService} from '../master-layout.service';
 import {ObMasterLayoutConfig} from '../master-layout.config';
 import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent} from '../master-layout.model';
 
 @Component({
 	selector: 'ob-master-layout-footer',
-	standalone: false,
+	imports: [MatTooltip, NgTemplateOutlet, ObLocalizePipe, RouterLink, TranslatePipe],
 	templateUrl: './master-layout-footer.component.html',
 	styleUrls: ['./master-layout-footer.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +31,7 @@ import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent} from '../master-layout
 export class ObMasterLayoutFooterComponent {
 	readonly templates = contentChildren<TemplateRef<HTMLLinkElement>>('obFooterLink');
 	readonly version = input<string>();
+	readonly versionTooltip = input<string>();
 	readonly isCustom: Signal<boolean>;
 
 	private readonly masterLayout = inject(ObMasterLayoutService);

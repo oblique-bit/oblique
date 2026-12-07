@@ -1,7 +1,7 @@
 {
   "title": "Oblique",
   "name": "oblique",
-  "version": "16.0.5",
+  "version": "16.1.0",
   "type": "module",
   "license": "MIT",
   "organization": {
@@ -78,6 +78,7 @@
     "husky": "^9.1.7",
     "jsdom": "^26.1.0",
     "lint-staged": "^16.4.0",
+    "parse5": "^8.1.1",
     "postcss": "^8.5.15",
     "postcss-import": "^16.1.1",
     "prettier": "^3.8.4",

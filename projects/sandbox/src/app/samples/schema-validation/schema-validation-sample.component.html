@@ -2,8 +2,8 @@
 	<h2 class="page-header">
 		{{ "i18n.routes.samples.schema-validation.title" | translate }}
 	</h2>
-	<form [obSchemaValidation]="schema">
-		<fieldset [formGroup]="formData">
+	<form [formGroup]="formData" [obSchemaValidation]="schema">
+		<fieldset>
 			<legend>Reactive driven</legend>
 			<mat-form-field obErrorMessages>
 				<mat-label>Text</mat-label>
@@ -15,7 +15,27 @@
 				<input matInput obSchemaValidate formControlName="number" type="number" />
 				<mat-error />
 			</mat-form-field>
+			<div formGroupName="name">
+				<mat-form-field obErrorMessages>
+					<mat-label>First name</mat-label>
+					<input matInput obSchemaValidate formControlName="firstName" type="text" />
+					<mat-hint>Nested group: name.firstName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+				<mat-form-field obErrorMessages>
+					<mat-label>Last name</mat-label>
+					<input matInput obSchemaValidate formControlName="lastName" type="text" />
+					<mat-hint>Nested group: name.lastName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+			</div>
 		</fieldset>
+		<div class="form-controls">
+			<button type="reset" mat-button obButton="secondary">Reset</button>
+			<button type="submit" mat-button obButton>Submit</button>
+		</div>
+	</form>
+	<form [obSchemaValidation]="schema">
 		<fieldset>
 			<legend>Template driven</legend>
 			<mat-form-field obErrorMessages>
@@ -28,9 +48,34 @@
 				<input matInput obSchemaValidate type="number" name="number" [(ngModel)]="number" />
 				<mat-error />
 			</mat-form-field>
+			<div ngModelGroup="name">
+				<mat-form-field obErrorMessages>
+					<mat-label>First name</mat-label>
+					<input matInput obSchemaValidate type="text" name="firstName" [(ngModel)]="firstName" />
+					<mat-hint>Nested group: name.firstName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+				<mat-form-field obErrorMessages>
+					<mat-label>Last name</mat-label>
+					<input matInput obSchemaValidate type="text" name="lastName" [(ngModel)]="lastName" />
+					<mat-hint>Nested group: name.lastName</mat-hint>
+					<mat-error />
+				</mat-form-field>
+			</div>
 		</fieldset>
-		<fieldset [formGroup]="materialTestForm">
+		<div class="form-controls">
+			<button type="reset" mat-button obButton="secondary">Reset</button>
+			<button type="submit" mat-button obButton>Submit</button>
+		</div>
+	</form>
+	<form [formGroup]="materialTestForm" [obSchemaValidation]="schema">
+		<fieldset>
 			<legend>Without obSchemaValidate</legend>
+			<ob-alert type="info">
+				The required marker (<code>*</code>) is not displayed in this example, even though the fields are required by
+				the schema. Without <code>obSchemaValidate</code>, Oblique does not inject the marker, and Material only shows
+				it natively for <code>Validators.required</code> or the <code>required</code> attribute.
+			</ob-alert>
 			<mat-form-field obErrorMessages>
 				<mat-label>Choose a date</mat-label>
 				<input matInput formControlName="dateField" [matDatepicker]="picker" />
@@ -44,5 +89,9 @@
 				<mat-error />
 			</mat-form-field>
 		</fieldset>
+		<div class="form-controls">
+			<button type="reset" mat-button obButton="secondary">Reset</button>
+			<button type="submit" mat-button obButton>Submit</button>
+		</div>
 	</form>
 }

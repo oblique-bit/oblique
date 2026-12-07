@@ -21,7 +21,6 @@ import {Params} from '@angular/router';
  */
 @Component({
 	selector: 'ob-master-layout',
-	standalone: false,
 	template: '',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	exportAs: 'obMasterLayout',

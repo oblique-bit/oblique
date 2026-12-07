@@ -1,8 +1,8 @@
 import {ChangeDetectionStrategy, Component, type OnInit, computed, inject, viewChild} from '@angular/core';
 import {
+	ObEQualityOfAuthentication,
 	type ObIServiceNavigationContact,
 	type ObIServiceNavigationLink,
-	type ObLoginState,
 	ObServiceNavigationComponent,
 	WINDOW,
 } from '@oblique/oblique';
@@ -29,7 +29,8 @@ export class ServiceNavigationSampleComponent implements OnInit {
 	displayLanguages = true;
 	eportalLanguageSynchronization = false;
 	handleLogout = true;
-	loginState: ObLoginState;
+	qualityOfAuthentication: ObEQualityOfAuthentication;
+	anonymous = ObEQualityOfAuthentication.ANONYMOUS;
 	logoutURL: string;
 	profileLinks: ObIServiceNavigationLink[] = [
 		{
@@ -81,6 +82,8 @@ export class ServiceNavigationSampleComponent implements OnInit {
 		formUrlText: 'form detailed text',
 	};
 	hasCustomWidgets = true;
+	replaceLoginUrl: string | undefined = undefined;
+	replaceLogoutUrl: string | undefined = undefined;
 	readonly rootUrl = environment.pams?.rootUrl;
 	readonly environment = environment.pams?.environment;
 

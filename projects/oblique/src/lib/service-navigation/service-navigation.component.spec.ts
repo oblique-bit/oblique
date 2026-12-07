@@ -36,9 +36,9 @@ import {ObServiceNavigationComponent} from './service-navigation.component';
 import {ObServiceNavigationHarness} from './service-navigation.harness';
 import {ObServiceNavigationService} from './service-navigation.service';
 import {ObIServiceNavigationBackendInfo} from './api/service-navigation.api.model';
-import {ObEPamsEnvironment, ObLoginState} from './service-navigation.model';
 import {By} from '@angular/platform-browser';
 import {provideObliqueTestingConfiguration} from '../utilities';
+import {ObEPamsEnvironment, ObEQualityOfAuthentication, ObLoginState} from './service-navigation.model';
 import {RouterModule} from '@angular/router';
 import {HttpClientTestingModule} from '@angular/common/http/testing';
 
@@ -86,11 +86,13 @@ describe('ObServiceNavigationComponent', () => {
 	const mockServiceNavigationService = {
 		setUpRootUrls: vi.fn(),
 		connectReturnUrl: vi.fn(),
+		connectReplaceLogoutUrl: vi.fn(),
 		loginUrl: signal('loginUrl'),
 		profileUrls: signal([{url: 'profileUrl', label: 'profile', isInternalLink: true}]),
 		inboxMailUrl: signal('inboxMailUrl'),
 		userName: signal('John Doe'),
 		loginState: signal<ObLoginState>('SA'),
+		qualityOfAuthentication: signal<ObEQualityOfAuthentication>(ObEQualityOfAuthentication.ANONYMOUS),
 		messageCount: signal(42),
 		applicationsUrl: signal('applicationsUrl'),
 		lastUsedApplications: signal([{test: true}]),
@@ -123,6 +125,7 @@ describe('ObServiceNavigationComponent', () => {
 	};
 
 	beforeEach(async () => {
+		mockServiceNavigationService.loginState.set('SA');
 		TestBed.overrideProvider(ObServiceNavigationService, {useValue: mockServiceNavigationService});
 		await TestBed.configureTestingModule({
 			declarations: [
@@ -253,6 +256,16 @@ describe('ObServiceNavigationComponent', () => {
 			});
 		});
 
+		describe('replaceLogoutUrl', () => {
+			it('should be initialized to undefined', () => {
+				expect(component.replaceLogoutUrl()).toBeUndefined();
+			});
+
+			it('should call "connectReplaceLogoutUrl" with the replaceLogoutUrl signal', () => {
+				expect(service.connectReplaceLogoutUrl).toHaveBeenCalledWith(component.replaceLogoutUrl);
+			});
+		});
+
 		describe('profileLinks', () => {
 			it('should be initialized to an empty array', () => {
 				expect(component.profileLinks()).toEqual([]);
@@ -321,14 +334,14 @@ describe('ObServiceNavigationComponent', () => {
 			});
 		});
 
-		describe('loginState', () => {
+		describe('qualityOfAuthentication', () => {
 			it('should be a signal', () => {
 				// eslint-disable-next-line @angular-eslint/no-uncalled-signals -- checking the signal reference type
-				expect(typeof component.loginState).toBe('function');
+				expect(typeof component.qualityOfAuthentication).toBe('function');
 			});
 
-			it(`should receive "SA"`, () => {
-				expect(component.loginState()).toEqual('SA');
+			it(`should receive "ANONYMOUS"`, () => {
+				expect(component.qualityOfAuthentication()).toEqual(ObEQualityOfAuthentication.ANONYMOUS);
 			});
 		});
 
@@ -349,6 +362,26 @@ describe('ObServiceNavigationComponent', () => {
 				mockServiceNavigationService.loginState.set(undefined as unknown as ObLoginState);
 				TestBed.flushEffects();
 				expect(emitted).toEqual(['SA', undefined]);
+			});
+		});
+
+		describe('qualityOfAuthenticationChange', () => {
+			it('should be an output', () => {
+				expect(typeof component.qualityOfAuthenticationChange.subscribe).toBe('function');
+			});
+
+			it(`should emit "ANONYMOUS"`, () => {
+				const emitted: (ObEQualityOfAuthentication | undefined)[] = [];
+				component.qualityOfAuthenticationChange.subscribe(value => emitted.push(value));
+				expect(emitted).toEqual([ObEQualityOfAuthentication.ANONYMOUS]);
+			});
+
+			it('should emit undefined when qualityOfAuthenticationChange is undefined', () => {
+				const emitted: (ObEQualityOfAuthentication | undefined)[] = [];
+				component.qualityOfAuthenticationChange.subscribe(value => emitted.push(value));
+				mockServiceNavigationService.qualityOfAuthentication.set(undefined as unknown as ObEQualityOfAuthentication);
+				TestBed.flushEffects();
+				expect(emitted).toEqual([ObEQualityOfAuthentication.ANONYMOUS, undefined]);
 			});
 		});
 
@@ -437,13 +470,19 @@ describe('ObServiceNavigationComponent', () => {
 			});
 
 			describe.each([
-				{loginState: 'SA', widgets: [selectors.info, selectors.applications, selectors.auth]},
-				{loginState: 'S1', widgets: [selectors.info, selectors.applications, selectors.auth]},
-				{loginState: 'S2OK', widgets: allWidgets},
-				{loginState: 'S2+OK', widgets: allWidgets},
-				{loginState: 'S3OK', widgets: allWidgets},
-				{loginState: 'S3+OK', widgets: allWidgets},
-			])('loginState "$loginState" and all widgets', ({loginState, widgets}) => {
+				{
+					qualityOfAuthentication: ObEQualityOfAuthentication.ANONYMOUS,
+					widgets: [selectors.info, selectors.applications, selectors.auth],
+				},
+				{
+					qualityOfAuthentication: ObEQualityOfAuthentication.WEAK,
+					widgets: [selectors.info, selectors.applications, selectors.auth],
+				},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.NORMAL, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.VERIFIED, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.STRONG, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.VERY_STRONG, widgets: allWidgets},
+			])('qualityOfAuthentication "$qualityOfAuthentication" and all widgets', ({qualityOfAuthentication, widgets}) => {
 				let children: TestElement[];
 				beforeEach(async () => {
 					fixture.componentRef.setInput('displayMessage', true);
@@ -452,7 +491,7 @@ describe('ObServiceNavigationComponent', () => {
 					fixture.componentRef.setInput('displayApplications', true);
 					fixture.componentRef.setInput('displayAuthentication', true);
 					fixture.componentRef.setInput('displayLanguages', true);
-					mockServiceNavigationService.loginState.set(loginState as ObLoginState);
+					mockServiceNavigationService.qualityOfAuthentication.set(qualityOfAuthentication);
 					fixture.detectChanges();
 					children = await harness.getListItemElements();
 				});
@@ -487,16 +526,22 @@ describe('ObServiceNavigationComponent', () => {
 			});
 
 			describe.each([
-				{loginState: 'SA', widgets: ['button', 'button', selectors.info, selectors.applications, selectors.auth]},
-				{loginState: 'S1', widgets: ['button', 'button', selectors.info, selectors.applications, selectors.auth]},
-				{loginState: 'S2OK', widgets: allWidgets},
-				{loginState: 'S2+OK', widgets: allWidgets},
-				{loginState: 'S3OK', widgets: allWidgets},
-				{loginState: 'S3+OK', widgets: allWidgets},
-			])('loginState "$loginState" and all widgets', ({loginState, widgets}) => {
+				{
+					qualityOfAuthentication: ObEQualityOfAuthentication.ANONYMOUS,
+					widgets: ['button', 'button', selectors.info, selectors.applications, selectors.auth],
+				},
+				{
+					qualityOfAuthentication: ObEQualityOfAuthentication.WEAK,
+					widgets: ['button', 'button', selectors.info, selectors.applications, selectors.auth],
+				},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.NORMAL, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.VERIFIED, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.STRONG, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.VERY_STRONG, widgets: allWidgets},
+			])('qualityOfAuthentication "$qualityOfAuthentication" and all widgets', ({qualityOfAuthentication, widgets}) => {
 				let children: TestElement[];
 				beforeEach(async () => {
-					mockServiceNavigationService.loginState.set(loginState as ObLoginState);
+					mockServiceNavigationService.qualityOfAuthentication.set(qualityOfAuthentication);
 					fixture.detectChanges();
 					children = await harness.getListItemElements();
 				});
@@ -533,6 +578,21 @@ describe('ObServiceNavigationComponent', () => {
 						expect(await customElements[index].text()).toBe(content);
 					});
 				});
+			});
+		});
+
+		describe('replaceLoginUrl bindings', () => {
+			it('should pass replaceLoginUrl to ob-service-navigation-authentication', async () => {
+				const randomUrl = 'randomUrl';
+				mockServiceNavigationService.qualityOfAuthentication.set(ObEQualityOfAuthentication.ANONYMOUS);
+				fixture.componentRef.setInput('displayAuthentication', true);
+				fixture.componentRef.setInput('replaceLoginUrl', randomUrl);
+				fixture.detectChanges();
+
+				const authenticationHarness = await harness.getAuthenticationHarness();
+				const linkElement = await authenticationHarness.getLinkElement();
+
+				expect(await linkElement.getAttribute('href')).toBe(randomUrl);
 			});
 		});
 
@@ -725,13 +785,19 @@ describe('ObServiceNavigationComponent', () => {
 			});
 
 			describe.each([
-				{loginState: 'SA', widgets: [selectors.info, selectors.applications, selectors.auth, selectors.languages]},
-				{loginState: 'S1', widgets: [selectors.info, selectors.applications, selectors.auth, selectors.languages]},
-				{loginState: 'S2OK', widgets: allWidgets},
-				{loginState: 'S2+OK', widgets: allWidgets},
-				{loginState: 'S3OK', widgets: allWidgets},
-				{loginState: 'S3+OK', widgets: allWidgets},
-			])('loginState "$loginState"', ({loginState, widgets}) => {
+				{
+					qualityOfAuthentication: ObEQualityOfAuthentication.ANONYMOUS,
+					widgets: [selectors.info, selectors.applications, selectors.auth, selectors.languages],
+				},
+				{
+					qualityOfAuthentication: ObEQualityOfAuthentication.WEAK,
+					widgets: [selectors.info, selectors.applications, selectors.auth, selectors.languages],
+				},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.NORMAL, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.VERIFIED, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.STRONG, widgets: allWidgets},
+				{qualityOfAuthentication: ObEQualityOfAuthentication.VERY_STRONG, widgets: allWidgets},
+			])('qualityOfAuthentication "$qualityOfAuthentication"', ({qualityOfAuthentication, widgets}) => {
 				let children: TestElement[];
 				beforeEach(async () => {
 					fixture.componentRef.setInput('displayApplications', true);
@@ -740,7 +806,7 @@ describe('ObServiceNavigationComponent', () => {
 					fixture.componentRef.setInput('displayMessage', true);
 					fixture.componentRef.setInput('displayAuthentication', true);
 					fixture.componentRef.setInput('displayLanguages', true);
-					mockServiceNavigationService.loginState.set(loginState as ObLoginState);
+					mockServiceNavigationService.qualityOfAuthentication.set(qualityOfAuthentication);
 					fixture.detectChanges();
 					children = await harness.getListItemElements();
 				});

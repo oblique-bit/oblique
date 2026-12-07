@@ -48,6 +48,22 @@
 			</button>
 			<mat-slide-toggle (click)="setDisabled(0)">Disable Tree Item 1</mat-slide-toggle>
 			<mat-slide-toggle (click)="setDisabled(1)">Disable Tree Item 2</mat-slide-toggle>
+			<button type="button" obButton mat-button (click)="setTreeItem2Collapsed(false)">
+				<mat-icon svgIcon="expand" /> Expand Tree item 2 (model)
+			</button>
+			<button type="button" obButton mat-button (click)="setTreeItem2Collapsed(true)">
+				<mat-icon svgIcon="collapse" /> Collapse Tree item 2 (model)
+			</button>
+			<button type="button" obButton mat-button (click)="obNavTree.setCollapsed('tree-item-2', false)">
+				<mat-icon svgIcon="expand" /> Expand Tree item 2 (API)
+			</button>
+			<button type="button" obButton mat-button (click)="loadChildrenForTreeItem1()">
+				<mat-icon svgIcon="expand" /> Load children for Tree item 1
+			</button>
+			<button type="button" obButton mat-button (click)="expandFirstBranch()">
+				<mat-icon svgIcon="expand" /> Expand first branch (model)
+			</button>
+			<mat-slide-toggle [ngModel]="idless()" (ngModelChange)="setIdless($event)">Items without ids</mat-slide-toggle>
 		</fieldset>
 	</div>
 </ob-column-layout>

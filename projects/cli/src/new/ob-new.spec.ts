@@ -5,8 +5,14 @@ import {spawnSync} from 'child_process';
 import * as nodeChildProcess from 'node:child_process';
 import fs from 'node:fs';
 import {obNewConfig} from './ob-new.model';
-import {buildOption, currentVersions, isWindows, version} from '../utils/cli-utils';
+import {buildOption, currentVersions, version} from '../utils/cli-utils';
 import {createObNewCommand} from './ob-new';
+
+// Real Windows command resolution, including npx-to-Node mapping, is covered by command-resolver.spec.ts.
+// This mock keeps these command-construction tests platform independent.
+vi.mock('../utils/command-resolver', () => ({
+	resolveSpawnTarget: (command: string, args: string[]) => ({command, args}),
+}));
 
 vi.mock('node:child_process', async () => ({
 	...((await vi.importActual<typeof import('node:child_process')>('node:child_process')) as object),
@@ -14,8 +20,8 @@ vi.mock('node:child_process', async () => ({
 
 describe('Ob new command', () => {
 	const projectName = 'SuperduperProject';
-	const osNpxCommand = isWindows() ? 'npx.cmd' : 'npx';
-	const osNpmCommand = isWindows() ? 'npm.cmd' : 'npm';
+	const osNpxCommand = 'npx';
+	const osNpmCommand = 'npm';
 	let parsedObNewCommand: Command<[string], OptionValues>;
 
 	function buildNgAddCommand(options: string[] = []): {command: string; args: string[]} {
@@ -52,7 +58,7 @@ describe('Ob new command', () => {
 			'--http-interceptors',
 			'--no-banner',
 			'--external-link',
-			'--eslint',
+			'--no-eslint',
 			'--husky',
 			...options,
 		]);
@@ -262,7 +268,7 @@ describe('Ob new command', () => {
 							buildOption('--style', 'scss'),
 							buildOption('--prefix', 'app'),
 						],
-						{stdio: 'inherit', encoding: 'utf8', shell: isWindows()}
+						{stdio: 'inherit', encoding: 'utf8', shell: false}
 					);
 				});
 
@@ -281,7 +287,7 @@ describe('Ob new command', () => {
 							cwd: `${process.cwd()}/${projectName}`,
 							stdio: 'inherit',
 							encoding: 'utf8',
-							shell: isWindows(),
+							shell: false,
 						}
 					);
 				});
@@ -295,11 +301,12 @@ describe('Ob new command', () => {
 							'generate',
 							'@oblique/toolchain:linting',
 							buildOption('--prefix', 'app'),
+							buildOption('--eslint', true),
 						],
 						{
 							cwd: `${process.cwd()}/${projectName}`,
 							encoding: 'utf8',
-							shell: isWindows(),
+							shell: false,
 							stdio: 'inherit',
 						}
 					);
@@ -311,7 +318,7 @@ describe('Ob new command', () => {
 						cwd: `${process.cwd()}/${projectName}`,
 						stdio: 'inherit',
 						encoding: 'utf8',
-						shell: isWindows(),
+						shell: false,
 					});
 				});
 
@@ -321,7 +328,7 @@ describe('Ob new command', () => {
 						cwd: `${process.cwd()}/${projectName}`,
 						stdio: 'inherit',
 						encoding: 'utf8',
-						shell: isWindows(),
+						shell: false,
 					});
 				});
 			});
@@ -344,6 +351,20 @@ describe('Ob new command', () => {
 			});
 			test(`should have option --interactive to be`, () => {
 				expect(parsedObNewCommand.opts().interactive).toBe(true);
+			});
+
+			test('should run the toolchain linting schematic interactively', () => {
+				expect(spawnSync).toHaveBeenNthCalledWith(
+					4,
+					osNpxCommand,
+					[`@angular/cli@${currentVersions['@angular/cli']}`, 'generate', '@oblique/toolchain:linting'],
+					{
+						cwd: `${process.cwd()}/${projectName}`,
+						stdio: 'inherit',
+						encoding: 'utf8',
+						shell: false,
+					}
+				);
 			});
 
 			afterEach(() => {
@@ -439,15 +460,14 @@ describe('Ob new command', () => {
 			});
 
 			test(`should call npx ${options.join(', ')}`, () => {
-				const expected = options.includes('--interactive') ? buildNgAddCommand() : buildDefaultNgAddCommand();
-				// eslint-disable-next-line no-warning-comments
-				// FIXME: Use one call index once interactive prefix handling is fixed. For now, --interactive skips the eslinting and husky calls, so the index is different.
-				const obliqueAddCall = options.includes('--interactive') ? 4 : 5;
-				expect(spawnSync).toHaveBeenNthCalledWith(obliqueAddCall, expected.command, expected.args, {
+				const expected = options.includes('--interactive')
+					? buildNgAddCommand(['--no-eslint'])
+					: buildDefaultNgAddCommand();
+				expect(spawnSync).toHaveBeenNthCalledWith(5, expected.command, expected.args, {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -501,7 +521,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -511,7 +531,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -552,7 +572,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -562,7 +582,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -629,7 +649,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -639,7 +659,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -699,7 +719,7 @@ describe('Ob new command', () => {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -753,7 +773,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -779,7 +799,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -801,7 +821,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 
@@ -823,7 +843,7 @@ export class AppModule {
 					cwd: `${process.cwd()}/${projectName}`,
 					stdio: 'inherit',
 					encoding: 'utf8',
-					shell: isWindows(),
+					shell: false,
 				});
 			});
 

@@ -4,8 +4,8 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for details about how to contribute
 
 ## <a name="commit"></a> Commit Message Guidelines
 
-`docs`, `feat`, `fix`, `test`, and `refactor` commits affecting the Toolchain package must use the
-**sds** package and one of the following scopes:
+`docs`, `feat`, `fix`, `test`, and `refactor` commits affecting the SDS package must use the **sds** package and one of
+the following scopes:
 
 ### <a name="scope"></a> Scope
 
@@ -30,6 +30,7 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for details about how to contribute
 | **input-clear**        | For changes to the input-clear documentation        |
 | **icon**               | For changes to the icon documentation               |
 | **language**           | For changes to the language documentation           |
+| **localize**           | For changes to the localize documentation           |
 | **master-layout**      | For changes to the master-layout documentation      |
 | **nav-tree**           | For changes to the nav-tree documentation           |
 | **nested-form**        | For changes to the nested-form documentation        |

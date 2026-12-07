@@ -54,11 +54,28 @@ class Release extends StaticScript {
 	}
 
 	private static updateGitHubActions(): void {
-		Log.info('Adding publish instruction to GitHub actions');
+		Log.info('Adding publish and delete instructions to GitHub actions');
 		const branchName = Git.getCurrentBranchName();
-		Files.overwrite(getAbsolutePath('.github/workflows/main.yml'), content =>
-			content.replace(/(?<=branches: \[master)/u, `, ${branchName}`)
-		);
+		Files.overwrite(getAbsolutePath('.github/workflows/main.yml'), content => {
+			if (content.includes('Delete release branch')) {
+				return content;
+			}
+
+			return content
+				.replace(/(?<=branches: \[master)/u, `, ${branchName}`)
+				.replace(/(?<=contents: )read/u, 'write')
+				.replace(/\s*$/u, `\n${Release.getDeleteReleaseBranchStep(branchName)}\n`);
+		});
+	}
+
+	private static getDeleteReleaseBranchStep(branchName: string): string {
+		return [
+			'      - name: Delete release branch',
+			'        run: |',
+			`          if [[ "$GITHUB_REF_NAME" == "${branchName}" ]]; then`,
+			'            git push origin --delete "$GITHUB_REF_NAME"',
+			'          fi',
+		].join('\n');
 	}
 
 	private static updatePubliccode(version: string): void {

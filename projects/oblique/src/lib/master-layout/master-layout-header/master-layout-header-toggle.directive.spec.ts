@@ -1,13 +1,12 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {ChangeDetectionStrategy, Component, DebugElement} from '@angular/core';
+import {Component, DebugElement} from '@angular/core';
 import {By} from '@angular/platform-browser';
 import {ObMasterLayoutComponentService} from '../master-layout/master-layout.component.service';
 import {ObMasterLayoutHeaderToggleDirective} from './master-layout-header-toggle.directive';
 
 @Component({
-	standalone: false,
+	imports: [ObMasterLayoutHeaderToggleDirective],
 	template: '<a obMasterLayoutHeaderToggle> test </a>',
-	changeDetection: ChangeDetectionStrategy.Eager,
 })
 class TestComponent {}
 
@@ -19,7 +18,7 @@ describe('ObMasterLayoutHeaderToggleDirective', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [TestComponent, ObMasterLayoutHeaderToggleDirective],
+			imports: [TestComponent, ObMasterLayoutHeaderToggleDirective],
 			providers: [{provide: ObMasterLayoutComponentService, useValue: {isMenuOpened: false}}],
 		});
 

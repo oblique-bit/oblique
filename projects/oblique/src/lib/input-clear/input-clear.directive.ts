@@ -56,7 +56,8 @@ export class ObInputClearDirective implements OnInit {
 				.reduce((previous, current) => `${previous}, ${current}`);
 			this.obConsole.warn(
 				'ObInputClearDirective checkControlType()',
-				`${ObInputClearDirective.name}: illegal value for obInputClear Input, please use one of the following: [${inputTypes}].`
+				`${ObInputClearDirective.name}: illegal value for obInputClear Input, please use one of the following: [${inputTypes}].`,
+				'components/form/api#ob-input-clear-check-control-type'
 			);
 		}
 	}

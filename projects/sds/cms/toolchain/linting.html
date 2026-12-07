@@ -1,0 +1,45 @@
+<!--
+name: linting schematic
+slug: linting
+order: 4
+min_version: 16
+max_version: null
+-->
+<h1>linting schematic</h1><p>On this page you will learn how the linting schematic sets up the ESLint configuration used by the Oblique team.</p>
+<h2>Configuring project linting</h2>
+<p>The <code>linting</code> schematic sets up the ESLint configuration used by the Oblique team. It removes any existing linting solution, installs <code>angular-eslint</code> and writes the configuration files. Run it with:</p>
+<pre><code>npx @angular/cli@latest generate @oblique/toolchain:linting</code></pre>
+<p>Running the schematic will:</p>
+<ul>
+<li>remove every <code>eslint</code> related dependency and configuration file (<code>.eslintrc</code> in all its variants, <code>eslint.config.js</code> and <code>eslint.config.mjs</code>) from your project.</li>
+<li>remove the <code>eslintConfig</code> property and the <code>scripts.lint</code> script from your <code>package.json</code>.</li>
+<li>install <code>angular-eslint</code>.</li>
+<li>add an <code>eslint.config.mjs</code> file that uses the Oblique configuration, and a <code>tsconfig.eslint.json</code> file referenced from your <code>tsconfig.json</code>.</li>
+<li>add a <code>scripts.format</code> property to your <code>package.json</code> that fixes lint findings with <code>npm run lint -- --fix</code>.</li>
+<li>type catch variables as <code>unknown</code> in your TypeScript sources, so the code complies with the <code>use-unknown-in-catch-variables</code> rule.</li>
+</ul>
+<h2>Options</h2>
+<p>Each option can be passed as an argument to the command. Options that are not passed are prompted for:</p>
+<pre><code>npx @angular/cli@latest generate @oblique/toolchain:linting --prefix "app"</code></pre>
+<p>Below is a list of all available options:</p>
+<ol>
+<li>
+<p><strong>Prefix for selector of Angular components and directives (<code>--prefix</code>) </strong></p>
+<p>The prefix used in the generated linting configuration. Defaults to <code>app</code>.</p>
+</li>
+<li>
+<p><strong>Disable schematic logging (<code>--silent</code>) </strong></p>
+<p>Disables the schematic logging. Defaults to <code>false</code>.</p>
+</li>
+</ol>
+<h2>The ESLint configuration</h2>
+<p>The configuration is exported by <code>@oblique/toolchain</code> and can be used without the schematic. Import it as a named export:</p>
+<pre><code>import {eslintConfigOblique} from "@oblique/toolchain/eslint-config";</code></pre>
+<p>The package also exports the plugins and the template configuration separately, through <code>eslintObliquePlugins</code> and <code>eslintObliqueTemplatePlugins</code>.</p>
+<p>Any rule of the Oblique configuration can be overwritten in the <code>eslint.config.mjs</code> file of your project, though this is not recommended. See the Tips &amp; best practices section.</p>
+<h2>Tips &amp; best practices</h2>
+<ul>
+<li>Use the EsLint plugin with as little deviations as possible - ideally, none.</li>
+<li>Run <code>npm run lint</code> before every commit. The CLI can add a Husky pre-commit hook that formats changed files automatically.</li>
+<li>The schematic removes the <code>scripts.lint</code> script from your <code>package.json</code>. It is recreated by the <code>angular-eslint</code> <code>ng-add</code> schematic that the linting schematic invokes, so <code>npm run lint</code> works after the setup completes.</li>
+</ul>

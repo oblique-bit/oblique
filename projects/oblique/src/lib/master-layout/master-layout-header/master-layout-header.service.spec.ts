@@ -4,6 +4,7 @@ import {ObEMasterLayoutEventValues, ObIMasterLayoutEvent} from '../master-layout
 import {Observable, firstValueFrom} from 'rxjs';
 import {first} from 'rxjs/operators';
 import {ObMasterLayoutConfig} from '../master-layout.config';
+import {ObEQualityOfAuthentication} from '../../service-navigation/service-navigation.model';
 
 describe('ObMasterLayoutHeaderService', () => {
 	let service: ObMasterLayoutHeaderService;
@@ -44,6 +45,12 @@ describe('ObMasterLayoutHeaderService', () => {
 		});
 	});
 
+	describe('qualityOfAuthentication$', () => {
+		it('should expose a qualityOfAuthentication$ observable', () => {
+			expect(service.qualityOfAuthentication$ instanceof Observable).toBe(true);
+		});
+	});
+
 	describe('logoutUrl$', () => {
 		it('should expose a logoutUrl$ observable', () => {
 			expect(service.logoutUrl$ instanceof Observable).toBe(true);
@@ -55,6 +62,18 @@ describe('ObMasterLayoutHeaderService', () => {
 			const loginState = firstValueFrom(service.loginState$);
 			service.emitLoginState('SA');
 			expect(await loginState).toBe('SA');
+		});
+	});
+
+	describe('emitQualityOfAuthentication', () => {
+		it('should emit the given quality through qualityOfAuthentication$', async () => {
+			await new Promise<void>(done => {
+				service.qualityOfAuthentication$.subscribe(qualityOfAuthentication => {
+					expect(qualityOfAuthentication).toBe(ObEQualityOfAuthentication.NORMAL);
+					done();
+				});
+				service.emitQualityOfAuthentication(ObEQualityOfAuthentication.NORMAL);
+			});
 		});
 	});
 

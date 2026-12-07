@@ -145,21 +145,27 @@ export class Changelog extends StaticScript {
 
 	private static parseCommit(commit: string, separator: string): Commit {
 		const [header, body, hash] = commit.split(separator);
-		const {type, scope, subject} = Changelog.extractData(/(?<type>\w+)\((?<scope>[\w-]+)\): (?<subject>.*)/u, header);
-		const {breakingChanges, issues} = Changelog.extractData(
-			/(?:.*?\n\n)?(?<issues>\w+-\d+(?:,\s?\w+-\d+)*)?(?:\nBREAKING CHANGE:\n(?<breakingChanges>.*))?/su,
-			body
+		const {type, scope, subject} = Changelog.extractDataGroups(
+			/(?<type>\w+)\((?<scope>[\w-]+)\): (?<subject>.*)/u,
+			header
 		);
+		const issues = Changelog.extractData(/\w+-\d+(?:,\s?\w+-\d+)*$/mu, body);
+		const breakingChanges = Changelog.extractData(/^(?<=BREAKING CHANGE:\n).*/msu, body);
 
 		return {type, scope, subject, breakingChanges, hash, issues} as Commit;
 	}
 
-	private static extractData(regexp: RegExp, input: string): Record<string, string> {
+	private static extractDataGroups(regexp: RegExp, input: string): Record<string, string> {
 		const results = regexp.exec(input);
 		if (!results) {
 			throw new Error(`Uncovered commit part:\n${input}\n\nRegexp: ${regexp}`);
 		}
 		return results.groups ?? {};
+	}
+
+	private static extractData(regexp: RegExp, input: string): string {
+		const results = regexp.exec(input);
+		return results ? results[0] : '';
 	}
 
 	private static parseBreakingChanges(breakingChanges: string, scope: string): string[] {

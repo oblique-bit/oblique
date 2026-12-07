@@ -1,4 +1,5 @@
-import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {toSignal} from '@angular/core/rxjs-interop';
 import {AsyncPipe} from '@angular/common';
 import {MatButton} from '@angular/material/button';
 import {MatButtonToggle, MatButtonToggleGroup} from '@angular/material/button-toggle';
@@ -9,9 +10,9 @@ import {MatSlideToggle} from '@angular/material/slide-toggle';
 import {MatTooltip} from '@angular/material/tooltip';
 import {
 	ObButtonDirective,
+	ObEQualityOfAuthentication,
 	ObEScrollMode,
 	type ObIServiceNavigationContact,
-	type ObLoginState,
 	ObMasterLayoutService,
 } from '@oblique/oblique';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -41,15 +42,19 @@ import {map} from 'rxjs/operators';
 	],
 	templateUrl: './master-layout-navigation-sample.component.html',
 	styleUrl: './master-layout-navigation-sample.component.scss',
-	changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class MasterLayoutNavigationSampleComponent {
-	loginState$: Observable<ObLoginState>;
+	qualityOfAuthentication$: Observable<ObEQualityOfAuthentication>;
 	logoutUrl$: Observable<string>;
 	isLoggedOut$: Observable<boolean>;
 	protected readonly scrollMode = ObEScrollMode;
 	private readonly masterLayout = inject(ObMasterLayoutService);
 	private readonly dynamicNavigationService = inject(DynamicNavigationService);
+	// The home page route is shared with the layout sample, reading the change stream keeps both in sync
+	// even though the sample is OnPush.
+	private readonly homePageRouteSignal = toSignal(this.masterLayout.homePageRouteChange$, {
+		initialValue: this.masterLayout.homePageRoute,
+	});
 	private readonly serviceNavigationConfiguration = this.masterLayout.header.serviceNavigationConfiguration;
 	private readonly infoLinks = [...(this.serviceNavigationConfiguration().infoLinks ?? [])];
 	private readonly infoContact: ObIServiceNavigationContact = {
@@ -59,10 +64,10 @@ export class MasterLayoutNavigationSampleComponent {
 	private useCustomNavigationInternal = false;
 	private dynamicItemIndex = 0;
 	constructor() {
-		this.loginState$ = this.masterLayout.header.loginState$;
+		this.qualityOfAuthentication$ = this.masterLayout.header.qualityOfAuthentication$;
 		this.logoutUrl$ = this.masterLayout.header.logoutUrl$;
-		this.isLoggedOut$ = this.loginState$.pipe(
-			map(loginState => !loginState?.includes('OK')),
+		this.isLoggedOut$ = this.qualityOfAuthentication$.pipe(
+			map(qualityOfAuthentication => qualityOfAuthentication === ObEQualityOfAuthentication.ANONYMOUS),
 			share()
 		);
 	}
@@ -247,10 +252,26 @@ export class MasterLayoutNavigationSampleComponent {
 	}
 
 	get homePageRoute(): string {
-		return this.masterLayout.homePageRoute;
+		return this.homePageRouteSignal();
 	}
 
 	set homePageRoute(value: string) {
 		this.masterLayout.homePageRoute = value;
+	}
+
+	get replaceLoginUrl(): string {
+		return this.serviceNavigationConfiguration().replaceLoginUrl ?? '';
+	}
+
+	set replaceLoginUrl(value: string) {
+		this.masterLayout.header.updateServiceNavigationConfiguration({replaceLoginUrl: value});
+	}
+
+	get replaceLogoutUrl(): string {
+		return this.serviceNavigationConfiguration().replaceLogoutUrl ?? '';
+	}
+
+	set replaceLogoutUrl(value: string) {
+		this.masterLayout.header.updateServiceNavigationConfiguration({replaceLogoutUrl: value});
 	}
 }
