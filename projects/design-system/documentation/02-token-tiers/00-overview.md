@@ -59,7 +59,7 @@ When a type definition conflicts across sources, apply this priority:
 
 1. **Tokens Studio** — highest priority. Tokens Studio is the authoring tool and brokers the token-to-Figma pipeline. It supports both the official types of the DTCG format (Design Tokens Community Group of the W3C; not a W3C standard) and its own unofficial types. Unofficial types are auto-converted to DTCG equivalents by `@tokens-studio/sd-transforms` before export.
 2. **Figma Variables** — sufficient, not strict. Tokens must land in Figma as a variable — Color, Number, String, or Boolean. The Figma variable type does not need to match the source `$type` precisely. A type mismatch at this boundary (e.g. `spacing` arriving as a Number variable rather than a hypothetical Spacing variable) is acceptable. What matters is that the value is bindable.
-3. **DTCG format**: reference, not binding when it conflicts with tooling. The spec is a draft (2nd editors' draft, June 2022) and is not yet fully adopted by Figma or Tokens Studio.
+3. **DTCG format**: reference, not binding when it conflicts with tooling. The stable version is 2025.10 (Final Community Group Report, 28 October 2025). Figma and Tokens Studio do not yet fully support it.
 
 **Rule**: A token type is acceptable if it can be authored in Tokens Studio and arrives in Figma as any variable. Figma type fidelity is a nice-to-have, not a requirement.
 
@@ -135,7 +135,7 @@ The table below lists all types currently used in Oblique token files (via `$typ
 - **Unofficial** — tool-specific type not in the DTCG format; auto-converted during build
 - **Partial** — limited support; some properties may not sync
 - **Not supported** — cannot be used without workaround
-- **Not specified** — not defined in draft spec
+- **Not specified** — not defined in the DTCG format
 
 ---
 
@@ -144,8 +144,8 @@ The table below lists all types currently used in Oblique token files (via `$typ
 | Oblique `$type` | DTCG | Tokens Studio | Figma Variables | Notes |
 |-----------------|----------|---------------|-----------------|-------|
 | `color` | `color` (§8.1) | Native | **Color** | Full round-trip support. Handles light/dark via mode aliasing. |
-| `boxShadow` | `shadow` (§9.5) | Unofficial composite | **Effect Style** | Exported as Figma Effect Style, not a Variable. The `$type` identifier must be exactly `boxShadow` (camelCase) — Tokens Studio uses this string to route the token into the Effect Style pipeline. Renaming it breaks export silently. |
-| `border` | `border` (§9.3) | Supported composite | Not supported as composite | Border width and color can each bind to Number/Color variables. Style property cannot. |
+| `boxShadow` | `shadow` (§9.6) | Unofficial composite | **Effect Style** | Exported as Figma Effect Style, not a Variable. The `$type` identifier must be exactly `boxShadow` (camelCase) — Tokens Studio uses this string to route the token into the Effect Style pipeline. Renaming it breaks export silently. |
+| `border` | `border` (§9.4) | Supported composite | Not supported as composite | Border width and color can each bind to Number/Color variables. Style property cannot. |
 
 ---
 
@@ -160,7 +160,7 @@ The table below lists all types currently used in Oblique token files (via `$typ
 | `sizing` | Not specified | Unofficial → `dimension` | **Number** | 2 tokens | Tokens Studio–specific. Auto-converted to `dimension`. Path-level segment `sizing` in Oblique is a naming inconsistency — see note below. |
 | `borderRadius` | Not specified | Unofficial → `dimension` | **Number** | 5 tokens | Unofficial. Converted to `dimension` on export. |
 | `borderWidth` | Not specified | Unofficial → `dimension` | **Number** | 8 tokens | Unofficial. Converted to `dimension` on export. |
-| `number` | (§ JSON number) | Native | **Number** | 44 tokens | Unitless. Used for multipliers, ratios, opacity. DTCG treats this as a basic JSON type, not a named type. |
+| `number` | `number` (§8.7) | Native | **Number** | 44 tokens | Unitless. Used for multipliers, ratios, opacity. Official DTCG type. |
 
 #### `sizing` vs `size` decision
 
@@ -179,7 +179,7 @@ Path segments and `$type` values are separate concerns. The inconsistency to fix
 
 | Oblique `$type` | DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
 |-----------------|----------|---------------|-----------------|------------|-------|
-| `typography` | `typography` (§9.7) | Supported composite | **Text Style** | 78 tokens | Figma cannot bind a full typography composite to a Variable. Tokens Studio exports it as a Figma Text Style. Individual sub-properties (fontSize, fontWeight, etc.) can each also bind to Number or String variables when exported separately. |
+| `typography` | `typography` (§9.8) | Supported composite | **Text Style** | 78 tokens | Figma cannot bind a full typography composite to a Variable. Tokens Studio exports it as a Figma Text Style. Individual sub-properties (fontSize, fontWeight, etc.) can each also bind to Number or String variables when exported separately. |
 | `fontSizes` | `dimension` (fontSize sub-value) | Unofficial → `dimension` | **Number** | 88 tokens | Tokens Studio name. Official DTCG sub-value. Figma binds as Number. |
 | `fontWeights` | `fontWeight` (§8.4) | Unofficial → `fontWeight` | **Number** (numeric only) | 45 tokens | Figma supports font weight as Number variable. String weights (e.g. "bold") are not bindable as variables. |
 | `fontFamilies` | `fontFamily` (§8.3) | Unofficial → `fontFamily` | **String** | 25 tokens | Figma binds as String. Must match exact installed font name. |
@@ -206,9 +206,9 @@ Path segments and `$type` values are separate concerns. The inconsistency to fix
 | Oblique `$type` | DTCG | Tokens Studio | Figma Variables | In Oblique | Notes |
 |-----------------|----------|---------------|-----------------|------------|-------|
 | `other` | Not specified | Unofficial | Not supported | 93 tokens | Tokens Studio's type for values with no styling meaning. Correct for the *Configuration & documentation tokens* — mode selectors, component settings, `token_family_docs`. A problem only when used as a lazy catch-all on a token that has a real styling value. |
-| `text` | (§ JSON string) | Unofficial → `string` | **String** | 31 tokens | Tokens Studio label for string/text tokens. |
+| `text` | Not specified | Unofficial → `string` | **String** | 31 tokens | Tokens Studio label for string/text tokens. |
 | `asset` | Not specified | Unofficial | Not supported | 5 tokens | URL-based asset references. Not in the DTCG format. No Figma variable binding. |
-| `boolean` | (§ JSON boolean) | Native | **Boolean** | 0 tokens | Used for Figma layer visibility and variant props. DTCG treats as basic JSON type. |
+| `boolean` | Not specified | Native | **Boolean** | 0 tokens | Used for Figma layer visibility and variant props. Not in the DTCG format. |
 
 ---
 
@@ -234,15 +234,15 @@ The Oblique path segment and the Tokens Studio `$type` value intentionally diffe
 
 Do not rename `boxShadow` to `box_shadow` in `$type` fields. The path segment `shadow` is correct snake\_case. Only the `$type` value is the exception.
 
-Types defined in the second editors' draft (June 2022):
+Types defined in the stable version 2025.10 (28 October 2025):
 
-**Scalar types** (§8): `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`
+**Scalar types** (§8): `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, `number`
 
 **Composite types** (§9): `strokeStyle`, `border`, `transition`, `shadow`, `gradient`, `typography`
 
 **Not yet in spec** (planned): font style, percentage/ratio, file/asset
 
-The spec explicitly states that tools **must not** use groups to infer type — only `$type` declarations count. Custom/unofficial types are permitted by the format (tools may ignore unknown types).
+The spec explicitly states that tools **must not** use groups to infer type — only `$type` declarations count. The format allows only its own types: every token must use one of them. Unofficial Tokens Studio types are therefore converted to DTCG types during the build.
 
 ---
 
@@ -262,7 +262,7 @@ The spec explicitly states that tools **must not** use groups to infer type — 
 
 ## References
 
-- W3C Design Tokens Community Group — [Format Specification (2nd Editors' Draft)](https://second-editors-draft.tr.designtokens.org/format/#types)
+- Design Tokens Community Group (DTCG, a W3C Community Group): [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/#types)
 - Tokens Studio — [Token Types Documentation](https://docs.tokens.studio/manage-tokens/token-types)
 - Figma — [Overview of Variables, Collections, and Modes](https://help.figma.com/hc/en-us/articles/14506821864087)
 - `@tokens-studio/sd-transforms` — [SD-Transforms preprocessor](https://github.com/Tokens-studio/sd-transforms/?tab=readme-ov-file#using-the-preprocessor)
