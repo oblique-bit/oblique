@@ -31,12 +31,8 @@ A CSS custom property generated from a token by the build. It carries the token'
 **Example:** `--ob-s-color-neutral-fg-contrast_high-inversity_normal`
 
 ### **Relationship: Tokens ↔ Variables**
-- **Token** ≈ **Figma variable** ≈ **CSS variable** (almost the same concept, different contexts)
-- **Tokens** live in JSON files (Tokens Studio)
-- **Figma variables** live in Figma and design workflows
-- **CSS variables** live in the generated CSS and development environments
-- All three represent the same design decisions, just in different tools
-- Variables often map 1:1 to tokens for systematic consistency
+- **Token** ≈ **Figma variable** ≈ **CSS variable**: the same design decision in three places.
+- Tokens live in JSON files (Tokens Studio), Figma variables in Figma, CSS variables in the generated CSS.
 
 ### **Terms in Text**
 Texts use two levels: a general term for the product feature and a specific term for each environment.
@@ -66,7 +62,7 @@ Oblique's approach to color contrast management. Instead of traditional light/da
 - Stored flat in color tokens, not as variable modes
 
 ### **Mode**
-A single value within a mode collection — `light`, `dark`, `sm`, `md`, `lg`, `compact`, `standard`, `spacious`, `xs`, `2xl`, and so on. Switching a mode swaps one collection's active value; tokens scoped to that collection re-resolve accordingly.
+A single value within a mode collection. Switching a mode swaps one collection's active value; tokens scoped to that collection re-resolve accordingly.
 
 **Examples:**
 - in the `lightness` collection: `light`, `dark`
@@ -74,10 +70,9 @@ A single value within a mode collection — `light`, `dark`, `sm`, `md`, `lg`, `
 - in the `viewport` collection: `xs`, `sm`, `md`, `lg`, `xl`, `2xl`
 
 ### **Mode collection**
-An axis along which the design system varies — a named group of mutually exclusive modes that the user, the device, or the application switches between. The Oblique Next Design System has seven mode collections: `lightness`, `emphasis`, `ui_scale`, `density`, `typography_context`, `motion`, `viewport`. In Figma, each mode collection surfaces as a Figma variable collection with one Figma mode per Oblique mode.
+An axis along which the design system varies: a named group of mutually exclusive modes that the user, the device or the application switches between. The Oblique Next Design System has seven mode collections: `lightness`, `emphasis`, `ui_scale`, `density`, `typography_context`, `motion`, `viewport`.
 
-### **Collection (Figma context)**
-A Figma-specific term — a group of related variables and their modes. Every Oblique mode collection surfaces as a Figma variable collection, but "collection" by itself in Figma can also describe non-mode groupings.
+**In Figma:** each mode collection is a Figma variable collection, with one Figma mode per Oblique mode. In Figma, "collection" alone means any group of variables, also one without mode switching: write "mode collection" when you mean the axis.
 
 ---
 
@@ -126,14 +121,9 @@ Four tiers; the top one splits into two peer branches by component origin, not a
 ## Workflow Terminology
 
 ### **Variables-First Approach**
-The modern (2025) strategy of using Figma variables as the primary method for component property control, reserving variants for Figma-specific functions.
+Figma variables control the systematic properties of a component (sizes, colors, modes). Variants are kept for Figma-specific functions (interaction states, prototyping).
 
 **Benefits:** Token traceability, developer alignment, system scalability
-
-### **Hybrid Variables+Variants Strategy**
-The balanced approach using:
-- **Variables** for systematic properties (sizes, colors, systematic modes)
-- **Variants** for Figma-specific functions (interaction states, prototyping)
 
 ### **Aliasing**
 The practice of having one variable reference another variable, enabling hierarchical token relationships and systematic design token implementation.
