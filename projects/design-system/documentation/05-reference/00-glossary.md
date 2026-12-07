@@ -5,18 +5,10 @@ Definitions of key terms and concepts in the Oblique Next Design System.
 
 ## Core Concepts
 
-### **Design Token**
-The W3C standard term for named entities that store visual design attributes. In our context, design tokens are the authoritative source of design decisions implemented across tools and platforms.
+### **Design Token (token)**
+A named value for a design decision, such as a color, a spacing or a font size. Design tokens are stored in JSON and are the source of these decisions in Figma and code. The term and the JSON format come from the Design Tokens Community Group (DTCG), a W3C Community Group. The format is not a W3C standard.
 
-**Context:** Used when discussing the product feature in general (high level), for example in a title or an introduction.
-
-### **Token**
-A named entity that stores a visual design attribute (color, spacing, typography, etc.) in JSON format — the fundamental building block for managing design decisions systematically across platforms and tools.
-
-**Context:** Used when discussing:
-- JSON files and token management
-- Tokens Studio workflows
-- Cross-platform design consistency
+**Context:** "Design Tokens" for the product feature in general (title, introduction). "token" where JSON or Tokens Studio is already clear. See [Terms in Text](#terms-in-text).
 
 **Example:** `ob.h.link.color.hover`
 
