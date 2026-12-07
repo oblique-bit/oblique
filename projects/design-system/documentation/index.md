@@ -1,7 +1,5 @@
 # Oblique Next Design System
 
-**Oblique 16**
-
 ## What is the Oblique Next Design System?
 
 This repository hosts the groundwork for the Oblique Next Design System. It is meant for exploration and information only, not for production. To design products, please use the latest Oblique library.
