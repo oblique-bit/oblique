@@ -43,7 +43,7 @@ Design tokens are the natural next step, answering these demands directly.
 - No components, in the token JSON or in the Figma library. It currently holds variables and text/effect styles only; components will be added in 2027.
 
 ### Development line
-The Design System of Oblique 16 is on the git branch `tokens-release-16`. Work after Oblique 16 happens on the git branch `tokens-dev`. It holds working versions of some component token sets (badge, icon, infobox, pill, popover, spinner, tag, tooltip), the `ob.h.list.*` tokens and the footer setting `ob.g.component.footer.*`. They can change and are not part of this release. Each of them has a page in the [Components](#components) section below.
+This release is on the git branch `tokens-next-preview`. Later work happens on the git branch `tokens-dev`. It holds working versions of some component token sets (badge, icon, infobox, pill, popover, spinner, tag, tooltip), the `ob.h.list.*` tokens and the footer setting `ob.g.component.footer.*`. They can change and are not part of this release. Each of them has a page in the [Components](#components) section below.
 
 ### Release artifacts
 - **Markdown documentation** — the token documentation, in git: link pending

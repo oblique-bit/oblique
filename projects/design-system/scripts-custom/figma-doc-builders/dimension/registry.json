@@ -19,7 +19,7 @@
       { "text": "Use the semantic dimension tokens (ob.s.dimension…) in designs and components. Use a dynamic token when the size or space should follow the mode, and a static token when it must stay fixed." },
       { "heading": "Links" },
       { "text": "Read more in the dimension documentation on GitHub.",
-        "links": { "dimension documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/00-dimension.md" } }
+        "links": { "dimension documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/00-dimension.md" } }
     ]
   },
   "componentNames": {

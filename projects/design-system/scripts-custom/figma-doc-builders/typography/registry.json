@@ -20,7 +20,7 @@
       { "text": "Figma text styles are based on single variables. These variables are not meant to be used or changed by product designers, so this page does not document them. You can still find them in the variables panel for reference." },
       { "heading": "Links" },
       { "text": "Read more in the typography documentation on GitHub.",
-        "links": { "typography documentation": "https://github.com/oblique-bit/oblique/blob/tokens-release-16/projects/design-system/documentation/03-token-categories/01-typography.md" } }
+        "links": { "typography documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/01-typography.md" } }
     ]
   },
   "componentNames": {
