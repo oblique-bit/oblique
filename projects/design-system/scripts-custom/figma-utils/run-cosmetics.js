@@ -123,9 +123,10 @@
     // is not counted again. Names are matched at this point of the run, so after
     // step 4 a trimmed semantic name is meant.
     // The rules match by name, so they work in every file that has these variables
-    // and collections; a rule that finds nothing changes nothing. Collections
-    // color_scheme, emphasis, contrast = S1, S2, S3. Result in DesignSystem@Tokens
-    // V10.0 on 2026-10-31: about 1230 colors hidden, about 140 semantic colors left.
+    // and collections; a rule that finds nothing changes nothing.
+    // The names are those of this release: collection lightness = S1 (later
+    // color_scheme), emphasis = S2, and the flipped colors end with inversity_flipped
+    // (later _inverse). The next release changes these rules with the token names.
     scopeVariables: {
       enabled: true,
       rules: [
@@ -135,18 +136,18 @@
           currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
         },
         {
-          label: 'S1, S2 and S3 color tiers',
-          namePrefixes: [], nameSuffixes: [], collectionNames: ['color_scheme', 'emphasis', 'contrast'], resolvedTypes: ['COLOR'],
+          label: 'S1 and S2 color tiers',
+          namePrefixes: [], nameSuffixes: [], collectionNames: ['lightness', 'emphasis'], resolvedTypes: ['COLOR'],
           currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
         },
         {
-          label: 'primitives (static and brand)',
+          label: 'primitives',
           namePrefixes: ['ob/p/'], nameSuffixes: [], collectionNames: [], resolvedTypes: ['COLOR'],
           currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
         },
         {
-          label: 'inverse colors',
-          namePrefixes: [], nameSuffixes: ['_inverse'], collectionNames: ['semantic', 'elevation', 'dimmed'], resolvedTypes: ['COLOR'],
+          label: 'flipped colors (inversity_flipped)',
+          namePrefixes: [], nameSuffixes: ['/inversity_flipped'], collectionNames: ['semantic'], resolvedTypes: ['COLOR'],
           currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
         },
       ],
