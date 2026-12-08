@@ -103,7 +103,7 @@ The semantic color system is organized into these main categories:
 
 ### **Free Category**
 - **Location**: S1 (`s1_lightness/`) + `ob.s` (`compiled.json`)
-- **Purpose**: Colors with no fixed semantic meaning, for project-specific use (tags, categories, data visualization)
+- **Purpose**: Colors with no meaning in the design system. A project can take one of them for its own meaning (for example its own status), or use them for tags, categories and data visualization
 - **Includes**:
   - Five hues: cobalt, indigo, pink, teal, yellow
   - Foreground and background variations (`fg`, `bg`)

@@ -69,9 +69,9 @@ Colors that communicate a system or process state:
 [View Status Colors Documentation →](07-semantic-status.md)
 
 #### Free Colors
-Colors with no built-in semantic meaning, available for project-specific purposes: cobalt, indigo, pink, teal, yellow.
-- **Decorative use**: Visual grouping, categorization, tagging without workflow meaning
-- **Status extension**: Mapped to project-defined statuses at the project's S-level
+Colors with no meaning in the design system: cobalt, indigo, pink, teal, yellow. The project gives them a meaning.
+- **Project meaning**: A project takes one of them for its own semantic meaning, for example its own status, at the project's S-level
+- **Categories**: Visual grouping, categorization, tagging without workflow meaning
 - **Data visualization**: Charts, graphs, and other categorical color needs
 
 [View Free Colors Documentation →](08-semantic-free.md)
@@ -144,7 +144,7 @@ Components consume color tokens based on their semantic role. For details, see t
 | **Buttons** | interaction | [Interaction Colors](06-semantic-interaction.md) |
 | **Form inputs** | interaction + status | [Interaction Colors](06-semantic-interaction.md) + [Status Colors](07-semantic-status.md) |
 | **Status indicators** | status | [Status Colors](07-semantic-status.md) |
-| **Categorical labels, data viz** | free | [Free Colors](08-semantic-free.md) |
+| **Project-specific meaning, categorical labels, data viz** | free | [Free Colors](08-semantic-free.md) |
 
 #### Design Consistency
 When combining categories, maintain:

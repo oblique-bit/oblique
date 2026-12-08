@@ -93,13 +93,13 @@ The `$description` of each primitive color token starts with its role. The role 
 
 - **Never use a primitive color directly** in a component or application. Always go through the semantic layer (see [Token Reference Pattern](../../02-token-tiers/04-component.md#token-reference-pattern)).
 - **Exclusive and Shared colors carry meaning.** Using them for decoration or for another meaning breaks what users expect.
-- **Need a color with no fixed meaning?** Use the free colors:
+- **Need a color for a meaning of your project?** Use the free colors:
 
 ```
 ob.s.color.free.{cobalt|indigo|pink|teal|yellow}.{fg|bg}.{contrast_low|contrast_medium|contrast_high|contrast_highest}.{inversity_normal|inversity_flipped}
 ```
 
-- `free` colors carry **no fixed meaning**. Do not use them in place of status or interaction colors. Each consuming context gives them its own meaning. See [Free Colors](08-semantic-free.md).
+- `free` colors carry **no meaning in the design system**. A project can take one of them for its own meaning, for example a status of its own. Do not use them to replace the five system statuses or the interaction colors. See [Free Colors](08-semantic-free.md).
 - If the five free colors do not cover a real new need, this is a decision for the token architecture. Do not work around it with `ob.p.color.*`.
 
 ### Example: application-specific accent

@@ -62,7 +62,7 @@ Before reaching for a semantic token, check if an `ob.c.*` (component-level) tok
 | User-interactive elements | **Interaction** | Buttons, links, form controls, hover/focus/active states |
 | System feedback | **Status** | Alerts, validation messages, badges (success, warning, error, info) |
 | Federal identity | **Brand** | Logo area, brand bar (limited use) |
-| Decorative / project-specific | **Free** | Tags, categories, data visualization (no built-in semantic meaning) |
+| Project-specific meaning | **Free** | A status of the project, tags, categories, data visualization (no meaning in the design system: the project gives it) |
 | Navigation elements | **Navigation** | Top navigation bar, left navigation panel, tabs |
 
 **Detailed documentation per family:**
@@ -139,7 +139,7 @@ Need to style something with color?
 │   ├─ Interactive → Interaction
 │   ├─ Feedback → Status
 │   ├─ Brand identity → Brand
-│   └─ Decorative → Free
+│   └─ Project-specific meaning → Free
 │
 ├─ Pick property: bg, fg, border, shadow
 │
