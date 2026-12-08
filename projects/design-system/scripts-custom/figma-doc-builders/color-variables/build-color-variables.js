@@ -372,7 +372,9 @@ async function customizeSectionBar(instance, tier, varMap) {
     return null;
   }
   const t = findText(instance, '$description');
-  const desc = descAt(meta.docPath, varMap);
+  // registry.tierBarTexts wins: the page text says what the tier is and who uses it;
+  // the token family text (descAt) is only the fallback, so tokens need no change for page wording.
+  const desc = (registry.tierBarTexts && registry.tierBarTexts[tier]) || descAt(meta.docPath, varMap);
   if (t && desc) {
     try {
       const fn = t.fontName;
@@ -575,15 +577,16 @@ function ensureSetHeading(wrapper, components, tierWidth, info) {
     if (node.children) for (const c of node.children) { const t = findText(c, name); if (t) return t; }
     return null;
   }
-  const setIf = (n, v) => {
+  const setIf = (n, v, force) => {
     const t = findText(heading, n);
-    if (t && v != null && v !== '') try { t.characters = String(v); } catch {}
+    if (t && v != null && (v !== '' || force)) try { t.characters = String(v); } catch {}
   };
   setIf('__readableName', info.readableName);
   setIf('__token_path', info.tokenPath);
   setIf('__page_intro', info.intro || info.description);
-  setIf('__recommended', info.recommended);
-  setIf('__not_recommended', info.notRecommended);
+  // a registry text (info.fromRegistry) also writes empty values, so an old token text does not stay
+  setIf('__recommended', info.recommended, info.fromRegistry);
+  setIf('__not_recommended', info.notRecommended, info.fromRegistry);
   if (info.tokenCount != null) setIf('__tokenCount', info.tokenCount + ' tokens');
   return heading;
 }
@@ -1128,12 +1131,18 @@ async function buildTable(spec, ctx, onlyDotPath) {
   // Heading
   const wrapperPath = spec.wrapperName.replace(/^Token Set: /, '');
   const fullDesc = descAt(wrapperPath, ctx.varMap) || descAt('ob.' + spec.tier + '.color', ctx.varMap) || '';
-  const parsedDoc = parseFamilyDoc(fullDesc);
+  // registry.setHeadingTexts wins over the token family text: one text per set, so a set no longer
+  // repeats its tier text (ob.p.color is set and tier root at once; ob.s1.color.free has no own text).
+  const regHead = registry.setHeadingTexts && registry.setHeadingTexts[wrapperPath];
+  const parsedDoc = regHead
+    ? { intro: regHead.intro || '', recommended: regHead.recommended || '', notRecommended: regHead.notRecommended || '' }
+    : parseFamilyDoc(fullDesc);
   ensureSetHeading(wrapper, ctx.components, tierWidth, {
     description: fullDesc,
     intro: parsedDoc.intro,
     recommended: parsedDoc.recommended,
     notRecommended: parsedDoc.notRecommended,
+    fromRegistry: !!regHead,
     readableName: deriveReadableName(spec.wrapperName),
     tokenPath: wrapperPath,
     tokenCount: tokens.length

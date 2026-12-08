@@ -12,7 +12,7 @@
           "Neutral: backgrounds, text, borders and surfaces",
           "Interaction: states of buttons, links and form controls",
           "Status: system feedback",
-          "Free: no fixed meaning, intended for tags, badges and categories",
+          "Free: no fixed meaning; a project can give one its own meaning",
           "Brand: the federal red, for official identity elements",
           "Navigation: top navigation, side navigation and tabs"
         ] },
@@ -28,6 +28,24 @@
       { "text": "Read more in the color documentation on GitHub.",
         "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
     ]
+  },
+  "tierBarTexts": {
+    "primitive": "Raw color values: the scales of the Design System of the Swiss Confederation (Bundeskanzlei) and additional Oblique colors. Semantic tokens reference them; do not use them directly in designs.",
+    "s1": "Colors resolved for the lightness mode (light, dark). An intermediate step: designs use the compiled ob.s colors.",
+    "s2": "Interaction colors resolved for the emphasis mode (high, low). An intermediate step for the 18 interaction fg, bg and border tokens.",
+    "s3": "The colors to use in designs and components. They follow the lightness mode; the interaction colors also follow the emphasis mode."
+  },
+  "setHeadingTexts": {
+    "ob.p.color": {
+      "intro": "11 color scales with 10 steps each, 2 alpha scales (cobalt, white) and 3 basic colors: white, federal red and transparent."
+    },
+    "ob.s1.color.free": {
+      "intro": "Free colors resolved for the lightness mode (light, dark). Designs use the compiled ob.s.color.free colors."
+    },
+    "ob.s.color.free": {
+      "intro": "Free colors without a meaning in the design system. A project can take one of them for its own meaning, for example a status of its own.",
+      "notRecommended": "Replacing the five system statuses or the interaction colors."
+    }
   },
   "tableWidths": {
     "primitive": 1000,
