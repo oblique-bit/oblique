@@ -11,7 +11,7 @@
           "Headings: H1 to H6",
           "Body: normal, link, strong and lead"
         ] },
-      { "text": "Both follow the typography context mode. Use the mode \"interface\" for applications, to save space, and the mode \"prose\" for long texts and where space is not a problem. Set the mode on a frame." },
+      { "text": "Both follow the typography context mode. Use the mode \"interface\" for applications, to save space, and the mode \"prose\" for long texts and where space allows. Set the mode on a frame." },
       { "heading": "Which styles are for system maintainers" },
       { "text": "The authoring styles in t-shirt sizes are for building components. Static styles keep their size. Dynamic styles follow the UI scale mode (sm, md, lg). This page shows md: switch the mode on a frame to see sm or lg." }
     ],
