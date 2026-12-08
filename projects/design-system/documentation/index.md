@@ -52,7 +52,7 @@ This release is called Ob-DS Next – Tokens Preview Public Preview. It contains
 ### Release artifacts
 - **Markdown documentation:** the token documentation, [on GitHub](https://github.com/oblique-bit/oblique/tree/tokens-next-preview/projects/design-system/documentation)
 - **Token JSON:** the token source files, [on GitHub](https://github.com/oblique-bit/oblique/tree/tokens-next-preview/projects/design-system/src/lib/themes)
-- **Figma library:** the new token-based library (variables, styles and the icon set; no released components), [in the Figma Community](https://www.figma.com/@oblique)
+- **Figma library:** the new token-based library (variables, styles and the icon set; no released components), [in the Figma Community](https://www.figma.com/community/file/1712146293991754209/oblique-next-design-system-public-preview)
 
 ### How this relates to Oblique
 
