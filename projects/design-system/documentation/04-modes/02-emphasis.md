@@ -1,152 +1,75 @@
 # Emphasis Mode (High/Low)
 
-**Design context mode for managing emphasis levels in interface elements**
+**Mode collection that switches the interaction colors inside an area**
 
 ---
 
 ## **Overview**
 
-Emphasis mode provides high and low emphasis variations for interface elements, enabling designers to create visual hierarchy and guide user attention effectively.
+The emphasis mode sets how strong the interaction color is inside an area of the interface.
 
-## **Implementation**
+- **`high`** (base mode): saturated interaction color, for content areas, forms and primary actions.
+- **`low`**: near-neutral interaction color, for passive zones such as headers, footers and sidebars. Actions there should not draw attention away from the content.
 
-### **Mode Files**
-- **`high.json`** - High emphasis for primary actions, critical information, and focal elements
-- **`low.json`** - Low emphasis for secondary actions, supporting information, and background elements
+The mode applies to an area, not to one element. All interaction tokens inside the area follow it.
 
-### **Token Architecture**
-Located in: `03_semantic/color/s2_emphasis/`
+## **What the Mode Switches**
 
-**Structure Pattern:**
-```json
-{
-  "ob": {
-    "s2": {
-      "color": {
-        "interaction": {
-          "fg": {
-            "low": {
-              "inversity_normal": {
-                "$value": "{ob.s1.color.interaction.emphasis_high.fg.contrast_low.inversity_normal}"  // high.json
-                // "$value": "{ob.s1.color.interaction.emphasis_low.fg.contrast_low.inversity_normal}" -- low.json
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-}
+The emphasis mode switches 18 tokens: the interaction fg, bg and border tokens.
+
+- `ob.s.color.interaction.fg.<contrast>.<inversity>`: `contrast_high`, `contrast_medium`, `contrast_low` (6 tokens)
+- `ob.s.color.interaction.bg.<contrast>.<inversity>`: `contrast_high`, `contrast_medium`, `contrast_low` (6 tokens)
+- `ob.s.color.interaction.border.<strength>.<inversity>`: `strong`, `medium`, `subtle` (6 tokens)
+
+`<inversity>` is `inversity_normal` or `inversity_flipped`.
+
+Example in light mode: `ob.s.color.interaction.fg.contrast_high.inversity_normal` resolves to `ob.p.color.steelblue.800` in high and to `ob.p.color.cobalt.800` in low.
+
+## **Outside the Mode**
+
+These interaction tokens stay the same in both emphasis modes:
+
+- `ob.s.color.interaction.emphasis_none.*`: interaction colors without an emphasis level. This group holds the disabled tokens (`fg_disabled`, `bg_disabled`). It also holds hover and active colors for cards, table rows, menu items and tags.
+- `ob.s.color.interaction.visited.*` and `ob.s.color.interaction.focus_ring.*`.
+
+Disabled is not low emphasis. Use the `emphasis_none` disabled tokens.
+
+## **Reference Chain**
+
+```
+Components → ob.s → S2 Emphasis → S1 Lightness → Primitives
+                     ↑
+          Emphasis switching occurs here
 ```
 
-### **Reference Chain**
-```
-Components → S2 Emphasis → S1 Lightness → Primitives
-              ↑
-       Emphasis selection occurs here
-```
+Token files: `03_semantic/color/s2_emphasis/high.json` and `low.json`. Each S2 token points to an S1 token that has the emphasis level in its path:
+
+| File | `ob.s2.color.interaction.fg.contrast_low.inversity_normal` points to |
+|---|---|
+| `high.json` | `ob.s1.color.interaction.emphasis_high.fg.contrast_low.inversity_normal` |
+| `low.json` | `ob.s1.color.interaction.emphasis_low.fg.contrast_low.inversity_normal` |
+
+Use the `ob.s` names only. S2 and S1 are steps inside the chain.
+
+## **Activating Low Emphasis**
+
+- **In Figma:** set the emphasis variable mode of a frame to `low`.
+- **Later, in code:** the application adds the class `.ob-emphasis-low` to a container. High is the base mode and has no class.
+
+The class is defined in `ob.g.mode_collection.emphasis.low.selector`.
 
 ## **Usage Guidelines**
 
-### **High Emphasis (high.json)**
-**Use for:**
+**High emphasis (base):**
 - Primary buttons and call-to-action elements
-- Critical alerts and error messages
-- Active navigation states
-- Primary headings and important content
-- Focus states and selected items
+- Text links in content areas
+- Form actions such as submit
 
-**Characteristics:**
-- Maximum contrast and visibility
-- Bold, saturated colors
-- Strong visual presence
-- Draws immediate attention
+**Low emphasis:**
+- Navigation links
+- Actions in headers, footers and sidebars
+- Zones where a monochrome look is preferred
 
-### **Low Emphasis (low.json)**
-**Use for:**
-- Secondary buttons and optional actions
-- Supporting text and descriptions
-- Disabled states
-- Background elements
-- Subtle borders and dividers
+Do not use low emphasis for primary form actions or submit buttons. They need high emphasis to show their role.
 
-**Characteristics:**
-- Reduced contrast and saturation
-- Muted, subtle appearance
-- Supports primary content without competing
-- Maintains accessibility while being unobtrusive
-
-## **Design Patterns**
-
-### **Visual Hierarchy**
-```
-High Emphasis: Primary Actions → Critical Information → Active States
-     ↓
-Low Emphasis: Secondary Actions → Supporting Information → Inactive States
-```
-
-### **Context Usage**
-- **Navigation**: High emphasis for active page, low emphasis for inactive links
-- **Forms**: High emphasis for submit button, low emphasis for cancel/back
-- **Cards**: High emphasis for primary content, low emphasis for metadata
-- **Alerts**: High emphasis for warnings/errors, low emphasis for informational
-
-## **Implementation Examples**
-
-### **Button Hierarchy**
-```scss
-/* High-contrast interaction color - primary button */
-.button-primary {
-  background-color: var(--ob-s2-color-interaction-bg-contrast_high-inversity_normal);
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-}
-
-/* Low-contrast interaction color - secondary button */
-.button-secondary {
-  background-color: var(--ob-s2-color-interaction-bg-contrast_low-inversity_normal);
-  color: var(--ob-s2-color-interaction-fg-contrast_low-inversity_normal);
-}
-```
-
-### **Text Hierarchy**
-```scss
-/* High-contrast interaction color - emphasized text */
-.text-emphasized {
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-}
-
-/* Low-contrast interaction color - supporting text */
-.text-supporting {
-  color: var(--ob-s2-color-interaction-fg-contrast_low-inversity_normal);
-}
-```
-
-## **Accessibility Considerations**
-
-### **Contrast Requirements**
-- **High Emphasis**: Minimum 4.5:1 contrast ratio (AA) or 7:1 (AAA)
-- **Low Emphasis**: Minimum 3:1 contrast ratio for secondary content
-- **Interactive Elements**: Maintain sufficient contrast for usability
-
-### **Visual Indicators**
-- Don't rely solely on color for emphasis distinction
-- Use additional visual cues (size, weight, spacing)
-- Ensure emphasis is perceivable by users with color vision deficiencies
-
-## **Design Decision Guidelines**
-
-### **When to Use High Emphasis**
-- User needs immediate attention or action
-- Critical information that affects user decisions
-- Primary pathway through the interface
-- Error states requiring user intervention
-
-### **When to Use Low Emphasis**
-- Supporting information that aids but doesn't drive decisions
-- Optional or alternative actions
-- Contextual metadata
-- Background elements that provide structure
-
----
-
-*Emphasis mode enables systematic visual hierarchy creation while maintaining accessibility and usability across all interface contexts.*
+Check each fg/bg pair in both modes on the color contrast pairing pages in the Figma file. For the token values, see [Interaction Colors](../03-token-categories/colors/06-semantic-interaction.md).

@@ -13,7 +13,7 @@ A named value for a design decision, such as a color, a spacing or a font size. 
 **Example:** `ob.h.link.color.hover`
 
 ### **Variable (Figma variable)**
-A reusable value in Figma that can be applied to design properties — Figma's implementation of design tokens, enabling systematic design updates and mode switching.
+A reusable value in Figma that can be applied to design properties. It is Figma's implementation of design tokens, enabling systematic design updates and mode switching.
 
 **Context:** Used when discussing:
 - Figma workflows and component creation
@@ -21,18 +21,18 @@ A reusable value in Figma that can be applied to design properties — Figma's i
 - Variable modes and collections
 - Figma component properties
 
-**Example:** `tag-color-bg` (Figma variable name)
+**Example:** `ob/s/dimension/dynamic/density/xs/px` (Figma variable name: the token path with `/`)
 
 ### **CSS Variable**
-A CSS custom property generated from a token by the build. It carries the token's value into the code.
+A CSS custom property. Later, developers will use the tokens as CSS variables. This preview contains no CSS.
 
-**Context:** Used when discussing code implementation and the generated CSS.
+**Context:** Used when discussing code implementation.
 
-**Example:** `--ob-s-color-neutral-fg-contrast_high-inversity_normal`
+**Example (later, in code):** `--ob-s-color-neutral-fg-contrast_high-inversity_normal`
 
 ### **Relationship: Tokens ↔ Variables**
 - **Token** ≈ **Figma variable** ≈ **CSS variable**: the same design decision in three places.
-- Tokens live in JSON files (Tokens Studio), Figma variables in Figma, CSS variables in the generated CSS.
+- Tokens live in JSON files (Tokens Studio), Figma variables in Figma, CSS variables later in code.
 
 ### **Terms in Text**
 Texts use two levels: a general term for the product feature and a specific term for each environment.
@@ -54,7 +54,7 @@ Texts use two levels: a general term for the product feature and a specific term
 ## Design System Architecture
 
 ### **Inversity**
-Oblique's approach to color contrast management. Instead of traditional light/dark modes, inversity provides normal and flipped variants for every color token to ensure proper contrast relationships.
+Oblique's approach to surfaces with inverted contrast. Semantic color tokens come in a normal and a flipped variant. Inversity is not the dark mode: `inversity_flipped` is a flipped surface inside one lightness mode, for example a primary button or a footer. The dark mode is the `dark` mode of the `lightness` mode collection.
 
 **Implementation:** 
 - `inversity_normal` - Standard contrast relationships
@@ -109,12 +109,12 @@ The `{tier}` segment identifies the token's layer; the rest of the path varies b
 
 ### **Token Tiers**
 Four tiers; the top one splits into two peer branches by component origin, not a fifth sequential tier.
-- **`g`** — Global (`ob.g.*`) — system-wide configuration: mode collections, multipliers, component-level mode overrides.
-- **`p`** — Primitive (`ob.p.*`) — atomic, context-agnostic values: colour scales, dimension scales, motion, typography primitives.
-- **`s`** — Semantic (`ob.s.*`, `ob.s1.*`, `ob.s2.*`) — mode-aware, role-based tokens.
-- **`c`** / **`h`** — Component, split by origin:
-  - **`c`** — Custom Oblique component (`ob.c.*`) — tokens owned by components built specifically for Oblique.
-  - **`h`** — Native HTML element (`ob.h.*`) — tokens for elements provided by HTML markup (button, link, typography).
+- **`g`** Global (`ob.g.*`): only the mode collections under `ob.g.mode_collection.*`, with the class per mode, the ui_scale and density multipliers and the viewport breakpoints.
+- **`p`** Primitive (`ob.p.*`): atomic, context-agnostic values such as colour scales, dimension scales, motion and typography primitives.
+- **`s`** Semantic (`ob.s.*`, `ob.s1.*`, `ob.s2.*`): mode-aware, role-based tokens. Consumers use `ob.s` only; S1 and S2 are internal steps.
+- **`c`** / **`h`** Component, split by origin:
+  - **`c`** Custom Oblique component (`ob.c.*`): tokens owned by components built specifically for Oblique. In this preview, only a pseudo header and footer, as examples in Figma.
+  - **`h`** Native HTML element (`ob.h.*`): tokens for elements provided by HTML markup (link, typography).
 
 ### **Aliasing**
 The practice of having one variable reference another variable, enabling hierarchical token relationships and systematic design token implementation.

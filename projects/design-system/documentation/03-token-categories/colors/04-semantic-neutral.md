@@ -1,6 +1,6 @@
 # Neutral Colors
 
-**About:** Foundational colors for backgrounds, text, borders, and surfaces.  
+**About:** Foundational colors for backgrounds, text, borders, and shadows.  
 **Token Path:** `ob.s.color.neutral.*`  
 **Architecture:** See [Semantic Color Architecture](03-semantic.md) for system overview.
 
@@ -8,117 +8,101 @@
 
 ## Token Structure
 
+Neutral tokens use three name patterns:
+
 ```
-ob.s.color.neutral.{property}.{contrast_level}.{inversity_variation}
+ob.s.color.neutral.{fg|bg}.{contrast_level}.{inversity}
+ob.s.color.neutral.border.{subtle|medium|strong}.{inversity}
+ob.s.color.neutral.shadow.{first|second}
 ```
+
+- **`contrast_level`**: `contrast_lowest`, `contrast_low`, `contrast_medium`, `contrast_high`, `contrast_highest`
+- **`inversity`**: `inversity_normal` (default) or `inversity_flipped` (a flipped surface inside one lightness mode, not dark mode)
+- **Shadow tokens** have no inversity variant.
+- **One static utility** has no level and no inversity: `ob.s.color.neutral.no_color` (transparent).
 
 **Properties:**
-- `bg` - Background colors for surfaces, containers, layouts
-- `fg` - Foreground colors for text, icons, UI elements  
-- `border` - Border colors for component outlines, dividers
-- `shadow` - Shadow colors for depth
+- `bg`: Background colors for surfaces, containers, layouts
+- `fg`: Foreground colors for text and icons
+- `border`: Border colors for component outlines, dividers
+- `shadow`: Shadow colors for depth
 
-## Contrast Levels
+## Roles per Level
 
-**Background Levels:**
-- `contrast_highest` - Primary background (white/dark)
-- `contrast_high` - Secondary surface 
-- `contrast_medium` - Tertiary surface
-- `contrast_low` - Subtle surface
-- `contrast_lowest` - Disabled states
+The roles below follow the token descriptions in the JSON.
 
-**Foreground Levels:**
-- `contrast_highest` - Primary text (maximum contrast)
-- `contrast_high` - Secondary text
-- `contrast_medium` - Tertiary text  
-- `contrast_low` - Subtle text
-- `contrast_lowest` - Disabled text
+**Background (`bg`):**
 
-**Inversity:** `inversity_normal` (default) | `inversity_flipped` (inverted contrast)
+| Level | Role |
+|---|---|
+| `contrast_highest` | Maximum-contrast surfaces; avoid on large areas that need to recede |
+| `contrast_high` | Distinct surfaces that need strong background separation |
+| `contrast_medium` | Elevated surfaces and content containers |
+| `contrast_low` | Subtle surface differentiation and secondary areas |
+| `contrast_lowest` | Value: `ob.p.color.cobalt.300` in light and dark mode and in both inversity variants |
+
+**Foreground (`fg`):**
+
+| Level | Role |
+|---|---|
+| `contrast_highest` | Headings, primary content, maximum legibility |
+| `contrast_high` | Body text, primary labels, standard readable content |
+| `contrast_medium` | Secondary labels and supporting content |
+| `contrast_low` | Supplementary or de-emphasized text; avoid where readable body text is needed |
+| `contrast_lowest` | Placeholder text or minimum-visibility elements |
+
+**Border (`border`):**
+
+| Level | Role |
+|---|---|
+| `subtle` | Low-emphasis dividers and structural separators |
+| `medium` | Standard form controls, table cells, and contained areas |
+| `strong` | Selected states and maximum-emphasis borders |
+
+For keyboard focus, use `ob.s.color.interaction.focus_ring`.
+
+**Shadow (`shadow`):**
+
+| Token | Role |
+|---|---|
+| `first` | Primary depth layer: near-surface elevation on raised elements |
+| `second` | Secondary depth layer: deeper elevation or layered shadows on raised elements |
+
+For the composite shadow tokens, see [Shadow Tokens](../04-shadow.md).
 
 ## Component Applications
 
 ### Primary Purpose: Content Structure & Organization
 
-**Content Grouping**: Neutral colors serve as the primary semantic tool for organizing and structuring information architecture. Background colors create visual boundaries that help users understand content relationships, hierarchies, and logical groupings without relying on decorative color choices.
+Neutral colors are the main semantic tool to organize and structure information. Background colors create visual boundaries. They help users understand how content is related, nested and grouped, without decorative color.
 
 **Key Applications:**
 - **Information Architecture**: Cards, panels, and sections that group related content
-- **Visual Hierarchy**: Different background levels that establish content importance and nesting
+- **Visual Hierarchy**: Different background levels that show content importance and nesting
 - **Content Boundaries**: Clear separation between different types of information
-- **Structural Foundation**: The neutral canvas that allows other semantic colors (status, interaction) to communicate effectively
-
-### Use Cases by Contrast Level
-
-#### Page Structure
-- **Page backgrounds**: `bg.contrast_highest.inversity_normal`
-- **Card/panel backgrounds**: `bg.contrast_high.inversity_normal`
-- **Form field backgrounds**: `bg.contrast_medium.inversity_normal`
-- **Disabled backgrounds**: `bg.contrast_low.inversity_normal`
-
-#### Typography Hierarchy
-- **Primary text**: `fg.contrast_highest.inversity_normal`
-- **Secondary text**: `fg.contrast_high.inversity_normal`
-- **Supporting text**: `fg.contrast_medium.inversity_normal`
-- **Placeholder text**: `fg.contrast_low.inversity_normal`
-- **Disabled text**: `fg.contrast_lowest.inversity_normal`
-
-#### Structural Elements
-- **Visible borders**: `border.medium.inversity_normal`
-- **Subtle dividers**: `border.subtle.inversity_normal`
-- **Depth shadows**: `shadow.contrast_low.inversity_normal`
+- **Structural Foundation**: The neutral canvas that lets other semantic colors (status, interaction) communicate
 
 ## Neutral Color Architecture
 
-**Note**: Neutral colors skip the s2 emphasis level in the semantic hierarchy, going directly from s1 (lightness) to ob.s (compiled semantic). For complete architectural details, see [Semantic Colors Architecture](03-semantic.md).
+**Note**: Neutral colors skip the S2 emphasis level. They go from S1 (lightness) directly to `ob.s`. For details, see [Semantic Colors Architecture](03-semantic.md).
 
-### Static Utilities
-```json
-{
-  "ob.s.color.neutral.no_color": {
-    "$type": "color",
-    "$value": "{ob.p.color.basic.transparent}",
-    "$description": "Static value when no color respectively 0% opacity is needed."
-  }
-}
-```
+### Static Utility
+`ob.s.color.neutral.no_color` points straight to `ob.p.color.basic.transparent`. It is the same in every mode.
 - **Transparent elements**: Hidden borders, transparent backgrounds
-- **No-color state**: When complete transparency is required
-
-
+- **No-color state**: When full transparency is needed
 
 ## Technical Implementation
 
 ### File Structure
-- `src/lib/themes/03_semantic/color/s1_lightness/light.json` - Light mode neutral colors
-- `src/lib/themes/03_semantic/color/s1_lightness/dark.json` - Dark mode neutral colors
-- `src/lib/themes/03_semantic/color/compiled.json` - Complete neutral compilation (neutral has no S2 emphasis file — see note above)
+- `src/lib/themes/03_semantic/color/s1_lightness/light.json`: Light mode neutral colors
+- `src/lib/themes/03_semantic/color/s1_lightness/dark.json`: Dark mode neutral colors
+- `src/lib/themes/03_semantic/color/compiled.json`: `ob.s` neutral colors (neutral has no S2 emphasis file, see the note above)
 
+## Contrast
 
-
-## Accessibility Guidelines
-
-### Contrast Requirements
-- Always meet WCAG 2.1 AA contrast requirements for accessibility when pairing fg and bg neutral colors.
-- High contrast for paragraph text and primary content
-- Medium contrast for secondary information and supporting elements
-- Low contrast for disabled states and subtle indicators
+Check each fg/bg pair on the color contrast pairing pages in the Figma file.
 
 ### Usage Recommendations
-1. **Text on backgrounds**: Use `fg.contrast_highest` for primary text readability
+1. **Text on backgrounds**: Use `fg.contrast_high` for body text and `fg.contrast_highest` for headings and primary content
 2. **Subtle elements**: Use lower contrast levels for supporting information
-3. **Disabled states**: Use `contrast_lowest` to indicate non-interactive elements
-4. **Borders and dividers**: Use appropriate contrast levels for visual separation
-
-## Related Documentation
-
-- Color Tokens Overview - Complete color system introduction
-- Semantic Colors Architecture - Layer system and organization
-- Brand Colors - Brand colors that complement neutral foundations
-- Interaction Colors - How neutrals support interactive elements
-- Status Colors - Status colors that build on neutral foundations
-- Token Consumption Guidelines - Implementation rules
-
----
-
-*Last updated: August 21, 2025 - Created dedicated neutral colors documentation with mode integration and accessibility guidelines*
+3. **Borders and dividers**: Use `subtle`, `medium` or `strong` to match the emphasis of the separation

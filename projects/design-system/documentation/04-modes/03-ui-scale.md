@@ -1,214 +1,69 @@
 # UI Scale Mode
 
-**Component scaling through unified size modes for consistent component relationships**
+**Component size through one shared size mode: `sm`, `md`, `lg`**
 
 ---
 
 ## Overview
 
-This document outlines the **UI Scale** mode system for component scaling through unified size modes, ensuring consistent component relationships and accessible user experiences.
+The **UI Scale** mode collection sets the size of components. It has three modes: `sm`, `md` (the base mode) and `lg`. A mode applies to an area, and all components inside it scale together.
 
-## Key principles
+## What the mode switches
 
-### **Harmonious component integration**
-- Components work together consistently without visual conflicts
-- Size relationships feel natural and intentional
-- Proper component hierarchy maintained across all size variants
-- Larger components maintain visual dominance over smaller ones
+UI Scale switches dimension tokens and typography tokens. Each mode multiplies the same primitive base value by its multiplier, rounded with `roundTo(..., 0)`. The smallest dimension steps (`none`, `micro`) stay the same in all modes.
 
-### **Effortless user experience** 
-- Consistent interaction patterns across different contexts
-- Predictable sizing behavior reduces cognitive load
-- Context-appropriate scaling for different user types
-- Maintained usability across all size variants
+| Group | Tokens | Files | sm | md | lg |
+|---|---|---|---|---|---|
+| Dimension | `ob.s.dimension.dynamic.ui_scale.*` | `03_semantic/dimension/ui_scale/` | 0.8 | 1 | 1.25 |
+| Typography | `ob.s.typography.scale.dynamic.*` and `ob.s.typography.authoring.dynamic.*` | `03_semantic/typography/single/` and `grouped/` | 0.875 | 1 | 1.125 |
 
-### **Accessible by design**
-- All size variants maintain usability standards
-- Touch targets preserved across scales (minimum 44px)
-- Text readability preserved in size modes
-- Focus indicators properly sized for context
-- Universal design principles applied to all size variants
+The multipliers are defined in `ob.g.mode_collection.ui_scale.multiplier.{dimension|typography}.{sm|md|lg}`. In typography, the multiplier applies to font size, line height and paragraph spacing.
 
-### **Developer experience**
-- Components automatically coordinate without requiring manual size matching by developers
-- Clear inheritance patterns reduce implementation complexity
-- Single size collection reduces decision fatigue
-- Unified naming convention across all components
-- Automatic inheritance reduces manual sizing work
-- Clear implementation patterns for development teams
+**Examples:**
 
----
+| Token | sm | md | lg |
+|---|---|---|---|
+| `ob.s.dimension.dynamic.ui_scale.element.md.px` | 6px | 8px | 10px |
+| `ob.s.dimension.dynamic.ui_scale.container.md.px` | 38px | 48px | 60px |
+| `ob.s.typography.scale.dynamic.font_size.md` | 14 | 16 | 18 |
 
-## Size system
+The `.rem` tokens of the same dimension steps are in `03_semantic/dimension/rem/ui_scale/` (same file names).
 
-### **Definition**
-- **Triggers inset spacing** (inside components, mostly atoms and molecules)
-- **Determines size of components** (primarily when grouped, in relation and context)
+**Fixed size:** `ob.s.dimension.static.ui_scale.*` (in `static.json`) keeps the same value in all three modes. Use it for elements that must not scale, for example layout parts such as navigation.
 
-### **Implementation**
-- **Figma**: Variable collection with modes `sm`, `md`, `lg`
-- **Tokens Studio**: Theme group with themes `sm`, `md`, `lg`
-- **Current naming**: Uses `ui_scale` theme group in `$themes.json` (located at `/src/lib/themes/`)
-- **Token files**: `.px` tokens in `03_semantic/dimension/ui_scale/`, `.rem` tokens in `03_semantic/dimension/rem/ui_scale/` (same file names)
+## Activating a size
 
-### **Shared component sizes philosophy**
-Shared sizes are beneficial for:
-- **Visual and interaction consistency** (end user experience)
-- **Efficiency** (product designer workflow)  
-- **All components share one size collection**
-- **Contextual inheritance** (sizing flows through interface hierarchy)
-- **Component token boundaries** (each component defines its supported size range)
-- **Reduced cognitive load** (designers work with unified size modes rather than individual component sizing decisions)
+- **In Figma:** set the ui_scale variable mode of a frame to `sm` or `lg`.
+- **Later, in code:** the application adds the class `.ob-component-size-sm` or `.ob-component-size-lg` to a container. `md` is the base mode and has no class.
 
-### **Individual visual size with unified naming**
-- **Universal naming**: `sm`, `md`, `lg` across all components
-- **Component-relative scaling**: Each component's "large" is large relative to itself
-- **Visual compatibility**: LG button is larger than LG badge, but both are "large" and visually harmonious
-- **Maintains relationships**: Badge can't be larger than a button at the same size level
+The classes are defined in `ob.g.mode_collection.ui_scale.{sm|lg}.selector`.
 
-### **What one size represents (e.g., LG)**
-- **LG version of component itself**: Each component scales relative to its own baseline
-- **Context for grouped components**: All components react and follow the size context/mode
-- **Harmonious relationships**: Components maintain proportional relationships across sizes
+## One size name for all components
 
-### **Shared size context with boundaries**
-Size functions as an overarching contextual layer that flows through the interface hierarchy:
-
-**Global size declaration**: Container sets size context (sm/md/lg) for all descendants
-```css
-.form-section[data-size="lg"] {
-  --size-context: lg;
-}
-```
-
-**Component boundary respect**: Each component inherits the global context. Individual context can be set like for the navigation, both in Figma (baked-in variable mode inside the component) and code.
-
-**Design system governance**: Maintainers define and document size boundaries based on:
-- **Functional constraints**: Minimum usability requirements
-- **Visual hierarchy**: Maintaining component relationships  
-- **Context appropriateness**: Preventing visual overwhelm or under-emphasis
-
-### **Proportional constraints**
-Some components require **width = height** to maintain visual proportion:
-
-**Square components:**
-- A component that wraps a single icon must maintain a 1:1 aspect ratio for visual harmony (no such component ships in this release)
-
-**Token structure (once one ships), using the real `element` dimension category:**
-```json
-"ob.c.{component}.size.standard": {
-  "$value": "{ob.s.dimension.dynamic.ui_scale.element.md.px} / 16 * 1rem"
-},
-"ob.c.{component}.size.mini": {
-  "$value": "{ob.s.dimension.dynamic.ui_scale.element.xs.px} / 16 * 1rem"
-}
-```
-
----
+- **Same names everywhere:** `sm`, `md`, `lg` for all components.
+- **Relative to the component:** each component's `lg` is large relative to itself. An `lg` button is larger than an `lg` badge, but both look right together.
+- **Shared context:** set a size on a container and all components inside follow it. A component can also set its own size: in Figma with a variable mode inside the component, later in code with the class.
 
 ## Spacing roles
 
-### **Size system spacing**
-- **Spacing as tool**: Controls internal padding, gaps within components
-- **Affects**: Button padding, input padding, icon gaps, internal component spacing
-- **Does not affect**: Layout spacing between different components
+- **Controls:** internal padding and gaps inside components (button padding, input padding, icon gaps)
+- **Does not control:** layout spacing between components. That is the **Density** mode, see [Density Mode](05-density.md).
+- **Direction:** mainly vertical. Horizontal scaling only for a few larger parts (for example a dialog).
 
----
+## Context and inheritance
 
-## Context awareness and inheritance
+> **Example only.** The components below are not part of this preview. They show how size context could flow once components exist.
 
-### **Component role classification**
-#### **Size Context Providers** (Set sizing context)
+- **Size context providers:** a dialog sets the size for all its content; a form or an input sets it for the tags, buttons and badges inside.
+- **Size context consumers:** tags, buttons, badges and icons take the size from their parent.
+- **Height matching:** an input and the button next to it use the same mode, so they align in a form row.
 
-- **`dialog`** - Sets size context for all contents
-- **`form`** - Sets height-matching context
-- **`input`** - Sets context for tags, buttons, badges - also if no overarching context set by  form
-- **`service-nav`** - Sets compact context for actions
+## Size mode usage guidelines
 
-#### **Size Context Consumers** (Inherit from context)
-- **`tag`** - Inherits from input fields
-- **`button`** - Inherits in form/dialog contexts
-- **`badge`** - Inherits from nearby components
-- **`icon`** - Always inherits from parent
+| Mode | Use case | Context |
+|---|---|---|
+| `sm` | Data-heavy interfaces, compact layouts | Administrative tools, dashboards with lots of data |
+| `md` (base) | Standard applications | General-purpose applications |
+| `lg` | Clarity and ease of interaction | Onboarding flows, marketing sites |
 
-### **Size coordination principle**
-- **Input text field LG ≠ badge LG** (different visual sizes)
-- **Both maintain visual relation** when scaled together
-- **Container-level inheritance**: Set MD on container → all children inherit MD and scale together
-- **Dimensional relationships preserved** across size changes
-
-### **Inheritance types and key relationships**
-
-#### **Inheritance Patterns**
-1. **Locked inheritance from parents** (automatic mode/token inheritance pro component)
-2. **Overridable inheritance** (can be changed if needed)
-3. **No inheritance** (totally free - MD as default, but designer can override via variable modes)
-
-#### **Key Component Relationships**
-- **Input + Tag inside**: Height matching for multi-select scenarios
-- **Input + Button**: Form row alignment  
-- **Dialog + All Contents**: Size inheritance
-- **Infobox + Button**: Action buttons in notifications
-- **Any Component + Tooltip**: Context-aware help text
-- **Any Component + Icon**: Always inherits from parent component
-
-### **Scaling Direction**
-- **Primarily vertical scaling** (up and down)
-- **Horizontal scaling** as secondary consideration for limited set of organisms such as Dialog.
-
----
-
-
-
-### **Fixed size (static size)**
-- **Layout components**: master-layout navigation, paginator
-- **Rationale**: Consistency and recognition prioritized over size flexibility
-- **HowTo:**: Consumes static size/dimension tokens that do not react on mode/context.
-
----
-
-**Core principle**: Size acts as an overarching context mode (sm/md/lg) that flows through the interface, but individual components have predetermined size boundaries set by design system maintainers.
-
-**Technical implementation**:
-- Components respect global size context when within their supported range
-- Components fallback to nearest boundary when context exceeds their limits
-- Size boundaries are documented and enforced at token level
-
-### **Size inheritance workflow**
-- **Large group level**: Apply to organisms, sections, templates
-- **Contextual overrides**: Product designers can override for specific elements (e.g., primary conversion buttons)
-- **Business/UX exceptions**: Requirements can override grouped size patterns
-
-### **Development approach**
-- **Holistic unification**: Size system implemented in single pass when all components ready
-- **Workflow**: Set LG container → all inside components inherit LG
-
-### **Accessibility implementation**
-- **Touch target maintenance**: Minimum 44px touch targets preserved across all size variants
-- **Readability standards**: Text contrast and sizing meet WCAG guidelines
-- **Keyboard navigation**: Focus indicators properly sized for all contexts
-- **Screen reader compatibility**: Size changes don't break assistive technology
-
----
-
-## Size modes context matching
-
-### **Size mode usage guidelines**
-
-#### **Small size (sm)**
-- **Use case**: Data-heavy interfaces, compact layouts
-- **User type**: Power users preferring compact components
-- **Context**: Administrative tools, dashboards with lots of data
-
-#### **Medium size (md) - default**
-- **Use case**: Standard applications  
-- **User type**: General users requiring balanced approach
-- **Context**: General purpose applications, standard interfaces
-
-#### **Large size (lg)**
-- **Use case**: Accessibility-focused interfaces, marketing sites
-- **User type**: Users prioritizing clarity and ease of interaction
-- **Context**: Onboarding flows, marketing sites, accessibility-focused interfaces
-
----
-
+See [Modes Interplay](08-interplay.md) for how UI Scale combines with the other modes.

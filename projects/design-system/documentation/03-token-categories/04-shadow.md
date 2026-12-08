@@ -12,18 +12,18 @@
 | **Semantic** | `ob.s.shadow.{none\|sm\|md\|lg}` | [`03_semantic/shadow.json`](../../src/lib/themes/03_semantic/shadow.json) | 4 composite `boxShadow` tokens — the complete category. |
 | **Component** | (per component) | none yet | No token file references `ob.s.shadow.*` in this release. |
 
-Shadows reach Figma as **Effect Styles**, not variables — Figma has no composite shadow variable. `$themes.json` records the four style ids for the `static` and `semantic` themes.
+Shadows reach Figma as **Effect Styles**, not variables: Figma has no composite shadow variable.
 
 ---
 
 ## The four steps
 
-| Token | x | y | blur | spread | Colour | CSS output |
-|---|---|---|---|---|---|---|
-| `none` | `0px` | `0px` | `0px` | `0px` | `ob.p.color.basic.transparent` | `0px 0px 0px 0px transparent` |
-| `sm` | `0px` | `1px` | `2px` | `0px` | `ob.p.color.cobalt_alpha.50` | `0px 1px 2px 0px rgb(7.451% 10.588% 13.333% / 0.05)` |
-| `md` | `0px` | `2px` | `4px` | `0px` | `ob.p.color.cobalt_alpha.50` | `0px 2px 4px 0px rgb(7.451% 10.588% 13.333% / 0.05)` |
-| `lg` | `0px` | `4px` | `8px` | `0px` | `ob.p.color.cobalt_alpha.50` | `0px 4px 8px 0px rgb(7.451% 10.588% 13.333% / 0.05)` |
+| Token | x | y | blur | spread | Colour |
+|---|---|---|---|---|---|
+| `none` | `0px` | `0px` | `0px` | `0px` | `ob.p.color.basic.transparent` |
+| `sm` | `0px` | `1px` | `2px` | `0px` | `ob.p.color.cobalt_alpha.50` |
+| `md` | `0px` | `2px` | `4px` | `0px` | `ob.p.color.cobalt_alpha.50` |
+| `lg` | `0px` | `4px` | `8px` | `0px` | `ob.p.color.cobalt_alpha.50` |
 
 The scale is regular: `y` doubles at every step (1 → 2 → 4) and `blur` is always `2 × y`. `x` and `spread` are `0` throughout — every shadow falls straight down, none of them spreads.
 
@@ -78,7 +78,7 @@ The primitive's own `$description` reads: "Role: Shared. Transparent neutral. Us
 
 **These are primitive-direct references from the semantic tier.** That is the documented exception for static utility colours — values that do not vary by lightness or emphasis, where routing through S1 and S2 would add ceremony with no semantic benefit. See [Intentional Primitive Bypass for Static Utility Colors](../02-token-tiers/03-semantic.md#intentional-primitive-bypass-for-static-utility-colors).
 
-The consequence is visible in the build: `--ob-s-shadow-*` is emitted once in the base block and never re-emitted inside `.ob-lightness-dark` or any other mode block. The shadows are mode-invariant.
+As a result, the shadows are the same in every mode.
 
 ### Not to be confused with `ob.s.color.neutral.shadow.*`
 
@@ -90,9 +90,7 @@ The neutral colour family ships two separate shadow **colour** tokens, `ob.s.col
 
 `boxShadow` is a Tokens Studio unofficial composite. Tokens Studio routes it to a named Figma **Effect Style**, applying the composite value as a drop-shadow effect.
 
-> **The `$type` must stay exactly `boxShadow`** (camelCase). Tokens Studio matches that exact string to identify Effect Style candidates. Renaming it — for example to `box_shadow` to match Oblique's snake_case rule — makes Tokens Studio fall back to `other` and silently drops the token from the export.
-
-The path segment is `shadow` (correct snake_case); only the `$type` value is the exception. See [`../01-introduction/02-naming.md`](../01-introduction/02-naming.md) and [`../02-token-tiers/00-overview.md`](../02-token-tiers/00-overview.md).
+The path segment is `shadow` (snake_case); only the `$type` value `boxShadow` is camelCase. See [`../01-introduction/02-naming.md`](../01-introduction/02-naming.md) and [`../05-reference/02-token-types.md`](../05-reference/02-token-types.md) for this `$type` rule.
 
 ---
 
@@ -110,8 +108,8 @@ The flattest path in the token system. There is no inversity split, no mode spli
 
 ## Related docs
 
-- [`../02-token-tiers/03-semantic.md`](../02-token-tiers/03-semantic.md) — Semantic layer architecture and the primitive-bypass exception
-- [`colors/01-primitive.md`](colors/01-primitive.md) — the `cobalt_alpha` primitive scale
-- [`03-border.md`](03-border.md) — the other semantic-only, dimension-derived category
-- [`../01-introduction/02-naming.md`](../01-introduction/02-naming.md) — the Tokens Studio `$type` exceptions
-- [`../02-token-tiers/00-overview.md`](../02-token-tiers/00-overview.md) — `boxShadow` and composite Figma export behaviour
+- [`../02-token-tiers/03-semantic.md`](../02-token-tiers/03-semantic.md): Semantic layer architecture and the primitive-bypass exception
+- [`colors/01-primitive.md`](colors/01-primitive.md): the `cobalt_alpha` primitive scale
+- [`03-border.md`](03-border.md): the other semantic-only, dimension-derived category
+- [`../01-introduction/02-naming.md`](../01-introduction/02-naming.md): the Tokens Studio `$type` exceptions
+- [`../05-reference/02-token-types.md`](../05-reference/02-token-types.md): `boxShadow` and composite Figma export behaviour

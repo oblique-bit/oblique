@@ -5,17 +5,17 @@ Principles governing the relationship between the Oblique Next Design System's c
 
 ##  **Introduction**
 
-The Oblique Next Design System provides two primary deliverables for federal application development:
+The Oblique Next Design System provides two primary deliverables for federal application development. This release is a preview: both are for exploration and information, not for production.
 
 ### **Code Assets (Implementation)**
-**Purpose:** To be implemented in federal applications  
-**Contains:** Design tokens; production-ready components are planned for 2027  
+**Purpose:** The base for later implementation in federal applications  
+**Contains:** Design tokens as JSON; production-ready components are planned for 2027  
 **Target Users:** Frontend developers, full-stack developers, technical teams  
-**Output:** Functional user interfaces that citizens interact with  
+**Output (later):** Functional user interfaces that citizens interact with  
 
 ### **Design Files (Figma - Design Process)**
-**Purpose:** To be used for designing federal applications  
-**Contains:** Design tokens (variables); component libraries, templates, and guidelines are planned for 2027  
+**Purpose:** To explore the design tokens in Figma (to design products, use the latest Oblique library)  
+**Contains:** Design tokens (variables and styles) and an icon set; component libraries, templates, and guidelines are planned for 2027  
 **Target Users:** UX/UI designers, product designers, design teams  
 **Output:** Design specifications and prototypes for development implementation  
 
@@ -31,17 +31,17 @@ The Oblique Next Design System provides two primary deliverables for federal app
 **Benefits:**
 - **Workflow Efficiency:** Designers and developers use identical references  
 - **Visual Consistency:** No discrepancy between design intent and implementation  
-- **Interaction Consistency:** Behavioral tokens ensure identical user experience  
+- **Interaction Consistency:** Behavioral tokens give the same behavior in design and code  
 - **Maintenance Simplicity:** Single token change updates both environments  
 - **Team Communication:** Shared vocabulary eliminates translation errors  
 
-This token consistency ensures that what end users experience matches exactly what designers intended, creating consistent federal application experiences.
+With the same tokens in both environments, what end users experience matches what designers intended, across federal applications.
 
 ### **Exceptions**
 Besides consistency, each environment and target audience has its own needs. We allow minimal deviations: in exceptional cases, for a specific environment (CSS or Figma), the context of use (compatibility, user expectations) takes a slight priority over consistency.
 
-- **Compiled Color Variables (Figma):** `ob.s.*` variable names trim the `ob/s/` prefix (e.g. `color/neutral/fg/contrast_medium/inversity_normal`) for usability in the Figma variables panel. Figma only — the JSON token keeps the full `ob.s.color` path.
-- **Code Transforms:** Developers retain the right to adapt token values to code's needs through the Style Dictionary build, transforming what is defined in the JSON for the final CSS output.
+- **Compiled Color Variables (Figma):** `ob.s.*` variable names trim the `ob/s/` prefix (e.g. `color/neutral/fg/contrast_medium/inversity_normal`) for usability in the Figma variables panel. Figma only: the JSON token keeps the full `ob.s.color` path.
+- **Code Transforms (later, in code):** Developers may adapt token values to the needs of code when they turn the JSON into CSS custom properties.
 
 ---
 
@@ -76,18 +76,3 @@ The Oblique Next Design System is built on the principle of **Code-Figma Alignme
 2. Design Intent (Figma representation)  
 3. Documentation (Supporting context)
 ```
-
-**Exceptions to Code-First Priority:**
-
-**Bug Fix Scenarios:**
-- When an existing bug ticket has a corresponding Figma proposal for the fix, **Figma takes priority**
-- Figma solution provides the corrective design intent that code should implement
-- Bug tickets with design solutions follow design-to-code implementation flow
-
-**Inconsistency Resolution:**
-- All cases of design-code inconsistency require **Product Owner alignment** before resolution
-- Product Owner determines whether design (Figma) or code should take priority based on:
-  - User impact assessment
-  - Business requirements alignment
-  - Technical feasibility constraints
-  - Timeline and resource considerations

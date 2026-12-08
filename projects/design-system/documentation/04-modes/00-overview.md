@@ -2,21 +2,24 @@
 
 Navigation hub for all token mode documentation.
 
-## **Mode Types**
+## **Mode Collections**
 
-| Mode | Purpose | Files | Documentation |
-|---|---|---|---|
-| **Lightness** | User mode preference | `light.json` / `dark.json` | [01-lightness.md](01-lightness.md) |
-| **Emphasis** | Design emphasis levels | `high.json` / `low.json` | [02-emphasis.md](02-emphasis.md) |
-| **UI Scale** | Component size variations | `sm.json` / `md.json` / `lg.json` | [03-ui-scale.md](03-ui-scale.md) |
-| **Typography-Context** | Typography contexts | `interface.json` / `prose.json` | [04-typography-context.md](04-typography-context.md) |
-| **Density** | Interface density control | Compact/Standard/Spacious | [05-density.md](05-density.md) |
-| **Viewport** | Responsive width ranges | `xs` / `sm` / `md` / `lg` / `xl` / `2xl` | [06-viewport.md](06-viewport.md) |
-| **Motion** | Animation preference | `enabled.json` / `disabled.json` | [07-motion.md](07-motion.md) |
+Each mode collection has one base mode, listed first. To switch a mode:
+- **In Figma:** set the variable mode on a frame.
+- **Later, in code:** the application adds the mode's class to a container or to `<body>`. The base mode has no class. The classes are defined in `01_global/mode_collection/`.
 
+| Mode collection | Purpose | Modes | Class for code (later) | Documentation |
+|---|---|---|---|---|
+| **Lightness** | User mode preference | `light`, `dark` | `.ob-lightness-dark` | [01-lightness.md](01-lightness.md) |
+| **Emphasis** | Interaction color emphasis in an area | `high`, `low` | `.ob-emphasis-low` | [02-emphasis.md](02-emphasis.md) |
+| **UI Scale** | Component size | `md`, `sm`, `lg` | `.ob-component-size-sm`, `.ob-component-size-lg` | [03-ui-scale.md](03-ui-scale.md) |
+| **Typography-Context** | Typography contexts | `interface`, `prose` | `.ob-typography-context-prose` | [04-typography-context.md](04-typography-context.md) |
+| **Density** | Interface density control | `standard`, `compact`, `spacious` | `.ob-density-compact`, `.ob-density-spacious` | [05-density.md](05-density.md) |
+| **Viewport** | Responsive width ranges | `xl`, `xs`, `sm`, `md`, `lg`, `2xl` | `.ob-viewport-xs` … `.ob-viewport-2xl` (no class for `xl`) | [06-viewport.md](06-viewport.md) |
+| **Motion** | Animation preference | `enabled`, `disabled` | `.ob-motion-disabled` | [07-motion.md](07-motion.md) |
 
 ## **How Modes Work**
 
-**Mode Switching:** User modes (light/dark) switch at S1 layer through file selection. Components consume ob.s semantic tokens, which reference different S1 files based on user preferences.
+**Mode Switching:** Consumers use `ob.s` tokens. The mode collections switch the tokens behind them. For example, lightness switches the S1 color tokens, so `ob.s` color tokens follow the light or dark mode.
 
-**Mode Resolution:** When multiple files define the same token, the last file loaded takes precedence ("last wins" principle).
+**Mode Combinations:** The mode collections are independent and can be combined. See [Modes Interplay](08-interplay.md).

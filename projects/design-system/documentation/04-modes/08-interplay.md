@@ -6,31 +6,31 @@
 
 ## **Overview**
 
-This document covers how different token modes interact with each other and how components respond to multiple mode switches. Understanding mode interplay is essential for designing consistent experiences across different contexts.
+This document covers how the token modes interact with each other and how components respond to several modes at once. Understanding mode interplay helps you design consistent experiences across different contexts.
 
 ## **Mode Independence**
 
-Token modes are designed to be **deliberately independent** - product designers need to understand and control multiple modes together for complete layout control, while maintaining the flexibility to use any combination (e.g., compact density + large components).
+Token modes are **deliberately independent**. Product designers control several modes together for full layout control, and can use any combination (for example `compact` density + `lg` UI Scale).
 
 ### **Mode Responsibility Patterns**
 
 Different modes control different aspects of component behavior:
 
-**UI Scale Mode** controls individual component dimensions:
-- **Scope**: Primarily affects individual interactive controls - small, self-contained elements such as buttons, inputs, tags, or pills
-- **Control**: System consumer can override default component size based on contextual importance (sm/md/lg)
+**UI Scale Mode** (`sm`, `md`, `lg`) controls individual component dimensions:
+- **Scope**: Mainly individual interactive controls: small, self-contained elements such as buttons, inputs, tags, or pills
+- **Control**: The product designer can change the default component size (`md`) based on contextual importance
 
-**Density Mode** controls spacing and layout density:
-- **Scope**: Primarily affects layout containers and data-dense structures - elements that arrange multiple children, such as tables, lists, or forms
-- **Purpose**: Information efficiency and screen real estate optimization
+**Density Mode** (`compact`, `standard`, `spacious`) controls spacing and layout density:
+- **Scope**: Mainly layout containers and data-dense structures: elements that arrange multiple children, such as tables, lists, or forms
+- **Purpose**: Information efficiency and use of screen space
 
-**Typography-Context Mode** controls text rendering:
+**Typography-Context Mode** (`interface`, `prose`) controls text rendering:
 - **Scope**: Text-heavy content areas
-- **Purpose**: Optimal text presentation for different content types (interface vs prose)
+- **Purpose**: Text presentation that fits the content type
 
-**Motion Mode** controls animation preference:
-- **Scope**: Every animated or transitioning element uniformly — no component-type scoping, unlike UI Scale or Density
-- **Behavior**: Fully orthogonal; combines with any state of every other mode (Lightness, Emphasis, UI Scale, Density, Typography-Context, Viewport) with no conflicts. Disabling it shortens transitions to zero rather than removing them, so it never changes which mode a component reacts to elsewhere — see [07-motion.md](07-motion.md).
+**Motion Mode** (`enabled`, `disabled`) controls animation preference:
+- **Scope**: Every animated or transitioning element in the same way. No component-type scoping, unlike UI Scale or Density
+- **Behavior**: Fully independent; combines with any state of every other mode (Lightness, Emphasis, UI Scale, Density, Typography-Context, Viewport) with no conflicts. Disabling it shortens transitions to zero rather than removing them, see [07-motion.md](07-motion.md).
 
 ### **Key Patterns**
 1. **Individual interactive controls** → UI Scale mode only
@@ -46,43 +46,43 @@ Different modes control different aspects of component behavior:
 
 ### **Context-Based Combinations**
 
-#### **Compact density + small size**
+#### **`compact` density + `sm` size**
 - **Use case**: Frequently used apps for power user personas
 - **User type**: Power users prioritizing information density
 - **Context**: Data-heavy interfaces, administrative tools
-- **Typography**: Interface context for UI efficiency
+- **Typography**: `interface` context for UI efficiency
 
-#### **Medium density + medium size (default)**
-- **Use case**: Standard applications  
+#### **`standard` density + `md` size (base modes)**
+- **Use case**: Standard applications
 - **User type**: Standard users requiring balanced approach
 - **Context**: General purpose applications, dashboards
-- **Typography**: Mixed - interface for UI, prose for content areas
+- **Typography**: Mixed: `interface` for UI, `prose` for content areas
 
-#### **Generous density + large size**
+#### **`spacious` density + `lg` size**
 - **Use case**: Simple flows, onboarding, simple dashboards, marketing websites
 - **User type**: Users prioritizing clarity and ease of use
 - **Context**: Marketing sites, onboarding flows, accessibility-focused interfaces
-- **Typography**: Prose context for reading-heavy content
+- **Typography**: `prose` context for reading-heavy content
 
 ---
 
 ## **Cross-Mode Constraints**
 
-### **Device-Responsive Mode Selection**
+### **Viewport-Responsive Mode Selection**
 
-Different screen sizes impose constraints on mode combinations:
+Different viewports impose constraints on mode combinations. The viewport modes are defined in [Viewport Mode](06-viewport.md).
 
-**Mobile (≤768px)**:
-- **Density**: Compact recommended (space limitations)
-- **UI Scale**: Small to medium (touch targets vs space)
-- **Typography**: Interface context (scanning efficiency)
+**Viewport `xs`, `sm`**:
+- **Density**: `compact` recommended (space limitations)
+- **UI Scale**: `sm` to `md` (touch targets vs space)
+- **Typography**: `interface` context (scanning efficiency)
 
-**Tablet (769px-1024px)**:
-- **Density**: Compact + standard available
-- **UI Scale**: Medium preferred (hybrid interaction)
-- **Typography**: Context-dependent (interface for apps, prose for content)
+**Viewport `md`**:
+- **Density**: `compact` and `standard` available
+- **UI Scale**: `md` preferred (hybrid interaction)
+- **Typography**: Context-dependent (`interface` for apps, `prose` for content)
 
-**Desktop (≥1025px)**:
+**Viewport `lg`, `xl`, `2xl`**:
 - **Density**: All densities available
 - **UI Scale**: All sizes available
 - **Typography**: Full context flexibility
@@ -90,14 +90,14 @@ Different screen sizes impose constraints on mode combinations:
 ### **Accessibility Considerations**
 
 **Touch Target Requirements**:
-- Mobile needs 44-48px touch targets regardless of density mode
-- May override density constraints for interactive elements
-- Creates potential inconsistency in row heights when mixing interactive/non-interactive content
+- Small viewports need 44-48px touch targets in every density mode
+- This may override density constraints for interactive elements
+- Mixing interactive and non-interactive content can then create different row heights
 
 **Visual Accessibility**:
-- Large component sizes improve accessibility
-- Generous density provides better visual separation
-- Typography-context prose mode enhances readability
+- `lg` component sizes make controls easier to see and use
+- `spacious` density gives better visual separation
+- The `prose` typography context helps readability
 
 ---
 
@@ -105,13 +105,13 @@ Different screen sizes impose constraints on mode combinations:
 
 ### **Known Conflicts**
 
-**Mobile Touch Targets vs Compact Density**:
-- **Conflict**: Compact density may conflict with minimum touch target requirements
+**Touch Targets on Small Viewports vs `compact` Density**:
+- **Conflict**: `compact` density may conflict with minimum touch target sizes
 - **Resolution**: Touch target minimums override density constraints
-- **Impact**: May create inconsistent row heights in mixed layouts
+- **Impact**: May create different row heights in mixed layouts
 
 **Information Density vs Readability**:
-- **Conflict**: Maximum information density (compact + small + interface) may impact readability
+- **Conflict**: Maximum information density (`compact` + `sm` + `interface`) may reduce readability
 - **Resolution**: Test with users and apply accessibility minimums
 - **Guidance**: Consider user task complexity when choosing extreme combinations
 
@@ -121,24 +121,3 @@ Different screen sizes impose constraints on mode combinations:
 2. **User Testing**: Validate extreme combinations with actual users
 3. **Context Appropriate**: Match mode intensity to user task complexity
 4. **Progressive Enhancement**: Start with moderate combinations, adjust based on feedback
-
----
-
-## **Implementation Notes**
-
-### **Technical Considerations**
-
-- **Mode Independence**: Each mode is implemented independently in the token system
-- **Component Logic**: Components must handle multiple mode inputs gracefully
-- **Fallback Behavior**: Components should degrade gracefully when modes conflict
-- **Performance**: Multiple mode switches should not impact runtime performance
-
-### **Design System Governance**
-
-- **Mode Responsibility Patterns**: These patterns may be refined as components are designed and tested in mode interplay scenarios
-- **Core Principles**: Individual interactive controls → ui_scale, layout containers → density remain the stable core patterns
-- **Documentation**: Keep mode interplay documentation updated as system evolves
-
----
-
-*This document serves as the central reference for understanding how different token modes interact and influence component behavior across the design system.*

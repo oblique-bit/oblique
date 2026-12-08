@@ -7,7 +7,7 @@
 ## **Overview**
 
 The **motion** mode collection carries the animation preference. It has two
-modes — `enabled` and `disabled`. Switching to `disabled` collapses every
+modes: `enabled` and `disabled`. Switching to `disabled` collapses every
 semantic duration token to `0ms`, so animated transitions resolve to an
 immediate state change.
 
@@ -27,14 +27,13 @@ the product designer.
 
 Located in: `03_semantic/motion/`
 
-- **`mode/enabled.json`** — the base mode. The five semantic durations
+- **`mode/enabled.json`**: the base mode. The five semantic durations
   resolve to the primitive steps `instant` / `fast` / `medium` / `slow` /
   `slower`.
-- **`mode/disabled.json`** — every duration resolves to
+- **`mode/disabled.json`**: every duration resolves to
   `ob.p.motion.duration.instant` (`0ms`).
-- **`static.json`** — the four easing curves. Mode-independent: this file is
-  loaded whichever motion mode is active, so the curves are identical in
-  both.
+- **`static.json`**: the four easing curves. They do not depend on the
+  mode, so the curves are the same in both modes.
 
 Only `ob.s.motion.duration.*` differs between the two modes. Easing is not
 duplicated per mode.
@@ -79,50 +78,31 @@ mode:
 
 ### **For Developers**
 
-Apply the disabled mode by adding `.ob-motion-disabled` to `<body>`. Enabled
-is the base — no class needed.
+Later, in code, the application adds `.ob-motion-disabled` to `<body>` to
+disable motion. Enabled is the base mode and needs no class.
 
-The token source does not wire that class to a media query. The generated
-CSS contains no `@media (prefers-reduced-motion: reduce)` block, so mapping
-the operating-system preference to the class is the application's job. The
-preference is exposed to CSS as `prefers-reduced-motion: reduce` and to
-script through `matchMedia`. An in-app toggle can override it, the same way
-lightness pairs automatic detection with a manual switch.
-
-### **For Designers**
-
-Motion has no Figma counterpart — see *In Figma* below. Record motion intent
-in the specification and in prototype settings, and describe the reduced
-variant in words rather than as a Figma mode.
+The tokens do not link that class to the operating-system setting. Mapping
+the preference `prefers-reduced-motion: reduce` to the class is the
+application's job. An in-app toggle can override it.
 
 ## **Scope: what the motion mode changes**
 
 **Motion mode controls:**
-- `ob.s.motion.duration.*` — the five semantic durations, and everything
+- `ob.s.motion.duration.*`: the five semantic durations, and everything
   that references them
 
 **Motion mode does not control:**
-- Easing curves (`ob.s.motion.easing.*`) — identical in both modes
-- Anything outside the motion category — color, dimension, typography and
-  border tokens are untouched
+- Easing curves (`ob.s.motion.easing.*`): the same in both modes
+- Anything outside the motion category: color, dimension, typography and
+  border tokens do not change
 
 Disabling motion shortens the transition to zero; it does not remove the
-transition declaration. The end state is the same in both modes.
+transition. The end state is the same in both modes.
 
-For the token values themselves — the primitive steps, the five semantic
-duration names, the four easing curves and how they land in CSS — see
+For the token values themselves (the primitive steps, the five semantic
+duration names and the four easing curves), see
 [Motion Tokens](../03-token-categories/02-motion.md). This page
 covers the mode mechanics only.
-
-## **In Figma**
-
-Motion is the one mode collection with **no Figma variable collection**.
-Figma has no variable type for `duration` or `cubicBezier`, so there is
-nothing to bind and no Figma mode to switch — the motion mode exists in CSS
-only. Every other mode collection surfaces as a Figma variable collection
-with one Figma mode per Oblique mode. See
-[Token Types](../02-token-tiers/00-overview.md) for the type-by-type Figma support
-table.
 
 ## **Relation to the other mode collections**
 
@@ -134,5 +114,5 @@ dark, high-emphasis, compact, `lg`, prose and `2xl` at the same time. See
 ---
 
 *Motion mode turns the reduced-motion preference into a single token-level
-switch, so honouring it costs a class on `<body>` rather than a change in
-every component.*
+switch, so honouring it later costs one class on `<body>` rather than a
+change in every component.*

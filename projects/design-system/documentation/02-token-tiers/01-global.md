@@ -1,51 +1,59 @@
 # Global Tokens and Reference Hierarchy
 
-Global tokens (`ob.g.*`) sit outside the strict tier-to-tier reference chain that governs the other levels. This page documents that exception.
+Global tokens (`ob.g.*`) hold the settings of the mode collections. They sit outside the tier-to-tier reference chain of the other tiers. This page explains that exception.
 
-## Cross-Level Referencing
+## What Global Tokens Hold
 
-Most levels reference only the tier directly below them. Global tokens are the exception: they can be referenced directly by any other level, including:
+The files are in `01_global/mode_collection/`, one file per mode collection: `density`, `emphasis`, `lightness`, `motion`, `typography_context`, `ui_scale`, `viewport`. They hold three kinds of values:
 
-- **Semantic tokens** — e.g. `ob.s.dimension.dynamic.ui_scale.spacing.md.px` references `ob.g.mode_collection.ui_scale.multiplier.dimension.md`
-- **Component tokens** (no component ships one yet in this release) — e.g. `ob.c.{component}.container.spacing.gap` would reference `ob.g.mode_collection.density.multiplier.dimension.standard`
+| Kind | Example token | Value |
+|---|---|---|
+| **Selectors**: the class that activates a mode | `ob.g.mode_collection.lightness.dark.selector` | `.ob-lightness-dark` |
+| **Multipliers**: the scale factor of a mode | `ob.g.mode_collection.ui_scale.multiplier.dimension.lg` | `1.25` |
+| **Viewport breakpoints and ranges** | `ob.g.mode_collection.viewport.breakpoint.md` | `768px` |
 
-This cross-level referencing is intentional and reflects the foundational role of global tokens: they define system-wide constants and settings that are agnostic to theming depth.
+- In Figma, you set a mode on a frame. In code later, the class in the selector activates the mode.
+- The base mode of a collection has no class. Its selector value is `default`.
+- The viewport collection names its selectors `css_selector`, e.g. `ob.g.mode_collection.viewport.css_selector.md` = `.ob-viewport-md`.
+- `ob.g.mode_collection.viewport.min_supported_width` (320px) is the smallest page width of the layouts in the Figma library [FIGMA-ONLY].
+
+## Who References Global Tokens
+
+Only semantic tokens (`ob.s.*`) reference global tokens. Primitive, component and HTML tokens do not.
+
+- **Dimension (ui_scale)**: e.g. `ob.s.dimension.dynamic.ui_scale.spacing.md.px` references `ob.g.mode_collection.ui_scale.multiplier.dimension.md`
+- **Dimension (density)**: e.g. `ob.s.dimension.dynamic.density.md.px` references `ob.g.mode_collection.density.multiplier.dimension.standard`
+- **Typography**: e.g. `ob.s.typography.scale.dynamic.font_size.md` references `ob.g.mode_collection.ui_scale.multiplier.typography.md`
+- **Viewport**: e.g. in the md viewport mode, `ob.s.dimension.viewport.max_width` references `ob.g.mode_collection.viewport.range.md.to`
+
+Inside `ob.g`, the viewport ranges reference the viewport breakpoints. Example: `ob.g.mode_collection.viewport.range.md.to` = `{ob.g.mode_collection.viewport.breakpoint.lg} - 1px`.
 
 ## Why Global Tokens Are an Exception
 
-- Global tokens represent layout, viewport, and environment settings, such as breakpoints, device types, or scaling factors, which don't belong to any single visual level.
-- Unlike Primitive, Semantic, and Component levels, which build a visual abstraction hierarchy, Global tokens are external inputs or configuration anchors that influence all levels.
-- The typical reference chain (Primitive → Semantic → Component) does not constrain Global token usage: globals can be referenced from any level.
-
-## Reference Rule
-
-Global tokens (`ob.g.*`) can be consumed by any level (Primitive, Semantic, or Component) and are exempt from strict level-to-level reference rules. They act as system-level constants and may appear in token references wherever broader configuration is needed.
+- Global tokens are configuration, not visual values: mode selectors, scale factors and viewport breakpoints.
+- They are not part of the visual chain Primitive → Semantic → Component. The semantic tier combines them with primitives, e.g. `roundTo({ob.p.dimension.px.24} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)`.
+- Component and HTML tokens get the scaled values from semantic tokens. They do not calculate with global tokens.
 
 ## Hierarchy Diagram
 
 ```
-┌─────────────────┐
-│  Global Tokens  │
-│    (ob.g.*)     │
-└─────┬─────┬─────┘
-      │     │
-      ▼     │
-┌─────────────────┐
-│Primitive Tokens │
-│    (ob.p.*)     │
-└─────────┬───────┘
-          │
-          ▼
-┌─────────────────┐
-│Semantic Tokens  │
+┌─────────────────┐     ┌─────────────────┐
+│Primitive Tokens │     │  Global Tokens  │
+│    (ob.p.*)     │     │    (ob.g.*)     │
+└────────┬────────┘     └────────┬────────┘
+         │                       │
+         ▼                       │
+┌─────────────────┐              │
+│Semantic Tokens  │◄─────────────┘
 │    (ob.s.*)     │
-└─────────┬───────┘
-          │
-          ▼
+└────────┬────────┘
+         │
+         ▼
 ┌─────────────────┐
-│Component Tokens │
-│    (ob.c.*)     │
+│Component and    │
+│HTML Tokens      │
+│(ob.c.*, ob.h.*) │
 └─────────────────┘
 ```
 
-Global tokens can be referenced directly from any level, while Primitive, Semantic, and Component tokens follow the strict hierarchy shown by the vertical arrows.
+Semantic tokens reference both primitive and global tokens. The other tiers follow the strict chain shown by the vertical arrows.

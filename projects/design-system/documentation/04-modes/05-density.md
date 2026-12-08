@@ -6,17 +6,17 @@
 
 ## **Overview**
 
-Density mode controls the outer spacing and layout breathing room of containers, letting a product designer match interface density to the user's context. Compact density maximizes screen real estate for data-heavy workflows; spacious density gives focus-intensive tasks room to breathe. Standard density is the balanced default.
+Density mode controls the outer spacing and layout breathing room of containers. A product designer uses it to match the interface density to the user's context. Compact density fits more content on screen for data-heavy workflows. Spacious density gives focus-intensive tasks room to breathe. Standard density is the balanced base mode.
 
-Unlike lightness, density is not typically offered as an end-user toggle — a product designer sets it per interface to match product needs. Products may still expose it as an application setting for specific use cases.
+Unlike lightness, density is usually not an end-user toggle: a product designer sets it per interface to match product needs. Products may still offer it as an application setting for specific use cases.
 
 ## **Implementation**
 
 ### **Mode Files**
-- **`compact.json`** — reduced spacing, multiplier `0.75`
-- **`standard.json`** — base spacing, multiplier `1.0` (default)
-- **`spacious.json`** — increased spacing, multiplier `1.5`
-- **`static.json`** — density-independent spacing that stays fixed regardless of the active mode
+- **`compact.json`**: reduced spacing, multiplier `0.75`
+- **`standard.json`**: base spacing, multiplier `1` (the base mode)
+- **`spacious.json`**: increased spacing, multiplier `1.5`
+- **`static.json`**: density-independent spacing that stays fixed in every density mode
 
 ### **Token Architecture**
 Located in: `03_semantic/dimension/density/`
@@ -33,9 +33,9 @@ The `.rem` tokens of the same steps are in `03_semantic/dimension/rem/density/`,
           "density": {
             "md": {
               "px": {
-                "$value": "roundTo({ob.p.dimension.px.8} * {ob.g.mode_collection.density.multiplier.dimension.compact}, 2) * 1px"    // compact.json  → 6px
-                // "$value": "roundTo({ob.p.dimension.px.8} * {...standard}, 2) * 1px"                                                // standard.json → 8px
-                // "$value": "roundTo({ob.p.dimension.px.8} * {...spacious}, 2) * 1px"                                                // spacious.json → 12px
+                "$value": "roundTo({ob.p.dimension.px.8} * {ob.g.mode_collection.density.multiplier.dimension.compact}, 0)"    // compact.json  → 6px
+                // "$value": "roundTo({ob.p.dimension.px.8} * {...standard}, 0)"                                                // standard.json → 8px
+                // "$value": "roundTo({ob.p.dimension.px.8} * {...spacious}, 0)"                                                // spacious.json → 12px
               }
             }
           }
@@ -46,7 +46,7 @@ The `.rem` tokens of the same steps are in `03_semantic/dimension/rem/density/`,
 }
 ```
 
-Each mode multiplies the same primitive base value by its mode multiplier, defined once in `01_global/mode_collection/density.json` as `ob.g.mode_collection.density.multiplier.dimension.{compact|standard|spacious}` (`0.75` / `1` / `1.5`). Some steps also carry a small whole-number corrector so no two modes ever land on the same value and results stay grid-friendly — standard mode is never corrected, it is always the pure base value.
+Each mode multiplies the same primitive base value by its mode multiplier. The multipliers are defined once in `01_global/mode_collection/density.json` as `ob.g.mode_collection.density.multiplier.dimension.{compact|standard|spacious}` (`0.75` / `1` / `1.5`). Some steps also carry a small whole-number corrector, so that no two modes land on the same value and results stay on the grid. Standard mode is never corrected: it is always the pure base value.
 
 ### **Reference Chain**
 ```
@@ -55,39 +55,40 @@ Components → ob.s Dimension (Density) → ob.p Dimension Primitives
                      Mode multiplier applied here
 ```
 
-### **For Developers**
-Apply density by adding a class to a container: `.ob-density-compact` or `.ob-density-spacious`. Standard is the default — no class needed.
+### **Activating a Density**
+- **In Figma:** set the density variable mode of a frame to `compact` or `spacious`.
+- **Later, in code:** the application adds the class `.ob-density-compact` or `.ob-density-spacious` to a container. Standard is the base mode and has no class.
 
 ## **Scope & Distinction: Density vs Other Modes**
 
 **Density controls:**
-- Container-level spacing for data components and organisms — **tables**, **lists**, **forms**
+- Container-level spacing for data components and organisms: **tables**, **lists**, **forms**
 - Outer spacing: section gaps, card gaps, component margins, layout breathing room
-- Information efficiency — how much content fits on screen without compromising usability
+- Information efficiency: how much content fits on screen without losing usability
 
 **Density does not control:**
-- Individual component dimensions or internal padding — that's **UI Scale** mode (`sm`/`md`/`lg`)
-- Typography density — that's **Typography-Context** mode (`interface`/`prose`)
+- Individual component dimensions or internal padding: that is the **UI Scale** mode (`sm`/`md`/`lg`)
+- Typography density: that is the **Typography-Context** mode (`interface`/`prose`)
 
-Density works independently alongside these modes; a compact container can sit inside an `lg` UI Scale context without conflict. See [Modes Interplay](08-interplay.md) for how the modes combine, device-responsive selection, and conflict resolution.
+Density works independently alongside these modes. A compact container can sit inside an `lg` UI Scale context without conflict. See [Modes Interplay](08-interplay.md) for how the modes combine.
 
 ## **Usage Guidelines**
 
 ### **Compact**
-**Use for:** administrative tools, dashboards, data tables — data-heavy interfaces and power-user workflows.
+**Use for:** administrative tools, dashboards, data tables: data-heavy interfaces and power-user workflows.
 **Characteristics:** minimal breathing room, maximum information density.
 
-### **Standard (Default)**
-**Use for:** most web applications and standard interfaces — general-purpose products.
+### **Standard (Base)**
+**Use for:** most web applications and standard interfaces: general-purpose products.
 **Characteristics:** balanced approach between information density and comfort.
 
 ### **Spacious**
-**Use for:** onboarding flows, marketing sites, accessibility-focused interfaces — focus-intensive tasks.
+**Use for:** onboarding flows, marketing sites, accessibility-focused interfaces: focus-intensive tasks.
 **Characteristics:** generous breathing room for clarity and ease of interaction.
 
 ## **Token Resolution**
 
-Density tokens use a flat T-shirt scale (`xs` through `11xl`) rather than hierarchical categories — the same names apply across all three modes:
+Density tokens use a flat T-shirt scale (`xs` through `11xl`) rather than hierarchical categories. The same names apply in all three modes:
 
 | T-Shirt | Compact | Standard | Spacious |
 |---------|---------|----------|----------|
@@ -109,8 +110,8 @@ Density tokens use a flat T-shirt scale (`xs` through `11xl`) rather than hierar
 
 ### **Example Token Paths**
 - `ob.s.dimension.dynamic.density.md.px` → `6px` (compact) / `8px` (standard) / `12px` (spacious)
-- `ob.s.dimension.static.density.md.px` → `8px` always, regardless of the active density mode — use this family when spacing must stay fixed (e.g. a hairline gap that shouldn't compress or expand)
+- `ob.s.dimension.static.density.md.px` → `8px` in every density mode. Use this family when spacing must stay fixed (for example a hairline gap that should not compress or expand).
 
 ---
 
-*Density mode gives product designers a single, system-wide lever for layout breathing room, kept independent of component sizing and typography so it can combine freely with UI Scale and Typography-Context.*
+*Density mode gives product designers one system-wide lever for layout breathing room. It is independent of component sizing and typography, so it combines freely with UI Scale and Typography-Context.*

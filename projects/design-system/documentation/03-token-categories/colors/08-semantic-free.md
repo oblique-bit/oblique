@@ -1,43 +1,53 @@
 # Free Colors
 
-The `ob.s.color.free.*` group contains colors that carry no fixed semantic meaning. The name communicates governance intent: these colors are free for any project-specific purpose — categorization, tagging, data visualization, priority levels, swimlane colors, etc.
+The `ob.s.color.free.*` group contains colors that carry no fixed semantic meaning. The name shows the intent: these colors are free for any project-specific purpose, such as categorization, tagging, data visualization, priority levels or swimlane colors.
 
-It may seem unusual that tokens in a semantic color group carry no semantic meaning. This is intentional. Free colors provide the palette range and the contrast-level scaffolding of the semantic system, while leaving the actual meaning to the design system consumer. Projects attach meaning at their own S-level by creating tokens that reference `free.*` — the design system itself makes no claim about what these colors communicate.
+It may seem unusual that tokens in a semantic color group carry no semantic meaning. This is on purpose. Free colors give the palette range and the contrast levels of the semantic system, and leave the meaning to the design system consumer. Projects attach meaning at their own S-level by creating tokens that reference `free.*`. The design system itself makes no claim about what these colors communicate.
 
-A second reason these colors are not left at the primitive level: primitives are easy to overlook, and more importantly, the design system needs to prepare a complete reference chain up to the compiled semantic level (ob.s). Only by existing at the semantic level can free colors properly resolve on mode switch — light, dark, and inversity variations all depend on the semantic layer's mode-aware token resolution. Consuming a raw primitive would bypass this chain and produce static, non-adaptive values.
+A second reason these colors are not left at the primitive level: the design system needs a complete reference chain up to the semantic level (`ob.s`). Only the semantic tokens change with the lightness mode and offer inversity variants. A raw primitive has one fixed value in every mode.
+
+## The five free colors
+
+The free colors are cobalt, indigo, pink, teal and yellow:
+
+```
+ob.s.color.free.{cobalt|indigo|pink|teal|yellow}.{fg|bg}.{contrast_low|contrast_medium|contrast_high|contrast_highest}.{inversity_normal|inversity_flipped}
+```
+
+For the role of each primitive family, see [Primitive Colors](01-primitive.md).
 
 ## Two usage patterns
 
-### Pattern 1 — Decorative or categorical use (no renaming needed)
+### Pattern 1: Decorative or categorical use (no renaming needed)
 
-If the color is used purely for visual differentiation and does not carry a named status meaning, consume `free.*` tokens directly. No project-level token override is required.
+If the color is used only for visual differentiation and does not carry a named status meaning, consume `free.*` tokens directly. No project-level token is required.
 
-Example: a "Documents" category badge that uses yellow purely to distinguish it from other categories — not to communicate a workflow state.
+Example: a "Documents" category badge that uses yellow only to stand apart from other categories, not to communicate a workflow state.
 
-```css
-/* Direct consumption — no semantic meaning attached */
-background: var(--ob-s-color-free-yellow-bg-contrast-medium-inversity-normal);
-color: var(--ob-s-color-free-yellow-fg-contrast-high-inversity-normal);
+```
+bg: ob.s.color.free.yellow.bg.contrast_medium.inversity_normal
+fg: ob.s.color.free.yellow.fg.contrast_high.inversity_normal
 ```
 
 This is valid. The token path makes no claim about what the yellow means in this context.
 
-### Pattern 2 — Status extension (rename at S-level)
+### Pattern 2: Status extension (rename at S-level)
 
 If the project assigns a named workflow status to one of the free colors, the project should create its own S-level token that references the `free.*` token. This gives the color a proper semantic name in the project's token namespace.
 
-Example: a project adds a "Pending" status and decides yellow is the right color for it.
+Example: a project adds a "Pending" status and decides yellow is the right color for it. Project-level semantic token (in the project's own token layer):
 
 ```json
-// Project-level semantic token (in project token override layer)
-"ob": {
-  "s": {
-    "color": {
-      "status": {
-        "pending": {
-          "fg": {
-            "contrast_high": {
-              "$value": "{ob.s.color.free.yellow.fg.contrast_high.inversity_normal}"
+{
+  "ob": {
+    "s": {
+      "color": {
+        "status": {
+          "pending": {
+            "fg": {
+              "contrast_high": {
+                "$value": "{ob.s.color.free.yellow.fg.contrast_high.inversity_normal}"
+              }
             }
           }
         }
@@ -47,7 +57,7 @@ Example: a project adds a "Pending" status and decides yellow is the right color
 }
 ```
 
-Now `status.pending` is a named concept in the project's token namespace and components reference `status.pending.*` — not raw `free.yellow.*`. If the project later decides to change the color, they update the mapping in one place.
+Now `status.pending` is a named concept in the project's token namespace, and components reference `status.pending.*`, not raw `free.yellow.*`. If the project later changes the color, it updates the mapping in one place.
 
 ## When to use which pattern
 
@@ -62,15 +72,14 @@ Now `status.pending` is a named concept in the project's token namespace and com
 
 These are non-binding examples. Each project assigns its own meaning.
 
-| Color | Example status labels | Inspiration |
-|-------|-----------------------|-------------|
-| **yellow** | Pending, Waiting, Awaiting reply, Awaiting approval, Draft, Overdue, Flagged | Spectrum (notice: pending, draft) |
-| **teal** | Confirmed, Active, Open, Approved, Started, Published, Resolved | Spectrum (informative: active, published; positive: approved), Atlassian (success: resolved) |
-| **indigo** | Progress, In review, Audit, To do, Processing, Modified | Atlassian (inprogress: open, modified; default: to do), Spectrum (notice: processing) |
-| **pink** | Scheduled, Planned, Upcoming, Recurring | Spectrum (notice: scheduled) |
-| **purple** | On hold, Blocked, Queued, Deferred | Atlassian (moved: blocked) |
-
+| Color | Example status labels |
+|-------|-----------------------|
+| **cobalt** | Closed, Archived, Inactive |
+| **yellow** | Pending, Waiting, Awaiting reply, Awaiting approval, Draft, Overdue, Flagged |
+| **teal** | Confirmed, Active, Open, Approved, Started, Published |
+| **indigo** | Progress, In review, Audit, To do, Processing, Modified |
+| **pink** | Scheduled, Planned, Upcoming, Recurring |
 
 ---
 
-*For related documentation, see [Status Colors](07-semantic-status.md), Neutral Colors and Interaction Colors*
+*For related documentation, see [Status Colors](07-semantic-status.md), [Neutral Colors](04-semantic-neutral.md) and [Interaction Colors](06-semantic-interaction.md).*

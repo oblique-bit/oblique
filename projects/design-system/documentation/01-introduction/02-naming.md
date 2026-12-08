@@ -2,7 +2,7 @@
 
 **Purpose**: Naming standards and patterns for design tokens  
 **Audience**: Design system maintainers, developers, designers  
-**Related**: [Architecture](01-architecture.md) | [Token Types](../02-token-tiers/00-overview.md)
+**Related**: [Architecture](01-architecture.md) | [Token Types](../05-reference/02-token-types.md)
 
 ---
 
@@ -22,23 +22,10 @@ ob.{component_level}.{component}.{type}.{property}.{variant}.{state}
 
 **Global Token Pattern:**
 ```
-ob.g.{type}.{property}.{variant}
+ob.g.mode_collection.{mode_collection}.{...path}
 ```
 
-The `{type}` segment identifies the token's data type (`color`, `dimension`, `typography`, etc.) and must be present in every token path. For the full list of valid types, their mapping to `$type` in JSON, and tooling compatibility, see [Token Types](../02-token-tiers/00-overview.md).
-
-### **Standard Token Hierarchy**
-```
-ob.s.type.component.property.variant.state
-│  │  │    │         │        │       │
-│  │  │    │         │        │       └─ State (hover, focus, active)
-│  │  │    │         │        └─ Variant (primary, secondary, etc.)
-│  │  │    │         └─ Property (bg, fg, border, etc.)
-│  │  │    └─ Component (button, input, etc.)
-│  │  └─ Type (color, dimension, etc.)
-│  └─ Level (s1, s2, s for semantic layers)
-└─ Design System prefix
-```
+The `{type}` segment identifies the token's data type (`color`, `dimension`, `typography`, etc.) and must be present in every token path. For the full list of valid types, their mapping to `$type` in JSON, and tooling compatibility, see [Token Types](../05-reference/02-token-types.md).
 
 ---
 
@@ -46,16 +33,16 @@ ob.s.type.component.property.variant.state
 
 ### **Core Rules**
 1. **Singular naming** - Use `color` not `colors`
-2. **Lowercase only** - All segments lowercase (exception: Tokens Studio `$type` values — see [Tokens Studio `$type` Exceptions](#tokens-studio-type-exceptions) below)
-3. **Hyphen separation** - Connect compound words with hyphens in file paths
+2. **Lowercase only** - All segments lowercase (exception: Tokens Studio `$type` values, see [Tokens Studio `$type` Exceptions](#tokens-studio-type-exceptions) below)
+3. **Underscores in folder and file names** - Folders and files also join words with underscores (for example `01_global/mode_collection`, `03_semantic/color/s1_lightness`)
 4. **Underscore compounds** - Use underscores for multi-word identifiers within tokens
 5. **Two words max** - Keep compound terms concise
 6. **Hierarchical order** - Follow established segment order
 7. **Reference hierarchy** - Follow proper reference chain (`Component → Semantic → Primitive`), with `ob.g.*` tokens being the exception
 
-### **Tokens Studio `$type` Exceptions** {#tokens-studio-type-exceptions}
+### **Tokens Studio `$type` Exceptions**
 
-The `$type` field in token JSON files is controlled by **Tokens Studio conventions**, not Oblique naming rules. These identifiers must match exactly what Tokens Studio expects — changing them to snake_case will cause the token to fall back to `other` type, breaking Figma export.
+The `$type` field in token JSON files is controlled by **Tokens Studio conventions**, not Oblique naming rules. These identifiers must match exactly what Tokens Studio expects: changing them to snake_case will cause the token to fall back to `other` type, breaking Figma export.
 
 > **Do not rename `$type` values during naming consistency cleanup.** Only token path segments are in scope for renaming.
 
@@ -63,7 +50,7 @@ Tokens Studio uses camelCase for all unofficial type identifiers, which the DTCG
 
 | `$type` value | Figma output | Rename? |
 |---|---|---|
-| `boxShadow` | **Effect Style** — must be exactly `boxShadow` | never |
+| `boxShadow` | **Effect Style**: must be exactly `boxShadow` | never |
 | `fontFamilies` | String variable | never |
 | `fontSizes` | Number variable | never |
 | `fontWeights` | Number variable | never |
@@ -74,10 +61,10 @@ Tokens Studio uses camelCase for all unofficial type identifiers, which the DTCG
 | `textDecoration` | String variable | never |
 | `borderRadius` | Number variable | never |
 | `borderWidth` | Number variable | never |
-| `cubicBezier` | Not exported | never |
+| `cubicBezier` | No Figma variable type | never |
 | `composition` | Not exported (plugin-only) | never |
 
-**`boxShadow` is particularly critical**: Tokens Studio exports `boxShadow` tokens as Figma **Effect Styles**, not Variables. If the `$type` is changed (e.g. to `box_shadow`), Tokens Studio does not recognise it and the Effect Style is not created. The path segment for shadow tokens uses `shadow` (snake_case) while the `$type` remains `boxShadow` — this is the documented mapping, not an error.
+**`boxShadow` is particularly critical**: Tokens Studio exports `boxShadow` tokens as Figma **Effect Styles**, not Variables. If the `$type` is changed (e.g. to `box_shadow`), Tokens Studio does not recognise it and the Effect Style is not created. The path segment for shadow tokens uses `shadow` (snake_case) while the `$type` remains `boxShadow`. This is the documented mapping, not an error.
 
 The token **path segment** for these types follows Oblique's snake_case rule as normal. Only the `$type` value is exempt:
 
@@ -115,22 +102,6 @@ Here `shadow` (path segment) is snake_case per Oblique convention; `boxShadow` (
 - **Examples**: `ob.h.link.color.hover`, `ob.c.{component}.border.focus`
 - **Rule**: Describe *component-specific styling*
 
-#### **Consumer Usage Names (Token-Safe)**
-For usage-facing naming that is read by system consumers, prefer concise underscore identifiers.
-
-- **Pattern**: `{usage_name}` using lowercase + underscore
-- **Example usage names** (for a component with multiple presentation contexts): `static`, `component`, `inline_text`
-- **Rule**: Keep technical variable modes and implementation details out of the primary usage label.
-
-For backward compatibility, existing technical token paths may still use legacy segment names.
-When this happens, document the mapping explicitly:
-
-- `static` -> `ob.c.{component}.static.*`
-- `component` -> `ob.c.{component}.component.*`
-- `inline_text` -> `ob.c.{component}.inline_text.*`
-
-> **`inline_text` spacing note**: The horizontal gap between the icon and adjacent text is provided by a literal space character inserted by the consumer (`<ob-icon/> label`). This spacing is font-metric-driven (space glyph width) and cannot be tokenized. Token-driven gap control would require a flex container, which changes the layout contract from inline to block—not appropriate for inline text flow.
-
 ---
 
 ## **Primitive vs Semantic Naming**
@@ -138,7 +109,7 @@ When this happens, document the mapping explicitly:
 **Primitive = Appearance** → Describe *what it looks like*  
 **Semantic = Intent** → Describe *why it's used*
 
-This separation ensures clean abstraction levels and future-proof naming:
+This separation keeps the abstraction levels clean and the names future-proof:
 
 ### **Correct Pattern**
 ```
@@ -163,39 +134,24 @@ ob.c.{component}.bg.secondary → references neutral.no_color (component usage)
 
 ## **Compound Units System**
 
-Design tokens use compound units (multi-word identifiers) with underscores for consistency across Token Studio, Figma Variables, and CSS output.
-
-### **Current Format (Underscore)**
-| Token Format | CSS Format |
-|-------------|------------|
-| `contrast_high` | `contrast_high` |
-| `contrast_medium` | `contrast_medium` |
-| `contrast_low` | `contrast_low` |
-| `inversity_normal` | `inversity_normal` |
-| `inversity_flipped` | `inversity_flipped` |
-
-### **Benefits**
-- **Consistent naming** across Token Studio, Figma, and CSS
-- **No transformation complexity** between platforms
-- **Predictable token names** for developers
-- **Cross-platform compatibility** maintained
+Design tokens use compound units (multi-word identifiers) joined with underscores, for example `contrast_high` or `inversity_normal`. The names are the same in Tokens Studio and in Figma.
 
 ### **Key Compound Categories**
 
 #### **Semantic Compounds**
 - `inversity_normal` / `inversity_flipped`
-- `emphasis_high` / `emphasis_low`
+- `emphasis_high` / `emphasis_low` / `emphasis_none`
 - `contrast_highest` / `contrast_high` / `contrast_medium` / `contrast_low`
 
 #### **State Compounds**
-- `bg_hover` / `bg_focus` / `bg_active`
-- `fg_hover` / `fg_focus` / `fg_disabled`
+- `bg_disabled` / `fg_disabled`
+- `fg_visited`
 
-#### **Property Compounds** (token path segments — snake_case)
+#### **Property Compounds** (token path segments, snake_case)
 - `border_radius` / `font_family` / `font_size` / `font_weight`
 - `line_height` / `letter_spacing` / `text_decoration`
 
-> These are **path segment** names, not `$type` values. The corresponding `$type` values use Tokens Studio's camelCase convention (`lineHeights`, `letterSpacing`, etc.) — see [Tokens Studio `$type` Exceptions](#tokens-studio-type-exceptions).
+> These are **path segment** names, not `$type` values. The corresponding `$type` values use Tokens Studio's camelCase convention (`lineHeights`, `letterSpacing`, etc.). See [Tokens Studio `$type` Exceptions](#tokens-studio-type-exceptions).
 
 ---
 
@@ -208,6 +164,7 @@ ob.s.color.interaction.fg.contrast_low.inversity_normal → {ob.s2.color.interac
 ob.s2.color.interaction.fg.contrast_low.inversity_normal → {ob.s1.color.interaction.emphasis_low.fg.contrast_low.inversity_normal}
 ob.s1.color.interaction.emphasis_low.fg.contrast_low.inversity_normal → {ob.p.color.cobalt.600}
 ```
+The S2 and S1 steps show the values in the emphasis mode `low` and the lightness mode `light`.
 
 ### **Invalid Reference Patterns**
 ```
@@ -218,50 +175,36 @@ ob.s2.color.interaction.fg.contrast_low.inversity_normal → {ob.s.color.interac
 
 ### **Global Token Exception**
 ```
-ob.s.dimension.dynamic.ui_scale.element.md.px → roundTo({ob.p.dimension.px.8} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 2) * 1px
+ob.s.dimension.dynamic.ui_scale.element.md.px → roundTo({ob.p.dimension.px.8} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)
 ```
-A semantic token may reference a global token (`ob.g.*`) directly alongside a primitive, in the same formula — global tokens are the one exception to the reference hierarchy, referenceable from any layer.
+A semantic token may reference a global token (`ob.g.*`) next to a primitive, in the same formula. Only the semantic tier does this: component and HTML tokens never use `ob.g` multipliers.
 
 ---
 
-## **Style Dictionary Integration**
+## **Names in Figma and Code**
 
-Style Dictionary preserves the underscore format in CSS variables, eliminating transformation complexity:
-
-### **CSS Variable Output**
-```scss
-/* Correct: Underscore format preserved */
-a {
-  color: var(--ob-h-link-color-default);
-  outline-color: var(--ob-s-color-interaction-focus_ring-inversity_normal);
-}
-```
-
-### **Token Studio → CSS Consistency**
-- **Token Studio**: `ob.s.color.neutral.fg.contrast_high.inversity_normal`
-- **Figma Variable**: `ob.s.color.neutral.fg.contrast_high.inversity_normal`  
-- **CSS Variable**: `--ob-s-color-neutral-fg-contrast_high-inversity_normal`
-
-Only the path separators change (`.` to `-`), while compound identifiers remain unchanged.
+- **Token (JSON, Tokens Studio)**: `ob.s.color.neutral.fg.contrast_high.inversity_normal`
+- **Figma variable**: the same path with `/` instead of `.`, for example `ob/s/color/neutral/fg/contrast_high/inversity_normal`. Figma shows each segment as a group. For the color variables, see also [Principles: Exceptions](00-principles.md#exceptions).
+- **Later, in code**: developers will use the tokens as CSS custom properties, for example `--ob-s-color-neutral-fg-contrast_high-inversity_normal`.
 
 ---
 
 ## **Category-Specific Naming**
 
 ### **Color Tokens**
-- **Structure**: `ob.{layer}.color.{color_name}.{shade}`
+- **Structure**: primitives `ob.p.color.{color_name}.{shade}`; semantic `ob.s.color.{family}.{property}.{level}.{inversity}`
 - **Examples**: `ob.p.color.red.500`, `ob.s.color.neutral.fg.contrast_high.inversity_normal`
-- **Modes**: Handled through S1 lightness layer (light/dark)
+- **Modes**: lightness (light/dark) through S1; emphasis (high/low) through S2, for interaction tokens only
 
 ### **Dimension Tokens**  
 - **Structure**: `ob.{layer}.dimension.{size_name}`
 - **Examples**: `ob.p.dimension.px.16`, `ob.s.dimension.dynamic.ui_scale.element.md.px`
-- **Modes**: Handled through ui_scale modes (sm/md/lg)
+- **Modes**: ui_scale (sm/md/lg), density (compact/standard/spacious), typography_context (interface/prose) and viewport
 
 ### **Typography Tokens**
 - **Structure**: `ob.{layer}.typography.{property}.{variant}`
-- **Examples**: `ob.p.font_size_unitless.400`, `ob.h.typography.context.h1.font_size`
-- **Modes**: Handled through typography-context (interface/prose)
+- **Examples**: `ob.s.typography.scale.dynamic.font_size.lg`, `ob.h.typography.context.h1.font_size`
+- **Modes**: ui_scale (sm/md/lg) and typography_context (interface/prose)
 
 ---
 
@@ -285,7 +228,3 @@ Only the path separators change (`.` to `-`), while compound identifiers remain 
 - **Component tokens** should reference semantic tokens, not primitives
 - **Primitive names** should describe visual characteristics
 - **Reference chains** should follow established hierarchy patterns
-
----
-
-*Token naming conventions ensure consistency, maintainability, and clarity across the entire design system.*

@@ -1,479 +1,127 @@
 # Interaction Colors Documentation
 
-Interaction colors provide visual feedback for user interactions and establish clear states for all interactive elements in the Oblique Next Design System. They communicate hover, focus, active, visited, and disabled states across buttons, links, and other actionable components.
-
-## Token Structure
-
-```
-ob.s1.color.interaction.{emphasis_level}.{element_type}.{contrast_level}.{inversity_variation}
-```
-
-### Emphasis Levels
-- `emphasis_high` - High emphasis interactions (primary actions, main CTAs)
-- `emphasis_low` - Low emphasis interactions (secondary actions, supporting elements)
-
-### Element Types
-- `bg` - Background colors for interactive elements
-- `fg` - Foreground colors for interactive text/icons
-- `border` - Border colors for interactive elements
-- `fg_visited` - Colors for visited links
-- `fg_disabled` - Colors for disabled interactive foregrounds
-- `bg_disabled` - Colors for disabled interactive backgrounds
-
-### Contrast Levels
-- `contrast_high` - High contrast for primary interactions
-- `contrast_medium` - Medium contrast for secondary interactions
-- `contrast_low` - Low contrast for subtle interactions
-
-### Inversity Variations
-- `inversity_normal` - Standard light mode
-- `inversity_flipped` - Dark mode / inverted contexts
-
-### The S2 (Emphasis-Resolved) Tier
-Component code more commonly consumes the emphasis-resolved tier: `ob.s2.color.interaction.{fg|bg}.{contrast_high|contrast_medium|contrast_low}.{inversity_variation}` and `ob.s2.color.interaction.border.{strong|medium|subtle}.{inversity_variation}`. Unlike S1, emphasis is not a path segment at S2 — the same token name resolves to a different value depending on which emphasis mode (high or low) is active for that part of the UI, the same way a lightness-mode token resolves differently under light vs. dark without "light" or "dark" appearing in its name. S2 does not define `fg_visited`, `fg_disabled`, or `bg_disabled` — component code references those S1 tokens directly for visited-link and disabled styling.
-
-## High Emphasis Interactions
-
-High emphasis interactions are used for primary actions, main call-to-action buttons, and the most important interactive elements that should draw user attention.
-
-### Background Colors (`bg`)
-| Contrast Level | Light Mode | Dark Mode | Usage |
-|----------------|-------------|------------|-------|
-| `contrast_high` | `#AACAE6` | `#255069` | Primary button backgrounds |
-| `contrast_medium` | `#D3DEE9` | `#236487` | Secondary button backgrounds |
-| `contrast_low` | `#F3F4F5` | `#2379A4` | Subtle interactive backgrounds |
-
-### Foreground Colors (`fg`)
-| Contrast Level | Light Mode | Dark Mode | Usage |
-|----------------|-------------|------------|-------|
-| `contrast_high` | `#255069` | `#FFFFFF` | Primary link text, main CTAs |
-| `contrast_medium` | `#236487` | `#F3F4F5` | Secondary link text |
-| `contrast_low` | `#2379A4` | `#D3DEE9` | Subtle interactive text |
-
-### Border Colors (`border`)
-| Strength | Light Mode | Dark Mode | Usage |
-|----------------|-------------|------------|-------|
-| `strong` | `#236487` | `#FFFFFF` | Primary interactive borders |
-| `medium` | `#2379A4` | `#D3DEE9` | Secondary interactive borders |
-| `subtle` | `#2E8FBF` | `#AACAE6` | Subtle interactive borders |
-
-### Other States
-| State | Token | Light Mode | Dark Mode | Usage |
-|-------|-------|-------------|------------|-------|
-| Visited | `fg_visited.contrast_high` | `#312E81` | `#EEF2FF` | Visited link indicator |
-| Disabled foreground | `fg_disabled.contrast_low` | `#131B22` at 40% opacity | `#FFFFFF` at 40% opacity | Disabled state text |
-| Disabled background | `bg_disabled.solid` | `#131B22` at 10% opacity | `#ACB4BD` | Disabled state fill |
-
-## Low Emphasis Interactions
-
-Low emphasis interactions are used for secondary actions, supporting links, and interactive elements that should be present but not compete with primary actions.
-
-### Background Colors (`bg`)
-| Contrast Level | Light Mode | Dark Mode | Usage |
-|----------------|-------------|------------|-------|
-| `contrast_high` | `#ACB4BD` | `#263645` | Secondary button backgrounds |
-| `contrast_medium` | `#DFE4E9` | `#2F4356` | Tertiary button backgrounds |
-| `contrast_low` | `#F0F4F7` | `#46596B` | Subtle interactive surfaces |
-
-### Foreground Colors (`fg`)
-| Contrast Level | Light Mode | Dark Mode | Usage |
-|----------------|-------------|------------|-------|
-| `contrast_high` | `#1C2834` | `#F0F4F7` | Secondary text links |
-| `contrast_medium` | `#263645` | `#DFE4E9` | Supporting interactive text |
-| `contrast_low` | `#2F4356` | `#ACB4BD` | Subtle interactive elements |
-
-### Border Colors (`border`)
-| Strength | Light Mode | Dark Mode | Usage |
-|----------------|-------------|------------|-------|
-| `strong` | `#131B22` | `#F0F4F7` | Secondary interactive borders |
-| `medium` | `#1C2834` | `#DFE4E9` | Tertiary interactive borders |
-| `subtle` | `#263645` | `#ACB4BD` | Subtle interactive borders |
-
-### Other States
-| State | Token | Light Mode | Dark Mode | Usage |
-|-------|-------|-------------|------------|-------|
-| Visited | `fg_visited.contrast_high` | `#312E81` | `#EEF2FF` | Visited secondary links |
-| Disabled foreground | `fg_disabled.contrast_low` | `#131B22` at 40% opacity | `#F0F4F7` | Disabled state text |
-| Disabled background | `bg_disabled.solid` | `#131B22` at 10% opacity | `#ACB4BD` | Disabled state fill |
-
-## Component Applications
-
-These examples reference the S2 contrast-level tokens for base, hover, and active styling, and the S1 tokens for visited and disabled styling. A hover or active state is expressed by moving to a different contrast step of the same token, not by a dedicated hover/active token.
-
-### Primary Button
-```scss
-.btn-primary {
-  // Default state
-  background-color: var(--ob-s2-color-interaction-bg-contrast_high-inversity_normal);
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-
-  // Hover state
-  &:hover {
-    background-color: var(--ob-s2-color-interaction-bg-contrast_medium-inversity_normal);
-  }
-
-  // Focus state
-  &:focus {
-    outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-    outline-offset: 2px;
-  }
-
-  // Active state
-  &:active {
-    background-color: var(--ob-s2-color-interaction-bg-contrast_low-inversity_normal);
-  }
-
-  // Disabled state
-  &:disabled {
-    background-color: var(--ob-s1-color-interaction-emphasis_high-bg_disabled-solid-inversity_normal);
-    color: var(--ob-s1-color-interaction-emphasis_high-fg_disabled-contrast_low-inversity_normal);
-    cursor: not-allowed;
-  }
-}
-```
-
-### Secondary Button
-```scss
-.btn-secondary {
-  // Default state
-  background-color: var(--ob-s2-color-interaction-bg-contrast_high-inversity_normal);
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-  border: 1px solid var(--ob-s2-color-interaction-border-medium-inversity_normal);
-
-  // Hover state
-  &:hover {
-    background-color: var(--ob-s2-color-interaction-bg-contrast_medium-inversity_normal);
-  }
-
-  // Focus state
-  &:focus {
-    outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-    outline-offset: 2px;
-  }
-
-  // Active state
-  &:active {
-    background-color: var(--ob-s2-color-interaction-bg-contrast_low-inversity_normal);
-  }
-
-  // Disabled state
-  &:disabled {
-    background-color: var(--ob-s1-color-interaction-emphasis_low-bg_disabled-solid-inversity_normal);
-    color: var(--ob-s1-color-interaction-emphasis_low-fg_disabled-contrast_low-inversity_normal);
-    border-color: var(--ob-s1-color-interaction-emphasis_low-fg_disabled-contrast_low-inversity_normal);
-  }
-}
-```
-
-### Primary Link
-```scss
-.link-primary {
-  // Default state
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-  text-decoration: underline;
-  text-decoration-color: var(--ob-s2-color-interaction-fg-contrast_medium-inversity_normal);
-
-  // Hover state
-  &:hover {
-    color: var(--ob-s2-color-interaction-fg-contrast_medium-inversity_normal);
-    text-decoration-color: var(--ob-s2-color-interaction-fg-contrast_medium-inversity_normal);
-  }
-
-  // Focus state
-  &:focus {
-    outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-    outline-offset: 2px;
-  }
-
-  // Active state
-  &:active {
-    color: var(--ob-s2-color-interaction-fg-contrast_low-inversity_normal);
-  }
-
-  // Visited state
-  &:visited {
-    color: var(--ob-s1-color-interaction-emphasis_high-fg_visited-contrast_high-inversity_normal);
-    text-decoration-color: var(--ob-s1-color-interaction-emphasis_high-fg_visited-contrast_medium-inversity_normal);
-  }
-}
-```
-
-### Secondary Link
-```scss
-.link-secondary {
-  // Default state
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-  text-decoration: underline;
-  text-decoration-color: var(--ob-s2-color-interaction-fg-contrast_medium-inversity_normal);
-
-  // Hover state
-  &:hover {
-    color: var(--ob-s2-color-interaction-fg-contrast_medium-inversity_normal);
-  }
-
-  // Focus state
-  &:focus {
-    outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-    outline-offset: 2px;
-  }
-
-  // Active state
-  &:active {
-    color: var(--ob-s2-color-interaction-fg-contrast_low-inversity_normal);
-  }
-
-  // Visited state
-  &:visited {
-    color: var(--ob-s1-color-interaction-emphasis_low-fg_visited-contrast_high-inversity_normal);
-  }
-}
-```
-
-### Form Controls
-```scss
-.form-input {
-  // Default state
-  background-color: var(--ob-s2-color-interaction-bg-contrast_high-inversity_normal);
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-  border: 1px solid var(--ob-s2-color-interaction-border-medium-inversity_normal);
-
-  // Focus state
-  &:focus {
-    border-color: var(--ob-s2-color-interaction-border-strong-inversity_normal);
-    outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-    outline-offset: 1px;
-  }
-
-  // Disabled state
-  &:disabled {
-    background-color: var(--ob-s1-color-interaction-emphasis_low-bg_disabled-solid-inversity_normal);
-    color: var(--ob-s1-color-interaction-emphasis_low-fg_disabled-contrast_low-inversity_normal);
-    border-color: var(--ob-s1-color-interaction-emphasis_low-fg_disabled-contrast_low-inversity_normal);
-  }
-}
-```
-
-### Navigation Items
-```scss
-.nav-item {
-  // Default state
-  color: var(--ob-s2-color-interaction-fg-contrast_medium-inversity_normal);
-
-  // Hover state
-  &:hover {
-    color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-    background-color: var(--ob-s2-color-interaction-bg-contrast_low-inversity_normal);
-  }
-
-  // Active/Current state
-  &.active {
-    color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-    background-color: var(--ob-s2-color-interaction-bg-contrast_medium-inversity_normal);
-  }
-
-  // Focus state
-  &:focus {
-    outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-    outline-offset: 2px;
-  }
-}
-```
-
-## State Guidelines
-
-### Default State
-Use base colors with appropriate emphasis level and contrast for the element's importance in the interface hierarchy.
-
-### Hover State
-- Typically uses a lower contrast step than the default state
-- Should provide clear visual feedback without being overwhelming
-- Apply to all interactive elements except those that are disabled
-
-### Focus State
-- Must be clearly visible and meet accessibility requirements
-- Often uses outline or ring around the element
-- Should be distinct from hover state
-- Critical for keyboard navigation
-
-### Active/Pressed State
-- Uses the lowest contrast step, giving a pressed-in appearance
-- Brief state during click/tap interaction
-- Should feel responsive and immediate
-
-### Visited State
-- Only applies to links
-- Should be distinguishable from unvisited links
-- Uses indigo tones following web conventions
-
-### Disabled State
-- Reduced contrast and saturation
-- Often grayed out appearance
-- Should clearly communicate non-interactive state
-- Must not respond to any interaction events
-
-## Accessibility
-
-### Contrast Requirements
-All interaction colors meet WCAG 2.1 accessibility standards:
-
-- **High contrast combinations**: 7:1 minimum ratio (AAA compliance)
-- **Medium contrast combinations**: 4.5:1 minimum ratio (AA compliance)
-- **Low contrast combinations**: 3:1 minimum ratio (for decorative elements)
-
-### Focus Indicators
-Focus indicators must be clearly visible and meet enhanced contrast requirements:
-- Focus outline must have 3:1 contrast ratio against adjacent colors
-- Focus indicators should be at least 2px thick
-- Use `outline-offset` to ensure focus rings don't obscure content
-
-### Interactive States
-All interactive elements must provide clear state feedback:
-- Hover states should be visually distinct from default
-- Focus states must be keyboard accessible
-- Active states should provide immediate feedback
-- Disabled states should clearly communicate non-interactivity
-
-### Screen Reader Support
-```html
-<!-- Good: Button with proper ARIA attributes -->
-<button 
-  class="btn-primary"
-  aria-describedby="submit-help"
-  disabled
-  aria-disabled="true"
->
-  Submit Form
-</button>
-
-<!-- Good: Link with visited state indication -->
-<a 
-  href="/visited-page" 
-  class="link-primary"
-  aria-describedby="visited-indicator"
->
-  Previously visited link
-  <span id="visited-indicator" class="sr-only">(visited)</span>
-</a>
-```
-
-## Focus Ring Implementation
-
-### CSS vs Figma Brother Tokens
-
-Focus rings are implemented using dedicated sibling tokens that provide the same visual result but use appropriate technology for each platform:
-
-**CSS Implementation:**
-```scss
-.interactive-element:focus {
-  outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-  outline-offset: 2px;
-}
-```
-
-**Token Reference:**
-- `ob.s.border.focus_ring` - CSS implementation using border token type
-- `ob.s.shadow.focus` - Figma implementation using boxShadow token type (planned)  
-- `ob.s1.color.interaction.focus_ring` - Shared color for both implementations
-
-### Implementation Guidelines
-
-**For Developers:**
-- Use `ob.s.border.focus_ring` with CSS `outline` property
-- Apply to all focusable interactive elements
-- Include `outline-offset` for better visual separation
-- Never use `outline: none` without alternative focus indication
-
-**For Designers:**
-- Use `ob.s.shadow.focus` as drop shadow effect in Figma (planned)
-- Apply to focus state variants of interactive components
-- Maintains visual consistency with CSS implementation
-- Both tokens reference the same underlying color values
-
-### Accessibility Compliance
-
-Focus rings ensure keyboard navigation accessibility:
-- Meet WCAG 2.1 contrast requirements (3:1 minimum against adjacent colors)
-- Provide clear visual indication of keyboard focus
-- Consistent across all interactive elements
-- Never suppress without providing alternative focus indication
-
-```scss
-/* Proper focus implementation */
-.button:focus {
-  outline: var(--ob-s-border-focus_ring-inversity_normal-width) var(--ob-s-border-focus_ring-inversity_normal-style) var(--ob-s-border-focus_ring-inversity_normal-color);
-  outline-offset: 2px;
-}
-
-/* Focus with custom styling */
-.custom-focus:focus {
-  outline: 2px solid var(--ob-s1-color-interaction-focus_ring-inversity_normal);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-```
-
-## Mode Integration
-
-### Automatic Adaptation
-Interaction colors automatically adapt to lightness mode changes through inversity variations:
-
-```scss
-/* Light mode context */
-.mode-light .btn-primary {
-  background-color: var(--ob-s2-color-interaction-bg-contrast_high-inversity_normal);
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-}
-
-/* Dark mode context */
-.mode-dark .btn-primary {
-  background-color: var(--ob-s2-color-interaction-bg-contrast_high-inversity_flipped);
-  color: var(--ob-s2-color-interaction-fg-contrast_high-inversity_flipped);
-}
-```
-
-### Context-Aware Implementation
-```scss
-.interactive-element {
-  /* Base styles that work in any context */
-  --interaction-fg: var(--ob-s2-color-interaction-fg-contrast_high-inversity_normal);
-  --interaction-bg: var(--ob-s2-color-interaction-bg-contrast_high-inversity_normal);
-  
-  color: var(--interaction-fg);
-  background-color: var(--interaction-bg);
-  
-  /* Automatically adapts when inversity context changes */
-  .inversity_flipped & {
-    --interaction-fg: var(--ob-s2-color-interaction-fg-contrast_high-inversity_flipped);
-    --interaction-bg: var(--ob-s2-color-interaction-bg-contrast_high-inversity_flipped);
-  }
-}
-```
-
-## standard practices
-
-### Emphasis Hierarchy
-- Use high emphasis for primary actions (main CTAs, submit buttons)
-- Use low emphasis for secondary actions (cancel buttons, supporting links)
-- Don't mix emphasis levels arbitrarily - maintain consistent hierarchy
-
-### Interaction Feedback
-- Always provide hover feedback for interactive elements
-- Ensure focus states are clearly visible for keyboard users
-- Use active states for immediate click/tap feedback
-- Implement visited states for navigation links
-
-### Performance Considerations
-- Use CSS custom properties for efficient mode switching
-- Implement interaction states with CSS pseudo-classes
-- Avoid JavaScript for basic interaction state management
-- Use the browser's built-in accessibility features
-
-### Testing
-- Test all interaction states across different modes
-- Verify keyboard navigation with focus indicators
-- Check contrast ratios with accessibility tools
-- Validate with screen readers and assistive technologies
+Interaction colors are for interactive elements: buttons, links, form controls and other focusable elements. They cover the resting look, hover and active feedback, visited links, the disabled look and the focus ring.
+
+- Do not use them for static decoration.
+- Do not use them to communicate status: use the [status colors](07-semantic-status.md).
+
+## Modes and reference chain
+
+Use the `ob.s` tokens only. Two modes apply:
+
+- **Lightness** (light, dark): all interaction tokens.
+- **Emphasis** (high, low): only the 18 `fg`, `bg` and `border` tokens. `high` (base mode) is saturated steel blue, for content areas, forms and primary actions. `low` is near-neutral cobalt, for passive zones such as headers, footers and sidebars.
+
+The chain behind the `ob.s` tokens:
+
+- `fg`, `bg`, `border`: `ob.s` -> S2 (`ob.s2`, emphasis high/low) -> S1 (`ob.s1`, lightness light/dark) -> primitive (`ob.p.color...`).
+- `emphasis_none`, `visited`, `focus_ring`: `ob.s` -> S1 -> primitive. The emphasis mode never reaches them.
+
+In Figma, set the mode on a frame. Later, in code, the classes `.ob-lightness-dark` and `.ob-emphasis-low` activate the modes. Light and high are the base modes and have no class. More in [Emphasis Mode](../../04-modes/02-emphasis.md) and [Lightness Mode](../../04-modes/01-lightness.md).
+
+## Token structure
+
+| Group | Pattern | Emphasis mode |
+|---|---|---|
+| Foreground | `ob.s.color.interaction.fg.<contrast>.<inversity>` | yes |
+| Background | `ob.s.color.interaction.bg.<contrast>.<inversity>` | yes |
+| Border | `ob.s.color.interaction.border.<strength>.<inversity>` | yes |
+| No emphasis | `ob.s.color.interaction.emphasis_none.<group>...` | no |
+| Visited | `ob.s.color.interaction.visited.fg.<contrast>.<inversity>` | no |
+| Focus ring | `ob.s.color.interaction.focus_ring.<inversity>` | no |
+
+- `<contrast>`: `contrast_high`, `contrast_medium`, `contrast_low`. `<strength>`: `strong`, `medium`, `subtle`.
+- `<inversity>`: `inversity_normal` is the standard surface of the current lightness mode. `inversity_flipped` is an inverse surface inside the same lightness mode, for example a dark band on a light page. Inversity is not dark mode.
+
+## States
+
+The token JSON has no separate token for hover or active. A state uses another contrast step of the same group.
+
+| State | Tokens |
+|---|---|
+| Enabled, hover, active | A contrast step of `fg`, `bg` or `border`. Example, the HTML link: `ob.h.link.color.default` uses `fg.contrast_medium`, `ob.h.link.color.hover` uses `fg.contrast_low`, `ob.h.link.color.active` uses `fg.contrast_high`. |
+| Visited | `ob.s.color.interaction.visited.fg...` (indigo). `ob.h.link.color.visited` uses `visited.fg.contrast_low`. |
+| Disabled | `ob.s.color.interaction.emphasis_none.fg_disabled...` and `...emphasis_none.bg_disabled...` (`solid` and `opacity`). |
+| Focus | `ob.s.color.interaction.focus_ring.<inversity>` (purple) is the ring color. The complete focus ring (color, width, style) is `ob.s.border.focus_ring.<inversity>`: see [Border Tokens](../03-border.md). |
+
+## No emphasis: `emphasis_none`
+
+`emphasis_none` has no S2 entry, so it looks the same in high and low emphasis. Use it for the disabled look and for neutral interactive surfaces: cards, table rows, menu items and tags that need hover and active feedback but no emphasis. Disabled is not low emphasis. The `emphasis_none` tokens are separate from emphasis low, but today they have the same values.
+
+## Values
+
+Each table lists the `ob.s` tokens and the primitive each token resolves to. The tables are built from the token JSON.
+
+### Foreground, background and border (emphasis mode)
+
+| Token | High, light | High, dark | Low, light | Low, dark |
+|---|---|---|---|---|
+| `ob.s.color.interaction.fg.contrast_high.inversity_normal` | `ob.p.color.steelblue.800` | `ob.p.color.basic.white` | `ob.p.color.cobalt.800` | `ob.p.color.cobalt.50` |
+| `ob.s.color.interaction.fg.contrast_high.inversity_flipped` | `ob.p.color.basic.white` | `ob.p.color.steelblue.800` | `ob.p.color.cobalt.50` | `ob.p.color.cobalt.800` |
+| `ob.s.color.interaction.fg.contrast_medium.inversity_normal` | `ob.p.color.steelblue.700` | `ob.p.color.steelblue.50` | `ob.p.color.cobalt.700` | `ob.p.color.cobalt.100` |
+| `ob.s.color.interaction.fg.contrast_medium.inversity_flipped` | `ob.p.color.steelblue.50` | `ob.p.color.steelblue.700` | `ob.p.color.cobalt.100` | `ob.p.color.cobalt.700` |
+| `ob.s.color.interaction.fg.contrast_low.inversity_normal` | `ob.p.color.steelblue.600` | `ob.p.color.steelblue.100` | `ob.p.color.cobalt.600` | `ob.p.color.cobalt.200` |
+| `ob.s.color.interaction.fg.contrast_low.inversity_flipped` | `ob.p.color.steelblue.100` | `ob.p.color.steelblue.600` | `ob.p.color.cobalt.200` | `ob.p.color.cobalt.600` |
+| `ob.s.color.interaction.bg.contrast_high.inversity_normal` | `ob.p.color.steelblue.200` | `ob.p.color.steelblue.800` | `ob.p.color.cobalt.200` | `ob.p.color.cobalt.700` |
+| `ob.s.color.interaction.bg.contrast_high.inversity_flipped` | `ob.p.color.steelblue.800` | `ob.p.color.steelblue.200` | `ob.p.color.cobalt.700` | `ob.p.color.cobalt.200` |
+| `ob.s.color.interaction.bg.contrast_medium.inversity_normal` | `ob.p.color.steelblue.100` | `ob.p.color.steelblue.700` | `ob.p.color.cobalt.100` | `ob.p.color.cobalt.600` |
+| `ob.s.color.interaction.bg.contrast_medium.inversity_flipped` | `ob.p.color.steelblue.700` | `ob.p.color.steelblue.100` | `ob.p.color.cobalt.600` | `ob.p.color.cobalt.100` |
+| `ob.s.color.interaction.bg.contrast_low.inversity_normal` | `ob.p.color.steelblue.50` | `ob.p.color.steelblue.600` | `ob.p.color.cobalt.50` | `ob.p.color.cobalt.500` |
+| `ob.s.color.interaction.bg.contrast_low.inversity_flipped` | `ob.p.color.steelblue.600` | `ob.p.color.steelblue.50` | `ob.p.color.cobalt.500` | `ob.p.color.cobalt.50` |
+| `ob.s.color.interaction.border.strong.inversity_normal` | `ob.p.color.steelblue.700` | `ob.p.color.basic.white` | `ob.p.color.cobalt.900` | `ob.p.color.cobalt.50` |
+| `ob.s.color.interaction.border.strong.inversity_flipped` | `ob.p.color.basic.white` | `ob.p.color.steelblue.700` | `ob.p.color.cobalt.50` | `ob.p.color.cobalt.900` |
+| `ob.s.color.interaction.border.medium.inversity_normal` | `ob.p.color.steelblue.600` | `ob.p.color.steelblue.100` | `ob.p.color.cobalt.800` | `ob.p.color.cobalt.100` |
+| `ob.s.color.interaction.border.medium.inversity_flipped` | `ob.p.color.steelblue.100` | `ob.p.color.steelblue.600` | `ob.p.color.cobalt.100` | `ob.p.color.cobalt.800` |
+| `ob.s.color.interaction.border.subtle.inversity_normal` | `ob.p.color.steelblue.500` | `ob.p.color.steelblue.200` | `ob.p.color.cobalt.700` | `ob.p.color.cobalt.200` |
+| `ob.s.color.interaction.border.subtle.inversity_flipped` | `ob.p.color.steelblue.200` | `ob.p.color.steelblue.500` | `ob.p.color.cobalt.200` | `ob.p.color.cobalt.700` |
+
+### No emphasis (`emphasis_none`)
+
+| Token | Light | Dark |
+|---|---|---|
+| `ob.s.color.interaction.emphasis_none.bg.contrast_high.inversity_normal` | `ob.p.color.cobalt.200` | `ob.p.color.cobalt.700` |
+| `ob.s.color.interaction.emphasis_none.bg.contrast_high.inversity_flipped` | `ob.p.color.cobalt.700` | `ob.p.color.cobalt.200` |
+| `ob.s.color.interaction.emphasis_none.bg.contrast_medium.inversity_normal` | `ob.p.color.cobalt.100` | `ob.p.color.cobalt.600` |
+| `ob.s.color.interaction.emphasis_none.bg.contrast_medium.inversity_flipped` | `ob.p.color.cobalt.600` | `ob.p.color.cobalt.100` |
+| `ob.s.color.interaction.emphasis_none.bg.contrast_low.inversity_normal` | `ob.p.color.cobalt.50` | `ob.p.color.cobalt.500` |
+| `ob.s.color.interaction.emphasis_none.bg.contrast_low.inversity_flipped` | `ob.p.color.cobalt.500` | `ob.p.color.cobalt.50` |
+| `ob.s.color.interaction.emphasis_none.fg.contrast_high.inversity_normal` | `ob.p.color.cobalt.800` | `ob.p.color.cobalt.50` |
+| `ob.s.color.interaction.emphasis_none.fg.contrast_high.inversity_flipped` | `ob.p.color.cobalt.50` | `ob.p.color.cobalt.800` |
+| `ob.s.color.interaction.emphasis_none.fg.contrast_medium.inversity_normal` | `ob.p.color.cobalt.700` | `ob.p.color.cobalt.100` |
+| `ob.s.color.interaction.emphasis_none.fg.contrast_medium.inversity_flipped` | `ob.p.color.cobalt.100` | `ob.p.color.cobalt.700` |
+| `ob.s.color.interaction.emphasis_none.fg.contrast_low.inversity_normal` | `ob.p.color.cobalt.600` | `ob.p.color.cobalt.200` |
+| `ob.s.color.interaction.emphasis_none.fg.contrast_low.inversity_flipped` | `ob.p.color.cobalt.200` | `ob.p.color.cobalt.600` |
+| `ob.s.color.interaction.emphasis_none.border.strong.inversity_normal` | `ob.p.color.cobalt.900` | `ob.p.color.cobalt.50` |
+| `ob.s.color.interaction.emphasis_none.border.strong.inversity_flipped` | `ob.p.color.cobalt.50` | `ob.p.color.cobalt.900` |
+| `ob.s.color.interaction.emphasis_none.border.medium.inversity_normal` | `ob.p.color.cobalt.800` | `ob.p.color.cobalt.100` |
+| `ob.s.color.interaction.emphasis_none.border.medium.inversity_flipped` | `ob.p.color.cobalt.100` | `ob.p.color.cobalt.800` |
+| `ob.s.color.interaction.emphasis_none.border.subtle.inversity_normal` | `ob.p.color.cobalt.700` | `ob.p.color.cobalt.200` |
+| `ob.s.color.interaction.emphasis_none.border.subtle.inversity_flipped` | `ob.p.color.cobalt.200` | `ob.p.color.cobalt.700` |
+| `ob.s.color.interaction.emphasis_none.fg_disabled.contrast_low.inversity_normal` | `ob.p.color.cobalt.900` at 40% alpha | `ob.p.color.cobalt.900` at 40% alpha |
+| `ob.s.color.interaction.emphasis_none.fg_disabled.contrast_low.inversity_flipped` | `ob.p.color.cobalt.50` | `ob.p.color.cobalt.50` |
+| `ob.s.color.interaction.emphasis_none.bg_disabled.solid.inversity_normal` | `ob.p.color.cobalt_alpha.100` | `ob.p.color.cobalt_alpha.100` |
+| `ob.s.color.interaction.emphasis_none.bg_disabled.solid.inversity_flipped` | `ob.p.color.cobalt.200` | `ob.p.color.cobalt.200` |
+| `ob.s.color.interaction.emphasis_none.bg_disabled.opacity.inversity_normal` | `ob.p.color.cobalt_alpha.100` | `ob.p.color.cobalt_alpha.100` |
+| `ob.s.color.interaction.emphasis_none.bg_disabled.opacity.inversity_flipped` | `ob.p.color.cobalt_alpha.300` | `ob.p.color.cobalt_alpha.300` |
+
+### Visited
+
+| Token | Light | Dark |
+|---|---|---|
+| `ob.s.color.interaction.visited.fg.contrast_high.inversity_normal` | `ob.p.color.indigo.900` | `ob.p.color.indigo.50` |
+| `ob.s.color.interaction.visited.fg.contrast_high.inversity_flipped` | `ob.p.color.indigo.50` | `ob.p.color.indigo.900` |
+| `ob.s.color.interaction.visited.fg.contrast_medium.inversity_normal` | `ob.p.color.indigo.800` | `ob.p.color.indigo.100` |
+| `ob.s.color.interaction.visited.fg.contrast_medium.inversity_flipped` | `ob.p.color.indigo.100` | `ob.p.color.indigo.800` |
+| `ob.s.color.interaction.visited.fg.contrast_low.inversity_normal` | `ob.p.color.indigo.700` | `ob.p.color.indigo.200` |
+| `ob.s.color.interaction.visited.fg.contrast_low.inversity_flipped` | `ob.p.color.indigo.200` | `ob.p.color.indigo.700` |
+
+### Focus ring
+
+| Token | Light | Dark |
+|---|---|---|
+| `ob.s.color.interaction.focus_ring.inversity_normal` | `ob.p.color.purple.500` | `ob.p.color.purple.400` |
+| `ob.s.color.interaction.focus_ring.inversity_flipped` | `ob.p.color.purple.400` | `ob.p.color.purple.500` |
 
 ---
 
-*For related documentation, see Brand Colors, Neutral Colors, and Status Colors*
+*Related: [Semantic Colors](03-semantic.md), [Neutral Colors](04-semantic-neutral.md), [Status Colors](07-semantic-status.md), [Border Tokens](../03-border.md)*

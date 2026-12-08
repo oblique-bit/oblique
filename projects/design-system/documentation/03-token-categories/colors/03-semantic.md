@@ -8,110 +8,60 @@
 
 ## **Semantic Color Architecture**
 
-The semantic color system is organized into **dimensional layers** and **static values**:
+The semantic color system is organized into **layers** (S1, S2, `ob.s`) and a few **static values**.
 
 ### **File Structure**
 
 ```
 src/lib/themes/03_semantic/color/
-├── s1_lightness/          # Semantic Level 1: Light/Dark mode variations
+├── s1_lightness/          # S1: light/dark mode
 │   ├── light.json         # Light mode colors
 │   └── dark.json          # Dark mode colors
-├── s2_emphasis/           # Semantic Level 2: High/Low emphasis variations
+├── s2_emphasis/           # S2: high/low emphasis
 │   ├── high.json          # High emphasis colors
 │   └── low.json           # Low emphasis colors
-└── compiled.json          # Semantic Level 3: Complete semantic color collection
+└── compiled.json          # ob.s: the complete semantic color set
 ```
 
 ### **Semantic Level System Logic**
 
 #### **S1 - Lightness Semantic Level** (`s1_lightness/`)
 - **Purpose**: Light/dark mode adaptation
-- **Contains**: `neutral`, `interaction`, and `status` categories
+- **Contains**: `neutral`, `interaction`, `status`, `free` and `navigation` categories
 - **Files**: `light.json`, `dark.json`
-- **Inversity**: Each token has flat `inversity_normal` and `inversity_flipped` variants (not a separate semantic level)
+- **Reference**: S1 tokens reference primitives
+- **Inversity**: Most tokens have flat `inversity_normal` and `inversity_flipped` variants (not a separate semantic level)
 - **Example token**: `ob.s1.color.neutral.bg.contrast_high.inversity_normal`
 
 #### **S2 - Emphasis Semantic Level** (`s2_emphasis/`)
-- **Purpose**: High/low emphasis variations for interaction elements  
-- **Contains**: `interaction` category only (buttons, links, form controls)
+- **Purpose**: High/low emphasis for interactive elements
+- **Contains**: The interaction `fg`, `bg` and `border` tokens only
 - **Files**: `high.json`, `low.json`
-- **Reference**: All S2 tokens reference S1 tokens directly
+- **Reference**: All S2 tokens reference S1 tokens
 - **Example token**: `ob.s2.color.interaction.fg.contrast_low.inversity_normal`
 
 #### **ob.s - Semantic Compilation** (`compiled.json`)
 - **Purpose**: Complete, clean collection of all semantic colors
 - **Contains**: All categories (neutral, interaction, status, free, brand, navigation)
 - **File**: `compiled.json`
-- **Reference**: Compiles tokens from S1, S2, and static sources
-- **Usage**: Primary consumption point for component tokens
-- **Inversity**: Flat inversity variants preserved in final compilation (not dimensional)
+- **Reference**: Most tokens reference S1. The 18 interaction `fg`, `bg` and `border` tokens reference S2. Three static tokens reference a primitive directly (see [Static Colors](#static-colors)).
+- **Usage**: The only tier that components and projects use
+- **Inversity**: Flat inversity variants are kept in `ob.s` (not a mode)
 - **Example token**: `ob.s.color.neutral.fg.contrast_highest.inversity_normal`
 
 ---
 
 ## **Static Colors**
 
-Static colors are **non-mode-dependent** values that remain constant across all lightness modes and variations. These are now integrated into the **compiled semantic level**.
+Static colors do not depend on a mode. They are the same in light and dark mode and in every emphasis mode. Three `ob.s` tokens are static: they point straight to a primitive.
 
-### **Brand Colors**
+| Token | Value | Use |
+|---|---|---|
+| `ob.s.color.brand.1` | `{ob.p.color.basic.federal_red}` | Federal identity color (Bundesrot) |
+| `ob.s.color.brand.2` | `{ob.p.color.basic.white}` | Second federal color |
+| `ob.s.color.neutral.no_color` | `{ob.p.color.basic.transparent}` | Transparent elements: hidden borders, transparent backgrounds |
 
-#### **Static Brand**
-```json
-{
-  "ob.s.color.brand": {
-    "$type": "color",
-    "$value": "{ob.p.color.basic.federal_red}",
-    "$description": "Static color to be used in the brand relevant UI elements."
-  }
-}
-```
-
-- **Purpose**: Consistent brand identity
-- **Usage**: Brand elements, logos, primary brand touches  
-- **Behavior**: Never changes with lightness mode
-- **Location**: `src/lib/themes/03_semantic/color/compiled.json`
-
-### **Neutral Utilities**
-
-#### **No Color / Transparent**
-```json
-{
-  "ob.s.color.neutral.no_color": {
-    "$type": "color",
-    "$value": "{ob.p.color.basic.transparent}",
-    "$description": "Static value when no color respectively 0% opacity is needed."
-  }
-}
-```
-
-- **Purpose**: Transparent/invisible elements
-- **Usage**: Hidden borders, transparent backgrounds
-- **Behavior**: Always transparent (0% opacity)
-- **Location**: `src/lib/themes/03_semantic/color/compiled.json`
-
-### **Interaction Colors**
-
-#### **Contrast Levels**
-Interaction colors are not named after a state (`selected`, `enabled`, ...) — they use a visual-weight scale instead, consumed by whichever mode/state the component is in:
-```json
-{
-  "ob.s.color.interaction.fg.contrast_low.inversity_normal": {
-    "$type": "color",
-    "$value": "{ob.s2.color.interaction.fg.contrast_low.inversity_normal}",
-    "$description": "Low contrast foreground for interaction. Use for text and icons in subtle or secondary interactive states."
-  },
-  "ob.s.color.interaction.fg.contrast_high.inversity_normal": {
-    "$type": "color",
-    "$value": "{ob.s2.color.interaction.fg.contrast_high.inversity_normal}",
-    "$description": "High contrast foreground for interaction. Use for text and icons where maximum contrast is required."
-  }
-}
-```
-
-- **Purpose**: Clear selection indication
-- **Usage**: Navigation states, tab selection, tree selection
-- **Behavior**: Static brand color for selected, transparent for unselected
+For the brand tokens, see [Brand Colors](05-semantic-brand.md).
 
 ---
 
@@ -120,49 +70,47 @@ Interaction colors are not named after a state (`selected`, `enabled`, ...) — 
 The semantic color system is organized into these main categories:
 
 ### **Brand Category**
-- **Location**: `src/lib/themes/03_semantic/color/compiled.json` (integrated with final compilation)
-- **Purpose**: Brand identity elements
-- **Includes**: Single brand color for consistent identity
+- **Location**: `compiled.json` only (static, no S1 entry)
+- **Purpose**: Federal identity
+- **Includes**: `brand.1` (federal red) and `brand.2` (white)
 
 ### **Neutral Category**
-- **Location**: L1 semantic level files (`s1_lightness/`) + ob.s compilation (`compiled.json`)
+- **Location**: S1 (`s1_lightness/`) + `ob.s` (`compiled.json`)
 - **Purpose**: Non-interactive UI elements
-- **Includes**: 
+- **Includes**:
   - Background colors (`bg`)
-  - Text colors (`fg`)
+  - Text and icon colors (`fg`)
   - Border colors (`border`)
-  - Surface colors
-  - Utility colors (transparent/no_color)
+  - Shadow colors (`shadow`)
+  - Transparent utility (`no_color`)
 
 ### **Interaction Category**
-- **Location**: L1 semantic level files (`s1_lightness/`) + S2 emphasis (`s2_emphasis/`) + ob.s compilation (`compiled.json`)
+- **Location**: S1 (`s1_lightness/`) + S2 (`s2_emphasis/`) + `ob.s` (`compiled.json`)
 - **Purpose**: Interactive UI elements
+- **Naming**: Tokens are not named after a state (`selected`, `enabled`, ...). They use a contrast scale. The component picks the token for each state.
 - **Includes**:
-  - Button colors
-  - Link colors  
-  - Focus states
-  - Hover states
-  - Active states
-  - Emphasis variations
+  - `fg`, `bg`, `border`: follow the emphasis mode (through S2)
+  - `emphasis_none`: hover and active feedback with no emphasis level (no S2 entry)
+  - `visited`: visited links
+  - `focus_ring`: keyboard focus
 
 ### **Status Category**
-- **Location**: L1 semantic level files (`s1_lightness/`) + ob.s compilation (`compiled.json`)
+- **Location**: S1 (`s1_lightness/`) + `ob.s` (`compiled.json`)
 - **Purpose**: System state communication
 - **Includes**:
-  - Reserved statuses (info, resolved, critical, attention)
-  - Flexible statuses (pending, confirmed, progress, etc.)
-  - Foreground and background variations
+  - Five statuses: `info`, `resolved`, `critical`, `attention`, `fatal`
+  - Foreground and background variations (`fg`, `bg`)
 
 ### **Free Category**
-- **Location**: L1 semantic level files (`s1_lightness/`) + ob.s compilation (`compiled.json`)
+- **Location**: S1 (`s1_lightness/`) + `ob.s` (`compiled.json`)
 - **Purpose**: Colors with no fixed semantic meaning, for project-specific use (tags, categories, data visualization)
 - **Includes**:
-  - Five hues: cobalt, yellow, teal, indigo, pink
+  - Five hues: cobalt, indigo, pink, teal, yellow
   - Foreground and background variations (`fg`, `bg`)
   - No emphasis variations
 
 ### **Navigation Category**
-- **Location**: L1 semantic level files (`s1_lightness/`) + ob.s compilation (`compiled.json`)
+- **Location**: S1 (`s1_lightness/`) + `ob.s` (`compiled.json`)
 - **Purpose**: Navigation elements (top navigation bar, left navigation panel, tabs)
 - **Includes**:
   - Foreground, background and border colors (`fg`, `bg`, `border`)
@@ -171,105 +119,81 @@ The semantic color system is organized into these main categories:
 
 ### **Contrast Levels per Category**
 
-Semantic color tokens use a **contrast scale** (`lowest` → `low` → `medium` → `high` → `highest`) to express visual weight. The number of levels available differs per category by design:
+Semantic color tokens use a **contrast scale** (`lowest` → `low` → `medium` → `high` → `highest`) to express visual weight. The number of levels differs per category:
 
 | Category        | Contrast levels used                              |
 |-----------------|---------------------------------------------------|
 | **Neutral**     | All 5: `lowest`, `low`, `medium`, `high`, `highest` |
 | **Status**      | 4: `low`, `medium`, `high`, `highest`             |
-| **Interaction** | 3 at S1: `low`, `medium`, `high`                  |
+| **Interaction** | 3: `low`, `medium`, `high`                        |
 | **Free**        | 4: `low`, `medium`, `high`, `highest`             |
 
-Currently, the full 5-level scale is provided only for the **Neutral** category (`fg` and `bg`). Status, Interaction and Free use a narrower subset. If the need arises during component development, the scale may be extended for those categories. However, the intent is to keep the number of options deliberately limited to ensure visual consistency across projects through constrained design choices.
+Only the **Neutral** category (`fg` and `bg`) has the full 5-level scale. The number of options is kept small on purpose, so that projects make consistent design choices.
 
 ---
 
 ## **Token Resolution Flow**
 
-### **Layered Token Example**
+### **Layered Token Examples**
+
+Interaction token (light mode, high emphasis):
 ```
-ob.s.color.brand → {ob.p.color.basic.federal_red} → #ff0000
-│
-└─ ob.s (Semantic): Direct static value (federal_red) - no lightness mode, emphasis, or inversity variations
+ob.s.color.interaction.fg.contrast_high.inversity_normal
+└─ S2 (high):  ob.s2.color.interaction.fg.contrast_high.inversity_normal
+   └─ S1 (light): ob.s1.color.interaction.emphasis_high.fg.contrast_high.inversity_normal
+      └─ primitive: ob.p.color.steelblue.800
+```
+
+Neutral token (no S2):
+```
+ob.s.color.neutral.fg.contrast_highest.inversity_normal
+└─ S1: ob.s1.color.neutral.fg.contrast_highest.inversity_normal
+   └─ primitive: ob.p.color.cobalt.900 (light) / ob.p.color.basic.white (dark)
+```
+
+Static token:
+```
+ob.s.color.brand.1 → {ob.p.color.basic.federal_red} → #ff0000
 ```
 
 ### **Inversity as Flat Property**
-- **Not a layer or mode** - inversity is simply a token variant
-- **Available everywhere** - most tokens have both `inversity_normal` and `inversity_flipped`
-- **Component-level choice** - developers choose which inversity variant to use
-- **Simple implementation** - no complex mode switching, just token selection
+- **Not a layer or mode**: inversity is a token variant
+- **Not dark mode**: `inversity_flipped` is a flipped surface inside one lightness mode
+- **Available on most tokens**: most tokens have both `inversity_normal` and `inversity_flipped`
+- **Component-level choice**: the component chooses which inversity variant to use
 
 ---
 
 ## **Usage Guidelines**
 
-### **When to Use Layered Colors (L1/L2/L3)**
-- **UI backgrounds** that should adapt to lightness mode
+### **When to Use Layered Colors (S1/S2)**
+- **UI backgrounds** that should adapt to the lightness mode
 - **Interactive elements** that need emphasis variations
-- **Text colors** that should maintain contrast in all modes
-- **Component colors** that should be themeable
+- **Text colors** that should keep their contrast role in all modes
+- **Component colors** that should follow the modes
 
 ### **When to Use Static Colors**
-- **Brand elements** that must maintain visual identity
+- **Brand elements** that must keep their visual identity
 - **Logo colors** that should never change
 - **Transparent/utility** values that are always the same
-- **Fixed indicators** that need consistent meaning
 
 ### **Anti-Patterns**
-- - **Don't use static colors** for general UI backgrounds
-- - **Don't use layered colors** for brand elements
-- - **Don't mix static and layered** unnecessarily
-- - **Don't create static colors** that could be themed
+- **Don't use static colors** for general UI backgrounds
+- **Don't use layered colors** for brand elements
+- **Don't mix static and layered** without a reason
+- **Don't create static colors** for values that should follow the modes
 
 ---
 
 ## **File Organization Rationale**
 
 ### **Why Separate Files by Layer?**
-1. **Dimensional separation** - Each layer represents a different axis of variation
-2. **Mode-file efficiency** - Only load the relevant mode files
-3. **Figma integration** - Each file corresponds to a Figma variable mode
-4. **Maintenance clarity** - Easy to understand which tokens change together
-
-### **Why Static File Separate?**
-1. **Behavioral difference** - Static colors never change, layered colors do
-2. **Performance** - Static colors can be loaded once and cached
-3. **Semantic clarity** - Clear distinction between themeable and non-themeable
-4. **Maintenance** - Easy to identify which colors are truly fixed
+1. **Dimensional separation**: Each layer represents a different axis of variation
+2. **Figma integration**: Each file corresponds to a Figma variable mode
+3. **Maintenance clarity**: Easy to understand which tokens change together
 
 ---
 
-## **Accessibility & Contrast Pairings**
+## **Contrast Pairings**
 
-WCAG contrast data for every fg/bg pairing in the semantic palette is generated from the live Figma variables by the [color-pairings builder](../../../scripts-custom/figma-doc-builders/color-pairings/_readme.md). Two consumer-facing artifacts are emitted on every build:
-
-- [`../../../scripts-custom/figma-doc-builders/color-pairings/accessible-pairings.md`](../../../scripts-custom/figma-doc-builders/color-pairings/accessible-pairings.md) — human / AI readable. One table per category with full token paths, contrast ratios, AA-normal / AA-large / AAA pass flags, and recommended content + component specs.
-- [`scripts-custom/figma-doc-builders/color-pairings/contrast-pairings.json`](../../../scripts-custom/figma-doc-builders/color-pairings/contrast-pairings.json) — machine readable. Load in consumer projects to validate fg / bg combinations against the design system's accessibility contract.
-
-Example consumer check:
-
-```js
-import pairings from '@oblique/design-system/contrast-pairings.json';
-const ok = pairings.categories.status.find(p =>
-  p.fg === myFg && p.bg === myBg && p.wcag.aaa
-);
-```
-
-Regenerate both files plus the corresponding Figma docs page (**Colors – Contrast Pairings cli**, in Tokens V9.7):
-
-```bash
-node scripts-custom/figma-doc-builders/color-pairings/build-color-pairings.js
-```
-
----
-
-## **Related Documentation**
-
-- Color Tokens Overview - Complete color system documentation
-- Modes System - How modes work with semantic colors
-- Token Consumption Guidelines - How to use tokens properly
-- Token Architecture - Token structure and naming patterns
-
----
-
-*Last updated: August 11, 2025 - Updated token structure: removed static wrapper, moved no_color to neutral category, established four main semantic color groups*
+Check each foreground/background pair on the color contrast pairing pages in the Figma file.

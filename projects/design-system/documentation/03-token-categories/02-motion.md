@@ -2,20 +2,18 @@
 
 > Primitive duration steps (instant, fast, medium, slow, slower) and easing curves (linear, ease_out, ease_in, ease_in_out). Referenced by semantic motion tokens.
 >
-> *(`ob.p.motion.token_family_docs.description` — [`02_primitive/motion.json`](../../src/lib/themes/02_primitive/motion.json). The semantic layer has no single family description; it carries one per sub-family, quoted in the sections below.)*
+> *(`ob.p.motion.token_family_docs.description` in [`02_primitive/motion.json`](../../src/lib/themes/02_primitive/motion.json). The semantic layer has no single family description; it carries one per sub-family, quoted in the sections below.)*
 
 ## At a glance
 
 | Layer | Path | Source files | Purpose |
 |---|---|---|---|
 | **Primitive** | `ob.p.motion.duration.*`, `ob.p.motion.easing.*` | [`02_primitive/motion.json`](../../src/lib/themes/02_primitive/motion.json) | Atomic timing steps and curves. Not for direct consumption. |
-| **Semantic — static** | `ob.s.motion.easing.*` | [`03_semantic/motion/static.json`](../../src/lib/themes/03_semantic/motion/static.json) | 4 named curves. Identical in both motion modes. |
-| **Semantic — mode** | `ob.s.motion.duration.*` | [`03_semantic/motion/mode/enabled.json`](../../src/lib/themes/03_semantic/motion/mode/enabled.json), [`disabled.json`](../../src/lib/themes/03_semantic/motion/mode/disabled.json) | 5 named durations. Re-resolve when the motion mode switches. |
+| **Semantic: static** | `ob.s.motion.easing.*` | [`03_semantic/motion/static.json`](../../src/lib/themes/03_semantic/motion/static.json) | 4 named curves. Identical in both motion modes. |
+| **Semantic: mode** | `ob.s.motion.duration.*` | [`03_semantic/motion/mode/enabled.json`](../../src/lib/themes/03_semantic/motion/mode/enabled.json), [`disabled.json`](../../src/lib/themes/03_semantic/motion/mode/disabled.json) | 5 named durations. Re-resolve when the motion mode switches. |
 | **HTML** | `ob.h.{element}.motion.*` | [`05_html/link/link.json`](../../src/lib/themes/05_html/link/link.json) | Consumes the semantic motion tokens. |
 
-Motion is the one token category with **no Figma binding at all**. Figma has no variable type for `duration` or `cubicBezier`, and neither is exportable as a Figma Style, so motion tokens ship in CSS only — see [`../02-token-tiers/00-overview.md`](../02-token-tiers/00-overview.md).
-
-Motion is also one of the system's seven **mode collections**. The token-side effect is covered in [The `motion` mode](#the-motion-mode) below; see [`../04-modes/07-motion.md`](../04-modes/07-motion.md) for the mode mechanics.
+Motion is one of the system's seven **mode collections**. The token-side effect is covered in [The `motion` mode](#the-motion-mode) below; see [`../04-modes/07-motion.md`](../04-modes/07-motion.md) for the mode mechanics.
 
 ---
 
@@ -23,7 +21,7 @@ Motion is also one of the system's seven **mode collections**. The token-side ef
 
 Two sub-families, 9 tokens.
 
-### `ob.p.motion.duration.*` — 5 steps
+### `ob.p.motion.duration.*`: 5 steps
 
 | Token | `$value` | `$description` |
 |---|---|---|
@@ -35,7 +33,7 @@ Two sub-families, 9 tokens.
 
 `$type` is `duration`: an official scalar type of the DTCG format (Design Tokens Community Group of the W3C; not a W3C standard). The `ms` unit is part of the value.
 
-### `ob.p.motion.easing.*` — 4 curves
+### `ob.p.motion.easing.*`: 4 curves
 
 | Token | `$value` | `$description` |
 |---|---|---|
@@ -59,11 +57,11 @@ The two sub-families are split across files by whether the motion mode changes t
 | `ob.s.motion.easing.*` | `motion/static.json` | no | 4 |
 | `ob.s.motion.duration.*` | `motion/mode/enabled.json`, `motion/mode/disabled.json` | yes | 5 per mode |
 
-### `ob.s.motion.easing.*` — the curves
+### `ob.s.motion.easing.*`: the curves
 
 > Mode-independent easing curve tokens — standard, entrance, exit, and emphasis. Not affected by motion mode.
 >
-> *(`$description` from `motion/static.json`)*
+> *(`token_family_docs.description` in `motion/static.json`)*
 
 | Token | Resolves to | `$description` |
 |---|---|---|
@@ -72,13 +70,13 @@ The two sub-families are split across files by whether the motion mode changes t
 | `exit` | `ob.p.motion.easing.ease_in` | For elements leaving the screen |
 | `emphasis` | `ob.p.motion.easing.ease_in_out` | For attention-drawing animations |
 
-`standard` and `entrance` both resolve to `ease_out` today. They stay separate tokens because their `$description` records different intents — a later change to one does not have to change the other.
+`standard` and `entrance` both resolve to `ease_out` today. They stay separate tokens because their `$description` records different intents. A later change to one does not have to change the other.
 
-### `ob.s.motion.duration.*` — the durations
+### `ob.s.motion.duration.*`: the durations
 
 > Motion tokens for the Enabled motion mode — durations from instant to relaxed for animated UI interactions.
 >
-> *(`$description` from `motion/mode/enabled.json`)*
+> *(`token_family_docs.description` in `motion/mode/enabled.json`)*
 
 | Token | `$description` (from `enabled.json`) |
 |---|---|
@@ -94,18 +92,7 @@ The primitive names describe raw magnitude (`fast`, `slow`); the semantic names 
 
 ## The `motion` mode
 
-`motion` is one of the seven mode collections — alongside `lightness`, `emphasis`, `ui_scale`, `density`, `typography_context` and `viewport`. It has two modes: **`enabled`** and **`disabled`**.
-
-The collection is registered at the global tier in [`01_global/mode_collection/motion.json`](../../src/lib/themes/01_global/mode_collection/motion.json):
-
-> Motion mode collection — animation preference. Modes: enabled (the base — no class is applied), disabled (.ob-motion-disabled). Each mode carries the CSS class string the application adds to `<body>` to activate it.
->
-> *(`ob.g.mode_collection.motion.token_family_docs.$description`)*
-
-| Mode | Selector | Activation |
-|---|---|---|
-| `enabled` | `default` | The base mode. No class is applied; it is the first-paint default. |
-| `disabled` | `.ob-motion-disabled` | The application adds the class to `<body>`. |
+`motion` has two modes: **`enabled`** (the base mode) and **`disabled`**. The collection is registered at the global tier in [`01_global/mode_collection/motion.json`](../../src/lib/themes/01_global/mode_collection/motion.json). For how a mode is set, see [`../04-modes/07-motion.md`](../04-modes/07-motion.md).
 
 ### What the two mode files differ on
 
@@ -123,35 +110,9 @@ In `disabled.json` the four non-instant tokens carry the `$description` "Reduced
 
 > Motion tokens for the Disabled motion mode — all durations set to zero for reduced-motion accessibility.
 >
-> *(`$description` from `motion/mode/disabled.json`)*
+> *(`token_family_docs.description` in `motion/mode/disabled.json`)*
 
-**Easing is not duplicated per mode.** `motion/static.json` is loaded whichever motion mode is active, so the four curves are identical in both.
-
-### How it lands in CSS
-
-The base block carries the `enabled` values; a single class block overrides what changes.
-
-```css
-:root {
-  --ob-s-motion-duration-instant:     0ms;
-  --ob-s-motion-duration-micro:       100ms;
-  --ob-s-motion-duration-smooth:      200ms;
-  --ob-s-motion-duration-comfortable: 300ms;
-  --ob-s-motion-duration-relaxed:     500ms;
-  --ob-s-motion-easing-standard: cubic-bezier(0, 0, 0.2, 1);
-}
-
-.ob-motion-disabled {
-  --ob-s-motion-duration-micro:       0ms;
-  --ob-s-motion-duration-smooth:      0ms;
-  --ob-s-motion-duration-comfortable: 0ms;
-  --ob-s-motion-duration-relaxed:     0ms;
-}
-```
-
-`--ob-s-motion-duration-instant` is not re-emitted in the override block — its value is already `0ms` in both modes.
-
-The token source does not wire `.ob-motion-disabled` to any media query. Per the mode collection's description, applying the class is the application's job.
+**Easing is not duplicated per mode.** The four curves in `motion/static.json` are the same in both modes.
 
 ---
 
@@ -173,15 +134,15 @@ ob.h.<element>.motion.<sub_family>    HTML element
 - Primitive `<step>` ∈ `instant, fast, medium, slow, slower` (duration) / `linear, ease_out, ease_in, ease_in_out` (easing)
 - Semantic `<name>` ∈ `instant, micro, smooth, comfortable, relaxed` (duration) / `standard, entrance, exit, emphasis` (easing)
 
-The `{type}` path segment is `motion` at every tier. Per [`../02-token-tiers/00-overview.md`](../02-token-tiers/00-overview.md) the segment maps to two `$type` values: `duration` and `cubicBezier`.
+The `{type}` path segment is `motion` at every tier. Per [`../05-reference/02-token-types.md`](../05-reference/02-token-types.md) the segment maps to two `$type` values: `duration` and `cubicBezier`.
 
 ---
 
 ## Related docs
 
-- [`../02-token-tiers/02-primitive.md`](../02-token-tiers/02-primitive.md) — Primitive layer architecture
-- [`../02-token-tiers/03-semantic.md`](../02-token-tiers/03-semantic.md) — Semantic layer architecture
-- [`../04-modes/00-overview.md`](../04-modes/00-overview.md) — How modes work and the last-wins resolution rule
-- [`../04-modes/07-motion.md`](../04-modes/07-motion.md) — Motion mode mechanics: the two modes, the class, and what the mode does not change
-- [`../01-introduction/01-architecture.md`](../01-introduction/01-architecture.md) — The mode collection files and the `selector` pattern
-- [`../02-token-tiers/00-overview.md`](../02-token-tiers/00-overview.md) — `duration` and `cubicBezier` types, and why neither binds to a Figma variable
+- [`../02-token-tiers/02-primitive.md`](../02-token-tiers/02-primitive.md): Primitive layer architecture
+- [`../02-token-tiers/03-semantic.md`](../02-token-tiers/03-semantic.md): Semantic layer architecture
+- [`../04-modes/00-overview.md`](../04-modes/00-overview.md): How modes work
+- [`../04-modes/07-motion.md`](../04-modes/07-motion.md): Motion mode mechanics
+- [`../01-introduction/01-architecture.md`](../01-introduction/01-architecture.md): The mode collection files and the `selector` pattern
+- [`../05-reference/02-token-types.md`](../05-reference/02-token-types.md): `duration` and `cubicBezier` types
