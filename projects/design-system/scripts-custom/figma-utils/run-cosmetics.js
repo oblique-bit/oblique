@@ -125,8 +125,9 @@
     // The rules match by name, so they work in every file that has these variables
     // and collections; a rule that finds nothing changes nothing.
     // The names are those of this release: collection lightness = S1 (later
-    // color_scheme), emphasis = S2, and the flipped colors end with inversity_flipped
-    // (later _inverse). The next release changes these rules with the token names.
+    // color_scheme), emphasis = S2. The next release changes these rules with the
+    // token names. The flipped colors in semantic (names end with inversity_flipped,
+    // later _inverse) stay visible in this release on purpose: there is no rule for them.
     scopeVariables: {
       enabled: true,
       rules: [
@@ -143,11 +144,6 @@
         {
           label: 'primitives',
           namePrefixes: ['ob/p/'], nameSuffixes: [], collectionNames: [], resolvedTypes: ['COLOR'],
-          currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
-        },
-        {
-          label: 'flipped colors (inversity_flipped)',
-          namePrefixes: [], nameSuffixes: ['/inversity_flipped'], collectionNames: ['semantic'], resolvedTypes: ['COLOR'],
           currentScopes: null, setScopes: ['EFFECT_COLOR'], setHiddenFromPublishing: true,
         },
       ],

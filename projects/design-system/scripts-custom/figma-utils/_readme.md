@@ -72,12 +72,13 @@ library drifts out of its cosmetic state between exports.
    rules (heading/body/authoring text style trim, "h/link/\*" deletion,
    shadow effect style trim, and the `ob/s/color/` trim on the `semantic`
    variable collection, so names start with `neutral/`, `interaction/` etc.,
-   and 4 scope rules that hide author-only colors from the fill and stroke
+   and 3 scope rules that hide author-only colors from the fill and stroke
    pickers: component colors, the S1 and S2 color tiers (collections
-   `lightness`, `emphasis`), primitives, and the flipped colors
-   (`inversity_flipped`). These are the names of this release; the next
-   release calls them `color_scheme` and `_inverse`. The rules match by
-   name, so the script works in every file with these variables. The color doc builders accept both the trimmed
+   `lightness`, `emphasis`), and primitives. The flipped colors
+   (`inversity_flipped`) stay visible in this release on purpose. These are
+   the names of this release; the next release calls them `color_scheme`
+   and `_inverse`. The rules match by name, so the script works in every
+   file with these variables. The color doc builders accept both the trimmed
    and the untrimmed variable names.
 2. Run with `mode: 'scan'` first — every step reports its plan, changes
    nothing.
