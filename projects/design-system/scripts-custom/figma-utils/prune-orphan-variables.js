@@ -25,6 +25,10 @@
  *      variable is live (confirmed 2026-09-22 for "ob/s/motion/duration/*"
  *      and "ob/s/motion/easing/*" during the first orphan audit of this
  *      file).
+ *      Only tokens of sets that at least one theme enables count (status
+ *      "enabled"). A set that is inactive or only "source" in every theme
+ *      creates no variable, so a variable named like one of its tokens is a
+ *      ghost, not a match.
  *
  * A variable failing BOTH checks is an orphan: either drift from a token
  * path rename (the old variable survives under its old name, see the
@@ -73,14 +77,18 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const CLI = process.env.FIG_CLI || 'figma-ds-cli';
+const CLI = process.env.FIG_CLI || process.execPath;
 const HERE = __dirname;
 const THEMES_DIR = path.resolve(HERE, '..', '..', 'src', 'lib', 'themes');
 const THEMES_JSON = path.join(THEMES_DIR, '$themes.json');
 // figma-ds-cli's `run`/`eval` shim resolves its own src/figma-client.js
 // relative to cwd — same requirement as build-color-variables.js.
-const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(process.env.HOME || '', 'figma-cli');
-const FILE_KEY_GUARD = process.env.FIGMA_FILE_KEY || 'pZIPu881RzeIVkNTtXp8uC'; // Oblique Design System R16-Prep
+const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
+// figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
+// `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
+// cannot start without a shell. FIG_CLI (a full command) still replaces both.
+const CLI_ARGS = process.env.FIG_CLI ? [] : [path.join(FIG_CLI_DIR, 'src', 'index.js')];
+const FILE_KEY_GUARD = process.env.FIGMA_FILE_KEY || 'pZIPu881RzeIVkNTtXp8uC'; // Oblique Next Design System
 
 // ─── CLI args ────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
@@ -111,9 +119,24 @@ function walkJsonFiles(dir, out = []) {
   return out;
 }
 
-function collectReferencedNames(dir) {
+// Token Studio set names that at least one theme enables. Only those create variables.
+function collectEnabledSetNames(themesJsonPath) {
+  const themes = JSON.parse(fs.readFileSync(themesJsonPath, 'utf8'));
+  const sets = new Set();
+  for (const theme of themes) {
+    for (const [setName, status] of Object.entries(theme.selectedTokenSets || {})) {
+      if (status === 'enabled') sets.add(setName);
+    }
+  }
+  return sets;
+}
+
+function collectReferencedNames(dir, enabledSets) {
   const names = new Set();
   for (const file of walkJsonFiles(dir)) {
+    // set name = file path under the themes folder without the last ".json"
+    const setName = path.relative(dir, file).split(path.sep).join('/').replace(/\.json$/, '');
+    if (!enabledSets.has(setName)) continue;
     let data;
     try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { continue; }
     (function walk(node, pathParts) {
@@ -135,7 +158,7 @@ function collectReferencedKeys(themesJsonPath) {
   return keys;
 }
 
-const referencedNames = Array.from(collectReferencedNames(THEMES_DIR));
+const referencedNames = Array.from(collectReferencedNames(THEMES_DIR, collectEnabledSetNames(THEMES_JSON)));
 const referencedKeys = Array.from(collectReferencedKeys(THEMES_JSON));
 
 // ─── figma-ds-cli wrapper (same pattern as build-color-variables.js) ────
@@ -143,7 +166,7 @@ function runEval(scriptText) {
   const tmp = path.join(os.tmpdir(), `prune-orphan-vars-${process.pid}-${Date.now()}.js`);
   fs.writeFileSync(tmp, scriptText);
   try {
-    const res = spawnSync(CLI, ['eval', '-f', tmp], {
+    const res = spawnSync(CLI, [...CLI_ARGS, 'eval', '-f', tmp], {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
       cwd: FIG_CLI_DIR,
