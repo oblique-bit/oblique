@@ -50,9 +50,9 @@
       "section": {
         "tier": "G",
         "title": "Viewport Breakpoints",
-        "subtitle": "ob.g.mode_collection.viewport.breakpoint.<tier>",
+        "subtitle": "ob.g.mode_collection.viewport.breakpoint",
         "purpose": "Lower boundary of each viewport range — the breakpoint primitives the range bounds reference.",
-        "guideline": "Source of truth for the viewport tier boundaries. Use these primitives when authoring custom media queries."
+        "guideline": "Source of truth for the viewport boundaries. Use these primitives when authoring custom media queries."
       }
     },
     {
@@ -70,8 +70,8 @@
       "section": {
         "tier": "G",
         "title": "Viewport Ranges",
-        "subtitle": "ob.g.mode_collection.viewport.range.<tier>.{from,to}",
-        "purpose": "Range bounds per tier. `from` is inclusive and equals the tier's breakpoint; `to` is inclusive and is one pixel below the next breakpoint. 2xl is open-ended and has no `to`.",
+        "subtitle": "ob.g.mode_collection.viewport.range",
+        "purpose": "Range bounds per viewport. `from` is inclusive and equals the viewport's breakpoint; `to` is inclusive and is one pixel below the next breakpoint. 2xl is open-ended and has no `to`.",
         "guideline": "Use the resolved value column for inclusive media-query bounds. Never overlap adjacent ranges."
       }
     },
@@ -89,9 +89,9 @@
       "section": {
         "tier": "G",
         "title": "Viewport – CSS-Selectors",
-        "subtitle": "ob.g.mode_collection.viewport.css_selector.<tier>",
-        "purpose": "Per-tier developer-facing CSS class. xl is the base — no class applied. Other tiers add .ob-viewport-<tier> to <body>.",
-        "guideline": "Read in the dev's runtime viewport-detection layer; toggle on <body> to activate non-base tiers."
+        "subtitle": "ob.g.mode_collection.viewport.css_selector",
+        "purpose": "Developer-facing CSS class per viewport. xl is the base: no class applied. The other viewports add their class to <body>, for example .ob-viewport-md.",
+        "guideline": "Read in the dev's runtime viewport-detection layer; toggle on <body> to activate the other viewports."
       }
     },
     {
@@ -114,7 +114,7 @@
       "section": {
         "tier": "S",
         "title": "Viewport – Page Container Widths",
-        "subtitle": "ob.s.dimension.viewport.{min_width, max_width}",
+        "subtitle": "ob.s.dimension.viewport",
         "purpose": "Mode-scoped page-container min / max widths — the Figma-bindable layer consumed by frames.",
         "guideline": "Bind to the page container frame. Resolves per active viewport mode."
       }
