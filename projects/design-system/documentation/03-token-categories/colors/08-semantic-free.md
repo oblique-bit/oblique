@@ -1,6 +1,6 @@
 # Free Colors
 
-The `ob.s.color.free.*` group contains colors that carry no fixed semantic meaning. The name shows the intent: these colors are free for the meaning a project gives them. A project can take one of them for its own semantic meaning, for example a status of its own. It can also use them for categorization, tagging, data visualization, priority levels or swimlane colors.
+The `ob.s.color.free.*` group contains colors that carry no fixed semantic meaning. The name shows the intent: each project gives a free color its own meaning. A project can take one of them for its own semantic meaning, for example a status of its own. It can also use them for categorization, tagging, data visualization, priority levels or swimlane colors.
 
 It may seem unusual that tokens in a semantic color group carry no semantic meaning. This is on purpose. Free colors give the palette range and the contrast levels of the semantic system, and leave the meaning to the design system consumer. Projects attach meaning at their own S-level by creating tokens that reference `free.*`. The design system itself makes no claim about what these colors communicate.
 
