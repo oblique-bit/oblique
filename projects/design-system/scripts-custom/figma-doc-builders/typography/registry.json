@@ -3,7 +3,7 @@
   "page": "🔤 Typography – Styles & Specimens",
   "allowedFiles": [],
   "pageIntro": {
-    "intro": "We provide a set of text styles for federal applications. It adapts to the typography context: interface for applications, prose for long texts.",
+    "intro": "We provide a set of text styles for federal applications. The styles are mode-aware: they react to the typography context.",
     "column1": [
       { "heading": "Which styles are for product designers" },
       { "text": "Use the heading and body styles in your designs, for page content such as titles, paragraphs and links:" },
@@ -11,7 +11,7 @@
           "Headings: H1 to H6",
           "Body: normal, link, strong and lead"
         ] },
-      { "text": "Both follow the typography context mode. Set it on a frame to switch between interface and prose." },
+      { "text": "Both follow the typography context mode. Use the mode \"interface\" for applications and the mode \"prose\" for long texts. Set the mode on a frame." },
       { "heading": "Which styles are for system maintainers" },
       { "text": "The authoring styles in t-shirt sizes are for building components. Static styles keep their size. Dynamic styles follow the UI scale mode (sm, md, lg). This page shows md: switch the mode on a frame to see sm or lg." }
     ],
