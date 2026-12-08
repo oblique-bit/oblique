@@ -14,7 +14,7 @@ The Oblique Next Design System provides two primary deliverables for federal app
 **Output (later):** Functional user interfaces that citizens interact with  
 
 ### **Design Files (Figma - Design Process)**
-**Purpose:** To explore the design tokens in Figma (to design products, use the latest Oblique library)  
+**Purpose:** To explore the design tokens in Figma (to design products, use the latest [Oblique library](https://www.figma.com/community/file/1425598192993509544/ob-library-16-0-2-f1-3))  
 **Contains:** Design tokens (variables and styles) and an icon set; component libraries, templates, and guidelines are planned for 2027  
 **Target Users:** UX/UI designers, product designers, design teams  
 **Output:** Design specifications and prototypes for development implementation  

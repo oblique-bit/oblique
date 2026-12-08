@@ -2,7 +2,7 @@
 
 ## What is the Oblique Next Design System?
 
-This repository hosts the groundwork for the Oblique Next Design System. It is meant for exploration and information only, not for production. To design products, please use the latest Oblique library.
+This repository hosts the groundwork for the Oblique Next Design System. It is meant for exploration and information only, not for production. To design products, please use the latest [Oblique library](https://www.figma.com/community/file/1425598192993509544/ob-library-16-0-2-f1-3).
 
 Oblique Next Design System is the upcoming design system for applications of the Swiss Confederation, owned and operated by BIT / Oblique. It is built on design tokens: named values for design decisions such as color, typography, spacing and motion. Defined once and shared by Figma and code, they form a single source of truth instead of scattered, hand-typed numbers.
 
