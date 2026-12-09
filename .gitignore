@@ -1,8 +1,8 @@
-# tokens-preview branch: only allow documentation/ and src/
+# tokens-next-preview branch: only allow documentation/, src/ and scripts-custom/
 # Ignore everything
 *
 
-# Allow directory traversal into the two permitted folders
+# Allow directory traversal into the three permitted folders
 !projects/
 !projects/design-system/
 !projects/design-system/documentation/

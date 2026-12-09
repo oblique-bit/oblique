@@ -337,7 +337,7 @@ async function buildSwatchRecord(pair, varMap, lightnessModeId) {
       // still treated as an opaque flat color here. The real on-screen result
       // is bg-over-whatever-surface-it-sits-on, which this build has no way
       // to know per pairing — flag it as a caveat instead of a silent wrong
-      // number (Olena, comment on ob.s.color.navigation.fg/bg.disabled).
+      // number (review comment on ob.s.color.navigation.fg/bg.disabled).
       if (bgC.a < 1) rec.bgTransparent = true;
     }
   }
@@ -552,7 +552,7 @@ async function buildSwatchVisual(rec, varMap) {
   // "single" (fg-only, no bg) pairings never compute rec.wcag — nothing to
   // test contrast against. Without this, the fresh instance keeps the master
   // component's placeholder ratio/badge content, which reads as a real (but
-  // wrong) result (Olena: "WCAG badges inconsistent with ratio" on
+  // wrong) result (review comment: "WCAG badges inconsistent with ratio" on
   // ob.s.color.brand.1, a single pairing with bg "n/a").
   const wcagFrame = findOneByName(inst, 'WCAG');
   if (wcagFrame) wcagFrame.visible = !!rec.wcag;
@@ -984,7 +984,7 @@ try {
       // text-link row variant), not a new group — its header text strips
       // back to the identical group name, so rendering a header for it too
       // produced a visible duplicate title block right above the text-link
-      // row (Olena, category-status: "Info" header, then "Info" again).
+      // row (review comment, category-status: "Info" header, then "Info" again).
       const isTextLinkBlock = / \\(text-link\\)$/.test(groupKey || '');
       if (WRITE && groupKey && !isTextLinkBlock) {
         const headerKey = groupKey.replace(/ \\(text-link\\)$/, '');
