@@ -161,7 +161,7 @@ Need to style something with color?
 | Hardcoding a hex value | Breaks mode switching entirely | Always use a token |
 | Using `inversity_flipped` "just because it looks better" | Flipped has specific use cases; inconsistent inversity breaks the system | Default to `inversity_normal`; only flip for prominence or convention |
 | Reaching for S1 or S2 directly | S1 and S2 are internal layers: never consumed directly | Use ob.s tokens (`ob.s.color.*`). The ob.s interaction tokens already go through S2 and follow the emphasis mode. |
-| Pairing `contrast_low` fg with `contrast_low` bg | Low-contrast text on a low-contrast background is often too weak to read (WCAG 2.2 SC 1.4.3 asks for 4.5:1 for normal text) | Pair high-contrast foreground with high-contrast background. Check the pair on the color contrast pairing pages in the Figma file. |
+| Pairing `contrast_low` fg with `contrast_low` bg | Low-contrast text on a low-contrast background is often too weak to read (WCAG 2.1 SC 1.4.3 asks for 4.5:1 for normal text) | Pair high-contrast foreground with high-contrast background. Check the pair on the color contrast pairing pages in the Figma file. |
 
 ---
 
@@ -252,7 +252,7 @@ The size uses `.rem` because icons should scale with the user's font-size settin
 
 When a user increases their browser's default font size (e.g., from 16px to 20px), all `rem`-based dimensions scale proportionally. A button with `rem` padding grows to accommodate larger text. A button with hardcoded `px` padding stays the same size, potentially clipping the larger text.
 
-WCAG 2.2 SC 1.4.4 (Resize Text) asks that text can be resized up to 200% without loss of content or functionality. `rem` values help with this; check each component.
+WCAG 2.1 SC 1.4.4 (Resize Text) asks that text can be resized up to 200% without loss of content or functionality. `rem` values help with this; check each component.
 
 ### Dimension Decision Flowchart (Summary)
 
@@ -325,9 +325,11 @@ In Figma, set the `typography_context` mode on a frame. In code later, the class
 
 ---
 
-## WCAG 2.2 and the Token System
+## WCAG 2.1 and the Token System
 
-Some [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) success criteria depend on which tokens you choose. Tokens alone do not make a component accessible: check each component. Many criteria concern behavior, semantics or content structure, not tokens.
+The federal administration requires WCAG 2.1 at level AA, through the accessibility standard eCH-0059 (see [Accessibility Regulations](https://oblique.bit.admin.ch/guidelines/accessibility)).
+
+Some [Web Content Accessibility Guidelines (WCAG) 2.1](https://www.w3.org/TR/WCAG21/) success criteria depend on which tokens you choose. Tokens alone do not make a component accessible: check each component. Many criteria concern behavior, semantics or content structure, not tokens.
 
 ### Token-Related Success Criteria
 
@@ -340,14 +342,13 @@ Some [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCA
 
 ### Criteria That Tokens Do NOT Cover
 
-Many WCAG 2.2 requirements depend on component behavior and semantic HTML rather than token values:
+Many WCAG 2.1 requirements depend on component behavior and semantic HTML rather than token values:
 
 - **Keyboard accessibility** (2.1.1, 2.1.2): implementation concern, not token-driven
 - **Focus order** (2.4.3): DOM order, not visual tokens
 - **Name, Role, Value** (4.1.2): ARIA attributes and semantic markup
 - **Use of Color** (1.4.1): tokens provide the palette, but the requirement to not rely on color alone is a design/implementation decision (e.g., adding icons or text labels alongside color indicators)
 - **Content on Hover or Focus** (1.4.13): behavior (dismiss, hover, persist)
-- **Accessible Authentication** (3.3.8): form/flow design, not token-driven
 
 ---
 
