@@ -184,7 +184,7 @@ A semantic token may reference a global token (`ob.g.*`) next to a primitive, in
 ## **Names in Figma and Code**
 
 - **Token (JSON, Tokens Studio)**: `ob.s.color.neutral.fg.contrast_high.inversity_normal`
-- **Figma variable**: the same path with `/` instead of `.`, for example `ob/s/color/neutral/fg/contrast_high/inversity_normal`. Figma shows each segment as a group. For the color variables, see also [Principles: Exceptions](00-principles.md#exceptions).
+- **Figma variable**: `neutral/fg/contrast_high/inversity_normal`. Figma uses the token path with `/` instead of `.` and shows each segment as a group. The semantic color variables drop the `ob/s/color/` prefix (see [Principles: Exceptions](00-principles.md#exceptions)); all other variables keep the full path, for example `ob/s/dimension/dynamic/density/xs/px`.
 - **Later, in code**: developers will use the tokens as CSS custom properties, for example `--ob-s-color-neutral-fg-contrast_high-inversity_normal`.
 
 ---
