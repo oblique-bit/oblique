@@ -12,10 +12,6 @@
 !projects/design-system/scripts-custom/
 !projects/design-system/scripts-custom/**
 
-# Style Dictionary tooling — generated folders, keep out of git
-projects/design-system/scripts-custom/style-dictionary/node_modules/
-projects/design-system/scripts-custom/style-dictionary/build/
-
 # Resolver output: the public preview ships Figma and JSON, no CSS. The resolver still writes it locally.
 projects/design-system/src/lib/css/layers/tokens.css
 
