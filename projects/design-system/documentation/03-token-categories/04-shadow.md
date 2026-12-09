@@ -82,7 +82,7 @@ As a result, the shadows are the same in every mode.
 
 ### Not to be confused with `ob.s.color.neutral.shadow.*`
 
-The neutral colour family ships two separate shadow **colour** tokens, `ob.s.color.neutral.shadow.first` (5% cobalt) and `.second` (10% cobalt), described in the source as the first and second layer of a two-effect shadow. The `ob.s.shadow.*` composites do not reference them — they reference the primitive directly. The two sets are independent today.
+The neutral colour category ships two separate shadow **colour** tokens, `ob.s.color.neutral.shadow.first` (5% cobalt) and `.second` (10% cobalt), described in the source as the first and second layer of a two-effect shadow. The `ob.s.shadow.*` composites do not reference them — they reference the primitive directly. The two sets are independent today.
 
 ---
 

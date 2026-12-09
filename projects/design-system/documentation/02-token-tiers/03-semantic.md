@@ -96,7 +96,7 @@ The shadow tokens (`ob.s.shadow.*`) also use primitive colors directly. See [Sha
 
 At ob.s, color tokens are named not only by state but also by the **element type** they color (`fg`, `bg`, `border`, etc.). When a single interaction state affects multiple element types that may resolve to different colors, each element type **must have its own token**, even if the values are the same today.
 
-The main example is a navigation or segmented-button indicator, where the interaction color family separates by element type at the top level of each scale:
+The main example is a navigation or segmented-button indicator, where the interaction color category separates by element type at the top level of each scale:
 
 - `ob.s.color.interaction.border.strong.*`: the indicator element (underline, active border)
 - `ob.s.color.interaction.fg.contrast_high.*`: the label text color

@@ -22,7 +22,7 @@ A component carries the right color tokens. When a component covers your need, u
 
 ---
 
-Color is by far the most complex token category. The system has multiple semantic layers (S1, S2, ob.s), multiple color families, and two inversity variants. This section starts with the absolute basics and then walks you through the full decision path.
+Color is by far the most complex token category. The system has multiple semantic layers (S1, S2, ob.s), multiple color categories, and two inversity variants. This section starts with the absolute basics and then walks you through the full decision path.
 
 ### Getting Started: Your First Two Tokens
 
@@ -54,13 +54,13 @@ Before reaching for a semantic token, check if an `ob.c.*` (component-level) tok
 - If a component token exists → **use it**.
 - If you're building a new component, or no component token covers your case yet → continue to Step 3.
 
-### Step 3: Which Color Family?
+### Step 3: Which Color Category?
 
-| Intent | Color family | Typical elements |
+| Intent | Color category | Typical elements |
 |---|---|---|
 | Layout structure, text, backgrounds, borders | **Neutral** | Page background, body text, card surfaces, dividers |
 | User-interactive elements | **Interaction** | Buttons, links, form controls, hover/focus/active states |
-| System feedback | **Status** | Alerts, validation messages, badges (success, warning, error, info) |
+| System feedback | **Status** | Alerts, validation messages, badges (`info`, `critical`, `resolved`, `attention`, `fatal`) |
 | Federal identity | **Brand** | Logo area, brand bar (limited use) |
 | Project-specific meaning | **Free** | A status of the project, tags, categories, data visualization (no meaning in the design system: the project gives it) |
 | Navigation elements | **Navigation** | Top navigation bar, left navigation panel, tabs |
@@ -134,7 +134,7 @@ Need to style something with color?
 │
 ├─ Component token exists? → Use ob.c.* token
 │
-├─ No component token → Pick color family:
+├─ No component token → Pick color category:
 │   ├─ Layout/structure → Neutral
 │   ├─ Interactive → Interaction
 │   ├─ Feedback → Status

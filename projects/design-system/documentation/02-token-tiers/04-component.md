@@ -124,7 +124,7 @@ Component tokens consume the semantic layer (`ob.s.*`) only, never S1, S2, or pr
 
 ## Interaction Colors: `fg` / `bg` / `border`, `emphasis_none`, `visited`, `focus_ring`
 
-When a component token needs an interaction color, it consumes one of four groups in the semantic interaction color family, not a raw state name:
+When a component token needs an interaction color, it consumes one of four groups in the semantic interaction color category, not a raw state name:
 
 - **`fg`, `bg`, `border`**: a visual-weight scale directly under `interaction`: `contrast_low` / `contrast_medium` / `contrast_high` for `fg` and `bg`, and `subtle` / `medium` / `strong` for `border`, e.g. `ob.s.color.interaction.fg.contrast_medium.inversity_normal`. These follow the emphasis mode. Most interactive elements reference them for their default, hover and active colors, as in the link example above.
 - **`emphasis_none`**: `ob.s.color.interaction.emphasis_none.*`, a separate group (a peer of `emphasis_high` / `emphasis_low` in S1). It is for elements that need hover/active feedback but must not follow the emphasis mode, for example cards, table rows, menu items or tags.
