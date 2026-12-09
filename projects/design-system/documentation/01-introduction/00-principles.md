@@ -23,16 +23,16 @@ The Oblique Next Design System provides two primary deliverables for federal app
 **Design Tokens (Variables in Figma):** We maintain **seamless consistency** between code and design environments.
 
 **Implementation:**
-- **Same Token Names:** `ob.p.color.steelblue.600` exists identically in both code and Figma
-- **Same Token Values:** `#2379A4` appears exactly the same in both environments  
+- **Same Token Names:** `ob.p.color.steelblue.600` is the same token in the JSON and in Figma (later also in code)
+- **Same Token Values:** `#2379A4` is the same value in the JSON and in Figma (later also in code)  
 - **Same Token Structure:** Hierarchical organization (`primitive → semantic → component`) mirrors across platforms
-- **Synchronized Updates:** Token changes propagate simultaneously to both code and Figma
+- **Synchronized Updates:** Token changes are made once, in the JSON, and go to Figma (later also to code)
 
 **Benefits:**
 - **Workflow Efficiency:** Designers and developers use identical references  
 - **Visual Consistency:** No discrepancy between design intent and implementation  
 - **Interaction Consistency:** Behavioral tokens give the same behavior in design and code  
-- **Maintenance Simplicity:** Single token change updates both environments  
+- **Maintenance Simplicity:** One change in the JSON is enough for Figma (later also for code)  
 - **Team Communication:** Shared vocabulary eliminates translation errors  
 
 With the same tokens in both environments, what end users experience matches what designers intended, across federal applications.
