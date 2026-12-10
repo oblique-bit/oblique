@@ -13,6 +13,10 @@
 		stroke-dashoffset: 55; // empiric number given by the design team
 		stroke-dasharray: 64 150; // empiric number given by the design team
 	}
+
+	circle {
+		stroke: variables.$ob-secondary-600; // same color as the stroke attribute, but with a value for each scheme
+	}
 }
 
 .ob-spinner-viewport {

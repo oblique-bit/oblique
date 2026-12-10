@@ -3,3 +3,7 @@
 .mat-mdc-menu-panel.mat-mdc-elevation-specific {
 	@include shadow.ob-shadow-default();
 }
+
+.mat-mdc-menu-panel.mat-mdc-menu-panel {
+	@include shadow.ob-dark-scheme-outline();
+}

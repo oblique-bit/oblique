@@ -19,6 +19,10 @@
 	vertical-align: middle;
 }
 
+.svg-container [fill] {
+	fill: light-dark(rgb(10, 91, 132), #6bb0de); // the attribute of the SVG only knows the color of the light scheme
+}
+
 .square {
 	animation: square-animation 2000ms linear 1 normal forwards;
 }

@@ -51,6 +51,7 @@
 
 .ob-autocomplete-panel.mat-mdc-autocomplete-panel {
 	@include shadow.ob-shadow-default();
+	@include shadow.ob-dark-scheme-outline();
 
 	.mdc-list-item__primary-text {
 		flex-grow: 1;

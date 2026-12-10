@@ -109,4 +109,51 @@ describe('AppComponent', () => {
 		expect(router.navigateByUrl).not.toHaveBeenCalled();
 		vi.useRealTimers();
 	});
+
+	describe('color scheme', () => {
+		const storageKey = 'ob-color-scheme';
+		const getAppliedColorScheme = (): string => document.documentElement.style.getPropertyValue('color-scheme');
+
+		afterEach(() => {
+			window.localStorage.removeItem(storageKey);
+			document.documentElement.style.removeProperty('color-scheme');
+		});
+
+		it('should start with the light color scheme', () => {
+			const app = TestBed.createComponent(AppComponent).componentInstance;
+
+			expect(app.colorScheme()).toBe('light');
+			expect(getAppliedColorScheme()).toBe('light');
+		});
+
+		it('should start with the color scheme that has been chosen last', () => {
+			window.localStorage.setItem(storageKey, 'dark');
+
+			const app = TestBed.createComponent(AppComponent).componentInstance;
+
+			expect(app.colorScheme()).toBe('dark');
+			expect(getAppliedColorScheme()).toBe('dark');
+		});
+
+		it('should switch to the dark color scheme and remember it', () => {
+			const app = TestBed.createComponent(AppComponent).componentInstance;
+
+			app.toggleColorScheme();
+
+			expect(app.colorScheme()).toBe('dark');
+			expect(getAppliedColorScheme()).toBe('dark');
+			expect(window.localStorage.getItem(storageKey)).toBe('dark');
+		});
+
+		it('should switch back to the light color scheme and remember it', () => {
+			const app = TestBed.createComponent(AppComponent).componentInstance;
+
+			app.toggleColorScheme();
+			app.toggleColorScheme();
+
+			expect(app.colorScheme()).toBe('light');
+			expect(getAppliedColorScheme()).toBe('light');
+			expect(window.localStorage.getItem(storageKey)).toBe('light');
+		});
+	});
 });

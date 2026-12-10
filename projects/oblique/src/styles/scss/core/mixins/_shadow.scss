@@ -74,3 +74,11 @@ $tab-focus-width: 3px;
 @mixin ob-default-panel-box-shadow() {
 	box-shadow: 0 3px 4px 1px variables.$ob-secondary-300;
 }
+
+// A shadow cannot be seen on a dark background: there, a thin line shows where a floating panel without border ends.
+// The line is transparent in the light scheme.
+$dark-scheme-outline-color: light-dark(transparent, variables.$ob-secondary-200);
+
+@mixin ob-dark-scheme-outline() {
+	outline: 1px solid $dark-scheme-outline-color;
+}

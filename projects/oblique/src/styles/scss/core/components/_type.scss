@@ -127,6 +127,7 @@ ins {
 }
 
 mark {
+	color: variables.$ob-black; // the browser default stays black in the dark scheme
 	background-color: variables.$ob-warning-light;
 }
 

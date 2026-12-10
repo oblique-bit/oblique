@@ -59,10 +59,10 @@ class Icons extends StaticScript {
 	private static writeIconCSS(filePath: string, svgs: SVG[]): void {
 		Log.info('Generate icon set as CSS classes: oblique-icons.scss');
 		const iconCSS = [
-			`.ob-icon {\n\t&::before {\n\tdisplay: inline-block;\n\twidth: 1em;\n\theight: 1em;\n}`,
+			`@use "core/variables";\n\n// The icons are drawn as shapes that are filled with a color of the palette. An SVG that is used as image keeps\n// its own color and can therefore not follow the color scheme.\n.ob-icon {\n\t&::before {\n\tdisplay: inline-block;\n\twidth: 1em;\n\theight: 1em;\n\tbackground-color: variables.$ob-black;\n\tmask: center / contain no-repeat;\n}`,
 			...svgs.map(
 				({svg, id}) =>
-					`&.ob-${id}::before {\n\tcontent: url("data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}");\n}`
+					`&.ob-${id}::before {\n\tcontent: "";\n\tmask-image: url("data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}");\n}`
 			),
 			`\n}`,
 		];
