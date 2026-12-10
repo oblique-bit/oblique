@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, type OnDestroy, inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, DOCUMENT, type OnDestroy, inject, signal} from '@angular/core';
 import {FormControl} from '@angular/forms';
 import {NavigationEnd, Router} from '@angular/router';
 import {TranslateService} from '@ngx-translate/core';
@@ -44,21 +44,25 @@ export class AppComponent implements OnDestroy {
 	autocompleteItems$: Observable<ObIAutocompleteInputOption[]>;
 	readonly nav = inject(DynamicNavigationService);
 	readonly appState = inject(AppStateService);
+	readonly colorScheme = signal<'light' | 'dark'>('light');
+	private readonly colorSchemeStorageKey = 'ob-color-scheme';
+	private readonly document = inject(DOCUMENT);
+	private readonly window = inject<Window>(WINDOW);
 	private readonly unsubscribe = new Subject<void>();
 	private readonly router = inject(Router);
 	private readonly translate = inject(TranslateService);
 
 	constructor() {
 		const header = inject(ObMasterLayoutHeaderService);
-		const window = inject<Window>(WINDOW);
 
+		this.setColorScheme(this.window.localStorage.getItem(this.colorSchemeStorageKey) === 'dark' ? 'dark' : 'light');
 		this.initializeSearch();
 		this.nav.setNavigation(this.navigation);
 		this.nav.navigationLinks$.subscribe(links => {
 			this.navigation = links;
 		});
 		this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe(() => {
-			header.updateServiceNavigationConfiguration({returnUrl: window.location.href});
+			header.updateServiceNavigationConfiguration({returnUrl: this.window.location.href});
 		});
 	}
 
@@ -69,6 +73,17 @@ export class AppComponent implements OnDestroy {
 
 	updateNavigation(navigation: ObINavigationLink[]): void {
 		this.nav.setNavigation(navigation);
+	}
+
+	toggleColorScheme(): void {
+		this.setColorScheme(this.colorScheme() === 'dark' ? 'light' : 'dark');
+	}
+
+	private setColorScheme(colorScheme: 'light' | 'dark'): void {
+		this.colorScheme.set(colorScheme);
+		// the CSS property is all Oblique needs: every color of the palette carries a value for each scheme
+		this.document.documentElement.style.setProperty('color-scheme', colorScheme);
+		this.window.localStorage.setItem(this.colorSchemeStorageKey, colorScheme);
 	}
 
 	private initializeSearch(): void {

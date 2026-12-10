@@ -50,6 +50,19 @@
 	<ng-template #obHeaderControl>
 		<button
 			type="button"
+			data-test="color-scheme-toggle"
+			mat-icon-button
+			obButton="tertiary"
+			[attr.aria-pressed]="colorScheme() === 'dark'"
+			[matTooltip]="colorScheme() === 'dark' ? 'Switch to light color scheme' : 'Switch to dark color scheme'"
+			(click)="toggleColorScheme()"
+		>
+			<mat-icon svgIcon="palette" />
+		</button>
+	</ng-template>
+	<ng-template #obHeaderControl>
+		<button
+			type="button"
 			obOffCanvasToggle
 			data-test="off-canvas-toggle"
 			matTooltip="Toggle Off-Canvas"
