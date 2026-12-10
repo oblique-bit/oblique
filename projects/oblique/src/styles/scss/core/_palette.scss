@@ -1,64 +1,74 @@
-$ob-white: #ffffff;
-$ob-black: #000000;
+// Every color carries its light and its dark value: light-dark(<light>, <dark>). The browser picks the value
+// according to the CSS property "color-scheme" of the element, light being the default.
+// The dark values are derived from the light ones: white becomes the dark surface ($ob-secondary-900) and
+// every other color gets the luminance that keeps its contrast to the surface unchanged. As a consequence, the
+// WCAG contrast ratio of any two colors of the palette is the same in both schemes. Hue and saturation are
+// taken from the color's own scale.
+$ob-white: light-dark(#ffffff, #131b22);
+$ob-black: light-dark(#000000, #ffffff);
+
+// Masks for the rare parts that have one variant per scheme (e.g. an image): opaque in one scheme, transparent in the other
+$ob-opaque-in-light-scheme: light-dark(#000000, transparent);
+$ob-opaque-in-dark-scheme: light-dark(transparent, #000000);
 
 // Red
-$ob-red-50: #ffedee;
-$ob-red-100: #fae1e2;
-$ob-red-200: #ffccce;
-$ob-red-300: #fa9da1;
-$ob-red-400: #fc656b;
-$ob-red-500: #e53940;
-$ob-red-600: #d8232a;
-$ob-red-700: #bf1f25;
-$ob-red-800: #99191e;
-$ob-red-900: #801519;
+$ob-red-50: light-dark(#ffedee, #331f22);
+$ob-red-100: light-dark(#fae1e2, #482021);
+$ob-red-200: light-dark(#ffccce, #611e1f);
+$ob-red-300: light-dark(#fa9da1, #95181d);
+$ob-red-400: light-dark(#fc656b, #c11f26);
+$ob-red-500: light-dark(#e53940, #e63b42);
+$ob-red-600: light-dark(#d8232a, #f15156);
+$ob-red-700: light-dark(#bf1f25, #fc686e);
+$ob-red-800: light-dark(#99191e, #fa999c);
+$ob-red-900: light-dark(#801519, #fdb5b7);
 
 // Green
-$ob-green-50: #ecfdf5;
-$ob-green-100: #d1fae5;
-$ob-green-200: #a7f3d0;
-$ob-green-300: #6ee7b7;
-$ob-green-400: #34d399;
-$ob-green-500: #10b981;
-$ob-green-600: #059669;
-$ob-green-700: #047857;
-$ob-green-800: #065f46;
-$ob-green-900: #064e3b;
+$ob-green-50: light-dark(#ecfdf5, #0e2222);
+$ob-green-100: light-dark(#d1fae5, #042a22);
+$ob-green-200: light-dark(#a7f3d0, #033629);
+$ob-green-300: light-dark(#6ee7b7, #044333);
+$ob-green-400: light-dark(#34d399, #06543f);
+$ob-green-500: light-dark(#10b981, #06674c);
+$ob-green-600: light-dark(#059669, #04865f);
+$ob-green-700: light-dark(#047857, #09a473);
+$ob-green-800: light-dark(#065f46, #22c48b);
+$ob-green-900: light-dark(#064e3b, #49d9a2);
 
 // Orange
-$ob-orange-50: #fff7ed;
-$ob-orange-100: #ffedd5;
-$ob-orange-200: #fed7aa;
-$ob-orange-300: #fdba74;
-$ob-orange-400: #fb923c;
-$ob-orange-500: #f97316;
-$ob-orange-600: #ea580c;
-$ob-orange-700: #c2410c;
-$ob-orange-800: #9a3412;
-$ob-orange-900: #7c2d12;
+$ob-orange-50: light-dark(#fff7ed, #2f1a16);
+$ob-orange-100: light-dark(#ffedd5, #461608);
+$ob-orange-200: light-dark(#fed7aa, #5a1e0b);
+$ob-orange-300: light-dark(#fdba74, #722810);
+$ob-orange-400: light-dark(#fb923c, #943312);
+$ob-orange-500: light-dark(#f97316, #ad3a10);
+$ob-orange-600: light-dark(#ea580c, #c8450c);
+$ob-orange-700: light-dark(#c2410c, #ee5e0e);
+$ob-orange-800: light-dark(#9a3412, #fb8a34);
+$ob-orange-900: light-dark(#7c2d12, #fdad62);
 
 // Yellow
-$ob-yellow-300: #fcd34d;
+$ob-yellow-300: light-dark(#fcd34d, #5d2607);
 
 // Secondary
-$ob-secondary-50: #f0f4f7;
-$ob-secondary-100: #dfe4e9;
-$ob-secondary-200: #acb4bd;
-$ob-secondary-300: #828e9a;
-$ob-secondary-400: #596978;
-$ob-secondary-500: #46596b;
-$ob-secondary-600: #2f4356;
-$ob-secondary-700: #263645;
-$ob-secondary-800: #1c2834;
-$ob-secondary-900: #131b22;
+$ob-secondary-50: light-dark(#f0f4f7, #1a242f);
+$ob-secondary-100: light-dark(#dfe4e9, #21303d);
+$ob-secondary-200: light-dark(#acb4bd, #3d5163);
+$ob-secondary-300: light-dark(#828e9a, #5f6e7d);
+$ob-secondary-400: light-dark(#596978, #8994a0);
+$ob-secondary-500: light-dark(#46596b, #9fa9b2);
+$ob-secondary-600: light-dark(#2f4356, #c0c7cf);
+$ob-secondary-700: light-dark(#263645, #d5dae0);
+$ob-secondary-800: light-dark(#1c2834, #eaeff2);
+$ob-secondary-900: light-dark(#131b22, #ffffff);
 
 // Blue
-$ob-blue-100: #dbeafe;
-$ob-blue-600: #2563eb;
-$ob-blue-700: #1d4ed8;
-$ob-blue-800: #1e40af;
-$ob-blue-900: #1e3a8a;
+$ob-blue-100: light-dark(#dbeafe, #182759);
+$ob-blue-600: light-dark(#2563eb, #448af7);
+$ob-blue-700: light-dark(#1d4ed8, #5da3fa);
+$ob-blue-800: light-dark(#1e40af, #84bbfc);
+$ob-blue-900: light-dark(#1e3a8a, #a0cbfd);
 
 // Purple
-$ob-purple-500: #8655f6;
-$ob-purple-700: #6d28d9;
+$ob-purple-500: light-dark(#8655f6, #8f67f8);
+$ob-purple-700: light-dark(#6d28d9, #af96fb);

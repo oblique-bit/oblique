@@ -95,7 +95,7 @@
 
 		&[role="checkbox"] {
 			&::before {
-				content: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPkNoZWNrbWFyazwvdGl0bGU+PHBvbHlnb24gcG9pbnRzPSIyMC40NyA1LjM5MSA4Ljg0MiAxNy4wMTkgMy41MyAxMS43MDYgMi40NyAxMi43NjcgOC44NDIgMTkuMTQgMjEuNTMgNi40NTEgMjAuNDcgNS4zOTEiIGZpbGw9IiNmZmYiLz48L3N2Zz4=");
+				content: "";
 				border-radius: variables.$ob-border-radius-button;
 				line-height: 1;
 			}
@@ -103,6 +103,21 @@
 			&.ob-selected::before {
 				background-color: variables.$ob-gray-darker;
 				border-color: variables.$ob-gray-darker;
+			}
+
+			// drawn as a shape filled with a color of the palette: an SVG that is used as image cannot follow the color scheme
+			&.ob-selected::after {
+				content: "";
+				position: absolute;
+				top: variables.$ob-spacing-default;
+				right: variables.$ob-spacing-default;
+				left: initial; // to cancel a material rule
+				width: variables.$ob-spacing-default;
+				height: variables.$ob-spacing-default;
+				background-color: variables.$ob-white;
+				mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPkNoZWNrbWFyazwvdGl0bGU+PHBvbHlnb24gcG9pbnRzPSIyMC40NyA1LjM5MSA4Ljg0MiAxNy4wMTkgMy41MyAxMS43MDYgMi40NyAxMi43NjcgOC44NDIgMTkuMTQgMjEuNTMgNi40NTEgMjAuNDcgNS4zOTEiIGZpbGw9IiNmZmYiLz48L3N2Zz4=")
+					center / calc(100% - 2px) no-repeat;
+				z-index: 1;
 			}
 		}
 

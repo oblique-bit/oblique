@@ -13,6 +13,7 @@
 	padding: variables.$ob-spacing-sm variables.$ob-spacing-lg;
 	color: variables.$ob-white;
 	background-color: variables.$ob-secondary-700;
+	color-scheme: light; // the footer is dark in the light scheme already and stays as it is
 
 	.ob-footer-item-links {
 		display: flex;

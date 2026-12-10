@@ -27,4 +27,5 @@ body {
 	font-size: variables.$ob-font-size-base;
 	word-break: break-word;
 	color: variables.$ob-default;
+	background-color: variables.$ob-white; // the browser default is only white in the light scheme
 }

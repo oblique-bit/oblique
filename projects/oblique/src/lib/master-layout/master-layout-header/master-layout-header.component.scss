@@ -28,6 +28,7 @@
 
 		aside {
 			position: absolute;
+			z-index: 1; // the banner stays above the logo, whose masked variants are painted in a layer of their own
 			top: 0.5em;
 			font-size: variables.$ob-font-size-bigger;
 			text-align: center;
@@ -111,6 +112,18 @@
 		img {
 			width: variables.$ob-logo-width;
 			height: variables.$ob-logo-height;
+		}
+
+		// An image cannot follow the color scheme, a color can: both variants of the logo are rendered on top of each
+		// other and each one is masked with a color that is only opaque in its own scheme.
+		.ob-logo-light-scheme {
+			mask-image: linear-gradient(variables.$ob-opaque-in-light-scheme, variables.$ob-opaque-in-light-scheme);
+		}
+
+		.ob-logo-dark-scheme {
+			float: left; // a float without any width left: the other variant starts at the same place
+			margin-right: calc(-1 * variables.$ob-logo-width);
+			mask-image: linear-gradient(variables.$ob-opaque-in-dark-scheme, variables.$ob-opaque-in-dark-scheme);
 		}
 	}
 

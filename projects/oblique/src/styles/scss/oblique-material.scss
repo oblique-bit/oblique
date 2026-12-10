@@ -1,3 +1,4 @@
+@use "sass:map";
 @use "@angular/material" as mat;
 @use "./core/variables" as core-variables;
 @use "./material/material-palette";
@@ -63,41 +64,71 @@ $theme-tabs: (
 	typography: typo.$custom-typography,
 );
 
+// Angular Material takes the colors that do not come from a palette (surfaces, texts, outlines) from a fixed set
+// that only knows the light theme. The values below replace that set. The light values are the ones of Angular
+// Material, the dark values follow the rule described in core/_palette.scss.
+$system-colors: (
+	surface: core-variables.$ob-white,
+	surface-bright: core-variables.$ob-white,
+	surface-container: core-variables.$ob-white,
+	surface-container-high: core-variables.$ob-white,
+	surface-container-highest: core-variables.$ob-white,
+	surface-container-low: core-variables.$ob-white,
+	surface-container-lowest: core-variables.$ob-white,
+	surface-dim: core-variables.$ob-white,
+	surface-tint: core-variables.$ob-white,
+	surface-variant: light-dark(#f6f6f6, #18222c),
+	background: light-dark(#fafafa, #161f28),
+	inverse-surface: light-dark(#424242, #bfc6cd),
+	inverse-on-surface: core-variables.$ob-white,
+	on-surface: light-dark(rgba(black, 0.87), rgba(white, 0.87)),
+	on-background: light-dark(rgba(black, 0.87), rgba(white, 0.87)),
+	on-surface-variant: light-dark(rgba(black, 0.54), rgba(white, 0.7)),
+	outline: light-dark(rgba(black, 0.12), rgba(white, 0.12)),
+	outline-variant: light-dark(rgba(black, 0.38), rgba(white, 0.38)),
+) !default;
+
+@function define-theme($config) {
+	$theme: mat.m2-define-light-theme($config);
+
+	@return map.set($theme, _mat-system, map.merge(map.get($theme, _mat-system), $system-colors));
+}
+
 @include mat.elevation-classes();
 @include mat.app-background();
 
-@include mat.tree-theme(mat.m2-define-light-theme($theme));
-@include mat.toolbar-theme(mat.m2-define-light-theme($theme));
-@include mat.bottom-sheet-theme(mat.m2-define-light-theme($theme));
-@include mat.snack-bar-theme(mat.m2-define-light-theme($theme));
-@include mat.autocomplete-theme(mat.m2-define-light-theme($theme));
-@include mat.badge-theme(mat.m2-define-light-theme($theme-alt-500));
-@include mat.button-theme(mat.m2-define-light-theme($theme));
-@include mat.button-toggle-theme(mat.m2-define-light-theme($theme));
-@include mat.card-theme(mat.m2-define-light-theme($theme));
-@include mat.checkbox-theme(mat.m2-define-light-theme($theme));
-@include mat.chips-theme(mat.m2-define-light-theme($theme));
-@include mat.datepicker-theme(mat.m2-define-light-theme($theme-alt-500));
-@include mat.timepicker-theme(mat.m2-define-light-theme($theme-alt-500));
-@include mat.dialog-theme(mat.m2-define-light-theme($theme));
-@include mat.expansion-theme(mat.m2-define-light-theme($theme));
-@include mat.fab-theme(mat.m2-define-light-theme($theme));
-@include mat.form-field-theme(mat.m2-define-light-theme($theme));
-@include mat.icon-theme(mat.m2-define-light-theme($theme));
-@include mat.input-theme(mat.m2-define-light-theme($theme));
-@include mat.list-theme(mat.m2-define-light-theme($theme));
-@include mat.menu-theme(mat.m2-define-light-theme($theme));
-@include mat.paginator-theme(mat.m2-define-light-theme($theme));
-@include mat.progress-bar-theme(mat.m2-define-light-theme($theme-alt-500));
-@include mat.progress-spinner-theme(mat.m2-define-light-theme($theme));
-@include mat.radio-theme(mat.m2-define-light-theme($theme));
-@include mat.ripple-theme(mat.m2-define-light-theme($theme));
-@include mat.slide-toggle-theme(mat.m2-define-light-theme($theme-slide-toggle));
-@include mat.slider-theme(mat.m2-define-light-theme($theme-alt-500));
-@include mat.sort-theme(mat.m2-define-light-theme($theme));
-@include mat.stepper-theme(mat.m2-define-light-theme($theme));
-@include mat.table-theme(mat.m2-define-light-theme($theme));
-@include mat.tabs-theme(mat.m2-define-light-theme($theme-tabs));
-@include mat.tooltip-theme(mat.m2-define-light-theme($theme));
-@include mat.option-theme(mat.m2-define-light-theme($theme));
-@include mat.pseudo-checkbox-theme(mat.m2-define-light-theme($theme));
+@include mat.tree-theme(define-theme($theme));
+@include mat.toolbar-theme(define-theme($theme));
+@include mat.bottom-sheet-theme(define-theme($theme));
+@include mat.snack-bar-theme(define-theme($theme));
+@include mat.autocomplete-theme(define-theme($theme));
+@include mat.badge-theme(define-theme($theme-alt-500));
+@include mat.button-theme(define-theme($theme));
+@include mat.button-toggle-theme(define-theme($theme));
+@include mat.card-theme(define-theme($theme));
+@include mat.checkbox-theme(define-theme($theme));
+@include mat.chips-theme(define-theme($theme));
+@include mat.datepicker-theme(define-theme($theme-alt-500));
+@include mat.timepicker-theme(define-theme($theme-alt-500));
+@include mat.dialog-theme(define-theme($theme));
+@include mat.expansion-theme(define-theme($theme));
+@include mat.fab-theme(define-theme($theme));
+@include mat.form-field-theme(define-theme($theme));
+@include mat.icon-theme(define-theme($theme));
+@include mat.input-theme(define-theme($theme));
+@include mat.list-theme(define-theme($theme));
+@include mat.menu-theme(define-theme($theme));
+@include mat.paginator-theme(define-theme($theme));
+@include mat.progress-bar-theme(define-theme($theme-alt-500));
+@include mat.progress-spinner-theme(define-theme($theme));
+@include mat.radio-theme(define-theme($theme));
+@include mat.ripple-theme(define-theme($theme));
+@include mat.slide-toggle-theme(define-theme($theme-slide-toggle));
+@include mat.slider-theme(define-theme($theme-alt-500));
+@include mat.sort-theme(define-theme($theme));
+@include mat.stepper-theme(define-theme($theme));
+@include mat.table-theme(define-theme($theme));
+@include mat.tabs-theme(define-theme($theme-tabs));
+@include mat.tooltip-theme(define-theme($theme));
+@include mat.option-theme(define-theme($theme));
+@include mat.pseudo-checkbox-theme(define-theme($theme));

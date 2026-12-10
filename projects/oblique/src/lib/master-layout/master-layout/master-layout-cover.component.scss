@@ -1,5 +1,4 @@
 @use "sass:selector";
-@use "sass:color";
 @use "../../../styles/scss/core/variables";
 @use "../../../styles/scss/core/mixins/layout";
 
@@ -18,12 +17,7 @@
 
 	.ob-cover-viewport {
 		overflow: hidden auto;
-		background-color: rgba(
-			color.channel(variables.$ob-white, "red", $space: rgb),
-			color.channel(variables.$ob-white, "green", $space: rgb),
-			color.channel(variables.$ob-white, "blue", $space: rgb),
-			90%
-		);
+		background-color: color-mix(in srgb, #{variables.$ob-white} 90%, transparent);
 
 		@include layout.ob-media-breakpoint-up(md) {
 			margin-left: 35%;
