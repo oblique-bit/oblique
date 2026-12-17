@@ -1,8 +1,8 @@
 # Color Variables Builder
 
-Generates the **🎨 Colors – Tokens** Figma docs page (or any page passed via `--page`) from the live Figma color variables. Renders 14 tables across 4 tiers (primitive, s1, s2, s3) — one table per `<tier>-<category>` combination — with header rows, group headers, swatches, and per-token descriptions.
+Generates the **Colors** Figma docs page (or any page passed via `--page`) from the live Figma color variables. Renders 14 tables across 4 tiers (primitive, s1, s2, s3) — one table per `<tier>-<category>` combination — with header rows, group headers, swatches, and per-token descriptions.
 
-Mirrors the architecture of `../color-pairings/build-color-pairings.js`: a single `figma-ds-cli run` call with an embedded `PLUGIN_CODE` string + a `registry.json` that lists the 14 tables and the components used. Source of truth = Figma variables; the script reads them and the family-doc STRING vars (`_docs/token_family_info`) in one eval, no JSON-token dependency.
+Mirrors the architecture of `../color-pairings/build-color-pairings.js`: a single `figma-ds-cli run` call with an embedded `PLUGIN_CODE` string + a `registry.json` that lists the 14 tables and the components used. Source of truth = Figma variables; the script reads them and the family-doc STRING vars (`_docs/token_family_info`) in one eval, no JSON-token dependency. The tier bars and the set headings show the family texts; `registry.json` keeps no copy of them, only the page texts (page intro, titles, widths, component names).
 
 ## Files
 
@@ -17,7 +17,7 @@ color-variables/
 
 | Output | Where | Purpose |
 |---|---|---|
-| Figma docs page | `🎨 Colors – Tokens` (or `--page <name>`) | Visual reference of every color variable, by tier + category |
+| Figma docs page | `Colors <YYYY-MM-DD HH:MM>` (new page per run), or `--page <name>` | Visual reference of every color variable, by tier + category |
 
 The script does not emit local files — the Figma page is the only artifact. Per-token descriptions come from `variable.description` (set in Figma; populated upstream via the Tokens Studio export of `src/lib/themes/03_semantic/color/**/*.json` `$description` fields).
 
@@ -51,6 +51,7 @@ Every build runs `validatePage()` at the end. `--validate` runs the same checks 
 | `SECTBAR` | Section bar `__sectionTitle` and `$description` populated, not master defaults |
 | `EMPTY` | Token-name text on each row is non-empty |
 | `DESC` | Row's description cell matches the underlying `variable.description` exactly |
+| `FAMILY` | `--validate` only: every family text the page shows (the 4 tier roots and the 13 sets: 16 families, `ob.p.color` is both) exists in Figma. A build stops before any write instead. |
 | `TOKEN` (warning) | Row's token name resolves to a variable in the map |
 
 Exit policy: any `error` → exit 1. Warnings print but don't block.
@@ -69,26 +70,31 @@ node scripts-custom/figma-doc-builders/color-variables/build-color-variables.js
 | s2 | `s2_emphasis` | high, low | `ob/s2/color/...` |
 | s3 | `semantic` | (single, resolved) | `ob/s/color/...` |
 
-- **Family docs** (the description in each tier's Section Bar): STRING var at `<family>/_docs/token_family_info` in the same collection as the family's leaves. The build script ignores any variable path that contains `/_docs/`.
+- **Family docs** (texts of the tier bars and the set headings): STRING var at `<family>/_docs/token_family_info` in the same collection as the family's leaves, read with `../_shared/family-docs.plugin.js` (default mode of the variable's collection). The S3 names may be trimmed by `run-cosmetics.js` (`interaction/_docs/token_family_info`, `_docs/token_family_info` for `ob.s.color`); both forms work. The color tables ignore any variable path that contains `/_docs/`.
+  - **Tier bar** (`$description`): the whole family text of the tier root, "Use:" and "Avoid:" included: `ob.p.color`, `ob.s1.color`, `ob.s2.color`, `ob.s.color`.
+  - **Set heading**: the family text of the set (`wrapperName` without `Token Set: `), split by `fdSplit`: description → `__page_intro`, "Use:" (or "Do:" in older texts) → `__recommended`, "Avoid:" → `__not_recommended`. An empty part is written as empty. A set that is also a tier root (`ob.p.color`) shows no text in its heading, because the tier bar above it already shows it.
+  - **Same height**: the set headings of one tier stand side by side and get the height of the tallest one, so all tables of the tier start at the same y.
+  - **Group header**: the family text of the group when there is one (for example `ob.s.color.status.info`), else empty.
+  - A missing tier or set text stops the build before any write, with one error that lists all missing families. Export the token sets first.
 - **Per-leaf descriptions** (the Description column in token tables): `variable.description`. If no variable in a table has one, the slimmer header variant is used and the column is omitted.
 
 ## Prerequisites
 
-1. Figma Desktop running, with the file you want to build into open and active. The builder runs against whatever file is active.
+1. Figma running, with the file you want to build into open. The builder runs against the file that `figma-ds-cli` is bound to and does not check it itself. Pin it: `FIGMA_FILE=<part of the tab title or of the URL>` (the builder passes the environment on).
 2. `figma-ds-cli` connected — `figma-ds-cli connect` (Yolo) or `figma-ds-cli connect --safe`.
-3. The target page must exist (default: `🎨 Colors – Tokens`; or whatever `--page` says).
+3. Target page: without `--page`, a new page `Colors <YYYY-MM-DD HH:MM>`; with `--page <name>`, that page (created when missing). The page `Colors` itself is changed only with `--page Colors` or a row refresh.
 
 ## How it works
 
 1. **Node side** (`build-color-variables.js`):
    - Reads `registry.json`.
-   - Composes a `(async () => { … })()` IIFE with `PAYLOAD = { registry, tableFilter, validateOnly, pageOverride }` injected as a literal and the `PLUGIN_CODE` body inlined.
+   - Composes a `(async () => { … })()` IIFE with `PAYLOAD = { registry, tableFilter, validateOnly, pageOverride }` injected as a literal, then the shared Figma-side code (`../_shared/page-intro.plugin.js`, `../_shared/family-docs.plugin.js`) and the `PLUGIN_CODE` body inlined.
    - Hands the IIFE to `figma-ds-cli run` via a tmp file (same wrapper pattern as `build-color-pairings.js`).
    - Receives the IIFE's return value (JSON) and prints a per-table summary + cache stats.
 
 2. **In-Figma side** (`PLUGIN_CODE`):
    - Discovers all required components by name (`_docs/color-variables/*` + `_docs/shared/group_header`), caches them locally per Figma file to skip the slow walk on subsequent runs.
-   - Reads every color variable + every family-doc STRING variable.
+   - Reads every color variable + every family-doc STRING variable. Stops here, before any write, when a family text of the tier bars or of a set it builds is missing.
    - Builds / refreshes the page structure: container `Color Tokens` → tier sections → section bars → tables.
    - For each table: ensures structure, places header row, group headers, then one row per token; binds each swatch's fills to the token's variable; writes the Description cell from `variable.description`.
 
@@ -96,7 +102,9 @@ node scripts-custom/figma-doc-builders/color-variables/build-color-variables.js
 
 ```jsonc
 {
-  "page": "🎨 Colors – Tokens",
+  "page": "Colors",
+  "foundationName": "Colors",
+  "pageIntro": { … },                 // page header texts (../_shared/page-intro.plugin.js)
   "tableWidths": { "primitive": 1000, "s1": 1500, "s2": 1500, "s3": 1530 },
   "componentNames": {
     "rowSet":       { "2-mode", "4-mode", "rowLow", "primitive" },
@@ -113,7 +121,7 @@ node scripts-custom/figma-doc-builders/color-variables/build-color-variables.js
 }
 ```
 
-Each table entry declares its tier, category, header variant, row variant, and which prefix filter to apply against the variable map.
+Each table entry declares its tier, category, header variant, row variant, and which prefix filter to apply against the variable map. `wrapperName` (`Token Set: <family>`) names the frame and gives the family of the set heading text. `formerWrapperName` (optional) is an earlier frame name: a build on an existing page renames that frame instead of adding a second one (S2: `ob.s2.color.interaction.state` → `ob.s2.color.interaction`, the family that has the text).
 
 ## Components used
 
@@ -132,7 +140,7 @@ All inside `_docs/color-variables/*` (under the Building Blocks frame on the cli
 ## Troubleshooting
 
 - **`Components found: N/7` with N < 7** — at least one expected component is missing or renamed. Check `registry.json → componentNames` vs the live Figma component names.
-- **`Family docs found: 0`** — the family-doc STRING vars under `_docs/token_family_info` don't exist in the current file yet. Section Bar `$description` will fall back to a default placeholder. Export them via Tokens Studio first.
+- **`family text missing in Figma (…): ob.s1.color.free, …`**: these family-doc STRING vars (`<family>/_docs/token_family_info`) are not in the file yet. Nothing was written. Export the token sets via Tokens Studio first.
 - **A table has no Description column** — no variable in that table has `variable.description` set. Either add descriptions to those variables (via Tokens Studio sync from `src/lib/themes/03_semantic/color/**/*.json` `$description` fields), or accept the slimmer header variant.
 - **Slow first run** — discovery cache is cold. First run walks the document; subsequent runs hydrate from the local cache.
 

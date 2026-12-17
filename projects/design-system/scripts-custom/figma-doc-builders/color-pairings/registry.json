@@ -88,9 +88,7 @@
     "neutral": {
       "section": {
         "tier": "S",
-        "title": "Neutral",
-        "purpose": "Foreground / background pairings for neutral surfaces and text.",
-        "guideline": "Use the highest-contrast fg on the lowest-contrast bg for primary text. Reduce fg contrast for hierarchy."
+        "title": "Neutral"
       },
       "blocks": [
         {
@@ -112,9 +110,7 @@
     "interaction": {
       "section": {
         "tier": "S",
-        "title": "Interaction",
-        "purpose": "Contrast-level pairings for interaction tokens.",
-        "guideline": "Every contrast level (high/medium/low) must remain at least AA-compliant against its bg."
+        "title": "Interaction"
       },
       "blocks": [
         {
@@ -128,17 +124,15 @@
     "status": {
       "section": {
         "tier": "S",
-        "title": "Status",
-        "purpose": "Pairings for status messages (info, resolved, attention, critical, fatal).",
-        "guideline": "Status saturated bg requires emphasis_low text for compliant readability."
+        "title": "Status"
       },
       "groups": ["info", "critical", "resolved", "attention", "fatal"],
       "groupHeaders": {
-        "info":      { "title": "Info",      "description": "Informational messages, neutral tone." },
-        "critical":  { "title": "Critical",  "description": "Critical errors requiring user action." },
-        "resolved":  { "title": "Resolved",  "description": "Success / completion confirmations." },
-        "attention": { "title": "Attention", "description": "Non-critical warnings that need user attention." },
-        "fatal":     { "title": "Fatal",     "description": "Unrecoverable errors / system failures." }
+        "info":      { "title": "Info" },
+        "critical":  { "title": "Critical" },
+        "resolved":  { "title": "Resolved" },
+        "attention": { "title": "Attention" },
+        "fatal":     { "title": "Fatal" }
       },
       "perGroup": {
         "type": "grid",
@@ -158,9 +152,7 @@
     "navigation": {
       "section": {
         "tier": "S",
-        "title": "Navigation",
-        "purpose": "State pairings for navigation links and active items.",
-        "guideline": "Selected / active states should retain AA contrast at minimum."
+        "title": "Navigation"
       },
       "blocks": [
         {
@@ -174,9 +166,7 @@
     "free": {
       "section": {
         "tier": "S",
-        "title": "Free hues",
-        "purpose": "Pairings for free colors with no predefined role (cobalt, teal, indigo, pink, yellow).",
-        "guideline": "Use sparingly; verify pairing meets WCAG for any text overlaid on accent bg."
+        "title": "Free hues"
       },
       "groups": ["cobalt", "teal", "indigo", "pink", "yellow"],
       "groupHeaders": {
@@ -198,9 +188,7 @@
     "brand": {
       "section": {
         "tier": "S",
-        "title": "Brand",
-        "purpose": "Brand primary color (single token, displayed for reference only — no pairings).",
-        "guideline": "Brand color is not used for body text or interactive states."
+        "title": "Brand"
       },
       "blocks": [
         { "type": "single", "path": "brand/1" }

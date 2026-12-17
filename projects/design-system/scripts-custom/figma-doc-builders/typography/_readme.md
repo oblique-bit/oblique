@@ -11,7 +11,7 @@ single `figma-ds-cli run` call with an embedded `PLUGIN_CODE` string plus a
 ```
 typography/
   build-typography.js    Node orchestrator + embedded PLUGIN_CODE (Figma side)
-  registry.json    Per-table: section meta + stylePrefix + grouping
+  registry.json    Per-table: section title + token family + stylePrefix + grouping
   _readme.md       This file
 ```
 
@@ -98,8 +98,34 @@ How the tables are laid out depends on `meta.columns`:
   vs prose side-by-side with no manual mode-switching.
 
 Subgroup metadata (tierLetter / title / subtitle / variant / badges /
-columns / purpose / guideline) lives under `registry.subgroups`. Tables
-without a `subgroup` are appended directly to the outer wrapper.
+columns, plus `family` or purpose / guideline) lives under
+`registry.subgroups`. Tables without a `subgroup` are appended directly to
+the outer wrapper.
+
+**Section bar texts.** Titles come from `registry.json` (`section.title`,
+subgroup `tierLetter`). The purpose and the guideline come from the token
+family text: the Figma STRING variable `<family>/_docs/token_family_info`,
+with `family` from `registry.json`. `../_shared/family-docs.plugin.js` reads
+and splits the text:
+
+- purpose: the description part
+- guideline: the "Use:" and "Avoid:" parts, one line each (empty when the
+  text has neither)
+
+| Bar | family |
+|---|---|
+| html-heading       | `ob.h.heading` |
+| html-body          | `ob.h.body` |
+| grouped-static     | `ob.s.typography.authoring.static` |
+| grouped-dynamic    | `ob.s.typography.authoring.dynamic` |
+| subgroup authoring | `ob.s.typography.authoring` |
+| subgroup html      | none: headings and body together have no family node, so its `purpose` and `guideline` stay in `registry.json` |
+
+The subgroup bars put "Purpose: " and "Guideline: " in front of the texts.
+To change a family text, edit `_docs.token_family_info` in the token JSON,
+export the token sets to Figma, then rebuild. A missing family variable stops
+the build before any change, with one error that lists all missing ones.
+`--validate` reports them as `FAMILY` errors.
 
 ## Usage
 
@@ -131,6 +157,8 @@ node scripts-custom/figma-doc-builders/typography/build-typography.js
    composite tokens).
 4. Building-block components in `_building_blocks/typography` on the
    `🔧 Utilities` page (see _Components used_).
+5. The family texts are in Figma: export the token sets after the last
+   change of a `_docs.token_family_info` text (see "Section bar texts").
 
 ## Components used
 
@@ -138,7 +166,8 @@ All inside `_building_blocks/typography` (id `12184:1919821`) on the
 `🔧 Utilities` page, plus the shared foundation_intro / group_header:
 
 - `_docs/typography/section_bar` — per-table section header with tier
-   letter, title, subtitle, purpose, guideline.
+   letter, title, subtitle, purpose, guideline (purpose and guideline from
+   the family text, see "Section bar texts").
 - `_docs/typography/header_row`  — header (8 columns).
 - `_docs/typography/row`         — data row matching the header columns.
 - `_docs/shared/section_bar`     — shared badge-based guidance bar (COMPONENT_SET,
@@ -161,6 +190,7 @@ checks without rebuilding. Per check:
 | `EMPTY`    | Token-name text on each row is non-empty |
 | `DESC`     | Row's description cell matches the underlying `style.description` exactly |
 | `STYLE` (warning) | Row's token name resolves to a local text style |
+| `FAMILY`   | Each table of the run and each subgroup with a `family` has its family text in Figma (`<family>/_docs/token_family_info`). In a build, a missing one stops the run before any change instead |
 
 Exit policy: any error → exit 1. Warnings print but don't block.
 

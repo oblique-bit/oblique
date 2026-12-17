@@ -9,7 +9,7 @@ Mirrors the architecture of `../color-variables/build-color-variables.js` and `.
 ```
 dimension/
   build-dimension.js     Node orchestrator + embedded PLUGIN_CODE (Figma side)
-  registry.json    Per-table mapping: section name → collection + var prefix + modes
+  registry.json    Per-table mapping: section title + token family → collection + var prefix + modes
   _readme.md       This file
 ```
 
@@ -33,6 +33,15 @@ No local file artifacts — the Figma page is the only output.
 | ui_scale — dynamic | `ui_scale` | `sm`, `md`, `lg` | `ob/s/dimension/dynamic/ui_scale/` |
 
 Per-leaf description comes from `variable.description`. Family-doc variables (paths containing `/_docs/`) are filtered out.
+
+**Section bar texts.** The title comes from `registry.json` → `section.title`. The purpose and the guideline come from the token family text: the Figma STRING variable `<family>/_docs/token_family_info`, with `family` from `registry.json` (the same path as the table's variable prefix, for example `ob.s.dimension.dynamic.density`). `../_shared/family-docs.plugin.js` reads and splits the text:
+
+- purpose: the description part
+- guideline: the "Use:" and "Avoid:" parts, one line each (empty when the text has neither)
+
+To change these texts, edit `_docs.token_family_info` in the token JSON, export the token sets to Figma, then rebuild. A missing family variable stops the build before any change, with one error that lists all missing ones. `--validate` reports them as `FAMILY` errors.
+
+The two section bars of a row (static left, dynamic right) get the height of the taller one, so both tables of the row start at the same y.
 
 The page has no `.rem` rows, by design. The `.rem` tokens are in `src/lib/themes/03_semantic/dimension/rem/` and every file there has the Tokens Studio status `source`, so no Figma variable exists for them, and this builder lists Figma variables only. A `.rem` row on the page means that a rem token set was set to `enabled` in a theme, that a `.rem` variable was made by hand, or that an older export left a `.rem` variable in the file. Fix that cause. Do not filter the row out.
 
@@ -63,6 +72,7 @@ node scripts-custom/figma-doc-builders/dimension/build-dimension.js
 1. Figma Desktop running, with the file you want to build into open and active. The builder runs against whatever file is active.
 2. `figma-ds-cli` connected — `figma-ds-cli connect` (Yolo) or `figma-ds-cli connect --safe`.
 3. The target page **📐 Dimension: Spacing & Sizing** must exist.
+4. The family texts are in Figma: export the token sets after the last change of a `_docs.token_family_info` text (see "Section bar texts").
 
 ## Components used
 
@@ -86,6 +96,7 @@ Every build runs `validatePage()` at the end. `--validate` runs the same checks 
 | `EMPTY` | Token-name text on each row is non-empty |
 | `DESC` | Row's description cell matches the underlying `variable.description` exactly (where the cell exists; 2-mode rows have no description column and are skipped) |
 | `TOKEN` (warning) | Row's token name resolves to a variable in the map |
+| `FAMILY` | Each table has its family text in Figma (`<family>/_docs/token_family_info`). In a build, a missing one stops the run before any change instead |
 
 Exit policy: any error → exit 1. Warnings print but don't block.
 

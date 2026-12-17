@@ -3,7 +3,7 @@
   "page": "📱 Responsiveness",
   "wrapperName": "Viewport Tables",
   "outerName": "Viewport Output",
-  "figmaFile": "Oblique Design System R16 Prep",
+  "figmaFile": "Oblique Next Design System – Public Preview",
   "allowedFiles": [],
   "pageIntro": {
     "intro": "We provide modes for different types of devices, so one layout adapts from mobile to extra-large desktop. There are six viewport modes, from xs to 2xl.",
@@ -37,6 +37,7 @@
       "id": "breakpoints",
       "tableName": "Table: breakpoints",
       "kind": "single",
+      "family": "ob.g.mode_collection.viewport.breakpoint",
       "source": {
         "type": "json-tree",
         "file": "src/lib/themes/01_global/mode_collection/viewport.json",
@@ -50,15 +51,14 @@
       "section": {
         "tier": "G",
         "title": "Viewport Breakpoints",
-        "subtitle": "ob.g.mode_collection.viewport.breakpoint",
-        "purpose": "Lower boundary of each viewport range — the breakpoint primitives the range bounds reference.",
-        "guideline": "Source of truth for the viewport boundaries. Use these primitives when authoring custom media queries."
+        "subtitle": "ob.g.mode_collection.viewport.breakpoint"
       }
     },
     {
       "id": "ranges",
       "tableName": "Table: ranges",
       "kind": "single",
+      "family": "ob.g.mode_collection.viewport.range",
       "source": {
         "type": "json-tree-leaves",
         "file": "src/lib/themes/01_global/mode_collection/viewport.json",
@@ -70,15 +70,14 @@
       "section": {
         "tier": "G",
         "title": "Viewport Ranges",
-        "subtitle": "ob.g.mode_collection.viewport.range",
-        "purpose": "Range bounds per viewport. `from` is inclusive and equals the viewport's breakpoint; `to` is inclusive and is one pixel below the next breakpoint. 2xl is open-ended and has no `to`.",
-        "guideline": "Use the resolved value column for inclusive media-query bounds. Never overlap adjacent ranges."
+        "subtitle": "ob.g.mode_collection.viewport.range"
       }
     },
     {
       "id": "css_selectors",
       "tableName": "Table: css_selectors",
       "kind": "single",
+      "family": "ob.g.mode_collection.viewport.css_selector",
       "source": {
         "type": "json-tree",
         "file": "src/lib/themes/01_global/mode_collection/viewport.json",
@@ -89,15 +88,14 @@
       "section": {
         "tier": "G",
         "title": "Viewport – CSS-Selectors",
-        "subtitle": "ob.g.mode_collection.viewport.css_selector",
-        "purpose": "Developer-facing CSS class per viewport. xl is the base: no class applied. The other viewports add their class to <body>, for example .ob-viewport-md.",
-        "guideline": "Read in the dev's runtime viewport-detection layer; toggle on <body> to activate the other viewports."
+        "subtitle": "ob.g.mode_collection.viewport.css_selector"
       }
     },
     {
       "id": "page_container",
       "tableName": "Table: page_container",
       "kind": "multi",
+      "family": "ob.s.dimension.viewport",
       "source": {
         "type": "json-per-mode",
         "dir": "src/lib/themes/03_semantic/dimension/viewport",
@@ -105,24 +103,19 @@
         "leafKeys": ["min_width", "max_width"],
         "modeFiles": { "xl": "xl.json", "xs": "xs.json", "sm": "sm.json", "md": "md.json", "lg": "lg.json", "2xl": "2xl.json" },
         "modeOrder": ["xs", "sm", "md", "lg", "xl", "2xl"],
-        "tokenNameTemplate": "ob.s.dimension.viewport.<leaf>",
-        "leafDescriptions": {
-          "min_width": "Minimum width of the page container. Resolves per viewport: xs uses the system's minimum supported width as its floor; sm-2xl resolve to their own range's lower bound.",
-          "max_width": "Maximum width of the page container. Resolves to each viewport's range upper bound; 2xl is open-ended (99999px sentinel)."
-        }
+        "tokenNameTemplate": "ob.s.dimension.viewport.<leaf>"
       },
       "section": {
         "tier": "S",
         "title": "Viewport – Page Container Widths",
-        "subtitle": "ob.s.dimension.viewport",
-        "purpose": "Mode-scoped page-container min / max widths — the Figma-bindable layer consumed by frames.",
-        "guideline": "Bind to the page container frame. Resolves per active viewport mode."
+        "subtitle": "ob.s.dimension.viewport"
       }
     },
     {
       "id": "header_variant",
       "tableName": "Table: header_variant",
       "kind": "multi",
+      "family": "ob.c.header",
       "source": {
         "type": "json-per-mode",
         "dir": "src/lib/themes/04_component/molecule/header",
@@ -146,17 +139,12 @@
           "xl",
           "2xl"
         ],
-        "tokenNameTemplate": "ob.c.header.<leaf>",
-      "leafDescriptions": {
-        "variant": "[FIGMA-ONLY] Pseudo / temporary. Selects the _pseudo_header component variant per viewport mode: mobile below lg, desktop from lg up. Delete it together with the _pseudo_header when the real header ships."
-      }
+        "tokenNameTemplate": "ob.c.header.<leaf>"
       },
       "section": {
         "tier": "C",
         "title": "Viewport – Header Variant",
-        "subtitle": "ob.c.header.variant",
-        "purpose": "[FIGMA-ONLY] Temporary token used only for Figma documentation. Selects the _pseudo_header component variant per viewport mode — mobile below lg, desktop from lg up.",
-        "guideline": "Delete this token (and the _pseudo_header) when the real header component ships."
+        "subtitle": "ob.c.header.variant"
       }
     }
   ]

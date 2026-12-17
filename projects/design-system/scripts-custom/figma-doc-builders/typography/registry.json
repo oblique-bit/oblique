@@ -40,8 +40,8 @@
       "variant": "s",
       "badges": ["consumer"],
       "columns": ["interface", "prose"],
-      "purpose": "Text styles for common page content: headings and body / paragraph styles. All consume the typography_context variable — set the frame's mode to switch between interface and prose.",
-      "guideline": "Pair semantically with HTML elements (h1–h6, p, a). To compare interface vs prose, set the typography_context mode on each table frame manually in Figma."
+      "purpose": "Text styles for headings and body text in page content. They follow the typography_context mode (interface, prose): set the mode on a frame.",
+      "guideline": "Use them with the matching HTML elements (h1 to h6, p, a). The two columns show the styles in the modes interface and prose."
     },
     "authoring": {
       "tierLetter": "Authoring Styles for components",
@@ -49,8 +49,7 @@
       "subtitle": "ob.s.typography.authoring",
       "variant": "p",
       "badges": ["maintainer"],
-      "purpose": "Composite text styles used mainly in component build process. Static does not react to variable modes; dynamic scales with the ui_scale mode (sm / md / lg).",
-      "guideline": "Pair Static with hard-coded layouts; pair Dynamic with anything that should scale across density tiers."
+      "family": "ob.s.typography.authoring"
     }
   },
   "tables": [
@@ -62,10 +61,9 @@
       "rowHeight": 80,
       "section": {
         "tier": "H",
-        "title": "Headings",
-        "purpose": "Heading text styles (H1–H6) for HTML document contexts. Switches between `interface` and `prose` typography contexts.",
-        "guideline": "Pair semantically with HTML <h1>…<h6> elements. Heading scale comes from typography_context — set the parent's context mode to switch between interface and prose."
+        "title": "Headings"
       },
+      "family": "ob.h.heading",
       "stylePrefix": ["heading/", "h/heading/"],
       "subtitle": "ob.h.heading",
       "grouping": "none"
@@ -77,10 +75,9 @@
       "tableName": "Table: typography/html-body",
       "section": {
         "tier": "H",
-        "title": "Body",
-        "purpose": "Body / paragraph / link text styles used in HTML document contexts (interface and prose).",
-        "guideline": "Default body style is `normal`; `strong` matches <strong>/<b>; `lead` is for opening paragraphs; `link` covers inline links."
+        "title": "Body"
       },
+      "family": "ob.h.body",
       "stylePrefix": ["body/", "h/body/"],
       "subtitle": "ob.h.body",
       "grouping": "none"
@@ -92,10 +89,9 @@
       "tableName": "Table: typography/grouped-static",
       "section": {
         "tier": "S",
-        "title": "Authoring Styles — Static",
-        "purpose": "T-shirt sized composite text styles (font-family + weight + size + line-height + letter-spacing + paragraph-spacing) that do NOT change with the ui_scale mode.",
-        "guideline": "Use for any text whose typographic dimensions must remain constant across ui_scale (sm / md / lg). Pair with the dimension foundation when laying out static layouts."
+        "title": "Authoring Styles — Static"
       },
+      "family": "ob.s.typography.authoring.static",
       "stylePrefix": ["~authoring/static/", "s/typography/authoring/static/"],
       "subtitle": "ob.s.typography.authoring.static",
       "grouping": "size_class"
@@ -108,10 +104,9 @@
       "mode": "md",
       "section": {
         "tier": "S",
-        "title": "Authoring Styles — Dynamic",
-        "purpose": "T-shirt sized composite text styles that scale with the active ui_scale mode. Previewed at the page default (md). Switch the ui_scale mode on the containing frame to inspect sm or lg.",
-        "guideline": "Use as the default body and label styles. Renders at the active ui_scale mode wherever applied."
+        "title": "Authoring Styles — Dynamic"
       },
+      "family": "ob.s.typography.authoring.dynamic",
       "stylePrefix": ["~authoring/dynamic/", "s/typography/authoring/dynamic/"],
       "subtitle": "ob.s.typography.authoring.dynamic",
       "grouping": "size_class"

@@ -11,6 +11,9 @@
  *   - figma.getLocalTextStylesAsync()
  *   - style.fontName / fontSize / lineHeight / letterSpacing / paragraphSpacing
  *   - style.description for the description cell
+ *   - section bar purpose + guideline: the token family text, the STRING variable
+ *     `<family>/_docs/token_family_info` (registry.json `family` per table and
+ *     per subgroup; the subgroup html has no family, its texts are in the registry)
  *
  * Tables are declared in registry.json. Each table filters the style universe
  * by `stylePrefix` and optionally groups by `size_class` or `component`.
@@ -33,8 +36,9 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
-// Figma-side code shared by the builders (page intro); inlined into the eval script.
+// Figma-side code shared by the builders (page intro, family texts); inlined into the eval script.
 const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+const FAMILY_DOCS_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'family-docs.plugin.js'), 'utf8');
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
 // figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
 // `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
@@ -141,6 +145,24 @@ async function discoverStyles() {
     t.stylePrefix = hit || t.stylePrefix[0];
     L('stylePrefix ' + t.id + ': ' + t.stylePrefix);
   }
+}
+
+// ── family texts (section bars) ────────────────────────────────────────────
+// Purpose and guideline of a section bar come from the token family text, the
+// STRING variable <family>/_docs/token_family_info (registry.json "family" per
+// table and per subgroup), not from the registry. _shared/family-docs.plugin.js
+// reads and splits it. The subgroup html has no family (headings and body
+// together), so its bar keeps the registry texts.
+// Returns one { id, msg } per table or subgroup whose text is missing.
+let familyDocs = {};
+async function loadFamilyDocs(specs) {
+  familyDocs = await fdLoadDocs();
+  const missing = [];
+  for (const spec of specs) {
+    if (!spec.family) { missing.push({ id: spec.id, msg: 'registry.json has no "family" for this table' }); continue; }
+    try { fdRequire(familyDocs, spec.family); } catch (e) { missing.push({ id: spec.id, msg: e.message }); }
+  }
+  return missing;
 }
 
 // Preload every distinct fontName used across the styles. Without this each
@@ -495,12 +517,15 @@ async function applySectionBarContent(inst, spec) {
     try { node.layoutSizingHorizontal = 'FILL'; } catch {}
     try { node.layoutAlign = 'STRETCH'; } catch {}
   }
+  // Purpose = the description part of the family text, guideline = its "Use:" and
+  // "Avoid:" parts. main() has checked before the first write that the text exists.
+  const family = fdSplit(fdRequire(familyDocs, spec.family));
   const want = {
     tierLetter: spec.section.tier || 'S',
     title: spec.section.title,
     subtitle: spec.subtitle || '',
-    purpose: spec.section.purpose || '',
-    guideline: spec.section.guideline || ''
+    purpose: family.intro,
+    guideline: fdGuideline(family)
   };
   const props = inst.componentProperties || {};
   const updates = {};
@@ -946,10 +971,23 @@ async function main() {
   await discoverComponents();
   await discoverStyles();
   await preloadFonts();
+  // Family texts of the section bars, read before the first write (ensurePage can
+  // create a page): the tables of this run and every subgroup with a family (the
+  // subgroup bars are rebuilt on every run, also with --table). A missing one stops
+  // the build with one error that lists all of them; --validate reports them as
+  // validation errors instead.
+  const familyMissing = await loadFamilyDocs(
+    registry.tables.filter(sp => !tableFilter || tableFilter === sp.id).concat(
+      Object.entries(registry.subgroups || {}).filter(([, meta]) => meta.family).map(([id, meta]) => ({ id: 'subgroup ' + id, family: meta.family }))));
+  if (familyMissing.length && !validateOnly) {
+    return { error: 'Stopped before any change: ' + familyMissing.length + ' family text' + (familyMissing.length === 1 ? '' : 's') + ' missing.\\n' +
+      familyMissing.map(m => '    ' + m.id + ': ' + m.msg).join('\\n') };
+  }
   const page = await ensurePage();
 
   if (validateOnly) {
     const validate = await validatePage(page);
+    for (const m of familyMissing) validate.errors.push({ code: 'FAMILY', id: m.id, msg: m.msg });
     return { mode: 'validate', validate, log };
   }
 
@@ -1035,10 +1073,15 @@ async function main() {
       inst = variant.createInstance();
     } catch (e) { L('subgroup sharedSectionBar createInstance failed: ' + e.message); return null; }
 
-    // Text component properties wired to visible nodes ($description).
+    // Text component properties wired to visible nodes ($description). A subgroup
+    // with a "family" shows the family text (authoring); the subgroup html has no
+    // family node, so its texts come from the registry.
+    const family    = meta.family ? fdSplit(fdRequire(familyDocs, meta.family)) : null;
+    const purpose   = family ? family.intro : meta.purpose;
+    const guideline = family ? fdGuideline(family) : meta.guideline;
     const want = {
-      purpose:   meta.purpose   ? ('Purpose: ' + meta.purpose)     : '',
-      guideline: meta.guideline ? ('Guideline: ' + meta.guideline) : ''
+      purpose:   purpose   ? ('Purpose: ' + purpose)     : '',
+      guideline: guideline ? ('Guideline: ' + guideline) : ''
     };
     const props = inst.componentProperties || {};
     const updates = {};
@@ -1279,7 +1322,7 @@ function main() {
   const scriptRel = 'scripts-custom/figma-doc-builders/typography/build-typography.js';
 
   const payload = { registry, tableFilter: TABLE_FILTER, pageOverride: PAGE_OVER, validateOnly: VALIDATE_ONLY, provenance: { gitSha, generatedAt, pageTs, scriptRel, scriptName: 'build-typography.js' } };
-  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PAGE_INTRO_CODE}\n${PLUGIN_CODE}\n})()`;
+  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PAGE_INTRO_CODE}\n${FAMILY_DOCS_CODE}\n${PLUGIN_CODE}\n})()`;
 
   const t0 = Date.now();
   const { stdout, stderr } = runEval(script);

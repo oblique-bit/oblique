@@ -1,18 +1,10 @@
 # Viewport / Responsiveness Builder
 
-**Stale as of 2026-09-14 — verify against `registry.json` before trusting counts.**
-This file still describes 5 tables including "Header Variant"
-(`ob.c.header.variant`); `registry.json` only has 4 (`breakpoints`,
-`ranges`, `css_selectors`, `page_container`); the header variant tokens
-(`04_component/molecule/header`, a temporary Figma-only pseudo header) have no table in it. Not fixed as
-part of the 2026-09-14 work below; flagging so this doesn't mislead anyone
-in the meantime.
-
 Generates the **entire 📱 Responsiveness** Figma docs page from `src/lib/themes/` JSON files. One full build owns the whole page: a single **Viewport Output** frame (the foundation bar and the token tables) and, below it, the Applied Viewport Modes illustration as plain page layers. No hand-built content is left on the page; `node build-viewport.js` reproduces it end to end.
 
 ## Which file the builder writes to
 
-The target file is `registry.json` → `figmaFile` ("Oblique Design System R16 Prep"). The builder passes it to `figma-ds-cli` as `FIGMA_FILE`, and the plugin code stops before writing anything if the open file has a different name (error `FILE`). Note: `figma-ds-cli` keeps one long-running daemon that remembers its file. If you get the `FILE` error, restart it for the right file: `FIGMA_FILE="Oblique Design System R16 Prep" figma-ds-cli daemon restart`. `--validate` never creates a page; it stops with "page not found".
+The target file is `registry.json` → `figmaFile` ("Oblique Next Design System – Public Preview"). The builder passes it to `figma-ds-cli` as `FIGMA_FILE`, and the plugin code stops before writing anything if the open file has a different name (error `FILE`). In a Figma branch the file name is the branch name, so set the branch key instead: `FIGMA_FILE_KEY=<key>` (the part after `/branch/` in the branch URL). Then the builder pins that file and checks its key, not the name. Note: `figma-ds-cli` keeps one long-running daemon that remembers its file. If you get the `FILE` error, restart it for the right file: `FIGMA_FILE="Oblique Next Design System – Public Preview" figma-ds-cli daemon restart`. `--validate` never creates a page; it stops with "page not found".
 
 ## Applied Viewport Modes
 
@@ -40,6 +32,8 @@ The 5 tables:
 
 `ob.g.*` tokens are not exported as Figma variables (Token Studio: `export: false` on `kind: family_docs` and primary keys are picked up but the umbrella docs aren't). To avoid a partial picture, all 5 tables read the JSON source — including the semantic + component tokens. Range `from` / `to` references and `{ref} - 1` math are resolved Node-side before the plugin runs.
 
+The texts come from the JSON too: `01_global/mode_collection/viewport.json` is a Tokens Studio `source` set and never reaches Figma, so its family texts have no Figma variable. The other builders read the family texts from Figma variables; this one reads all of them (also the S and C families) from the JSON.
+
 This differs from `../dimension/build-dimension.js`, which reads exclusively from live Figma variables. For viewport, JSON is authoritative.
 
 ## Files
@@ -47,25 +41,33 @@ This differs from `../dimension/build-dimension.js`, which reads exclusively fro
 ```
 viewport/
   build-viewport.js   Node orchestrator + embedded PLUGIN_CODE (Figma side)
-  registry.json       Per-table spec: source path, section block (tier/title/purpose), modes
+  registry.json       Per-table spec: token family, source path, section block (tier/title/subtitle), modes
   _readme.md          This file
 ```
 
 ## Source-of-truth contract
 
-| Table | JSON | Resolver |
-|---|---|---|
-| Breakpoints | `01_global/mode_collection/viewport.json` → `breakpoint.<tier>.$value` | literal px |
-| Ranges | same → `range.<tier>.{from,to}.$value` | references `breakpoint`, math `{ref} - 1` |
-| CSS Selectors | same → `css_selector.<tier>.$value` | literal string |
-| Page Container Widths | `03_semantic/dimension/viewport/<mode>.json` → `min_width.$value`, `max_width.$value` | references `viewport.range` |
-| Header Variant | `04_component/molecule/header/<mode>.json` → `variant.$value` | literal string |
+| Table | JSON | Resolver | Family (`family`) |
+|---|---|---|---|
+| Breakpoints | `01_global/mode_collection/viewport.json` → `breakpoint.<tier>.$value` | literal px | `ob.g.mode_collection.viewport.breakpoint` |
+| Ranges | same → `range.<tier>.{from,to}.$value` | references `breakpoint`, math `{ref} - 1` | `ob.g.mode_collection.viewport.range` |
+| CSS Selectors | same → `css_selector.<tier>.$value` | literal string | `ob.g.mode_collection.viewport.css_selector` |
+| Page Container Widths | `03_semantic/dimension/viewport/<mode>.json` → `min_width.$value`, `max_width.$value` | references `viewport.range` | `ob.s.dimension.viewport` |
+| Header Variant | `04_component/molecule/header/<mode>.json` → `variant.$value` | literal string | `ob.c.header` |
 
-Section title / purpose / guideline / subtitle / tier letter all come from `registry.json` → `tables[].section`. Single source of truth for human-readable copy; no Figma-side defaults.
+**Section bar texts.** Title, subtitle and tier letter come from `registry.json` → `tables[].section`. Description and guideline come from the token family text:
+
+- `tables[].family` names the family. The builder reads `$value` of `<family>._docs.token_family_info` from the JSON of the table (tables with one file per mode: the `xl` file).
+- `fdSplit` / `fdGuideline` of `../_shared/family-docs.plugin.js` split the text, run in Node: the description goes to `purpose`, the "Use: …" / "Avoid: …" lines to `guideline` (one line each). The split is the same as in the builders that read Figma variables.
+- The guideline is written only when the family text has a "Use:" or "Avoid:" part. A bar without one keeps its guideline layer as the master has it. When the section bar has no `guideline` property or layer, the run logs a warning.
+- A missing family text stops the run before anything is sent to Figma, with one error that lists all of them (no `family` in the registry, no documentation node, or an empty text).
+- A mode file with another family text than the `xl` file gets a warning; the page shows the `xl` text.
+
+**Row descriptions.** Each row shows the token's own `$description`, with its label such as `[FIGMA-ONLY]` or `[NO-FIGMA]`. The multi-value tables show one description for all modes: the one of the `xl` file. A mode file with another text gets a warning.
 
 The tier subtitles ("Global Tokens", "Semantic Tokens", "Component Tokens") of the tier header bars come from `registry.json` → `tierSubtitles`. They are shown in the text layer `__sectionSubTitle` of the `section_bar` variants; the builder adds that layer (hidden by default) when a variant has none.
 
-The **page header** texts (intro and two columns) come from `registry.json` → `pageIntro`; `../_shared/page-intro.plugin.js` fills them (format in that file). The family description of the tokens (`_docs.token_family_info`) is not shown on the page. The foundation name (`Responsiveness`) comes from `registry.json` → `foundationName`.
+The **page header** texts (intro and two columns) come from `registry.json` → `pageIntro`; `../_shared/page-intro.plugin.js` fills them (format in that file). The family texts (`_docs.token_family_info`) are shown in the section bars of the tables, see above. The foundation name (`Responsiveness`) comes from `registry.json` → `foundationName`.
 
 ## Usage
 
@@ -158,7 +160,7 @@ A full build (`node build-viewport.js`, no `--table`) clears the **Viewport Tabl
 
 ## Adding a table
 
-Append an entry to `registry.json` → `tables[]`. Pick a `source.type`:
+Append an entry to `registry.json` → `tables[]`. Give it a `family`: the token family whose `_docs.token_family_info` text the section bar shows (its JSON needs that node). Pick a `source.type`:
 
 - `json-tree` — one token per tier (e.g. breakpoints)
 - `json-tree-leaves` — N leaves per tier (e.g. ranges)

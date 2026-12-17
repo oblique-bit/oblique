@@ -22,6 +22,11 @@
  *   4. Page Container Widths        (ob.s.dimension.viewport.{min_width,max_width})
  *   5. Header Variant               (ob.c.header.variant)
  *
+ * The texts come from the same JSON: a section bar shows the family text of its
+ * table (registry tables[].family → <family>._docs.token_family_info; description
+ * as purpose, "Use:" / "Avoid:" as guideline), a row shows the token's own
+ * $description (multi-value tables: the one of the xl file).
+ *
  * Reference figma page: Iteration 03 in section 12380:53968 of file V9.7.
  *
  * Usage:
@@ -44,6 +49,16 @@ const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
 // Figma-side code shared by the builders (page intro); inlined into the eval script.
 const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+// Family texts: the other builders inline _shared/family-docs.plugin.js and read the
+// texts from Figma variables. This builder reads them from the token JSON (see
+// loadFamilyTexts), so it runs the two pure functions of that file here in Node. The
+// split into description / "Use:" / "Avoid:" is then the same in every builder.
+const { fdSplit, fdGuideline, FD_SUFFIX } = new Function(
+  fs.readFileSync(path.join(HERE, '..', '_shared', 'family-docs.plugin.js'), 'utf8') +
+  '\nreturn { fdSplit: fdSplit, fdGuideline: fdGuideline, FD_SUFFIX: FD_SUFFIX };'
+)();
+// The documentation node of a family in the JSON: <family>._docs.token_family_info.
+const FAMILY_DOC_PATH = FD_SUFFIX.replace(/\//g, '.');
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
 // figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
 // `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
@@ -82,6 +97,12 @@ function normalizeTokenName(s) { return String(s).trim().replace(/^\{|\}$/g, '')
 const registry = JSON.parse(fs.readFileSync(REGISTRY, 'utf8'));
 
 // ── JSON token loading + resolution ───────────────────────────────────────────
+
+// xl is the base viewport. Tables read from one file per mode show the texts of
+// this mode's file (family text, row descriptions).
+const VIEWPORT_BASE_MODE = 'xl';
+// Problems in the token JSON that do not stop the build; printed before the run.
+const sourceWarnings = [];
 
 const _loadedJson = {};
 function loadJson(rel) {
@@ -200,11 +221,9 @@ function materializeJsonTreeLeaves(src) {
 }
 
 // One row per leaf, value resolved per mode (xs/sm/md/lg/xl/2xl) from per-tier
-// JSON files. Multi-value table — one shared Description cell per leaf, so it
-// cannot show any single mode's own $description (that text names its own
-// viewport, e.g. "...in the xs viewport", which reads as if the other 5
-// mode columns in the same row don't exist). src.leafDescriptions supplies a
-// mode-neutral description per leaf for this shared cell instead.
+// JSON files. Multi-value table — one shared Description cell per leaf, so the
+// row shows the $description of the base mode file (xl). The mode files carry
+// one mode-neutral text per leaf; a mode file with another text gets a warning.
 function materializeJsonPerMode(src) {
   const modeValues = {}; // { modeName: { leafName: { $value, $description } } }
   for (const [mode, file] of Object.entries(src.modeFiles)) {
@@ -225,12 +244,58 @@ function materializeJsonPerMode(src) {
     }
     rows.push({
       tokenName:   src.tokenNameTemplate.replace('<leaf>', leaf),
-      description: (src.leafDescriptions && src.leafDescriptions[leaf]) || '',
+      description: baseModeDescription(src, modeValues, leaf),
       valuesByMode,
       modeOrder:   src.modeOrder.slice()
     });
   }
   return { kind: 'multi', rows, modeOrder: src.modeOrder.slice() };
+}
+
+// $description of one leaf in the base mode file. Labels such as [FIGMA-ONLY] stay
+// in the text, the page shows them.
+function baseModeDescription(src, modeValues, leaf) {
+  const desc = mode => { const n = modeValues[mode] && modeValues[mode][leaf]; return (n && n.$description) || ''; };
+  const base = desc(VIEWPORT_BASE_MODE);
+  const differ = Object.keys(src.modeFiles).filter(m => m !== VIEWPORT_BASE_MODE && desc(m) !== base);
+  if (differ.length) {
+    sourceWarnings.push(src.tokenNameTemplate.replace('<leaf>', leaf) + ': $description in ' + differ.join(', ') +
+      ' differs from ' + VIEWPORT_BASE_MODE + '; the row shows the ' + VIEWPORT_BASE_MODE + ' text');
+  }
+  return base;
+}
+
+// ── family texts (section bars) ───────────────────────────────────────────────
+// Each table names its token family in registry.json (tables[].family). The family
+// text is the $value of <family>._docs.token_family_info in the JSON the table reads:
+// viewport.json is a Tokens Studio "source" set and never reaches Figma, so there is
+// no Figma variable to read. Tables with one file per mode read the base mode file
+// and warn when another mode file has another text.
+function loadFamilyTexts(specs) {
+  const texts = {};
+  const missing = [];
+  for (const spec of specs) {
+    const src = spec.source;
+    if (!spec.family) { missing.push(spec.id + ': no "family" in registry.json'); continue; }
+    const docPath = spec.family + '.' + FAMILY_DOC_PATH;
+    let files = [src.file];
+    if (src.type === 'json-per-mode') {
+      if (!src.modeFiles[VIEWPORT_BASE_MODE]) { missing.push(spec.id + ': source.modeFiles has no ' + VIEWPORT_BASE_MODE + ' file'); continue; }
+      files = [VIEWPORT_BASE_MODE, ...Object.keys(src.modeFiles).filter(m => m !== VIEWPORT_BASE_MODE)]
+        .map(m => path.join(src.dir, src.modeFiles[m]));
+    }
+    const read = file => {
+      const node = getByPath(loadJson(file), docPath);
+      return (node && typeof node.$value === 'string' && node.$value.trim()) ? node.$value : null;
+    };
+    const text = read(files[0]);
+    if (text === null) { missing.push(spec.id + ': ' + docPath + ' in ' + files[0]); continue; }
+    for (const file of files.slice(1)) {
+      if (read(file) !== text) sourceWarnings.push(spec.id + ': the family text in ' + file + ' differs from ' + files[0] + '; the page shows the ' + VIEWPORT_BASE_MODE + ' text');
+    }
+    texts[spec.id] = text;
+  }
+  return { texts, missing };
 }
 
 // ── eval driver ───────────────────────────────────────────────────────────────
@@ -245,7 +310,7 @@ function runEval(scriptText) {
       cwd: FIG_CLI_DIR,
       // FIGMA_FILE makes figma-ds-cli pick the open file whose title or file key contains this text.
       // Without it the CLI takes the first open design file, which can be another file.
-      env: { ...process.env, FIG_EVAL_TIMEOUT_MS: process.env.FIG_EVAL_TIMEOUT_MS, FIGMA_FILE: process.env.FIGMA_FILE || registry.figmaFile || '' }
+      env: { ...process.env, FIG_EVAL_TIMEOUT_MS: process.env.FIG_EVAL_TIMEOUT_MS, FIGMA_FILE: process.env.FIGMA_FILE || process.env.FIGMA_FILE_KEY || registry.figmaFile || '' }
     });
     if (res.error) throw res.error;
     return { status: res.status, stdout: res.stdout || '', stderr: res.stderr || '' };
@@ -265,7 +330,7 @@ function extractResult(stdout) {
 // ── plugin code (runs inside Figma) ───────────────────────────────────────────
 
 const PLUGIN_CODE = `
-const { registry, tables, tableFilter, rowFilter, pageOverride, validateOnly, provenance } = PAYLOAD;
+const { registry, tables, tableFilter, rowFilter, pageOverride, validateOnly, provenance, fileKey } = PAYLOAD;
 const _startTime = Date.now();
 const log = [];
 function L(m) { log.push(String(m)); }
@@ -741,11 +806,16 @@ async function applySectionBarContent(inst, spec, opts) {
   // $description internally — the property name and the node name differ,
   // so prefer setProperties() and only fall back to a direct node-name write
   // for fields with no property binding, e.g. __sectionSubTitle).
+  // purpose = the description of the family text, guideline = its "Use:" /
+  // "Avoid:" lines (both made Node-side from _docs.token_family_info).
   const want = {
     tierLetter: spec.section.tier || 'G',
     title:      spec.section.title || '',
     purpose:    spec.section.purpose || ''
   };
+  // Only a family text with "Use:" / "Avoid:" writes the guideline; a bar
+  // without one keeps its guideline layer as the master has it.
+  if (spec.section.guideline) want.guideline = spec.section.guideline;
   const props = inst.componentProperties || {};
   const propUpdates = {};
   for (const [bare, value] of Object.entries(want)) {
@@ -760,6 +830,7 @@ async function applySectionBarContent(inst, spec, opts) {
     tierLetter:        'tierLetter',
     title:             '__sectionTitle',
     purpose:           '$description',
+    guideline:         'guideline',
     __sectionSubTitle: '__sectionSubTitle'
   };
   const nodeWrites = { ...want, __sectionSubTitle: spec.section.subtitle || '' };
@@ -768,6 +839,9 @@ async function applySectionBarContent(inst, spec, opts) {
     const node = inst.findOne((n) => n.type === 'TEXT' && n.name === nodeName);
     if (!node) {
       if (nodeName === '__sectionSubTitle' && value) L('warn: section bar has no __sectionSubTitle layer, so "' + value + '" is not shown');
+      if (bare === 'guideline' && !Object.keys(props).some((k) => k.split('#')[0] === 'guideline')) {
+        L('warn: section bar has no guideline property or layer, so "' + value + '" is not shown');
+      }
       continue;
     }
     if (nodeName === 'tierLetter' && opts.suppressTier) {
@@ -1137,9 +1211,14 @@ function buildMetaText(built, v) {
 }
 
 // ── orchestrate ──────────────────────────────────────────────────────────────
-// Never write into another file than the one named in the registry.
-if (registry.figmaFile && figma.root.name !== registry.figmaFile) {
-  return JSON.stringify({ ok: false, built: [], errors: [{ code: 'FILE', id: 'file', msg: 'the open file is "' + figma.root.name + '", the registry expects "' + registry.figmaFile + '". Nothing was written.' }], warns: [], log });
+// Never write into another file than the one named: the env FIGMA_FILE_KEY (exact
+// file key; a Figma branch has its own key and the branch name as file name) or else
+// the file name in the registry (figmaFile).
+if (fileKey ? figma.fileKey !== fileKey : (registry.figmaFile && figma.root.name !== registry.figmaFile)) {
+  const msg = fileKey
+    ? 'the open file has the key "' + figma.fileKey + '", FIGMA_FILE_KEY expects "' + fileKey + '". Nothing was written.'
+    : 'the open file is "' + figma.root.name + '", the registry expects "' + registry.figmaFile + '". Nothing was written.';
+  return JSON.stringify({ ok: false, built: [], errors: [{ code: 'FILE', id: 'file', msg }], warns: [], log });
 }
 await discoverComponents();
 if (!validateOnly) await ensureSectionBarSubtitleLayer();
@@ -1216,14 +1295,26 @@ return JSON.stringify(result);
 // ── orchestrator ─────────────────────────────────────────────────────────────
 
 function main() {
+  // Family texts first: a missing one stops the run before Figma is touched.
+  const family = loadFamilyTexts(registry.tables);
+  if (family.missing.length) {
+    console.error('Family text missing, nothing was sent to Figma (' + family.missing.length + '):\n  ' + family.missing.join('\n  '));
+    process.exit(1);
+  }
+
   // Build materialized data Node-side so the plugin code receives flat row arrays.
+  // The section bar gets the family text: its description as purpose, its
+  // "Use:" / "Avoid:" lines as guideline.
   const tables = registry.tables.map(spec => {
     const mat = materializeTable(spec);
+    const parts = fdSplit(family.texts[spec.id]);
     return Object.assign({}, spec, {
+      section: Object.assign({}, spec.section, { purpose: parts.intro, guideline: fdGuideline(parts) }),
       _materialized: mat,
       _expectedRowCount: mat.rows.length
     });
   });
+  for (const w of sourceWarnings) console.warn('Warning: ' + w);
 
   // --token / --variable: find which table the row belongs to before anything touches Figma.
   let ROW_FILTER = null;
@@ -1270,6 +1361,7 @@ function main() {
     rowFilter: ROW_FILTER,
     pageOverride: PAGE_OVER,
     validateOnly: VALIDATE_ONLY,
+    fileKey: process.env.FIGMA_FILE_KEY || '',
     provenance: { gitSha, generatedAt, scriptName: 'build-viewport.js' }
   };
   const script = '(async () => {\nconst PAYLOAD = ' + JSON.stringify(payload) + ';\n' + PAGE_INTRO_CODE + '\n' + PLUGIN_CODE + '\n})()';

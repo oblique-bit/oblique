@@ -10,6 +10,8 @@
  *   - Dynamic dims: `ob/s/dimension/dynamic/<category>/...` in the per-category
  *                   collection (density, ui_scale, typography_context)
  *   - Per-token description: `variable.description`
+ *   - Section bar purpose + guideline: the token family text, the STRING variable
+ *                   `<family>/_docs/token_family_info` (registry.json `family` per table)
  *
  * Usage:
  *   node build-dimension.js                       # build everything + validate
@@ -33,8 +35,9 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
-// Figma-side code shared by the builders (page intro); inlined into the eval script.
+// Figma-side code shared by the builders (page intro, family texts); inlined into the eval script.
 const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+const FAMILY_DOCS_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'family-docs.plugin.js'), 'utf8');
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
 // figma-ds-cli is started as `node <FIG_CLI_DIR>/src/index.js`, not as the global
 // `figma-ds-cli` command: on Windows that command is a .cmd file, which Node
@@ -175,6 +178,22 @@ async function discoverVariables() {
   const cols = await figma.variables.getLocalVariableCollectionsAsync();
   collMap = Object.fromEntries(cols.map(c => [c.id, c]));
   L('vars: ' + allVars.length);
+}
+
+// ── family texts (section bars) ────────────────────────────────────────────
+// Purpose and guideline of a section bar come from the token family text, the
+// STRING variable <family>/_docs/token_family_info (registry.json "family" per
+// table), not from the registry. _shared/family-docs.plugin.js reads and splits it.
+// Returns one { id, msg } per table whose text is missing.
+let familyDocs = {};
+async function loadFamilyDocs(specs) {
+  familyDocs = await fdLoadDocs();
+  const missing = [];
+  for (const spec of specs) {
+    if (!spec.family) { missing.push({ id: spec.id, msg: 'registry.json has no "family" for this table' }); continue; }
+    try { fdRequire(familyDocs, spec.family); } catch (e) { missing.push({ id: spec.id, msg: e.message }); }
+  }
+  return missing;
 }
 
 // Size-rank for the t-shirt scale used across dimension tokens. 'none' ranks
@@ -648,6 +667,26 @@ async function ensureTableFrame(page, tableName) {
   return table;
 }
 
+// The section bars of the two tables side by side (left static, right dynamic,
+// paired in registry order) get the same height, so both tables of a row start at
+// the same y. A family text that needs one more line makes its bar taller than the
+// bar next to it. A rebuild reuses the bars, so the old minimum is cleared first.
+function alignSectionBars(left, right) {
+  const barOf = t => (t.children || []).find(c => c.type === 'INSTANCE' && c.name.endsWith('section_bar')) || null;
+  const lBars = left.children.map(barOf);
+  const rBars = right.children.map(barOf);
+  for (const b of lBars.concat(rBars)) { if (b) { try { b.minHeight = null; } catch {} } }
+  const n = Math.max(lBars.length, rBars.length);
+  for (let i = 0; i < n; i++) {
+    const pair = [lBars[i], rBars[i]].filter(Boolean);
+    if (pair.length < 2) continue;
+    const h = Math.max(pair[0].height, pair[1].height);
+    for (const b of pair) {
+      if (b.height < h) { try { b.minHeight = h; } catch (e) { L('align section bars: ' + e.message); } }
+    }
+  }
+}
+
 // Reduce existing duplicates inside the table to a single canonical instance.
 // Used to make rebuilds idempotent without nuking working rows on crash.
 function dedupeBy(table, predicate) {
@@ -744,12 +783,15 @@ async function applySectionBarContent(inst, spec) {
   // "ob/s/dimension/static/density/" → "ob.s.dimension.static.density"
   const variablePrefix = (spec.prefix || '').replace(/\\//g, '.').replace(/\\.+$/, '');
 
+  // Purpose = the description part of the family text, guideline = its "Use:" and
+  // "Avoid:" parts. main() has checked before the first write that the text exists.
+  const family = fdSplit(fdRequire(familyDocs, spec.family));
   const want = {
     tierLetter: spec.section.tier || 'S',
     title: spec.section.title,
     subtitle: variablePrefix,
-    purpose: spec.section.purpose || '',
-    guideline: spec.section.guideline || ''
+    purpose: family.intro,
+    guideline: fdGuideline(family)
   };
   const props = inst.componentProperties || {};
   const updates = {};
@@ -1157,10 +1199,19 @@ async function main() {
     if (!owner) return { error: 'no Figma variable named ' + rowFilter.tokenName.replace(/\\./g, '/') + ' in the dimension tables of this file' };
     tableFilter = owner.id;
   }
+  // Family texts of the section bars, read before the first write (ensurePage can
+  // create a page). A missing one stops the build with one error that lists all of
+  // them; --validate reports them as validation errors instead.
+  const familyMissing = await loadFamilyDocs(registry.tables.filter(sp => !tableFilter || tableFilter === sp.id));
+  if (familyMissing.length && !validateOnly) {
+    return { error: 'Stopped before any change: ' + familyMissing.length + ' family text' + (familyMissing.length === 1 ? '' : 's') + ' missing.\\n' +
+      familyMissing.map(m => '    ' + m.id + ': ' + m.msg).join('\\n') };
+  }
   const page = await ensurePage();
 
   if (validateOnly) {
     const validate = await validatePage(page);
+    for (const m of familyMissing) validate.errors.push({ code: 'FAMILY', id: m.id, msg: m.msg });
     return { mode: 'validate', validate, log };
   }
 
@@ -1195,6 +1246,7 @@ async function main() {
     const target = spec.kind === 'static' ? left : right;
     try { target.appendChild(t); } catch {}
   }
+  alignSectionBars(left, right);
 
   const validate = await validatePage(page);
 
@@ -1255,7 +1307,7 @@ function main() {
   const scriptRel = 'scripts-custom/figma-doc-builders/dimension/build-dimension.js';
 
   const payload = { registry, rowFilter: ROW_FILTER, tableFilter: TABLE_FILTER, pageOverride: PAGE_OVER || (ROW_FILTER ? registry.page : null), validateOnly: VALIDATE_ONLY, provenance: { gitSha, generatedAt, pageTs, scriptRel, scriptName: 'build-dimension.js' } };
-  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PAGE_INTRO_CODE}\n${PLUGIN_CODE}\n})()`;
+  const script = `(async () => {\nconst PAYLOAD = ${JSON.stringify(payload)};\n${PAGE_INTRO_CODE}\n${FAMILY_DOCS_CODE}\n${PLUGIN_CODE}\n})()`;
 
   const t0 = Date.now();
   const { stdout, stderr } = runEval(script);

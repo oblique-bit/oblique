@@ -59,21 +59,28 @@ const args = process.argv.slice(2);
 const STRUCTURAL_ONLY = args.includes('--structural-only');
 const SWEEP_ONLY = args.includes('--sweep-only');
 
-// One entry per doc-builder. `flag` is passed as separate argv entries.
+// One entry per doc-builder. `flag` is passed as separate argv entries. `--page`
+// names the page in «Oblique Next Design System» (2026-12-17): its pages are not
+// named like the registry `page` of the builders, and --validate never creates one.
+// The environment (FIGMA_FILE, FIGMA_FILE_KEY) is passed to every builder.
 const BUILDERS = [
-  { name: 'typography', dir: 'typography', script: 'build-typography.js', flag: ['--validate'] },
-  { name: 'dimension', dir: 'dimension', script: 'build-dimension.js', flag: ['--validate'] },
-  { name: 'viewport', dir: 'viewport', script: 'build-viewport.js', flag: ['--validate'] },
-  { name: 'color-variables', dir: 'color-variables', script: 'build-color-variables.js', flag: ['--validate'] },
-  { name: 'color-pairings', dir: 'color-pairings', script: 'build-color-pairings.js', flag: ['--mode', 'validate'] },
+  { name: 'typography', dir: 'typography', script: 'build-typography.js', flag: ['--validate', '--page', 'Typography'] },
+  { name: 'dimension', dir: 'dimension', script: 'build-dimension.js', flag: ['--validate', '--page', 'Dimension'] },
+  { name: 'viewport', dir: 'viewport', script: 'build-viewport.js', flag: ['--validate', '--page', 'Responsiveness'] },
+  { name: 'color-variables', dir: 'color-variables', script: 'build-color-variables.js', flag: ['--validate', '--page', 'Colors'] },
+  { name: 'color-pairings', dir: 'color-pairings', script: 'build-color-pairings.js', flag: ['--mode', 'validate', '--page', '{Mode} mode'] },
 ];
 
-// Canonical page names, read from each builder's own registry.json `page` /
-// `targetPageName` field at the time this script was written (2026-09-14) —
-// update here if a page is renamed, this script does not read the
-// registries dynamically.
+// Canonical page names: the pages of «Oblique Next Design System» (2026-12-17),
+// then the registry `page` / `targetPageName` names of older files (2026-09-14).
+// Update here if a page is renamed, this script does not read the registries.
 const CANONICAL_PAGES = [
+  'Dimension',
+  'Typography',
+  'Responsiveness',
   'Colors',
+  'Light mode',
+  'Dark mode',
   '🎨  Colors – Contrast Pairing Light',
   '🎨  Colors – Contrast Pairing Dark',
   '📐 Dimension – Spacing & Sizing',

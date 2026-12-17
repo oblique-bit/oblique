@@ -13,8 +13,10 @@
  *   - s3:         `semantic`     collection (single mode; resolves both
  *                                                lightness and emphasis)
  *   - Family docs: STRING vars at `<family>/_docs/token_family_info` in the
- *                  same collection as the family's leaves. Build script
- *                  filters out any var path containing `/_docs/`.
+ *                  same collection as the family's leaves, read with
+ *                  ../_shared/family-docs.plugin.js. They give the texts of the
+ *                  tier bars and the set headings (no copy in registry.json);
+ *                  a missing one stops the build before any write.
  *   - Per-leaf descriptions: `variable.description`.
  *
  * Usage:
@@ -41,8 +43,9 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
-// Figma-side code shared by the builders (page intro); inlined into the eval script.
-const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+// Figma-side code shared by the builders (page intro, family texts); inlined into the eval script.
+const PAGE_INTRO_CODE  = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+const FAMILY_DOCS_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'family-docs.plugin.js'), 'utf8');
 // figma-ds-cli's `run` shim uses `process.cwd() + /src/figma-client.js` to import
 // its client; without this cwd it ENOENTs against the design-system tree.
 const FIG_CLI_DIR = process.env.FIG_CLI_DIR || path.join(os.homedir(), 'figma-cli');
@@ -259,29 +262,13 @@ async function discoverVariables(collections) {
       orphanedNames.slice(0, 20).join(', ') + (orphanedNames.length > 20 ? ', …' : ''));
   }
 
-  // Build family-doc map. Var name pattern: <family-path>/_docs/token_family_info.
-  // Compiled-tier (S3) names may be cosmetic-trimmed (run-cosmetics.js): "ob/s/color/" is
-  // dropped, so the tier root doc is just "_docs/token_family_info" and a family doc is
-  // "interaction/_docs/token_family_info". Rebuild the full "ob/s/color/..." path for those.
-  // Read the value from the variable's own collection's default mode (text is identical across modes).
-  const DOC_SUFFIX = '_docs/token_family_info';
-  const docMap = {};
-  for (const v of stringVars) {
-    if (v.name !== DOC_SUFFIX && !v.name.endsWith('/' + DOC_SUFFIX)) continue;
-    if (LEGACY_DUPLICATE_COLLECTION_NAMES.has(colIdToName[v.variableCollectionId])) continue;
-    let familyPath = v.name === DOC_SUFFIX ? '' : v.name.slice(0, -(DOC_SUFFIX.length + 1));
-    if (!familyPath.startsWith('ob/')) {
-      familyPath = (familyPath === 'color' || familyPath.startsWith('color/')) ? 'ob/s/' + familyPath
-        : 'ob/s/color' + (familyPath ? '/' + familyPath : '');
-    }
-    const dotPath = familyPath.replace(/\\//g, '.');
-    let modeId;
-    const ownCol = collections.all && Object.values(collections.all).find(c => c.id === v.variableCollectionId);
-    if (ownCol) modeId = ownCol.defaultModeId || Object.values(ownCol.modes)[0];
-    else modeId = Object.keys(v.valuesByMode)[0];
-    const val = v.valuesByMode[modeId];
-    if (typeof val === 'string') docMap[dotPath] = val;
-  }
+  // Family-doc map: family path (dots) → text, from the STRING vars <family-path>/_docs/token_family_info
+  // (_shared/family-docs.plugin.js). Compiled-tier (S3) names may be cosmetic-trimmed (run-cosmetics.js):
+  // "ob/s/color/" is dropped, so the tier root doc is just "_docs/token_family_info" and a family doc is
+  // "interaction/_docs/token_family_info"; fdFamilyPath gives them their full "ob.s.color..." path back.
+  // The value comes from the default mode of the variable's own collection (the text is the same in
+  // every mode). The legacy duplicate collections are skipped, as for the color vars.
+  const docMap = await fdLoadDocs(LEGACY_DUPLICATE_COLLECTION_NAMES);
 
   return { byName, byId, list, docMap, colorCount: colorVars.length, stringCount: stringVars.length, legacySkipped };
 }
@@ -352,8 +339,10 @@ const TIER_SECTIONS = {
 // Component now bakes in tierLetter, __sectionTitle, badges, and breadcrumb per
 // variant (tier = p | s1 | s2 | s). Script only fills $description and only
 // switches the variant when *creating* a new instance — existing instances keep
-// whatever variant the user picked manually. Description text comes from the
-// tier-root _docs/token_family_info STRING variable (default-mode value).
+// whatever variant the user picked manually. Description text: the whole family
+// text of the tier root (docPath), "Use:" and "Avoid:" included, from its
+// _docs/token_family_info STRING variable (default-mode value). main() stops
+// the build before any write when one of the four is missing.
 const TIER_BAR = {
   primitive: { instanceName: 'Section Bar: Tier P',  variant: 'p',  docPath: 'ob.p.color'  },
   s1:        { instanceName: 'Section Bar: Tier S1', variant: 's1', docPath: 'ob.s1.color' },
@@ -372,9 +361,7 @@ async function customizeSectionBar(instance, tier, varMap) {
     return null;
   }
   const t = findText(instance, '$description');
-  // registry.tierBarTexts wins: the page text says what the tier is and who uses it;
-  // the token family text (descAt) is only the fallback, so tokens need no change for page wording.
-  const desc = (registry.tierBarTexts && registry.tierBarTexts[tier]) || descAt(meta.docPath, varMap);
+  const desc = descAt(meta.docPath, varMap);
   if (t && desc) {
     try {
       const fn = t.fontName;
@@ -480,11 +467,17 @@ async function ensurePageStructure(page, components, varMap) {
   return { container, tierSections, tablesContainers };
 }
 
-function ensureWrapper(parent, wrapperName, tier, varMap) {
+function ensureWrapper(parent, wrapperName, tier, varMap, formerName) {
   // Direct-child lookup only. Wrappers are always direct children of their
   // tablesContainer; recursion through accumulated rebuilds (114k+ nodes seen
   // in practice) caused 10-min hangs.
   let wrapper = (parent.children || []).find(c => c.type === 'FRAME' && c.name === wrapperName) || null;
+  // A wrapper built under the table's former name (registry formerWrapperName) is renamed
+  // and reused in its place, so a build on an existing page does not add a second table.
+  if (!wrapper && formerName) {
+    wrapper = (parent.children || []).find(c => c.type === 'FRAME' && c.name === formerName) || null;
+    if (wrapper) wrapper.name = wrapperName;
+  }
   if (!wrapper) {
     wrapper = figma.createFrame();
     wrapper.name = wrapperName;
@@ -523,27 +516,11 @@ function ensureTableFrame(wrapper, tableFrameName, tierWidth) {
   return frame;
 }
 
+// Family text → set heading parts: intro, recommended ("Use:", or "Do:" in older
+// texts) and notRecommended ("Avoid:"). Split by fdSplit (_shared/family-docs.plugin.js).
 function parseFamilyDoc(text) {
-  if (!text) return { intro: '', recommended: '', notRecommended: '' };
-  const doIdx = text.search(/(?:^|\\s)Do:\\s/);
-  const avoidIdx = text.search(/(?:^|\\s)Avoid:\\s/);
-  let intro = text;
-  let recommended = '';
-  let notRecommended = '';
-  if (doIdx >= 0) {
-    intro = text.slice(0, doIdx).trim();
-    const doStart = text.slice(doIdx).replace(/^\\s*Do:\\s*/, '');
-    if (avoidIdx > doIdx) {
-      recommended = text.slice(doIdx, avoidIdx).replace(/^\\s*Do:\\s*/, '').trim();
-      notRecommended = text.slice(avoidIdx).replace(/^\\s*Avoid:\\s*/, '').trim();
-    } else {
-      recommended = doStart.trim();
-    }
-  } else if (avoidIdx >= 0) {
-    intro = text.slice(0, avoidIdx).trim();
-    notRecommended = text.slice(avoidIdx).replace(/^\\s*Avoid:\\s*/, '').trim();
-  }
-  return { intro, recommended, notRecommended };
+  const parts = fdSplit(text);
+  return { intro: parts.intro, recommended: parts.use, notRecommended: parts.avoid };
 }
 
 function deriveReadableName(wrapperName) {
@@ -583,12 +560,34 @@ function ensureSetHeading(wrapper, components, tierWidth, info) {
   };
   setIf('__readableName', info.readableName);
   setIf('__token_path', info.tokenPath);
-  setIf('__page_intro', info.intro || info.description);
-  // a registry text (info.fromRegistry) also writes empty values, so an old token text does not stay
-  setIf('__recommended', info.recommended, info.fromRegistry);
-  setIf('__not_recommended', info.notRecommended, info.fromRegistry);
+  setIf('__page_intro', info.intro || info.description, info.emptyIntro);
+  // empty parts are written too (a family text without "Use:" or "Avoid:"), so the text of an
+  // earlier build or of the main component does not stay
+  setIf('__recommended', info.recommended, true);
+  setIf('__not_recommended', info.notRecommended, true);
   if (info.tokenCount != null) setIf('__tokenCount', info.tokenCount + ' tokens');
   return heading;
+}
+
+// The set headings of one tier stand side by side. They get the same height, so the
+// tables of the tier start at the same y: a family text with one more line makes its
+// heading taller than the others. A rebuild reuses the headings, so the old minimum
+// is cleared first.
+function alignSetHeadings(containers, components) {
+  const headingName = components.setHeading ? components.setHeading.name : null;
+  for (const container of Object.values(containers || {})) {
+    if (!container || container.type === 'PAGE' || !container.children) continue;
+    const heads = [];
+    for (const wrapper of container.children) {
+      if (wrapper.type !== 'FRAME' || !wrapper.children) continue;
+      const h = wrapper.children.find(c => c.type === 'INSTANCE' && (c.name === headingName || c.name === '_Set Heading'));
+      if (h) heads.push(h);
+    }
+    for (const h of heads) { try { h.minHeight = null; } catch {} }
+    if (heads.length < 2) continue;
+    const max = Math.max(...heads.map(h => h.height));
+    for (const h of heads) { if (h.height < max) { try { h.minHeight = max; } catch {} } }
+  }
 }
 
 // ─── Cell helpers ──────────────────────────────────────────────────────────
@@ -1005,7 +1004,7 @@ async function buildTable(spec, ctx, onlyDotPath) {
   const page = await ensurePage(resolvedPageName());
   const tierWidth = registry.tableWidths[spec.tier] || 1500;
   const tablesContainer = ctx.structure.tablesContainers[spec.tier] || page;
-  const { wrapper } = ensureWrapper(tablesContainer, spec.wrapperName, spec.tier, ctx.varMap);
+  const { wrapper } = ensureWrapper(tablesContainer, spec.wrapperName, spec.tier, ctx.varMap, spec.formerWrapperName);
   const tableFrame = ensureTableFrame(wrapper, spec.tableFrameName, tierWidth);
 
   // Drop any "Token Table Right" siblings (legacy left/right split)
@@ -1128,21 +1127,20 @@ async function buildTable(spec, ctx, onlyDotPath) {
     return out;
   }
 
-  // Heading
+  // Heading: the family text of the set (wrapperName without "Token Set: "), split into
+  // intro, recommended and not recommended. main() checked that it exists before any write.
   const wrapperPath = spec.wrapperName.replace(/^Token Set: /, '');
-  const fullDesc = descAt(wrapperPath, ctx.varMap) || descAt('ob.' + spec.tier + '.color', ctx.varMap) || '';
-  // registry.setHeadingTexts wins over the token family text: one text per set, so a set no longer
-  // repeats its tier text (ob.p.color is set and tier root at once; ob.s1.color.free has no own text).
-  const regHead = registry.setHeadingTexts && registry.setHeadingTexts[wrapperPath];
-  const parsedDoc = regHead
-    ? { intro: regHead.intro || '', recommended: regHead.recommended || '', notRecommended: regHead.notRecommended || '' }
-    : parseFamilyDoc(fullDesc);
+  const fullDesc = descAt(wrapperPath, ctx.varMap);
+  // A set that is also its tier root (ob.p.color) does not repeat the family text:
+  // the tier bar above the set already shows it, so the heading parts stay empty.
+  const tierRoot = Object.values(TIER_BAR).some(m => m.docPath === wrapperPath);
+  const parsedDoc = tierRoot ? { intro: '', recommended: '', notRecommended: '' } : parseFamilyDoc(fullDesc);
   ensureSetHeading(wrapper, ctx.components, tierWidth, {
-    description: fullDesc,
+    description: tierRoot ? '' : fullDesc,
+    emptyIntro: tierRoot,
     intro: parsedDoc.intro,
     recommended: parsedDoc.recommended,
     notRecommended: parsedDoc.notRecommended,
-    fromRegistry: !!regHead,
     readableName: deriveReadableName(spec.wrapperName),
     tokenPath: wrapperPath,
     tokenCount: tokens.length
@@ -1439,6 +1437,22 @@ async function validatePage(targetPage, varMap, components) {
   return { errors, warnings, stats };
 }
 
+// ─── Family texts the page shows ───────────────────────────────────────────
+// A run writes the four tier bars (ensurePageStructure refreshes all of them) and the set
+// heading of every table it builds (family = wrapperName without "Token Set: "); a row
+// refresh leaves the set headings alone. Each of these family texts must be in Figma.
+function familiesNeeded(tables, withSets) {
+  const fams = Object.values(TIER_BAR).map(m => m.docPath);
+  if (withSets) for (const t of tables) fams.push(t.wrapperName.replace(/^Token Set: /, ''));
+  return [...new Set(fams)];
+}
+function familiesMissing(docMap, families) {
+  return families.filter(f => !String((docMap && docMap[f]) || '').trim());
+}
+function familiesMissingMessage(missing) {
+  return 'family text missing in Figma (variable <family>/' + FD_SUFFIX + '; export the token sets first): ' + missing.join(', ');
+}
+
 async function main() {
   const phases = {};
   let t = Date.now();
@@ -1451,6 +1465,13 @@ async function main() {
   const req = [['rowSet 2-mode', components.rowSet['2-mode']], ['headerSet 2-mode', components.headerSet['2-mode']]];
   const missing = req.filter(([_, c]) => !c).map(([n]) => n);
   if (missing.length) return { error: 'missing components: ' + missing.join(', ') };
+
+  // Family texts: a missing one stops the build here, before the first write (one error
+  // lists all of them). --validate checks those of the whole page and reports them as an error.
+  const tablesForRun = registry.tables.filter(t => !tableFilter || tableFilter.includes(t.id) || tableFilter.includes(t.tier));
+  const familyGaps = validateOnly
+    ? familiesMissing(varMap.docMap, familiesNeeded(registry.tables, true))
+    : familiesMissing(varMap.docMap, familiesNeeded(tablesForRun, !rowFilter));
 
   // Validate-only mode skips the build entirely. Match the most-recent
   // timestamped page if no explicit override is given.
@@ -1470,14 +1491,16 @@ async function main() {
     }
     if (!targetPage) return { error: 'target page not found: ' + want };
     const validate = await validatePage(targetPage, varMap, components);
+    if (familyGaps.length) validate.errors.push({ code: 'FAMILY', msg: familiesMissingMessage(familyGaps) });
     return { validate, log, mode: 'validate' };
   }
+  if (familyGaps.length) return { error: familiesMissingMessage(familyGaps) };
 
   const targetPage = await ensurePage(resolvedPageName());
   ctx.structure = await ensurePageStructure(targetPage, components, varMap);
   phases.ensureStructure = Date.now() - t; t = Date.now();
 
-  let tablesToBuild = registry.tables.filter(t => !tableFilter || tableFilter.includes(t.id) || tableFilter.includes(t.tier));
+  let tablesToBuild = tablesForRun;
   if (rowFilter) {
     // Every row of these tables is built from a Figma variable, so a token name and a variable
     // name are the same thing here. Find the one table that can contain it.
@@ -1518,6 +1541,7 @@ async function main() {
 
   // Wait for any in-flight setText calls (which load fonts on demand) before validating.
   await flushTextWrites();
+  if (!rowFilter) alignSetHeadings(ctx.structure.tablesContainers, ctx.components);
 
   const validate = await validatePage(targetPage, varMap, components);
 
@@ -1651,6 +1675,7 @@ async function main() {
   const script = `(async () => {
 const PAYLOAD = ${JSON.stringify(payload)};
 ${PAGE_INTRO_CODE}
+${FAMILY_DOCS_CODE}
 ${PLUGIN_CODE}
 })()`;
 

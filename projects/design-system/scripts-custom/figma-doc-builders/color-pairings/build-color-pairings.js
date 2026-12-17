@@ -4,7 +4,10 @@
  *
  * Reads:
  *   - Figma variables in the `semantic` collection (prefix `ob/s/color/`)
- *   - `registry.json` (layout rules + section/group text)
+ *   - the family texts (STRING variables `<family>/_docs/token_family_info`,
+ *     ../_shared/family-docs.plugin.js) for the section bars and the status
+ *     group headers; a missing one stops the build before any write
+ *   - `registry.json` (layout rules + page texts: page intro, titles, usage)
  *
  * Writes (depending on --mode):
  *   - Figma page "🎨  Colors – Contrast Pairings cli" (mode: all | figma)
@@ -37,8 +40,9 @@ const { spawnSync } = require('child_process');
 const CLI         = process.env.FIG_CLI || process.execPath;
 const HERE        = __dirname;
 const REGISTRY    = path.join(HERE, 'registry.json');
-// Figma-side code shared by the builders (page intro); inlined into the eval script.
-const PAGE_INTRO_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+// Figma-side code shared by the builders (page intro, family texts); inlined into the eval script.
+const PAGE_INTRO_CODE  = fs.readFileSync(path.join(HERE, '..', '_shared', 'page-intro.plugin.js'), 'utf8');
+const FAMILY_DOCS_CODE = fs.readFileSync(path.join(HERE, '..', '_shared', 'family-docs.plugin.js'), 'utf8');
 const REPO_ROOT   = path.resolve(HERE, '..', '..', '..');
 const JSON_OUT    = path.join(HERE, 'contrast-pairings.json');
 const MD_OUT      = path.join(HERE, 'accessible-pairings.md');
@@ -580,6 +584,43 @@ async function buildSwatchVisual(rec, varMap) {
   return inst;
 }
 
+// ── family texts ──────────────────────────────────────────────────────────
+// A section bar shows the family text of ob.s.color.<category>: purpose = its description,
+// guideline = its "Use:" and "Avoid:" lines. A group header shows the family text of
+// ob.s.color.<category>.<group> (the five statuses), unless its registry entry has its own
+// description (the free hues: no family node). Read from Figma with
+// _shared/family-docs.plugin.js; registry.json keeps no copy.
+const FAMILY_ROOT = PREFIX.replace(/\\//g, '.');
+let familyDocs = {};
+function cpSectionFamily(catName) { return FAMILY_ROOT + '.' + catName; }
+function cpGroupHasOwnText(catCfg, group) {
+  const h = catCfg.groupHeaders && catCfg.groupHeaders[group];
+  return !!h && typeof h.description === 'string';
+}
+function cpGroupDescription(catName, catCfg, group) {
+  return cpGroupHasOwnText(catCfg, group) ? catCfg.groupHeaders[group].description
+    : fdRequire(familyDocs, cpSectionFamily(catName) + '.' + group);
+}
+// Families the pages of these categories show (group headers only for templated categories,
+// as in buildCategoryFrame).
+function cpFamiliesNeeded(catNames) {
+  const fams = [];
+  for (const catName of catNames) {
+    const catCfg = registry.categories[catName];
+    if (!catCfg) continue;
+    fams.push(cpSectionFamily(catName));
+    if (catCfg.blocks || !catCfg.perGroup) continue;
+    for (const g of (catCfg.groups || [])) if (!cpGroupHasOwnText(catCfg, g)) fams.push(cpSectionFamily(catName) + '.' + g);
+  }
+  return fams;
+}
+function cpFamiliesMissing(docs, families) {
+  return families.filter(f => !String((docs && docs[f]) || '').trim());
+}
+function cpFamiliesMissingMessage(missing) {
+  return 'family text missing in Figma (variable <family>/' + FD_SUFFIX + '; export the token sets first): ' + missing.join(', ');
+}
+
 async function buildSectionBar(catName, catCfg) {
   if (!sectionBarComp) return null;
   // _docs/shared/section_bar is a COMPONENT_SET with a "tier" variant (p / s1
@@ -612,11 +653,13 @@ async function buildSectionBar(catName, catCfg) {
     try { inst.setProperties(badgeUpdates); } catch (e) { L('hide badges failed: ' + e.message); }
   }
 
+  // purpose and guideline: the family text of the category (see "family texts" above)
+  const doc = fdSplit(fdRequire(familyDocs, cpSectionFamily(catName)));
   const want = {
     tierLetter: catCfg.section.tier || 'S',
     title: catCfg.section.title || catName,
-    purpose: catCfg.section.purpose || '',
-    guideline: catCfg.section.guideline || ''
+    purpose: doc.intro,
+    guideline: fdGuideline(doc)
   };
   // 1) Prefer component-property API (if the master exposes typed slots).
   const propUpdates = {};
@@ -642,8 +685,10 @@ async function buildSectionBar(catName, catCfg) {
   // node's rendered characters — observed 2026-09-14, "tier=s" section bars
   // kept showing the variant's baked default title/purpose text after a
   // correct setProperties() call. Direct writes are cheap and idempotent.
+  // An empty guideline (a family text without "Use:" and "Avoid:", e.g. navigation)
+  // is written too, so the variant's baked guideline text does not show.
   for (const [bare, value] of Object.entries(want)) {
-    if (!value) continue;
+    if (!value && bare !== 'guideline') continue;
     for (const nodeName of fallback[bare]) {
       const node = findOneByName(inst, nodeName);
       if (node && node.type === 'TEXT') {
@@ -928,6 +973,11 @@ try {
   if (mode === 'validate') {
     const validateLight = await validatePage('light');
     const validateDark = await validatePage('dark');
+    // Both pages show the family texts: a missing one is a validation error on each page.
+    const familyGaps = cpFamiliesMissing(await fdLoadDocs(), cpFamiliesNeeded(Object.keys(registry.categories)));
+    if (familyGaps.length) {
+      for (const v of [validateLight, validateDark]) v.errors.push({ severity: 'error', code: 'FAMILY', msg: cpFamiliesMissingMessage(familyGaps) });
+    }
     return { validate: { light: validateLight, dark: validateDark }, log };
   }
   const { map } = await buildVarMap();
@@ -991,7 +1041,7 @@ try {
         const hdrCfg = (catCfg.groupHeaders && catCfg.groupHeaders[headerKey]) || null;
         const gh = await buildGroupHeader(
           hdrCfg ? hdrCfg.title : headerKey,
-          hdrCfg ? hdrCfg.description : ''
+          cpGroupDescription(catName, catCfg, headerKey)
         );
         if (gh) {
           catFrame.appendChild(gh);
@@ -1036,11 +1086,34 @@ try {
   const out = { schema: 'ob.contrast-pairings.v1', generatedAt: new Date().toISOString(), categories: {} };
   const catNames = onlyCategory ? [onlyCategory] : Object.keys(registry.categories);
 
+  // Family texts of the section bars and status group headers: a missing one stops the build
+  // here, before the first write (one error lists all of them). Export mode writes no page.
+  if (WRITE) {
+    familyDocs = await fdLoadDocs();
+    const familyGaps = cpFamiliesMissing(familyDocs, cpFamiliesNeeded(catNames));
+    if (familyGaps.length) return { error: cpFamiliesMissingMessage(familyGaps), log };
+  }
+
   // Light and dark results are built on separate pages, each pinned start to
   // finish to its own lightness mode (setExplicitVariableModeForCollection),
   // so bound swatch/text/background fills render correctly regardless of
   // any ambient mode switch elsewhere in the file.
   const lightnessCollection = WRITE ? (await figma.variables.getLocalVariableCollectionsAsync()).find(c => c.name === 'lightness') : null;
+
+  // The category columns stand side by side. Their section bars get the same height,
+  // so the pairings of all columns start at the same y: a longer family text makes
+  // its bar taller than the others. The build frame is new on every run.
+  function alignCategoryBars(wrap) {
+    const bars = [];
+    for (const col of wrap.children) {
+      if (col.type !== 'FRAME' || !col.children) continue;
+      const bar = col.children.find(c => c.type === 'INSTANCE' && /section_bar/.test(c.name));
+      if (bar) bars.push(bar);
+    }
+    if (bars.length < 2) return;
+    const max = Math.max(...bars.map(b => b.height));
+    for (const b of bars) { if (b.height < max) { try { b.minHeight = max; } catch (e) { L('align category bars: ' + e.message); } } }
+  }
 
   async function buildModePage(modeName) {
     const modeId = lightnessCollection ? (lightnessCollection.modes.find(m => m.name === modeName) || {}).modeId : null;
@@ -1078,6 +1151,7 @@ try {
       if (!catCfg) { L('skip unknown category: ' + catName); continue; }
       catSwatches[catName] = await buildCategoryFrame(catName, catCfg, wrap || root, map, modeId);
     }
+    if (WRITE && wrap) alignCategoryBars(wrap);
 
     // Validate the page we just built (no extra round-trip; still holding
     // figma context). Skip in export mode — no Figma writes happened.
@@ -1140,6 +1214,7 @@ if (PAGE_OVERRIDE) console.log('  Page override: ' + PAGE_OVERRIDE);
 const script = `(async () => {
   const PAYLOAD = ${JSON.stringify(payload)};
   ${PAGE_INTRO_CODE}
+  ${FAMILY_DOCS_CODE}
   ${PLUGIN_CODE}
 })()`;
 

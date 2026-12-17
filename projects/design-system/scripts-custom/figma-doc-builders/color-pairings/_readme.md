@@ -9,7 +9,7 @@ Mirrors the architecture of `../color-variables/build-color-variables.js`: a sin
 ```
 color-pairings/
   build-color-pairings.js   Node orchestrator + embedded PLUGIN_CODE (Figma side)
-  registry.json       Layout rules per category + section/group header text
+  registry.json       Layout rules per category + page texts (page intro, titles, usage, free hue group texts)
   _readme.md          This file
 ```
 
@@ -17,11 +17,26 @@ color-pairings/
 
 | Output | Path | Purpose |
 |---|---|---|
-| Figma docs page | `🎨  Colors – Contrast Pairing Light / Dark` (page id `12056:43407`) | Visual reference inside the active Figma file |
-| JSON | `src/lib/contrast-pairings.json` | Machine-readable, for code consumers and validators |
-| Markdown | `src/lib/accessible-pairings.md` | Human/AI-readable, table per category |
+| Figma docs pages | `🎨  Colors – Contrast Pairing Light / Dark <YYYY-MM-DD HH:MM>` (new pages per run), or the two pages named by `--page` (live file: `--page "{Mode} mode"` = `Light mode` / `Dark mode`) | Visual reference inside the active Figma file |
+| JSON | `contrast-pairings.json` (this folder) | Machine-readable, for code consumers and validators |
+| Markdown | `accessible-pairings.md` (this folder) | Human/AI-readable, table per category |
 
 The same build produces all three. They are always in sync (single source of truth = Figma vars + registry).
+
+### Texts from the token families
+
+The section bars and the status group headers show the family texts (STRING variables `<family>/_docs/token_family_info`, read with `../_shared/family-docs.plugin.js`). `registry.json` keeps no copy of them.
+
+| Slot | Text |
+|---|---|
+| Section bar purpose (`$description`, "Purpose: …") | description of `ob.s.color.<category>` |
+| Section bar `guideline` | its "Use: …" and "Avoid: …" lines (empty when the text has neither, for example navigation) |
+| Group header description, status | family text of `ob.s.color.status.<group>` |
+| Group header description, free hues | `groupHeaders.<hue>.description` in `registry.json` (no family node for the hues) |
+
+The section bars of the category columns get the height of the tallest one, so the pairings of all columns start at the same y.
+
+A group header takes the registry text only when its entry has a `description`. A missing family text stops the build before any write (modes `all`, `figma`), with one error that lists all missing families. `--mode validate` reports it as a `FAMILY` error; `--mode export` does not need the texts.
 
 ## Usage
 
@@ -62,6 +77,7 @@ Every build-touching mode (`all`, `figma`) runs `validatePage()` at the end. `--
 | `PILL` | Each of the 4 `docs/WCAG-Pill` instances has the `contrast` property matching its row+level WCAG threshold |
 | `COUNT` | Per-category swatch count matches the registry expansion |
 | `SECTBAR` | Section bar title / description populated, not default placeholders |
+| `FAMILY` | `--mode validate` only: every family text the pages show exists in Figma (reported on both pages) |
 | `PLACEHOLDER` (warning) | Default master text leaked into a slot |
 
 Single-token swatches (e.g. `brand`) skip bg-related checks automatically.
@@ -73,27 +89,28 @@ node scripts-custom/figma-doc-builders/color-pairings/build-color-pairings.js
 
 ## Prerequisites
 
-1. Figma Desktop running, with the file you want to build into open and active. The builder runs against whatever file is active.
+1. Figma running, with the file you want to build into open. The builder runs against the file that `figma-ds-cli` is bound to and does not check it itself. Pin it: `FIGMA_FILE=<part of the tab title or of the URL>` (the builder passes the environment on).
 2. `figma-ds-cli` connected — `figma-ds-cli connect` (Yolo) or `figma-ds-cli connect --safe`.
-3. The target page **🎨  Colors – Contrast Pairing Light / Dark** must exist (the build refuses to run otherwise).
+3. Target pages: created when missing. Without `--page`, two new timestamped pages per run; with `--page`, the named pages are rebuilt in place (their frame `color-pairing-build` is replaced, nothing else on the page is touched).
 
 ## How it works
 
 1. **Node side** (`build-color-pairings.js`):
    - Reads `registry.json`.
-   - Composes a `(async () => { … })()` IIFE with `PAYLOAD = { registry, mode, onlyCategory }` injected as a literal, and the `PLUGIN_CODE` body inlined.
+   - Composes a `(async () => { … })()` IIFE with `PAYLOAD = { registry, mode, onlyCategory }` injected as a literal, then the shared Figma-side code (`../_shared/page-intro.plugin.js`, `../_shared/family-docs.plugin.js`) and the `PLUGIN_CODE` body inlined.
    - Hands the IIFE to `figma-ds-cli run` via a tmp file (same wrapper pattern as `build-color-variables.js`).
    - Receives the IIFE's return value (JSON), writes the local artifacts.
 
 2. **In-Figma side** (`PLUGIN_CODE`):
    - Loads the `semantic` collection + builds a `name → variable` map (also pulls in `ob/h/...` helper vars for text-link colors).
+   - Reads the family texts (modes `all`, `figma`) and stops before any write when one is missing.
    - For each category in `registry.categories`:
      - Either iterates explicit `blocks`, or expands `groups × perGroup` (+ optional `textLink` block) when the category is templated.
      - For every block, expands to fg/bg pairs by filling path placeholders (`{fg}`, `{bg}`, `{state}`, `{group}`).
      - Resolves each variable to a concrete RGBA (following aliases, max depth 8), computes the WCAG contrast ratio, picks the `usage` recommendation tier from `registry.usage` (contrast tier → real use cases — never a WCAG label), flags `emph` for known patterns (text-link on saturated status bg).
    - If `mode != 'export'`, also builds the visual hierarchy on the target page:
      - Root frame `color-pairing-build` (any prior copy is removed, nothing else on the page is touched).
-     - One `category-<name>` frame per category, with `_Section Bar` header.
+     - One `category-<name>` frame per category, with `_Section Bar` header (texts: see "Texts from the token families").
      - For grouped categories (status, free): `_Color Token Group Header` before each group, then row frames of `_ContrastSwatch` instances with `previewArea` / `colorDot` / `sample-link` fills bound to live variables.
      - Page header: instance `__foundation_intro` of `_building_blocks/shared/foundation_intro`, texts from `registry.json` → `pageIntro` (filled by `../_shared/page-intro.plugin.js`). `pageIntro.byMode.light` / `.dark` replace the shared entries on that mode's page (the "Light and dark mode" column links to the other page).
 
@@ -110,10 +127,11 @@ node scripts-custom/figma-doc-builders/color-pairings/build-color-pairings.js
     "<tier>": { "recContent", "recComponent", "notContent", "notComponent" }
   },
   "categories": {
-    "<name>": {
-      "section": { "tier", "title", "purpose", "guideline" },
+    "<name>": {                // <name> = family ob.s.color.<name>: purpose + guideline of the section bar
+      "section": { "tier", "title" },
       "blocks":   [ ... ]   // OR
-      "groups":   [...], "perGroup": { ... }, "textLink": { ... }
+      "groups":   [...], "perGroup": { ... }, "textLink": { ... },
+      "groupHeaders": { "<group>": { "title", "description"? } }  // no description: text of ob.s.color.<name>.<group>
     }
   }
 }
@@ -128,7 +146,7 @@ Block types:
 | `textlink-row` | `bgLevels` | Text-link contrast row appended after a grid |
 | `single` | one entry | Brand (single token, no pairing) |
 
-Add a new category by adding an entry under `categories`. Add new variables to a category by adjusting `fgLevels` / `bgLevels` / `states` / `groups`. The build will pick them up on the next run.
+Add a new category by adding an entry under `categories`; its family `ob.s.color.<name>` needs a documentation node (`_docs.token_family_info`) in the token JSON, exported to Figma. Add new variables to a category by adjusting `fgLevels` / `bgLevels` / `states` / `groups`. The build will pick them up on the next run.
 
 ## Consumer integration
 
@@ -150,10 +168,11 @@ For humans / AI reasoning about contrast, read `accessible-pairings.md` — toke
 
 ## Troubleshooting
 
+- **`Build failed inside Figma: family text missing in Figma (…): ob.s.color.status.info, …`**: these family-doc STRING vars (`<family>/_docs/token_family_info`) are not in the file yet. Nothing was written. Export the token sets via Tokens Studio first.
 - **`No result block in CLI stdout`** — the IIFE returned undefined or threw before reaching the return. Re-run with `--category <one>` to narrow the trace; check Figma is connected (`figma-ds-cli eval 'figma.root.name'`).
 - **`target page not found`** — the page name in `registry.targetPageName` must match exactly (incl. emoji + double space).
 - **`source collection not found: semantic`** — the live Figma file must have a `semantic` variable collection.
-- **Missing swatches** — the build logs `X missing` per category. Run with `--mode export` and inspect `src/lib/contrast-pairings.json`: entries with `missing: true` carry the `fgName`/`bgName` we tried to look up. Usually means a path pattern in `registry.json` doesn't match the live variable name — see `varPathPrefix` in "Fixed bugs" below for the exact failure mode this has hit before. As of 2026-09-14 all pairs using the `textlink-row` block's fixed path `ob/h/link/color/default` still report missing — that variable does not currently exist under any name; unrelated to `varPathPrefix`, not yet investigated.
+- **Missing swatches** — the build logs `X missing` per category. Run with `--mode export` and inspect `contrast-pairings.json` (this folder): entries with `missing: true` carry the `fgName`/`bgName` we tried to look up. Usually means a path pattern in `registry.json` doesn't match the live variable name — see `varPathPrefix` in "Fixed bugs" below for the exact failure mode this has hit before. As of 2026-09-14 all pairs using the `textlink-row` block's fixed path `ob/h/link/color/default` still report missing — that variable does not currently exist under any name; unrelated to `varPathPrefix`, not yet investigated.
 
 ## Fixed bugs worth knowing about
 
