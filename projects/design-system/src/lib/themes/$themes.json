@@ -795,6 +795,7 @@
       "ob.s1.color.free.cobalt.fg.contrast_medium.inversity_flipped": "258f71fd04e30ce8a33d622b124ce33019f53b9c",
       "ob.s1.color.free.cobalt.fg.contrast_low.inversity_normal": "00ab3d3e77933dac7ba83c02b41a2e528bb608ae",
       "ob.s1.color.free.cobalt.fg.contrast_low.inversity_flipped": "09dd564914029a922c3d6a47e46eac84eec61fbd",
+      "ob.s1.color.free._docs.token_family_info": "8d3e057ed4f235287466df23716de2941ac10319",
       "ob.s1.color.interaction._docs.token_family_info": "80eb090691d58fe47df42455fb36ba770200b194",
       "ob.s1.color.interaction.emphasis_high.bg.contrast_high.inversity_normal": "79a8757f539d6a125f31669a7edb570f84bd36de",
       "ob.s1.color.interaction.emphasis_high.bg.contrast_high.inversity_flipped": "2a3a702324b96cb3c667b5b91ff9cadb611bcb67",
@@ -1397,6 +1398,7 @@
       "ob.s1.color.free.cobalt.fg.contrast_medium.inversity_flipped": "258f71fd04e30ce8a33d622b124ce33019f53b9c",
       "ob.s1.color.free.cobalt.fg.contrast_low.inversity_normal": "00ab3d3e77933dac7ba83c02b41a2e528bb608ae",
       "ob.s1.color.free.cobalt.fg.contrast_low.inversity_flipped": "09dd564914029a922c3d6a47e46eac84eec61fbd",
+      "ob.s1.color.free._docs.token_family_info": "8d3e057ed4f235287466df23716de2941ac10319",
       "ob.s1.color.interaction._docs.token_family_info": "80eb090691d58fe47df42455fb36ba770200b194",
       "ob.s1.color.interaction.emphasis_high.bg.contrast_high.inversity_normal": "79a8757f539d6a125f31669a7edb570f84bd36de",
       "ob.s1.color.interaction.emphasis_high.bg.contrast_high.inversity_flipped": "2a3a702324b96cb3c667b5b91ff9cadb611bcb67",
@@ -2051,6 +2053,7 @@
       "ob.s.color.status.info.fg.contrast_medium.inversity_flipped": "4fbe118b4ba439cd0107f635d97ccc1c82f8e262",
       "ob.s.color.status.info.fg.contrast_low.inversity_normal": "4b1669bc8403a970163728690472c11335bbff26",
       "ob.s.color.status.info.fg.contrast_low.inversity_flipped": "f535e9f48b6b0dc0bf6ff6ec8a73a6b9a108e9b8",
+      "ob.s.color.status.info._docs.token_family_info": "c6f1e176b3073986c771c0af4c34034457a51093",
       "ob.s.color.status.critical.bg.contrast_highest.inversity_normal": "9959aa12daace6b62f77b71d9602d1dbb7fc3451",
       "ob.s.color.status.critical.bg.contrast_highest.inversity_flipped": "03397b8f15dd97cef50b19d62930d26dbe0b6ef0",
       "ob.s.color.status.critical.bg.contrast_high.inversity_normal": "a56ea2821edae7f9f88da5cf835233fa80b8c89b",
@@ -2067,6 +2070,7 @@
       "ob.s.color.status.critical.fg.contrast_medium.inversity_flipped": "c43987263a1205e9059180746488a7832a96b1a9",
       "ob.s.color.status.critical.fg.contrast_low.inversity_normal": "4382d50cb17d4b4d57fa3ebb4cc902d0c8ada075",
       "ob.s.color.status.critical.fg.contrast_low.inversity_flipped": "533fb95cdcbad17270bfe237844ee668a4cd4135",
+      "ob.s.color.status.critical._docs.token_family_info": "4d57bce5dd7d0d3bbecd7c4aa3932414375f3fc8",
       "ob.s.color.status.resolved.bg.contrast_highest.inversity_normal": "befb8cf4f06cfc74d243060047d1cdd71716d22b",
       "ob.s.color.status.resolved.bg.contrast_highest.inversity_flipped": "c9bd319365accdcfe1f9db37180aae1e6a662f25",
       "ob.s.color.status.resolved.bg.contrast_high.inversity_normal": "cb703338119acfd8b9708456b6e92aef9ab320ed",
@@ -2083,6 +2087,7 @@
       "ob.s.color.status.resolved.fg.contrast_medium.inversity_flipped": "6919a09d3606ce34c980f39b7a8a260760111cb1",
       "ob.s.color.status.resolved.fg.contrast_low.inversity_normal": "edb5dd522f17c1f4cdc8c662168d086dbb7fa20d",
       "ob.s.color.status.resolved.fg.contrast_low.inversity_flipped": "b046cd059efc35298b8959c43638768ff081587f",
+      "ob.s.color.status.resolved._docs.token_family_info": "9b3fdc03d6f8c96ce8c1fbe6e75aa9e114f29dd9",
       "ob.s.color.status.attention.bg.contrast_highest.inversity_normal": "cdfce7a4644cd6cbd26dc7ebd82ac61de2d920c5",
       "ob.s.color.status.attention.bg.contrast_highest.inversity_flipped": "0f17474b15b998ea54d20b66ed0d44dad20b377a",
       "ob.s.color.status.attention.bg.contrast_high.inversity_normal": "79277c2dc044fcc8b62e2b1850d14e9bdc357351",
@@ -2099,6 +2104,7 @@
       "ob.s.color.status.attention.fg.contrast_medium.inversity_flipped": "d1deb4becf877358ceb23e546b60fbaf94624add",
       "ob.s.color.status.attention.fg.contrast_low.inversity_normal": "3d453455a939ffda65d23124b9e647356a52e439",
       "ob.s.color.status.attention.fg.contrast_low.inversity_flipped": "e4862f90d68315651acb2ec51760c6fb6667c2f1",
+      "ob.s.color.status.attention._docs.token_family_info": "dc437366d63439c562d4e35bcb251ed514ec0411",
       "ob.s.color.status.fatal.bg.contrast_highest.inversity_normal": "1369727b218faa0b2827e542048f50d88eb8f2c2",
       "ob.s.color.status.fatal.bg.contrast_highest.inversity_flipped": "6e83822413b21645a766c67d6f5c127a023dfae8",
       "ob.s.color.status.fatal.bg.contrast_high.inversity_normal": "dbe2922cf59e9ef73b094a1f9cf066758f227e58",
@@ -2115,6 +2121,7 @@
       "ob.s.color.status.fatal.fg.contrast_medium.inversity_flipped": "f0d15490907fe5c5988fa488f6002cdf19af94e0",
       "ob.s.color.status.fatal.fg.contrast_low.inversity_normal": "82cae4a4e48e44132658a987ec63eadaf55c9de7",
       "ob.s.color.status.fatal.fg.contrast_low.inversity_flipped": "fb5063d550e16170f25e9c97bcc9523e209f500d",
+      "ob.s.color.status.fatal._docs.token_family_info": "c67d024e0f93031b0e9f6f58e671dd5a82092b7c",
       "ob.s.color.free._docs.token_family_info": "1659301b0c811e6fe03fa304758495c04c2f37f7",
       "ob.s.color.free.cobalt.bg.contrast_highest.inversity_normal": "ceb2cef82a1b5b4aa4e10d75c6f629cf1769621a",
       "ob.s.color.free.cobalt.bg.contrast_highest.inversity_flipped": "dd5a00efba712f8472eb0eac17a6d8cb58ca31fa",
@@ -2220,6 +2227,7 @@
       "ob.s.border_radius.md": "ef1635babcccbfd6f5a7d24ca8a2110bc200eea4",
       "ob.s.border_radius.lg": "1e43c2fcc52e3b842082147b66c5f4e550e75105",
       "ob.s.border_radius.rounded": "e15930fd41d6ae226a5dd788a0e8ed2876f0c642",
+      "ob.s.border_radius._docs.token_family_info": "50e96cf2597b5e498694a48df8d68f633fc93865",
       "ob.s.border_width.xs": "9d7c9f771a3b8dd37a2b9c7974a0ecd138883e5d",
       "ob.s.border_width.sm": "0faa2e51ed19a1e20362884e6367e061fabb58fa",
       "ob.s.border_width.md": "0b35aa72fcc80ad5a2628f5df0e9a4910286da81",
@@ -2244,6 +2252,7 @@
       "ob.s.typography.scale.static.font_size.5xl": "ac418135621dbfc05355f2e4f868df5707ba895c",
       "ob.s.typography.scale.static.font_size.6xl": "c7d9c229b6e5d6ad15ae74c8f4d7b125012f1746",
       "ob.s.typography.scale.static.font_size.base": "1b2f0fc4c945b3dc12d08bfd54df28e5d4197dae",
+      "ob.s.typography.scale.static.font_size._docs.token_family_info": "acee9dc74ef73f42f247365a94d75896ecabc169",
       "ob.s.typography.scale.static.line_height.xs": "07f3d80f8583f995fecf7f885cefb3d7b20c9979",
       "ob.s.typography.scale.static.line_height.sm": "ea0bb30ed475182897886bdbe231e0625cdcf6b8",
       "ob.s.typography.scale.static.line_height.md": "19d99645f625bfbc98ce2bd15b3bb64fe17db3ff",
@@ -2252,6 +2261,7 @@
       "ob.s.typography.scale.static.line_height.3xl": "318a7d71ef3d46fcf3bfc88d91fba97ed7265e22",
       "ob.s.typography.scale.static.line_height.4xl": "21236762c2867c1b43277bb1b7513cfa7e4b42bb",
       "ob.s.typography.scale.static.line_height.5xl": "18b44c14a3958708c74526f03720beb86c7050ba",
+      "ob.s.typography.scale.static.line_height._docs.token_family_info": "3df75ca12f9441d7a3a974309ad21191b164924c",
       "ob.s.typography.scale.static.paragraph_spacing.none": "0c5c3316c472100ecffd0c48a72ad4731ef1d9eb",
       "ob.s.typography.scale.static.paragraph_spacing.xs": "821b15939724f460c99c35173e6f5d0fcd1f3562",
       "ob.s.typography.scale.static.paragraph_spacing.sm": "a35129a626de674069f552920f876980b293db42",
@@ -2261,26 +2271,31 @@
       "ob.s.typography.scale.static.paragraph_spacing.3xl": "0c497751148a65aae0a2dc526bedcc3055e7a5ad",
       "ob.s.typography.scale.static.paragraph_spacing.4xl": "f71a726b92bd8e6e48941d8d142863848c51fae7",
       "ob.s.typography.scale.static.paragraph_spacing.5xl": "b14e4dc054d5f745a0f8f42f013d1f754e5c3eae",
+      "ob.s.typography.scale.static.paragraph_spacing._docs.token_family_info": "e10faec35dd42b4e163b3c662fdc612a7c176116",
       "ob.s.typography.scale.static.spacing.heading.top": "c76e7ba9f5b420e1b9204126d6ed28c73ef81515",
       "ob.s.typography.scale.static.spacing.heading.top_after_p": "9ac92bad54476aea25847691cbc03b4245138575",
       "ob.s.typography.scale.static.spacing.heading.bottom": "7b8ea5fb263f132bb02345fac7471c982255ec79",
       "ob.s.typography.scale.static.font_family.body": "c4257759f94d41ecc014ec8db5bbdcd2283630e2",
       "ob.s.typography.scale.static.font_family.heading": "3ea394a5c75ba481f1c4ff4d734fc8ac5bffab68",
       "ob.s.typography.scale.static.font_family.code": "e54bef274cf7e7c363b5468b4f28581feaeb30eb",
+      "ob.s.typography.scale.static.font_family._docs.token_family_info": "82ff0b23f53b8b567b074f9596eb4090db0a16a6",
       "ob.s.typography.scale.static.font_weight.regular": "90e906c41e27a4d8f2bc40af494d89d0875f54c7",
       "ob.s.typography.scale.static.font_weight.medium": "808338ddef9cd495af10c98a701dc75766f069cc",
       "ob.s.typography.scale.static.font_weight.semiBold": "0afc4802ce4fb74bd9c785bfc14cfbe08f0350d7",
       "ob.s.typography.scale.static.font_weight.bold": "8779d17e24f29537e61cdf3383c2b9b553701c56",
       "ob.s.typography.scale.static.font_weight.extraBold": "0bca54df2bf8f01f3737d9be9deb46e47398707a",
+      "ob.s.typography.scale.static.font_weight._docs.token_family_info": "3f776b477f5f7210cb1394c29fa737be9f430335",
       "ob.s.typography.scale.static.letter_spacing_rem.superNarrow": "74461a3470726684b104045fa21d995f01321ac4",
       "ob.s.typography.scale.static.letter_spacing_rem.narrower": "e6cd61fec681fa8bd912cb87622478a01a462249",
       "ob.s.typography.scale.static.letter_spacing_rem.narrow": "30f3e42e43b824b02ed1c546b959d118f2641cd9",
       "ob.s.typography.scale.static.letter_spacing_rem.normal": "3caada539c9363a40bf797d67e8665fe5280fbc6",
+      "ob.s.typography.scale.static.letter_spacing_rem._docs.token_family_info": "7b581ac4cb1975188e7f3f12ce0676083b73ecb4",
       "ob.s.typography.scale.static.letter_spacing_px.superNarrow": "ccd91afdc6044070c389a5b2f2e8cd99238f3470",
       "ob.s.typography.scale.static.letter_spacing_px.narrower": "b298804fc477267c31a0b7755edf22286ecdf5b3",
       "ob.s.typography.scale.static.letter_spacing_px.narrow": "74a42cf28aa42d134bdc541dde15e64733670aaf",
       "ob.s.typography.scale.static.letter_spacing_px.normal": "42773930b39d184a59b35cb802dbd65178c14a79",
       "ob.s.typography.scale.static.letter_spacing_px.wide": "cb17584f2687de7139a5cc0deac95faa2da3e24f",
+      "ob.s.typography.scale.static.letter_spacing_px._docs.token_family_info": "c51f650a48669a4fe11a9cca3f0d78cd361d6624",
       "ob.s.dimension.static.ui_scale.none.px": "9a72945c0bc886180ded00039c10b80cc202c360",
       "ob.s.dimension.static.ui_scale.micro.xs.px": "6d19de047aa1fe3690d309d6eefd6f415be4352e",
       "ob.s.dimension.static.ui_scale.micro.sm.px": "8b6bc257a339edc3da83390be3ff61d274271348",
@@ -2307,6 +2322,7 @@
       "ob.s.dimension.static.ui_scale.layout.xl.px": "8f474f8bb4891c7785e3fc52dd3047d49d888e01",
       "ob.s.dimension.static.ui_scale.macro.xs.px": "0607829129ba90895ce76f1ae1e8ac2034da7992",
       "ob.s.dimension.static.ui_scale.macro.sm.px": "4ae758a6d0ab9c4a02ca9468727784d5fc04a037",
+      "ob.s.dimension.static.ui_scale._docs.token_family_info": "82488f791fd2427bc67c54de743689c7ae98c97e",
       "ob.s.dimension.static.density.xs.px": "0942b42b03cb50679322e0d45598ed8fa8f17699",
       "ob.s.dimension.static.density.sm.px": "d7692a4fe136f22ca191d6940bdc160426051c77",
       "ob.s.dimension.static.density.md.px": "a07dbdb3a5fbff97bc5cc7cddd8063baf8dc2d6d",
@@ -2322,6 +2338,7 @@
       "ob.s.dimension.static.density.9xl.px": "e65b27d572aa3ef5a2a201efd3d4d526d3f7659a",
       "ob.s.dimension.static.density.10xl.px": "a2ccf76a07353404758159b3ca171874918781c5",
       "ob.s.dimension.static.density.11xl.px": "c3ae3f868c9f48f0be5eb1d4d95ed0e5158f14ff",
+      "ob.s.dimension.static.density._docs.token_family_info": "203ce6fb4a24c6421e2b672245fe7c242398e335",
       "ob.s.dimension.static.typography_context.none": "e976c16586b6b067a902111379b7235bda68002c",
       "ob.s.dimension.static.typography_context.xs": "79db7dd1a34cfcb0281572c9bc65ba4334098473",
       "ob.s.dimension.static.typography_context.sm": "469809fb5846d641859718feb86c470b1e7a36e1",
@@ -2331,11 +2348,23 @@
       "ob.s.dimension.static.typography_context.2xl": "8d9dff1e04c5212f7e5551de1f3fe05b2cebcbc6",
       "ob.s.dimension.static.typography_context.3xl": "05aa422d86d19c8a5a9c9f42b6403782682e38ee",
       "ob.s.dimension.static.typography_context.4xl": "f10d7a287386468095df0dc9c405d978a8ce7c9b",
+      "ob.s.dimension.static.typography_context._docs.token_family_info": "4980f72e512401bfd848c0c22fa603747693e944",
+      "ob.s.dimension._docs.token_family_info": "d7549155c578742043063231b6b11ce0aef654e0",
       "ob.s.motion.easing.standard": "210773d4d5d1085d5d99d793982a2f0c907671a3",
       "ob.s.motion.easing.entrance": "22e61a79bfd2fc475c820a270aceb1ecc2e82c71",
       "ob.s.motion.easing.exit": "3b2c0686bfa892a12812ffde6d394ce85c5af8ee",
       "ob.s.motion.easing.emphasis": "55ecaf30b3e4964bfaa171aaee99593e8e875941",
-      "ob.s.typography.scale.static.spacing.paragraph.bottom": "166a9fdc51fef019be267f738727ae2d90da11ca"
+      "ob.s.motion.easing._docs.token_family_info": "df0eb3f1c66ccf417d9da71d20957f1f33c629c7",
+      "ob.s.typography.scale.static.spacing.paragraph.bottom": "166a9fdc51fef019be267f738727ae2d90da11ca",
+      "ob.s.typography.scale.static._docs.token_family_info": "115e0fa3c0c1951121842971dfb4856ee6b43df4",
+      "ob.s.typography.scale.static.text_decoration._docs.token_family_info": "9445c03988d2f97c22c9d1a0ed32d8536e63cf34",
+      "ob.s.typography.scale.static.text_case._docs.token_family_info": "633765f26517aebaa7f30673247a9d0e03a2e734",
+      "ob.s.typography.scale.static.text_align._docs.token_family_info": "aa271051bc541ee5e706d91edb0f6ce4286b59ba",
+      "ob.s.typography._docs.token_family_info": "e62e3bf9143ad8941b2e1de93e43681265e07ff4",
+      "ob.s.typography.authoring._docs.token_family_info": "45a09161b43e5c3416c20bb03b3aaf5467ab0563",
+      "ob.s.typography.authoring.static._docs.token_family_info": "21eda24c16d424b89acda586e841d722fc49a106",
+      "ob.h.heading._docs.token_family_info": "34b3dcb039a77aecc54b6a550818910722e2f491",
+      "ob.h.body._docs.token_family_info": "a4c91125a796532fa694782bdf9b6eb7968a2f41"
     },
     "group": "semantic"
   },
@@ -2394,6 +2423,7 @@
       "ob.s.typography.scale.dynamic.font_size.5xl": "ec90d23a1837c341d7ce98beff0fb655af5f94b5",
       "ob.s.typography.scale.dynamic.font_size.6xl": "19ae79988a28a7a5c819e584a8941618761811b1",
       "ob.s.typography.scale.dynamic.font_size.base": "d711fbcbb42c3d61db9d2c471a7b38bd33552ed8",
+      "ob.s.typography.scale.dynamic.font_size._docs.token_family_info": "c9107aab8efb30bb3e975ad9c1749f85882e5836",
       "ob.s.typography.scale.dynamic.line_height.xs": "3f96b50dbdb59091c439d5a70f4b4ec0b6151242",
       "ob.s.typography.scale.dynamic.line_height.sm": "3906ed7c6c263508579337d3f201044ffdbac67c",
       "ob.s.typography.scale.dynamic.line_height.md": "696d3f0fc49c4cf7b1d5a2f208d5d964ac731e4a",
@@ -2402,6 +2432,7 @@
       "ob.s.typography.scale.dynamic.line_height.3xl": "3b2dee4b270dcef79f2ba095139d6fd5915eb74f",
       "ob.s.typography.scale.dynamic.line_height.4xl": "0e9891886a56b351b7b0199a97286fa4deedea87",
       "ob.s.typography.scale.dynamic.line_height.5xl": "09c8931c647155ebb13fc112d39d7774a80e4112",
+      "ob.s.typography.scale.dynamic.line_height._docs.token_family_info": "0ef0d6c392a41385243e5d85491151248021734b",
       "ob.s.typography.scale.dynamic.paragraph_spacing.xs": "b786c1f54a8c2e6ba9de602cd8fb3aa4eb51cd2f",
       "ob.s.typography.scale.dynamic.paragraph_spacing.sm": "722678fcfed1a6120e25574eb99a725e724bc095",
       "ob.s.typography.scale.dynamic.paragraph_spacing.md": "67525ce0a147d2ae35fb26cb57636ec40438217e",
@@ -2410,6 +2441,7 @@
       "ob.s.typography.scale.dynamic.paragraph_spacing.3xl": "69b6be75a71bc18d5a0f1684a9e7197679196cde",
       "ob.s.typography.scale.dynamic.paragraph_spacing.4xl": "6155efbdcd6358d5178a1309b3eabfeeced2e821",
       "ob.s.typography.scale.dynamic.paragraph_spacing.5xl": "7ea59fa8d5a76b7dc615e0192c60de1083f0f184",
+      "ob.s.typography.scale.dynamic.paragraph_spacing._docs.token_family_info": "893061c0bc0773bd401f934f2109db0a9005c2ad",
       "ob.s.typography.scale.dynamic.spacing.heading.top": "4b891a074b5d11d0c9228339fdc82f4947f71c5a",
       "ob.s.typography.scale.dynamic.spacing.heading.top_after_p": "460858f48e6e3311c36518701a4ea6948376ed22",
       "ob.s.typography.scale.dynamic.spacing.heading.bottom": "ec5900b4d5284a6b78ea5ac113bfe4936d46203b",
@@ -2418,15 +2450,18 @@
       "ob.s.typography.scale.dynamic.font_weight.semiBold": "7eb9c31c11c32872662f2fa0036bec2e451e5839",
       "ob.s.typography.scale.dynamic.font_weight.bold": "43eea91af508ee98f8c45e45a8e7c0b53eadd426",
       "ob.s.typography.scale.dynamic.font_weight.extraBold": "b92315341fdcded32a5bc6adb94365d3bdcd44c4",
+      "ob.s.typography.scale.dynamic.font_weight._docs.token_family_info": "6b487c9de9f4cc4d8c8e520b2cc69c8924364afd",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.superNarrow": "4865cb21ed9bff8aa847a8b91c52aef205c04afb",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.narrower": "f63e9961cc3c29adc8d7e534d9b243b5ffacfffe",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.narrow": "7b2a9d0672fdab71952f61b28c45794cb42df56b",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.normal": "0a48941b9eeeee9b68886e53c34d30a1ba1fd2a4",
+      "ob.s.typography.scale.dynamic.letter_spacing_rem._docs.token_family_info": "395309b4805bec22331ecb1f655d445054e7c114",
       "ob.s.typography.scale.dynamic.letter_spacing_px.superNarrow": "cb2a1a84fa34b1cc7a3ec4ce3a1b27e5af0eb68a",
       "ob.s.typography.scale.dynamic.letter_spacing_px.narrower": "eb283c30111cac80157f65c447ba5ecabea7c916",
       "ob.s.typography.scale.dynamic.letter_spacing_px.narrow": "c218b9c0afb986bb6f21d1fcfe1c9ed314054ec0",
       "ob.s.typography.scale.dynamic.letter_spacing_px.normal": "84d2bd2369150aecc94489629c66f65f7ce66583",
       "ob.s.typography.scale.dynamic.letter_spacing_px.wide": "4461ca73d123f8ad199dc31f72b62db914304182",
+      "ob.s.typography.scale.dynamic.letter_spacing_px._docs.token_family_info": "90848dcaf1bac435de1d1c2ad519d7b126e6ccea",
       "ob.s.dimension.dynamic.ui_scale.none.px": "59ab8ac9c541056d3472746185e730c64b8163b7",
       "ob.s.dimension.dynamic.ui_scale.micro.xs.px": "0a2b0743aa9d53869d40f3a57334c6bfc6b47940",
       "ob.s.dimension.dynamic.ui_scale.micro.sm.px": "0639bf65e5283f4bf3a909fda52df5440268c253",
@@ -2453,7 +2488,11 @@
       "ob.s.dimension.dynamic.ui_scale.layout.xl.px": "0b40f15969f284d1cf7cba7b3a2f2130e5113fc8",
       "ob.s.dimension.dynamic.ui_scale.macro.xs.px": "0ad20f371bf5d6b34c5fb106e5a46b2c37ade680",
       "ob.s.dimension.dynamic.ui_scale.macro.sm.px": "4a4d5a12166948ab1d7815570c0f76afa7c8f1e5",
-      "ob.s.typography.scale.dynamic.spacing.paragraph.bottom": "a13a385cc863e4dd85043be443c6a2ce7d49b05f"
+      "ob.s.dimension.dynamic.ui_scale._docs.token_family_info": "cfa65006fc756df99f116871b79d5e4c02a13d1c",
+      "ob.s.typography.scale.dynamic.spacing.paragraph.bottom": "a13a385cc863e4dd85043be443c6a2ce7d49b05f",
+      "ob.s.typography.scale.dynamic._docs.token_family_info": "b2453a481f2e8fe76b76c78d7815741638e862d1",
+      "ob.s.typography.scale.dynamic.text_decoration._docs.token_family_info": "35b9db5f2b1905a39eadf99e32ca54f6d60ca947",
+      "ob.s.typography.authoring.dynamic._docs.token_family_info": "07e5ed6b37224b6096f93ce32dc6c706cae51afe"
     },
     "group": "ui_scale"
   },
@@ -2512,6 +2551,7 @@
       "ob.s.typography.scale.dynamic.font_size.5xl": "ec90d23a1837c341d7ce98beff0fb655af5f94b5",
       "ob.s.typography.scale.dynamic.font_size.6xl": "19ae79988a28a7a5c819e584a8941618761811b1",
       "ob.s.typography.scale.dynamic.font_size.base": "d711fbcbb42c3d61db9d2c471a7b38bd33552ed8",
+      "ob.s.typography.scale.dynamic.font_size._docs.token_family_info": "c9107aab8efb30bb3e975ad9c1749f85882e5836",
       "ob.s.typography.scale.dynamic.line_height.xs": "3f96b50dbdb59091c439d5a70f4b4ec0b6151242",
       "ob.s.typography.scale.dynamic.line_height.sm": "3906ed7c6c263508579337d3f201044ffdbac67c",
       "ob.s.typography.scale.dynamic.line_height.md": "696d3f0fc49c4cf7b1d5a2f208d5d964ac731e4a",
@@ -2520,6 +2560,7 @@
       "ob.s.typography.scale.dynamic.line_height.3xl": "3b2dee4b270dcef79f2ba095139d6fd5915eb74f",
       "ob.s.typography.scale.dynamic.line_height.4xl": "0e9891886a56b351b7b0199a97286fa4deedea87",
       "ob.s.typography.scale.dynamic.line_height.5xl": "09c8931c647155ebb13fc112d39d7774a80e4112",
+      "ob.s.typography.scale.dynamic.line_height._docs.token_family_info": "0ef0d6c392a41385243e5d85491151248021734b",
       "ob.s.typography.scale.dynamic.paragraph_spacing.xs": "b786c1f54a8c2e6ba9de602cd8fb3aa4eb51cd2f",
       "ob.s.typography.scale.dynamic.paragraph_spacing.sm": "722678fcfed1a6120e25574eb99a725e724bc095",
       "ob.s.typography.scale.dynamic.paragraph_spacing.md": "67525ce0a147d2ae35fb26cb57636ec40438217e",
@@ -2528,6 +2569,7 @@
       "ob.s.typography.scale.dynamic.paragraph_spacing.3xl": "69b6be75a71bc18d5a0f1684a9e7197679196cde",
       "ob.s.typography.scale.dynamic.paragraph_spacing.4xl": "6155efbdcd6358d5178a1309b3eabfeeced2e821",
       "ob.s.typography.scale.dynamic.paragraph_spacing.5xl": "7ea59fa8d5a76b7dc615e0192c60de1083f0f184",
+      "ob.s.typography.scale.dynamic.paragraph_spacing._docs.token_family_info": "893061c0bc0773bd401f934f2109db0a9005c2ad",
       "ob.s.typography.scale.dynamic.spacing.heading.top": "4b891a074b5d11d0c9228339fdc82f4947f71c5a",
       "ob.s.typography.scale.dynamic.spacing.heading.top_after_p": "460858f48e6e3311c36518701a4ea6948376ed22",
       "ob.s.typography.scale.dynamic.spacing.heading.bottom": "ec5900b4d5284a6b78ea5ac113bfe4936d46203b",
@@ -2536,15 +2578,18 @@
       "ob.s.typography.scale.dynamic.font_weight.semiBold": "7eb9c31c11c32872662f2fa0036bec2e451e5839",
       "ob.s.typography.scale.dynamic.font_weight.bold": "43eea91af508ee98f8c45e45a8e7c0b53eadd426",
       "ob.s.typography.scale.dynamic.font_weight.extraBold": "b92315341fdcded32a5bc6adb94365d3bdcd44c4",
+      "ob.s.typography.scale.dynamic.font_weight._docs.token_family_info": "6b487c9de9f4cc4d8c8e520b2cc69c8924364afd",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.superNarrow": "4865cb21ed9bff8aa847a8b91c52aef205c04afb",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.narrower": "f63e9961cc3c29adc8d7e534d9b243b5ffacfffe",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.narrow": "7b2a9d0672fdab71952f61b28c45794cb42df56b",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.normal": "0a48941b9eeeee9b68886e53c34d30a1ba1fd2a4",
+      "ob.s.typography.scale.dynamic.letter_spacing_rem._docs.token_family_info": "395309b4805bec22331ecb1f655d445054e7c114",
       "ob.s.typography.scale.dynamic.letter_spacing_px.superNarrow": "cb2a1a84fa34b1cc7a3ec4ce3a1b27e5af0eb68a",
       "ob.s.typography.scale.dynamic.letter_spacing_px.narrower": "eb283c30111cac80157f65c447ba5ecabea7c916",
       "ob.s.typography.scale.dynamic.letter_spacing_px.narrow": "c218b9c0afb986bb6f21d1fcfe1c9ed314054ec0",
       "ob.s.typography.scale.dynamic.letter_spacing_px.normal": "84d2bd2369150aecc94489629c66f65f7ce66583",
       "ob.s.typography.scale.dynamic.letter_spacing_px.wide": "4461ca73d123f8ad199dc31f72b62db914304182",
+      "ob.s.typography.scale.dynamic.letter_spacing_px._docs.token_family_info": "90848dcaf1bac435de1d1c2ad519d7b126e6ccea",
       "ob.s.dimension.dynamic.ui_scale.none.px": "59ab8ac9c541056d3472746185e730c64b8163b7",
       "ob.s.dimension.dynamic.ui_scale.micro.xs.px": "0a2b0743aa9d53869d40f3a57334c6bfc6b47940",
       "ob.s.dimension.dynamic.ui_scale.micro.sm.px": "0639bf65e5283f4bf3a909fda52df5440268c253",
@@ -2571,7 +2616,11 @@
       "ob.s.dimension.dynamic.ui_scale.layout.xl.px": "0b40f15969f284d1cf7cba7b3a2f2130e5113fc8",
       "ob.s.dimension.dynamic.ui_scale.macro.xs.px": "0ad20f371bf5d6b34c5fb106e5a46b2c37ade680",
       "ob.s.dimension.dynamic.ui_scale.macro.sm.px": "4a4d5a12166948ab1d7815570c0f76afa7c8f1e5",
-      "ob.s.typography.scale.dynamic.spacing.paragraph.bottom": "a13a385cc863e4dd85043be443c6a2ce7d49b05f"
+      "ob.s.dimension.dynamic.ui_scale._docs.token_family_info": "cfa65006fc756df99f116871b79d5e4c02a13d1c",
+      "ob.s.typography.scale.dynamic.spacing.paragraph.bottom": "a13a385cc863e4dd85043be443c6a2ce7d49b05f",
+      "ob.s.typography.scale.dynamic._docs.token_family_info": "b2453a481f2e8fe76b76c78d7815741638e862d1",
+      "ob.s.typography.scale.dynamic.text_decoration._docs.token_family_info": "35b9db5f2b1905a39eadf99e32ca54f6d60ca947",
+      "ob.s.typography.authoring.dynamic._docs.token_family_info": "07e5ed6b37224b6096f93ce32dc6c706cae51afe"
     },
     "group": "ui_scale"
   },
@@ -2630,6 +2679,7 @@
       "ob.s.typography.scale.dynamic.font_size.5xl": "ec90d23a1837c341d7ce98beff0fb655af5f94b5",
       "ob.s.typography.scale.dynamic.font_size.6xl": "19ae79988a28a7a5c819e584a8941618761811b1",
       "ob.s.typography.scale.dynamic.font_size.base": "d711fbcbb42c3d61db9d2c471a7b38bd33552ed8",
+      "ob.s.typography.scale.dynamic.font_size._docs.token_family_info": "c9107aab8efb30bb3e975ad9c1749f85882e5836",
       "ob.s.typography.scale.dynamic.line_height.xs": "3f96b50dbdb59091c439d5a70f4b4ec0b6151242",
       "ob.s.typography.scale.dynamic.line_height.sm": "3906ed7c6c263508579337d3f201044ffdbac67c",
       "ob.s.typography.scale.dynamic.line_height.md": "696d3f0fc49c4cf7b1d5a2f208d5d964ac731e4a",
@@ -2638,6 +2688,7 @@
       "ob.s.typography.scale.dynamic.line_height.3xl": "3b2dee4b270dcef79f2ba095139d6fd5915eb74f",
       "ob.s.typography.scale.dynamic.line_height.4xl": "0e9891886a56b351b7b0199a97286fa4deedea87",
       "ob.s.typography.scale.dynamic.line_height.5xl": "09c8931c647155ebb13fc112d39d7774a80e4112",
+      "ob.s.typography.scale.dynamic.line_height._docs.token_family_info": "0ef0d6c392a41385243e5d85491151248021734b",
       "ob.s.typography.scale.dynamic.paragraph_spacing.xs": "b786c1f54a8c2e6ba9de602cd8fb3aa4eb51cd2f",
       "ob.s.typography.scale.dynamic.paragraph_spacing.sm": "722678fcfed1a6120e25574eb99a725e724bc095",
       "ob.s.typography.scale.dynamic.paragraph_spacing.md": "67525ce0a147d2ae35fb26cb57636ec40438217e",
@@ -2646,6 +2697,7 @@
       "ob.s.typography.scale.dynamic.paragraph_spacing.3xl": "69b6be75a71bc18d5a0f1684a9e7197679196cde",
       "ob.s.typography.scale.dynamic.paragraph_spacing.4xl": "6155efbdcd6358d5178a1309b3eabfeeced2e821",
       "ob.s.typography.scale.dynamic.paragraph_spacing.5xl": "7ea59fa8d5a76b7dc615e0192c60de1083f0f184",
+      "ob.s.typography.scale.dynamic.paragraph_spacing._docs.token_family_info": "893061c0bc0773bd401f934f2109db0a9005c2ad",
       "ob.s.typography.scale.dynamic.spacing.heading.top": "4b891a074b5d11d0c9228339fdc82f4947f71c5a",
       "ob.s.typography.scale.dynamic.spacing.heading.top_after_p": "460858f48e6e3311c36518701a4ea6948376ed22",
       "ob.s.typography.scale.dynamic.spacing.heading.bottom": "ec5900b4d5284a6b78ea5ac113bfe4936d46203b",
@@ -2654,15 +2706,18 @@
       "ob.s.typography.scale.dynamic.font_weight.semiBold": "7eb9c31c11c32872662f2fa0036bec2e451e5839",
       "ob.s.typography.scale.dynamic.font_weight.bold": "43eea91af508ee98f8c45e45a8e7c0b53eadd426",
       "ob.s.typography.scale.dynamic.font_weight.extraBold": "b92315341fdcded32a5bc6adb94365d3bdcd44c4",
+      "ob.s.typography.scale.dynamic.font_weight._docs.token_family_info": "6b487c9de9f4cc4d8c8e520b2cc69c8924364afd",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.superNarrow": "4865cb21ed9bff8aa847a8b91c52aef205c04afb",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.narrower": "f63e9961cc3c29adc8d7e534d9b243b5ffacfffe",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.narrow": "7b2a9d0672fdab71952f61b28c45794cb42df56b",
       "ob.s.typography.scale.dynamic.letter_spacing_rem.normal": "0a48941b9eeeee9b68886e53c34d30a1ba1fd2a4",
+      "ob.s.typography.scale.dynamic.letter_spacing_rem._docs.token_family_info": "395309b4805bec22331ecb1f655d445054e7c114",
       "ob.s.typography.scale.dynamic.letter_spacing_px.superNarrow": "cb2a1a84fa34b1cc7a3ec4ce3a1b27e5af0eb68a",
       "ob.s.typography.scale.dynamic.letter_spacing_px.narrower": "eb283c30111cac80157f65c447ba5ecabea7c916",
       "ob.s.typography.scale.dynamic.letter_spacing_px.narrow": "c218b9c0afb986bb6f21d1fcfe1c9ed314054ec0",
       "ob.s.typography.scale.dynamic.letter_spacing_px.normal": "84d2bd2369150aecc94489629c66f65f7ce66583",
       "ob.s.typography.scale.dynamic.letter_spacing_px.wide": "4461ca73d123f8ad199dc31f72b62db914304182",
+      "ob.s.typography.scale.dynamic.letter_spacing_px._docs.token_family_info": "90848dcaf1bac435de1d1c2ad519d7b126e6ccea",
       "ob.s.dimension.dynamic.ui_scale.none.px": "59ab8ac9c541056d3472746185e730c64b8163b7",
       "ob.s.dimension.dynamic.ui_scale.micro.xs.px": "0a2b0743aa9d53869d40f3a57334c6bfc6b47940",
       "ob.s.dimension.dynamic.ui_scale.micro.sm.px": "0639bf65e5283f4bf3a909fda52df5440268c253",
@@ -2689,7 +2744,11 @@
       "ob.s.dimension.dynamic.ui_scale.layout.xl.px": "0b40f15969f284d1cf7cba7b3a2f2130e5113fc8",
       "ob.s.dimension.dynamic.ui_scale.macro.xs.px": "0ad20f371bf5d6b34c5fb106e5a46b2c37ade680",
       "ob.s.dimension.dynamic.ui_scale.macro.sm.px": "4a4d5a12166948ab1d7815570c0f76afa7c8f1e5",
-      "ob.s.typography.scale.dynamic.spacing.paragraph.bottom": "a13a385cc863e4dd85043be443c6a2ce7d49b05f"
+      "ob.s.dimension.dynamic.ui_scale._docs.token_family_info": "cfa65006fc756df99f116871b79d5e4c02a13d1c",
+      "ob.s.typography.scale.dynamic.spacing.paragraph.bottom": "a13a385cc863e4dd85043be443c6a2ce7d49b05f",
+      "ob.s.typography.scale.dynamic._docs.token_family_info": "b2453a481f2e8fe76b76c78d7815741638e862d1",
+      "ob.s.typography.scale.dynamic.text_decoration._docs.token_family_info": "35b9db5f2b1905a39eadf99e32ca54f6d60ca947",
+      "ob.s.typography.authoring.dynamic._docs.token_family_info": "07e5ed6b37224b6096f93ce32dc6c706cae51afe"
     },
     "group": "ui_scale"
   },
@@ -2799,8 +2858,11 @@
       "ob.h.typography.context.p.bottom": "8c2c85be5464fbfa84d8bef47467a17d7da4ae98",
       "ob.h.typography.context.p_lead.top": "f7bf36fee2829b183295d6f89ea0d474bdfb5303",
       "ob.h.typography.context.p_lead.bottom": "2579f8f9deb39a6bd29342d7b29521bfc70ceeed",
+      "ob.h.typography.context._docs.token_family_info": "49347ab40bd7f2b9580020dcd16f6f4790ed4709",
       "ob.h.link.icon.size": "6965bb05010f100a146d5225857b2180554ecf65",
-      "ob.s.dimension.dynamic.typography_context.4xl": "50ca66af51bddab0dd99365a15eb023f6482e141"
+      "ob.h.link.icon._docs.token_family_info": "15f3620b86f6cc25c3e9de1a4746d87750ebc510",
+      "ob.s.dimension.dynamic.typography_context.4xl": "50ca66af51bddab0dd99365a15eb023f6482e141",
+      "ob.s.dimension.dynamic.typography_context._docs.token_family_info": "2ecdb28c3d2c69df458ec3949f33d718c542ac41"
     },
     "$figmaCollectionId": "VariableCollectionId:8:7",
     "$figmaModeId": "8:9",
@@ -2912,8 +2974,11 @@
       "ob.h.typography.context.p.bottom": "8c2c85be5464fbfa84d8bef47467a17d7da4ae98",
       "ob.h.typography.context.p_lead.top": "f7bf36fee2829b183295d6f89ea0d474bdfb5303",
       "ob.h.typography.context.p_lead.bottom": "2579f8f9deb39a6bd29342d7b29521bfc70ceeed",
+      "ob.h.typography.context._docs.token_family_info": "49347ab40bd7f2b9580020dcd16f6f4790ed4709",
       "ob.h.link.icon.size": "6965bb05010f100a146d5225857b2180554ecf65",
-      "ob.s.dimension.dynamic.typography_context.4xl": "50ca66af51bddab0dd99365a15eb023f6482e141"
+      "ob.h.link.icon._docs.token_family_info": "15f3620b86f6cc25c3e9de1a4746d87750ebc510",
+      "ob.s.dimension.dynamic.typography_context.4xl": "50ca66af51bddab0dd99365a15eb023f6482e141",
+      "ob.s.dimension.dynamic.typography_context._docs.token_family_info": "2ecdb28c3d2c69df458ec3949f33d718c542ac41"
     },
     "$figmaCollectionId": "VariableCollectionId:8:7",
     "$figmaModeId": "8:10",
@@ -2944,7 +3009,8 @@
       "ob.s.dimension.dynamic.density.8xl.px": "dff6c4b3a99a30a75a610c200f0a3add77ced72a",
       "ob.s.dimension.dynamic.density.9xl.px": "045fadbebe1c5f328bf16ac9a58002970586e17b",
       "ob.s.dimension.dynamic.density.10xl.px": "7990ce6afe13c37e3450c35fe3b483b09121722c",
-      "ob.s.dimension.dynamic.density.11xl.px": "d74a5897b0a5566024de828a85675ce78bbeebfb"
+      "ob.s.dimension.dynamic.density.11xl.px": "d74a5897b0a5566024de828a85675ce78bbeebfb",
+      "ob.s.dimension.dynamic.density._docs.token_family_info": "fcaf748ecac5eb27551b2c1d8912cf99ef585059"
     },
     "group": "density"
   },
@@ -2973,7 +3039,8 @@
       "ob.s.dimension.dynamic.density.8xl.px": "dff6c4b3a99a30a75a610c200f0a3add77ced72a",
       "ob.s.dimension.dynamic.density.9xl.px": "045fadbebe1c5f328bf16ac9a58002970586e17b",
       "ob.s.dimension.dynamic.density.10xl.px": "7990ce6afe13c37e3450c35fe3b483b09121722c",
-      "ob.s.dimension.dynamic.density.11xl.px": "d74a5897b0a5566024de828a85675ce78bbeebfb"
+      "ob.s.dimension.dynamic.density.11xl.px": "d74a5897b0a5566024de828a85675ce78bbeebfb",
+      "ob.s.dimension.dynamic.density._docs.token_family_info": "fcaf748ecac5eb27551b2c1d8912cf99ef585059"
     },
     "group": "density"
   },
@@ -3002,7 +3069,8 @@
       "ob.s.dimension.dynamic.density.8xl.px": "dff6c4b3a99a30a75a610c200f0a3add77ced72a",
       "ob.s.dimension.dynamic.density.9xl.px": "045fadbebe1c5f328bf16ac9a58002970586e17b",
       "ob.s.dimension.dynamic.density.10xl.px": "7990ce6afe13c37e3450c35fe3b483b09121722c",
-      "ob.s.dimension.dynamic.density.11xl.px": "d74a5897b0a5566024de828a85675ce78bbeebfb"
+      "ob.s.dimension.dynamic.density.11xl.px": "d74a5897b0a5566024de828a85675ce78bbeebfb",
+      "ob.s.dimension.dynamic.density._docs.token_family_info": "fcaf748ecac5eb27551b2c1d8912cf99ef585059"
     },
     "group": "density"
   },
@@ -3020,7 +3088,8 @@
       "ob.s.motion.duration.micro": "46e831a8d1aac9eb2e087125e4fa8bace692f861",
       "ob.s.motion.duration.smooth": "28e7a4c191fc23693c4cdd41c67ce7559269a504",
       "ob.s.motion.duration.comfortable": "b795386cded2712fa329775ee0681b0e8a72bacb",
-      "ob.s.motion.duration.relaxed": "e74758319449f375e000fc28a7aa89d9e8409554"
+      "ob.s.motion.duration.relaxed": "e74758319449f375e000fc28a7aa89d9e8409554",
+      "ob.s.motion.duration._docs.token_family_info": "988303cf8224582462cbd537a0db0a2ea0793997"
     },
     "group": "motion"
   },
@@ -3038,7 +3107,8 @@
       "ob.s.motion.duration.micro": "46e831a8d1aac9eb2e087125e4fa8bace692f861",
       "ob.s.motion.duration.smooth": "28e7a4c191fc23693c4cdd41c67ce7559269a504",
       "ob.s.motion.duration.comfortable": "b795386cded2712fa329775ee0681b0e8a72bacb",
-      "ob.s.motion.duration.relaxed": "e74758319449f375e000fc28a7aa89d9e8409554"
+      "ob.s.motion.duration.relaxed": "e74758319449f375e000fc28a7aa89d9e8409554",
+      "ob.s.motion.duration._docs.token_family_info": "988303cf8224582462cbd537a0db0a2ea0793997"
     },
     "group": "motion"
   },
@@ -3057,7 +3127,10 @@
     "$figmaVariableReferences": {
       "ob.s.dimension.viewport.min_width": "ece7f119ff6fa8b1fe7a7b19bddf67ae149ccb49",
       "ob.s.dimension.viewport.max_width": "5dfb17f041e5f279fd2c03055c5e7f53a5029746",
-      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00"
+      "ob.s.dimension.viewport._docs.token_family_info": "d204108ba1819b800f1b0453c6a8be2376ef4c6e",
+      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00",
+      "ob.c.header._docs.token_family_info": "cf874b7b6950c3e520013927be9589c3b29d8bc8",
+      "ob.c.footer._docs.token_family_info": "f184d932c12846229dc2f48c0ebc496c5ae835d4"
     },
     "group": "viewport"
   },
@@ -3076,7 +3149,10 @@
     "$figmaVariableReferences": {
       "ob.s.dimension.viewport.min_width": "ece7f119ff6fa8b1fe7a7b19bddf67ae149ccb49",
       "ob.s.dimension.viewport.max_width": "5dfb17f041e5f279fd2c03055c5e7f53a5029746",
-      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00"
+      "ob.s.dimension.viewport._docs.token_family_info": "d204108ba1819b800f1b0453c6a8be2376ef4c6e",
+      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00",
+      "ob.c.header._docs.token_family_info": "cf874b7b6950c3e520013927be9589c3b29d8bc8",
+      "ob.c.footer._docs.token_family_info": "f184d932c12846229dc2f48c0ebc496c5ae835d4"
     },
     "group": "viewport"
   },
@@ -3095,7 +3171,10 @@
     "$figmaVariableReferences": {
       "ob.s.dimension.viewport.min_width": "ece7f119ff6fa8b1fe7a7b19bddf67ae149ccb49",
       "ob.s.dimension.viewport.max_width": "5dfb17f041e5f279fd2c03055c5e7f53a5029746",
-      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00"
+      "ob.s.dimension.viewport._docs.token_family_info": "d204108ba1819b800f1b0453c6a8be2376ef4c6e",
+      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00",
+      "ob.c.header._docs.token_family_info": "cf874b7b6950c3e520013927be9589c3b29d8bc8",
+      "ob.c.footer._docs.token_family_info": "f184d932c12846229dc2f48c0ebc496c5ae835d4"
     },
     "group": "viewport"
   },
@@ -3114,7 +3193,10 @@
     "$figmaVariableReferences": {
       "ob.s.dimension.viewport.min_width": "ece7f119ff6fa8b1fe7a7b19bddf67ae149ccb49",
       "ob.s.dimension.viewport.max_width": "5dfb17f041e5f279fd2c03055c5e7f53a5029746",
-      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00"
+      "ob.s.dimension.viewport._docs.token_family_info": "d204108ba1819b800f1b0453c6a8be2376ef4c6e",
+      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00",
+      "ob.c.header._docs.token_family_info": "cf874b7b6950c3e520013927be9589c3b29d8bc8",
+      "ob.c.footer._docs.token_family_info": "f184d932c12846229dc2f48c0ebc496c5ae835d4"
     },
     "group": "viewport"
   },
@@ -3133,7 +3215,10 @@
     "$figmaVariableReferences": {
       "ob.s.dimension.viewport.min_width": "ece7f119ff6fa8b1fe7a7b19bddf67ae149ccb49",
       "ob.s.dimension.viewport.max_width": "5dfb17f041e5f279fd2c03055c5e7f53a5029746",
-      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00"
+      "ob.s.dimension.viewport._docs.token_family_info": "d204108ba1819b800f1b0453c6a8be2376ef4c6e",
+      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00",
+      "ob.c.header._docs.token_family_info": "cf874b7b6950c3e520013927be9589c3b29d8bc8",
+      "ob.c.footer._docs.token_family_info": "f184d932c12846229dc2f48c0ebc496c5ae835d4"
     },
     "group": "viewport"
   },
@@ -3152,7 +3237,10 @@
     "$figmaVariableReferences": {
       "ob.s.dimension.viewport.min_width": "ece7f119ff6fa8b1fe7a7b19bddf67ae149ccb49",
       "ob.s.dimension.viewport.max_width": "5dfb17f041e5f279fd2c03055c5e7f53a5029746",
-      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00"
+      "ob.s.dimension.viewport._docs.token_family_info": "d204108ba1819b800f1b0453c6a8be2376ef4c6e",
+      "ob.c.header.variant": "385860572cba837fd0ad3f120ecc6d32647a5b00",
+      "ob.c.header._docs.token_family_info": "cf874b7b6950c3e520013927be9589c3b29d8bc8",
+      "ob.c.footer._docs.token_family_info": "f184d932c12846229dc2f48c0ebc496c5ae835d4"
     },
     "group": "viewport"
   }
