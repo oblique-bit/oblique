@@ -3,9 +3,16 @@
     "h": {
       "link": {
         "icon": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Size of the icon in text links. It follows the typography_context mode and matches the body text size.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
           "size": {
             "$type": "sizing",
-            "$value": "{ob.s.static.font_size.md}"
+            "$value": "{ob.s.typography.scale.static.font_size.md}"
           }
         }
       }

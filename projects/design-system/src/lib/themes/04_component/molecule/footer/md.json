@@ -1,0 +1,20 @@
+{
+  "ob": {
+    "c": {
+      "footer": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "A temporary token for the Figma documentation of the viewport modes. It switches the _pseudo_footer variant per viewport mode: mobile below lg, desktop from lg up. Delete it with the _pseudo_footer when the real footer component ships.",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
+        "variant": {
+          "$type": "text",
+          "$value": "mobile",
+          "$description": "[FIGMA-ONLY] Pseudo / temporary. Selects the _pseudo_footer component variant per viewport mode. Mobile footer below lg, desktop from lg up. Bind to the footer component's variant property. Delete it when the real footer ships."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ob": {
+    "g": {
+      "mode_collection": {
+        "typography_context": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Typography-context mode collection \u2014 text rendering for UI versus reading content. Modes: interface (the base \u2014 no class is applied), prose (.ob-typography-context-prose). Each mode carries the CSS class string the application adds to a container to activate it.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "interface": {
+            "selector": {
+              "$type": "other",
+              "$value": "default",
+              "$description": "[NO-FIGMA] interface is the base typography-context mode \u2014 no class is applied. It is the first-paint default."
+            }
+          },
+          "prose": {
+            "selector": {
+              "$type": "other",
+              "$value": ".ob-typography-context-prose",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate prose typography context."
+            }
+          }
+        }
+      }
+    }
+  }
+}

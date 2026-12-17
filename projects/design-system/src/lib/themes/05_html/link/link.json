@@ -2,10 +2,17 @@
   "ob": {
     "h": {
       "link": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Base tokens for the HTML anchor element — spacing, motion, asset, color, and interaction states (enabled, hover, focus, active).",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
         "spacing": {
           "gap": {
             "$type": "spacing",
-            "$value": "{ob.s.dimension.static.component_size.micro.sm.px}",
+            "$value": "{ob.s.dimension.static.ui_scale.micro.sm.px}",
             "$description": "Gap between icon and text in the text link."
           }
         },
@@ -53,50 +60,50 @@
         "color": {
           "default": {
             "$type": "color",
-            "$value": "{ob.s3.color.interaction.state.fg.enabled.inversity_normal}",
+            "$value": "{ob.s.color.interaction.fg.contrast_medium.inversity_normal}",
             "$description": "Default color of unvisited links."
           },
           "visited": {
             "$type": "color",
-            "$value": "{ob.s3.color.interaction.state.fg.visited.inversity_normal}",
+            "$value": "{ob.s.color.interaction.visited.fg.contrast_low.inversity_normal}",
             "$description": "Color of links the user has already visited."
           },
           "hover": {
             "$type": "color",
-            "$value": "{ob.s3.color.interaction.state.fg.hover.inversity_normal}",
+            "$value": "{ob.s.color.interaction.fg.contrast_low.inversity_normal}",
             "$description": "Color of link when hovered with the mouse."
           },
           "active": {
             "$type": "color",
-            "$value": "{ob.s3.color.interaction.state.fg.pressed.inversity_normal}",
+            "$value": "{ob.s.color.interaction.fg.contrast_high.inversity_normal}",
             "$description": "Color of link during click interaction."
           }
         },
         "enabled": {
           "$type": "typography",
           "$value": {
-            "textDecoration": "{ob.s.static.text_decoration.link.emphasis_high}"
+            "textDecoration": "{ob.s.typography.scale.static.text_decoration.link.emphasis_high}"
           },
           "$description": "a:link"
         },
         "hover": {
           "$type": "typography",
           "$value": {
-            "textDecoration": "{ob.s.static.text_decoration.link.emphasis_high}"
+            "textDecoration": "{ob.s.typography.scale.static.text_decoration.link.emphasis_high}"
           },
           "$description": "a:hover"
         },
         "focus": {
           "$type": "typography",
           "$value": {
-            "textDecoration": "{ob.s.static.text_decoration.link.emphasis_low}"
+            "textDecoration": "{ob.s.typography.scale.static.text_decoration.link.emphasis_low}"
           },
           "$description": "a:focus. Displays already a border. No need for additional visual emphasis."
         },
         "active": {
           "$type": "typography",
           "$value": {
-            "textDecoration": "{ob.s.static.text_decoration.link.emphasis_high}"
+            "textDecoration": "{ob.s.typography.scale.static.text_decoration.link.emphasis_high}"
           },
           "$description": "a:active"
         }

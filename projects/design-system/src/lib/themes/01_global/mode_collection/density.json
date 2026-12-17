@@ -1,0 +1,57 @@
+{
+  "ob": {
+    "g": {
+      "mode_collection": {
+        "density": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Density mode collection \u2014 spacing and layout density of containers. Modes: compact (.ob-density-compact), standard (the base \u2014 no class is applied), spacious (.ob-density-spacious). Each mode carries the CSS class string the application adds to a container to activate it. The collection also holds the dimension multiplier that the active mode applies to base values.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "compact": {
+            "selector": {
+              "$type": "other",
+              "$value": ".ob-density-compact",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate compact density."
+            }
+          },
+          "standard": {
+            "selector": {
+              "$type": "other",
+              "$value": "default",
+              "$description": "[NO-FIGMA] standard is the base density mode \u2014 no class is applied. It is the first-paint default."
+            }
+          },
+          "spacious": {
+            "selector": {
+              "$type": "other",
+              "$value": ".ob-density-spacious",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate spacious density."
+            }
+          },
+          "multiplier": {
+            "dimension": {
+              "compact": {
+                "$type": "number",
+                "$value": "0.75",
+                "$description": "Compact layout density multiplier \u2014 optimized for 4px grid alignment."
+              },
+              "standard": {
+                "$type": "number",
+                "$value": "1",
+                "$description": "Standard layout density multiplier."
+              },
+              "spacious": {
+                "$type": "number",
+                "$value": "1.5",
+                "$description": "Spacious layout density multiplier \u2014 optimized for 4px grid alignment."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

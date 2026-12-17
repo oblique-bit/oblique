@@ -1,0 +1,1715 @@
+{
+  "ob": {
+    "s": {
+      "color": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "The colors to use in designs and components: neutral, interaction, status, free, brand and navigation. They follow the lightness mode, and the 18 interaction fg, bg and border tokens also follow the emphasis mode. The tokens brand.1, brand.2 and neutral.no_color are the same in every mode. In Figma the names drop the ob/s/color/ prefix, for example neutral/fg/contrast_medium/inversity_normal. Avoid: S1 and S2 tokens (internal steps).",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
+        "brand": {
+          "1": {
+            "$type": "color",
+            "$value": "{ob.p.color.basic.federal_red}",
+            "$description": "Federal identity color. Use for Bundesrot brand accent in navigation active states and primary brand elements. Numbering starts at 1 to support scalable multi-brand setups."
+          },
+          "2": {
+            "$type": "color",
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Federal second color is white. Because we don't want a black cross in darkmode."
+          },
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Federal identity colors: brand.1 is federal red (Bundesrot), brand.2 is white. They are the same in every mode. Use: sparingly, as a brand accent in the navigation and in federal identity elements. Avoid: normal-size text (federal red is below 4.5:1), interaction states and status.",
+              "$description": "[DOCS-ONLY]"
+            }
+          }
+        },
+        "neutral": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Colors for backgrounds, text, borders and shadows. They follow the lightness mode, not the emphasis mode. The token no_color is transparent in every mode. Body text and headings use fg.contrast_highest. Use: text, backgrounds, borders and shadows in standard UI. Avoid: interaction states (use interaction) and status (use status).",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "no_color": {
+            "$type": "color",
+            "$value": "{ob.p.color.basic.transparent}",
+            "$description": "Static value when no color respectively 0% opacity is needed."
+          },
+          "fg": {
+            "contrast_lowest": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_lowest.inversity_normal}",
+                "$description": "Foreground for Neutral. Lowest contrast: Use for placeholder text or minimum-visibility elements."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_lowest.inversity_flipped}",
+                "$description": "Foreground for Neutral. Lowest contrast: Use for placeholder text or minimum-visibility elements."
+              }
+            },
+            "contrast_medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_medium.inversity_normal}",
+                "$description": "Foreground for Neutral. Medium contrast: Use for secondary labels and supporting content."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_medium.inversity_flipped}",
+                "$description": "Foreground for Neutral. Medium contrast: Use for secondary labels and supporting content."
+              }
+            },
+            "contrast_low": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_low.inversity_normal}",
+                "$description": "Foreground for Neutral. Low contrast: Use for supplementary or de-emphasized text; avoid where readable body text is needed."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_low.inversity_flipped}",
+                "$description": "Foreground for Neutral. Low contrast: Use for supplementary or de-emphasized text; avoid where readable body text is needed."
+              }
+            },
+            "contrast_high": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_high.inversity_normal}",
+                "$description": "Foreground for Neutral. High contrast: Use for body text, primary labels, and standard readable content."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_high.inversity_flipped}",
+                "$description": "Foreground for Neutral. High contrast: Use for body text, primary labels, and standard readable content."
+              }
+            },
+            "contrast_highest": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_highest.inversity_normal}",
+                "$description": "Foreground for Neutral. Highest contrast: Use for headings, primary content, and maximum legibility."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.fg.contrast_highest.inversity_flipped}",
+                "$description": "Foreground for Neutral. Highest contrast: Use for headings, primary content, and maximum legibility."
+              }
+            }
+          },
+          "bg": {
+            "contrast_lowest": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_lowest.inversity_normal}",
+                "$description": "Background for Neutral. Lowest contrast: the same value in every lightness mode and in both inversity variants."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_lowest.inversity_flipped}",
+                "$description": "Background for Neutral. Lowest contrast: the same value in every lightness mode and in both inversity variants."
+              }
+            },
+            "contrast_highest": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_highest.inversity_normal}",
+                "$description": "Background for Neutral. Highest contrast: Use for maximum-contrast surfaces; avoid on large areas that need to recede."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_highest.inversity_flipped}",
+                "$description": "Background for Neutral. Highest contrast: Use for maximum-contrast surfaces; avoid on large areas that need to recede."
+              }
+            },
+            "contrast_high": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_high.inversity_normal}",
+                "$description": "Background for Neutral. High contrast: Use for distinct surfaces requiring strong background separation."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_high.inversity_flipped}",
+                "$description": "Background for Neutral. High contrast: Use for distinct surfaces requiring strong background separation."
+              }
+            },
+            "contrast_medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_medium.inversity_normal}",
+                "$description": "Background for Neutral. Medium contrast: Use for elevated surfaces and content containers."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_medium.inversity_flipped}",
+                "$description": "Background for Neutral. Medium contrast: Use for elevated surfaces and content containers."
+              }
+            },
+            "contrast_low": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_low.inversity_normal}",
+                "$description": "Background for Neutral. Low contrast: Use for subtle surface differentiation and secondary areas."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.bg.contrast_low.inversity_flipped}",
+                "$description": "Background for Neutral. Low contrast: Use for subtle surface differentiation and secondary areas."
+              }
+            }
+          },
+          "shadow": {
+            "first": {
+              "$type": "color",
+              "$value": "{ob.s1.color.neutral.shadow.first}",
+              "$description": "Shadow for Neutral. Primary depth layer: Use for near-surface elevation on raised elements; adapts to light and dark mode."
+            },
+            "second": {
+              "$type": "color",
+              "$value": "{ob.s1.color.neutral.shadow.second}",
+              "$description": "Shadow for Neutral. Secondary depth layer: Use for deeper elevation or layered shadows on raised elements; adapts to light and dark mode."
+            }
+          },
+          "border": {
+            "subtle": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.border.subtle.inversity_normal}",
+                "$description": "Border for Neutral. Subtle strength: Use for low-emphasis dividers and structural separators."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.border.subtle.inversity_flipped}",
+                "$description": "Border for Neutral. Subtle strength: Use for low-emphasis dividers and structural separators."
+              }
+            },
+            "medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.border.medium.inversity_normal}",
+                "$description": "Border for Neutral. Medium strength: Use for standard form controls, table cells, and contained areas."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.border.medium.inversity_flipped}",
+                "$description": "Border for Neutral. Medium strength: Use for standard form controls, table cells, and contained areas."
+              }
+            },
+            "strong": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.border.strong.inversity_normal}",
+                "$description": "Border for Neutral. Strong strength: Use for focus outlines, selected states, and maximum-emphasis borders."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.neutral.border.strong.inversity_flipped}",
+                "$description": "Border for Neutral. Strong strength: Use for focus outlines, selected states, and maximum-emphasis borders."
+              }
+            }
+          }
+        },
+        "interaction": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Interaction colors for buttons, links, form controls and other focusable elements. The tokens fg, bg and border follow the lightness and emphasis modes. The groups emphasis_none, visited and focus_ring follow only the lightness mode. The disabled look uses emphasis_none, not the low emphasis mode. Check each foreground and background pair on the color contrast pairing pages in the Figma file. Use: interactive elements and their states. Avoid: static decoration, and status (use the status colors).",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "fg": {
+            "contrast_high": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.fg.contrast_high.inversity_normal}",
+                "$description": "High contrast foreground for interaction. Use for text and icons where maximum contrast is required."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.fg.contrast_high.inversity_flipped}",
+                "$description": "High contrast foreground for interaction. Use for text and icons where maximum contrast is required."
+              }
+            },
+            "contrast_medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.fg.contrast_medium.inversity_normal}",
+                "$description": "Medium contrast foreground for interaction. Use for text and icons in standard interactive states."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.fg.contrast_medium.inversity_flipped}",
+                "$description": "Medium contrast foreground for interaction. Use for text and icons in standard interactive states."
+              }
+            },
+            "contrast_low": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.fg.contrast_low.inversity_normal}",
+                "$description": "Low contrast foreground for interaction. Use for text and icons in subtle or secondary interactive states."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.fg.contrast_low.inversity_flipped}",
+                "$description": "Low contrast foreground for interaction. Use for text and icons in subtle or secondary interactive states."
+              }
+            }
+          },
+          "bg": {
+            "contrast_high": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.bg.contrast_high.inversity_normal}",
+                "$description": "High contrast background for interaction. Use for surfaces where maximum contrast is required."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.bg.contrast_high.inversity_flipped}",
+                "$description": "High contrast background for interaction. Use for surfaces where maximum contrast is required."
+              }
+            },
+            "contrast_medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.bg.contrast_medium.inversity_normal}",
+                "$description": "Medium contrast background for interaction. Use for surfaces in standard interactive states."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.bg.contrast_medium.inversity_flipped}",
+                "$description": "Medium contrast background for interaction. Use for surfaces in standard interactive states."
+              }
+            },
+            "contrast_low": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.bg.contrast_low.inversity_normal}",
+                "$description": "Low contrast background for interaction. Use for surfaces in subtle or secondary interactive states."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.bg.contrast_low.inversity_flipped}",
+                "$description": "Low contrast background for interaction. Use for surfaces in subtle or secondary interactive states."
+              }
+            }
+          },
+          "border": {
+            "strong": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.border.strong.inversity_normal}",
+                "$description": "Strong border for interaction. Use for borders and outlines where maximum contrast is required."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.border.strong.inversity_flipped}",
+                "$description": "Strong border for interaction. Use for borders and outlines where maximum contrast is required."
+              }
+            },
+            "medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.border.medium.inversity_normal}",
+                "$description": "Medium border for interaction. Use for borders and outlines in standard interactive states."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.border.medium.inversity_flipped}",
+                "$description": "Medium border for interaction. Use for borders and outlines in standard interactive states."
+              }
+            },
+            "subtle": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.border.subtle.inversity_normal}",
+                "$description": "Subtle border for interaction. Use for borders and outlines in subtle or secondary interactive states."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s2.color.interaction.border.subtle.inversity_flipped}",
+                "$description": "Subtle border for interaction. Use for borders and outlines in subtle or secondary interactive states."
+              }
+            }
+          },
+          "emphasis_none": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Interaction colours that do not carry an emphasis level. Peer of emphasis_high and emphasis_low, resolved straight into the compiled tier with no entry in s2, so the emphasis mode never reaches it. For elements that need hover and active feedback but no emphasis: cards, table rows, menu items, tags. Values start as a copy of emphasis_low and are independent of it from here on. Use: interactive surfaces that must stay neutral whatever the emphasis mode. Avoid: anything that should follow the emphasis mode.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "bg": {
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg.contrast_high.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg.contrast_high.inversity_flipped}"
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg.contrast_medium.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg.contrast_medium.inversity_flipped}"
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg.contrast_low.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg.contrast_low.inversity_flipped}"
+                }
+              }
+            },
+            "fg": {
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg.contrast_high.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg.contrast_high.inversity_flipped}"
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg.contrast_medium.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg.contrast_medium.inversity_flipped}"
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg.contrast_low.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg.contrast_low.inversity_flipped}"
+                }
+              }
+            },
+            "border": {
+              "strong": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.border.strong.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.border.strong.inversity_flipped}"
+                }
+              },
+              "medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.border.medium.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.border.medium.inversity_flipped}"
+                }
+              },
+              "subtle": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.border.subtle.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.border.subtle.inversity_flipped}"
+                }
+              }
+            },
+            "fg_disabled": {
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg_disabled.contrast_low.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.fg_disabled.contrast_low.inversity_flipped}"
+                }
+              }
+            },
+            "bg_disabled": {
+              "solid": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg_disabled.solid.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg_disabled.solid.inversity_flipped}"
+                }
+              },
+              "opacity": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg_disabled.opacity.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.emphasis_none.bg_disabled.opacity.inversity_flipped}"
+                }
+              }
+            }
+          },
+          "visited": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Visited link colour. A resting colour, not a computed state: a visited link is a different colour, not a modifier applied to the unvisited one. Emphasis does not apply, visitedness does not change with it. Peer of the emphasis branches and resolved straight into the compiled tier. Use: the visited condition on links. Avoid: anywhere the colour is derived from a resting colour rather than replacing it.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "fg": {
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.visited.fg.contrast_high.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.visited.fg.contrast_high.inversity_flipped}"
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.visited.fg.contrast_medium.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.visited.fg.contrast_medium.inversity_flipped}"
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.visited.fg.contrast_low.inversity_normal}"
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.interaction.visited.fg.contrast_low.inversity_flipped}"
+                }
+              }
+            }
+          },
+          "focus_ring": {
+            "inversity_normal": {
+              "$type": "color",
+              "$value": "{ob.s1.color.interaction.focus_ring.inversity_normal}",
+              "$description": "Focus ring for Interaction. Use on all focusable elements to communicate keyboard focus; must remain visible against any surface."
+            },
+            "inversity_flipped": {
+              "$type": "color",
+              "$value": "{ob.s1.color.interaction.focus_ring.inversity_flipped}",
+              "$description": "Focus ring for Interaction. Use on all focusable elements to communicate keyboard focus; must remain visible against any surface."
+            }
+          }
+        },
+        "status": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Colors for the five statuses: info, critical, resolved, attention, fatal. They follow the lightness mode, not the emphasis mode. On a status bg, use the fg tokens of the same status. Use: alerts, badges and any element that shows the state of the system or a process, never by color alone: with a text label and, where useful, an icon. Avoid: decoration, branding and interaction states.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "info": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "General information, tips and announcements. No urgency.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Info status. Highest contrast: Use for large status surfaces, prominent info areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Info status. Highest contrast: Use for large status surfaces, prominent info areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Info status. High contrast: Use for status containers, highlighted info surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Info status. High contrast: Use for status containers, highlighted info surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Info status. Medium contrast: Use for subtle info surfaces, secondary status areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Info status. Medium contrast: Use for subtle info surfaces, secondary status areas."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Info status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Info status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Info status. Highest contrast: Use for primary text and icons on Info status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Info status. Highest contrast: Use for primary text and icons on Info status surfaces."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Info status. High contrast: Use for labels, headings, and icons on Info status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Info status. High contrast: Use for labels, headings, and icons on Info status surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Info status. Medium contrast: Use for secondary labels and supporting text on Info status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Info status. Medium contrast: Use for secondary labels and supporting text on Info status surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Info status. Low contrast: Use for non-essential text or icons on Info status surfaces; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.info.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Info status. Low contrast: Use for non-essential text or icons on Info status surfaces; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "critical": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Errors, system failures and urgent alerts.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Critical status. Highest contrast: Use for large status surfaces, prominent critical areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Critical status. Highest contrast: Use for large status surfaces, prominent critical areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Critical status. High contrast: Use for status containers, highlighted critical surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Critical status. High contrast: Use for status containers, highlighted critical surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Critical status. Medium contrast: Use for subtle critical surfaces, secondary status areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Critical status. Medium contrast: Use for subtle critical surfaces, secondary status areas."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Critical status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Critical status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Critical status. Highest contrast: Use for primary text and icons on Critical status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Critical status. Highest contrast: Use for primary text and icons on Critical status surfaces."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Critical status. High contrast: Use for labels, headings, and icons on Critical status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Critical status. High contrast: Use for labels, headings, and icons on Critical status surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Critical status. Medium contrast: Use for secondary labels and supporting text on Critical status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Critical status. Medium contrast: Use for secondary labels and supporting text on Critical status surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Critical status. Low contrast: Use for non-essential text or icons on Critical status surfaces; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.critical.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Critical status. Low contrast: Use for non-essential text or icons on Critical status surfaces; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "resolved": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "A task or a process is complete, with a positive outcome.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Resolved status. Highest contrast: Use for large status surfaces, prominent resolved areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Resolved status. Highest contrast: Use for large status surfaces, prominent resolved areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Resolved status. High contrast: Use for status containers, highlighted resolved surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Resolved status. High contrast: Use for status containers, highlighted resolved surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Resolved status. Medium contrast: Use for subtle resolved surfaces, secondary status areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Resolved status. Medium contrast: Use for subtle resolved surfaces, secondary status areas."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Resolved status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Resolved status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Resolved status. Highest contrast: Use for primary text and icons on Resolved status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Resolved status. Highest contrast: Use for primary text and icons on Resolved status surfaces."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Resolved status. High contrast: Use for labels, headings, and icons on Resolved status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Resolved status. High contrast: Use for labels, headings, and icons on Resolved status surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Resolved status. Medium contrast: Use for secondary labels and supporting text on Resolved status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Resolved status. Medium contrast: Use for secondary labels and supporting text on Resolved status surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Resolved status. Low contrast: Use for non-essential text or icons on Resolved status surfaces; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.resolved.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Resolved status. Low contrast: Use for non-essential text or icons on Resolved status surfaces; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "attention": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Warnings and items to review. Not critical.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Attention status. Highest contrast: Use for large status surfaces, prominent attention areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Attention status. Highest contrast: Use for large status surfaces, prominent attention areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Attention status. High contrast: Use for status containers, highlighted attention surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Attention status. High contrast: Use for status containers, highlighted attention surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Attention status. Medium contrast: Use for subtle attention surfaces, secondary status areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Attention status. Medium contrast: Use for subtle attention surfaces, secondary status areas."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Attention status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Attention status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Attention status. Highest contrast: Use for primary text and icons on Attention status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Attention status. Highest contrast: Use for primary text and icons on Attention status surfaces."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Attention status. High contrast: Use for labels, headings, and icons on Attention status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Attention status. High contrast: Use for labels, headings, and icons on Attention status surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Attention status. Medium contrast: Use for secondary labels and supporting text on Attention status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Attention status. Medium contrast: Use for secondary labels and supporting text on Attention status surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Attention status. Low contrast: Use for non-essential text or icons on Attention status surfaces; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.attention.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Attention status. Low contrast: Use for non-essential text or icons on Attention status surfaces; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "fatal": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Emergencies, for example a danger to the population.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Fatal status. Highest contrast: Use for large status surfaces, prominent fatal areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Fatal status. Highest contrast: Use for large status surfaces, prominent fatal areas; avoid when instant color hue recognition is critical — highest contrast reduces chroma and weakens the categorical status signal."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Fatal status. High contrast: Use for status containers, highlighted fatal surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Fatal status. High contrast: Use for status containers, highlighted fatal surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Fatal status. Medium contrast: Use for subtle fatal surfaces, secondary status areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Fatal status. Medium contrast: Use for subtle fatal surfaces, secondary status areas."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Fatal status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Fatal status. Low contrast: Use for compact status elements, small surfaces; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Fatal status. Highest contrast: Use for primary text and icons on Fatal status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Fatal status. Highest contrast: Use for primary text and icons on Fatal status surfaces."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Fatal status. High contrast: Use for labels, headings, and icons on Fatal status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Fatal status. High contrast: Use for labels, headings, and icons on Fatal status surfaces."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Fatal status. Medium contrast: Use for secondary labels and supporting text on Fatal status surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Fatal status. Medium contrast: Use for secondary labels and supporting text on Fatal status surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Fatal status. Low contrast: Use for non-essential text or icons on Fatal status surfaces; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.status.fatal.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Fatal status. Low contrast: Use for non-essential text or icons on Fatal status surfaces; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          }
+        },
+        "free": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Free colors without a meaning in the design system: cobalt, indigo, pink, teal, yellow. A project can give one of them its own meaning, for example a status of its own: it then creates its own token that references the free color. They follow the lightness mode, not the emphasis mode. Check each foreground and background pair on the color contrast pairing pages in the Figma file. Use: tags, badges, categories and data visualization. Avoid: replacing the five system statuses or the interaction colors.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "cobalt": {
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Free – Cobalt. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Free – Cobalt. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Free – Cobalt. High contrast: Use on containers and areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Free – Cobalt. High contrast: Use on containers and areas."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Free – Cobalt. Medium contrast: Use on subtle surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Free – Cobalt. Medium contrast: Use on subtle surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Free – Cobalt. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Free – Cobalt. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Free – Cobalt. Highest contrast: Use for primary text and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Free – Cobalt. Highest contrast: Use for primary text and icons."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Free – Cobalt. High contrast: Use for labels and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Free – Cobalt. High contrast: Use for labels and icons."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Free – Cobalt. Medium contrast: Use for secondary text."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Free – Cobalt. Medium contrast: Use for secondary text."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Free – Cobalt. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.cobalt.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Free – Cobalt. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "yellow": {
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Free – Yellow. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Free – Yellow. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Free – Yellow. High contrast: Use on containers and areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Free – Yellow. High contrast: Use on containers and areas."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Free – Yellow. Medium contrast: Use on subtle surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Free – Yellow. Medium contrast: Use on subtle surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Free – Yellow. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Free – Yellow. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Free – Yellow. Highest contrast: Use for primary text and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Free – Yellow. Highest contrast: Use for primary text and icons."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Free – Yellow. High contrast: Use for labels and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Free – Yellow. High contrast: Use for labels and icons."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Free – Yellow. Medium contrast: Use for secondary text."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Free – Yellow. Medium contrast: Use for secondary text."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Free – Yellow. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.yellow.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Free – Yellow. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "teal": {
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Free – Teal. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Free – Teal. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Free – Teal. High contrast: Use on containers and areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Free – Teal. High contrast: Use on containers and areas."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Free – Teal. Medium contrast: Use on subtle surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Free – Teal. Medium contrast: Use on subtle surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Free – Teal. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Free – Teal. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Free – Teal. Highest contrast: Use for primary text and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Free – Teal. Highest contrast: Use for primary text and icons."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Free – Teal. High contrast: Use for labels and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Free – Teal. High contrast: Use for labels and icons."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Free – Teal. Medium contrast: Use for secondary text."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Free – Teal. Medium contrast: Use for secondary text."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Free – Teal. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.teal.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Free – Teal. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "indigo": {
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Free – Indigo. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Free – Indigo. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Free – Indigo. High contrast: Use on containers and areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Free – Indigo. High contrast: Use on containers and areas."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Free – Indigo. Medium contrast: Use on subtle surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Free – Indigo. Medium contrast: Use on subtle surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Free – Indigo. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Free – Indigo. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Free – Indigo. Highest contrast: Use for primary text and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Free – Indigo. Highest contrast: Use for primary text and icons."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Free – Indigo. High contrast: Use for labels and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Free – Indigo. High contrast: Use for labels and icons."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Free – Indigo. Medium contrast: Use for secondary text."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Free – Indigo. Medium contrast: Use for secondary text."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Free – Indigo. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.indigo.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Free – Indigo. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          },
+          "pink": {
+            "bg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_highest.inversity_normal}",
+                  "$description": "Background for Free – Pink. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_highest.inversity_flipped}",
+                  "$description": "Background for Free – Pink. Highest contrast: Use on surfaces; avoid when instant hue recognition is critical — highest contrast reduces chroma."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_high.inversity_normal}",
+                  "$description": "Background for Free – Pink. High contrast: Use on containers and areas."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_high.inversity_flipped}",
+                  "$description": "Background for Free – Pink. High contrast: Use on containers and areas."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_medium.inversity_normal}",
+                  "$description": "Background for Free – Pink. Medium contrast: Use on subtle surfaces."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_medium.inversity_flipped}",
+                  "$description": "Background for Free – Pink. Medium contrast: Use on subtle surfaces."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_low.inversity_normal}",
+                  "$description": "Background for Free – Pink. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.bg.contrast_low.inversity_flipped}",
+                  "$description": "Background for Free – Pink. Low contrast: Use on compact elements; avoid surfaces with extended text — high saturation compensates for lower contrast. Flipped inversity: use on elements that must visually stick out."
+                }
+              }
+            },
+            "fg": {
+              "contrast_highest": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_highest.inversity_normal}",
+                  "$description": "Foreground for Free – Pink. Highest contrast: Use for primary text and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_highest.inversity_flipped}",
+                  "$description": "Foreground for Free – Pink. Highest contrast: Use for primary text and icons."
+                }
+              },
+              "contrast_high": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_high.inversity_normal}",
+                  "$description": "Foreground for Free – Pink. High contrast: Use for labels and icons."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_high.inversity_flipped}",
+                  "$description": "Foreground for Free – Pink. High contrast: Use for labels and icons."
+                }
+              },
+              "contrast_medium": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_medium.inversity_normal}",
+                  "$description": "Foreground for Free – Pink. Medium contrast: Use for secondary text."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_medium.inversity_flipped}",
+                  "$description": "Foreground for Free – Pink. Medium contrast: Use for secondary text."
+                }
+              },
+              "contrast_low": {
+                "inversity_normal": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_low.inversity_normal}",
+                  "$description": "Foreground for Free – Pink. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                },
+                "inversity_flipped": {
+                  "$type": "color",
+                  "$value": "{ob.s1.color.free.pink.fg.contrast_low.inversity_flipped}",
+                  "$description": "Foreground for Free – Pink. Low contrast: Use for non-essential text or icons; avoid if highest readability for extended text is required."
+                }
+              }
+            }
+          }
+        },
+        "navigation": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Colors for the top navigation bar, the left navigation panel and tabs, with one token per state: enabled, hover, focus, pressed, selected, disabled. They follow the lightness mode, not the emphasis mode. Backgrounds use the cobalt scale. Red is only for borders and brand indicators.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "fg": {
+            "enabled": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.fg}",
+              "$description": "Foreground for Navigation. Enabled state: Use for text and icons in the default, ready-to-interact state."
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.fg}",
+              "$description": "Foreground for Navigation. Hover state: Use for text and icons when a pointer enters the navigation item."
+            },
+            "focus": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.fg}",
+              "$description": "Foreground for Navigation. Focus state: Use for text and icons when a navigation item receives keyboard focus."
+            },
+            "pressed": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.fg}",
+              "$description": "Foreground for Navigation. Pressed state: Use for text and icons during an active click or tap on a navigation item."
+            },
+            "selected": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.fg}",
+              "$description": "Foreground for Navigation. Selected state: Use for text and icons on the currently active navigation item."
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.fg_disabled}",
+              "$description": "Foreground for Navigation. Disabled state: Use for text and icons on navigation items not available for interaction."
+            }
+          },
+          "bg": {
+            "enabled": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.bg.contrast_high}",
+              "$description": "Background for Navigation. Enabled state: Use for the surface of a navigation item in its default state."
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.bg.contrast_medium}",
+              "$description": "Background for Navigation. Hover state: Use for the surface of a navigation item when a pointer enters it."
+            },
+            "focus": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.bg.contrast_medium}",
+              "$description": "Background for Navigation. Focus state: Use for the surface of a navigation item that receives keyboard focus."
+            },
+            "pressed": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.bg.contrast_high}",
+              "$description": "Background for Navigation. Pressed state: Use for the surface of a navigation item during an active click or tap."
+            },
+            "selected": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.bg.contrast_low}",
+              "$description": "Background for Navigation. Selected state: Use for the surface of the currently active navigation item."
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.bg_disabled.opacity}",
+              "$description": "Background for Navigation. Disabled state: Use for the surface of navigation items not available for interaction."
+            }
+          },
+          "border": {
+            "enabled": {
+              "$type": "color",
+              "$value": "{ob.s.color.neutral.no_color}",
+              "$description": "Border for Navigation. Enabled state: Transparent — no visible border on navigation items in the default rest state."
+            },
+            "hover": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.border.subtle}",
+              "$description": "Border for Navigation. Hover state: Subtle indicator line on navigation items when a pointer enters."
+            },
+            "focus": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.border.subtle}",
+              "$description": "Border for Navigation. Focus state: Subtle indicator line on navigation items that receive keyboard focus."
+            },
+            "pressed": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.border.brand}",
+              "$description": "Border for Navigation. Pressed state: Brand-red indicator line during an active click or tap."
+            },
+            "selected": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.border.brand}",
+              "$description": "Border for Navigation. Selected state: Brand-red indicator line marking the currently active navigation item. Uses ob.p.color.basic.federal_red."
+            },
+            "disabled": {
+              "$type": "color",
+              "$value": "{ob.s1.color.navigation.border.disabled}",
+              "$description": "Border for Navigation. Disabled state: Muted indicator line on navigation items not available for interaction."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,184 +4,116 @@
       "dimension": {
         "dynamic": {
           "density": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Spacing between elements. It follows the density mode (compact, standard, spacious): each value is the primitive times the density multiplier, rounded to whole pixels, and some compact and spacious steps add a small correction. Set the density mode on a frame or a container. Use: gaps and margins between components and sections. Avoid: padding inside a component (use ui_scale).",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "xs": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.4} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "4px - Minimal spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.400} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "4px equivalent - Minimal spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.4} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "Minimal density spacing. Absolute (px), follows the density mode. Use for tight gaps between dense elements."
               }
             },
             "sm": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.6} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "6px - Small spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.500} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "6px equivalent - Small spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.6} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "Small density spacing. Absolute (px), follows the density mode. Use for compact gaps and fine element separation."
               }
             },
             "md": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.8} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "8px - Medium spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.600} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "8px equivalent - Medium spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.8} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "Medium density spacing. Absolute (px), follows the density mode. Use for standard component padding."
               }
             },
             "lg": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.10} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "10px - Large spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.700} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "10px equivalent - Large spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.10} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "Large density spacing. Absolute (px), follows the density mode. Use for comfortable spacing with improved legibility."
               }
             },
             "xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.12} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "12px - XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.800} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "12px equivalent - XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.12} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "Extra-large density spacing. Absolute (px), follows the density mode. Use for generous component padding."
               }
             },
             "2xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.16} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "16px - 2XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.900} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "16px equivalent - 2XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.16} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "2XL density spacing. Absolute (px), follows the density mode. Use for spacious content separation."
               }
             },
             "3xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.20} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "20px - 3XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1000} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "20px equivalent - 3XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.20} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "3XL density spacing. Absolute (px), follows the density mode. Use for prominent visual breaks."
               }
             },
             "4xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.24} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "24px - 4XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1100} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "24px equivalent - 4XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.24} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "4XL density spacing. Absolute (px), follows the density mode. Use for significant section separation."
               }
             },
             "5xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.28} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "28px - 5XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1200} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "28px equivalent - 5XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.28} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "5XL density spacing. Absolute (px), follows the density mode. Use for generous separation in spacious areas."
               }
             },
             "6xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.32} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "32px - 6XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1300} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "32px equivalent - 6XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.32} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "6XL density spacing. Absolute (px), follows the density mode. Use for large visual breaks between content groups."
               }
             },
             "7xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.36} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "36px - 7XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1400} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "36px equivalent - 7XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.36} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "7XL density spacing. Absolute (px), follows the density mode. Use for major section spacing."
               }
             },
             "8xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.40} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "40px - 8XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1500} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "40px equivalent - 8XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.40} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "8XL density spacing. Absolute (px), follows the density mode. Use for substantial layout separation."
               }
             },
             "9xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.48} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "48px - 9XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1600} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "48px equivalent - 9XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.48} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "9XL density spacing. Absolute (px), follows the density mode. Use for wide spacing between major layout elements."
               }
             },
             "10xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.56} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "56px - 10XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1700} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "56px equivalent - 10XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.56} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "10XL density spacing. Absolute (px), follows the density mode. Use for expansive page-level separation."
               }
             },
             "11xl": {
               "px": {
                 "$type": "dimension",
-                "$value": "({ob.p.dimension.px.64} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "64px - 11XL spacing (standard density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "({ob.p.dimension.rem.1800} * {ob.g.multiplier.dimension.density.standard})",
-                "$description": "64px equivalent - 11XL spacing (standard density)"
+                "$value": "roundTo(({ob.p.dimension.px.64} * {ob.g.mode_collection.density.multiplier.dimension.standard}), 0)",
+                "$description": "11XL density spacing. Absolute (px), follows the density mode. Use for maximum density spacing and prominent page-level gaps."
               }
             }
           }

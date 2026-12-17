@@ -2,186 +2,125 @@
   "ob": {
     "s": {
       "dimension": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Semantic dimension tokens — every length-based value in the system, covering both sizing (the element itself, mainly ui_scale) and spacing (gaps between or around elements, mainly density and typography_context). Surface in CSS with px or rem units preserved.",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
         "static": {
           "density": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Density-independent spacing: fixed values, not affected by the density mode. Use: spacing that must stay the same in every density mode. Avoid: spacing that should compress in compact or expand in spacious mode.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "xs": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.4}",
-                "$description": "4px - Minimal spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.400}",
-                "$description": "4px equivalent - Minimal spacing (static density)"
+                "$description": "Minimal density spacing. Absolute (px) — does not change on mode switch. Use for tight fixed-size gaps between dense elements."
               }
             },
             "sm": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.6}",
-                "$description": "6px - Small spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.500}",
-                "$description": "6px equivalent - Small spacing (static density)"
+                "$description": "Small density spacing. Absolute (px) — does not change on mode switch. Use for compact fixed gaps and fine element separation."
               }
             },
             "md": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.8}",
-                "$description": "8px - Medium spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.600}",
-                "$description": "8px equivalent - Medium spacing (static density)"
+                "$description": "Medium density spacing. Absolute (px) — does not change on mode switch. Use for standard fixed component padding."
               }
             },
             "lg": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.10}",
-                "$description": "10px - Large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.700}",
-                "$description": "10px equivalent - Large spacing (static density)"
+                "$description": "Large density spacing. Absolute (px) — does not change on mode switch. Use for comfortable fixed spacing with improved legibility."
               }
             },
             "xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.12}",
-                "$description": "12px - Extra large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.800}",
-                "$description": "12px equivalent - Extra large spacing (static density)"
+                "$description": "Extra-large density spacing. Absolute (px) — does not change on mode switch. Use for generous fixed component padding."
               }
             },
             "2xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.16}",
-                "$description": "16px - 2X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.900}",
-                "$description": "16px equivalent - 2X large spacing (static density)"
+                "$description": "2XL density spacing. Absolute (px) — does not change on mode switch. Use for spacious fixed content separation."
               }
             },
             "3xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.20}",
-                "$description": "20px - 3X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1000}",
-                "$description": "20px equivalent - 3X large spacing (static density)"
+                "$description": "3XL density spacing. Absolute (px) — does not change on mode switch. Use for prominent fixed visual breaks."
               }
             },
             "4xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.24}",
-                "$description": "24px - 4X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1100}",
-                "$description": "24px equivalent - 4X large spacing (static density)"
+                "$description": "4XL density spacing. Absolute (px) — does not change on mode switch. Use for significant fixed section separation."
               }
             },
             "5xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.28}",
-                "$description": "28px - 5X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1200}",
-                "$description": "28px equivalent - 5X large spacing (static density)"
+                "$description": "5XL density spacing. Absolute (px) — does not change on mode switch. Use for generous fixed separation in spacious areas."
               }
             },
             "6xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.32}",
-                "$description": "32px - 6X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1300}",
-                "$description": "32px equivalent - 6X large spacing (static density)"
+                "$description": "6XL density spacing. Absolute (px) — does not change on mode switch. Use for large fixed visual breaks between content groups."
               }
             },
             "7xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.36}",
-                "$description": "36px - 7X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1400}",
-                "$description": "36px equivalent - 7X large spacing (static density)"
+                "$description": "7XL density spacing. Absolute (px) — does not change on mode switch. Use for major fixed section spacing."
               }
             },
             "8xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.40}",
-                "$description": "40px - 8X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1500}",
-                "$description": "40px equivalent - 8X large spacing (static density)"
+                "$description": "8XL density spacing. Absolute (px) — does not change on mode switch. Use for substantial fixed layout separation."
               }
             },
             "9xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.48}",
-                "$description": "48px - 9X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1600}",
-                "$description": "48px equivalent - 9X large spacing (static density)"
+                "$description": "9XL density spacing. Absolute (px) — does not change on mode switch. Use for wide fixed spacing between major layout elements."
               }
             },
             "10xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.56}",
-                "$description": "56px - 10X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1700}",
-                "$description": "56px equivalent - 10X large spacing (static density)"
+                "$description": "10XL density spacing. Absolute (px) — does not change on mode switch. Use for expansive fixed page-level separation."
               }
             },
             "11xl": {
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.64}",
-                "$description": "64px - 11X large spacing (static density)"
-              },
-              "rem": {
-                "$type": "dimension",
-                "$value": "{ob.p.dimension.rem.1800}",
-                "$description": "64px equivalent - 11X large spacing (static density)"
+                "$description": "11XL density spacing. Absolute (px) — does not change on mode switch. Use for maximum fixed density spacing and prominent page-level gaps."
               }
             }
           }

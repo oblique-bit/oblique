@@ -1,0 +1,31 @@
+{
+  "ob": {
+    "g": {
+      "mode_collection": {
+        "motion": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Motion mode collection \u2014 animation preference. Modes: enabled (the base \u2014 no class is applied), disabled (.ob-motion-disabled). Each mode carries the CSS class string the application adds to <body> to activate it.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "enabled": {
+            "selector": {
+              "$type": "other",
+              "$value": "default",
+              "$description": "[NO-FIGMA] enabled is the base motion mode \u2014 no class is applied. It is the first-paint default."
+            }
+          },
+          "disabled": {
+            "selector": {
+              "$type": "other",
+              "$value": ".ob-motion-disabled",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to disable motion."
+            }
+          }
+        }
+      }
+    }
+  }
+}

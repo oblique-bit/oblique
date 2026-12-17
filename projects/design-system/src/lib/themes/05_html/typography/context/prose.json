@@ -3,37 +3,44 @@
     "h": {
       "typography": {
         "context": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Typography values per HTML element (h1 to h6, body, p, p_lead) that follow the typography_context mode: font family, size, weight, line height, letter spacing, paragraph spacing, text color and the spacing above and below. The mode interface is for UI labels and controls, the mode prose for body text and long-form content. The text styles ob.h.heading and ob.h.body are built from them.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
           "h1": {
             "font_family": {
               "$type": "fontFamilies",
-              "$value": "{ob.s.static.font_family.heading}"
+              "$value": "{ob.s.typography.scale.static.font_family.heading}"
             },
             "font_size": {
               "$type": "fontSizes",
-              "$value": "{ob.s.static.font_size.5xl}"
+              "$value": "{ob.s.typography.scale.static.font_size.6xl}"
             },
             "font_weight": {
               "$type": "fontWeights",
-              "$value": "{ob.s.static.font_weight.semiBold}"
+              "$value": "{ob.s.typography.scale.static.font_weight.semiBold}"
             },
             "line_height": {
               "$type": "lineHeights",
-              "$value": "{ob.s.static.lineHeight.3xl}"
+              "$value": "{ob.s.typography.scale.static.line_height.4xl}"
             },
             "letter_spacing": {
               "$type": "letterSpacing",
-              "$value": "{ob.s.static.letter_spacing_px.superNarrow}"
+              "$value": "{ob.s.typography.scale.static.letter_spacing_px.superNarrow}"
             },
             "color": {
               "fg": {
                 "$type": "color",
-                "$value": "{ob.s3.color.neutral.fg.contrast_low.inversity_normal}",
+                "$value": "{ob.s.color.neutral.fg.contrast_low.inversity_normal}",
                 "$description": "Foreground-color of H1 in Prose mode. Value: Low contrast is suitable here in terms of Grauwert."
               }
             },
             "paragraph_spacing": {
               "$type": "paragraphSpacing",
-              "$value": "{ob.s.static.paragraphSpacing.2xl}",
+              "$value": "{ob.s.typography.scale.static.paragraph_spacing.3xl}",
               "$description": "[FIGMA-ONLY]\nSpacing after manual line breaks. Not exported to CSS."
             },
             "spacing": {
@@ -50,34 +57,34 @@
           "h2": {
             "font_family": {
               "$type": "fontFamilies",
-              "$value": "{ob.s.static.font_family.heading}"
+              "$value": "{ob.s.typography.scale.static.font_family.heading}"
             },
             "font_size": {
               "$type": "fontSizes",
-              "$value": "{ob.s.static.font_size.4xl}"
+              "$value": "{ob.s.typography.scale.static.font_size.5xl}"
             },
             "font_weight": {
               "$type": "fontWeights",
-              "$value": "{ob.s.static.font_weight.semiBold}"
+              "$value": "{ob.s.typography.scale.static.font_weight.semiBold}"
             },
             "line_height": {
               "$type": "lineHeights",
-              "$value": "{ob.s.static.lineHeight.2xl}"
+              "$value": "{ob.s.typography.scale.static.line_height.3xl}"
             },
             "letter_spacing": {
               "$type": "letterSpacing",
-              "$value": "{ob.s.static.letter_spacing_px.superNarrow}"
+              "$value": "{ob.s.typography.scale.static.letter_spacing_px.superNarrow}"
             },
             "color": {
               "fg": {
                 "$type": "color",
-                "$value": "{ob.s3.color.neutral.fg.contrast_low.inversity_normal}",
+                "$value": "{ob.s.color.neutral.fg.contrast_low.inversity_normal}",
                 "$description": "Foreground-color of H2 in Prose mode. Value: Low contrast is suitable here in terms of Grauwert."
               }
             },
             "paragraph_spacing": {
               "$type": "paragraphSpacing",
-              "$value": "{ob.s.static.paragraphSpacing.2xl}",
+              "$value": "{ob.s.typography.scale.static.paragraph_spacing.3xl}",
               "$description": "[FIGMA-ONLY]\nSpacing after manual line breaks. Not exported to CSS."
             },
             "spacing": {
@@ -94,34 +101,34 @@
           "h3": {
             "font_family": {
               "$type": "fontFamilies",
-              "$value": "{ob.s.static.font_family.heading}"
+              "$value": "{ob.s.typography.scale.static.font_family.heading}"
             },
             "font_size": {
               "$type": "fontSizes",
-              "$value": "{ob.s.static.font_size.3xl}"
+              "$value": "{ob.s.typography.scale.static.font_size.4xl}"
             },
             "font_weight": {
               "$type": "fontWeights",
-              "$value": "{ob.s.static.font_weight.semiBold}"
+              "$value": "{ob.s.typography.scale.static.font_weight.semiBold}"
             },
             "line_height": {
               "$type": "lineHeights",
-              "$value": "{ob.s.static.lineHeight.xl}"
+              "$value": "{ob.s.typography.scale.static.line_height.2xl}"
             },
             "letter_spacing": {
               "$type": "letterSpacing",
-              "$value": "{ob.s.static.letter_spacing_px.superNarrow}"
+              "$value": "{ob.s.typography.scale.static.letter_spacing_px.superNarrow}"
             },
             "color": {
               "fg": {
                 "$type": "color",
-                "$value": "{ob.s3.color.neutral.fg.contrast_low.inversity_normal}",
+                "$value": "{ob.s.color.neutral.fg.contrast_low.inversity_normal}",
                 "$description": "Foreground-color of H3 in Prose mode. Value: Low contrast is suitable here in terms of Grauwert."
               }
             },
             "paragraph_spacing": {
               "$type": "paragraphSpacing",
-              "$value": "{ob.s.static.paragraphSpacing.2xl}",
+              "$value": "{ob.s.typography.scale.static.paragraph_spacing.3xl}",
               "$description": "[FIGMA-ONLY]\nSpacing after manual line breaks. Not exported to CSS."
             },
             "spacing": {
@@ -138,34 +145,34 @@
           "h4": {
             "font_family": {
               "$type": "fontFamilies",
-              "$value": "{ob.s.static.font_family.heading}"
+              "$value": "{ob.s.typography.scale.static.font_family.heading}"
             },
             "font_size": {
               "$type": "fontSizes",
-              "$value": "{ob.s.static.font_size.2xl}"
+              "$value": "{ob.s.typography.scale.static.font_size.3xl}"
             },
             "font_weight": {
               "$type": "fontWeights",
-              "$value": "{ob.s.static.font_weight.semiBold}"
+              "$value": "{ob.s.typography.scale.static.font_weight.semiBold}"
             },
             "line_height": {
               "$type": "lineHeights",
-              "$value": "{ob.s.static.lineHeight.xl}"
+              "$value": "{ob.s.typography.scale.static.line_height.2xl}"
             },
             "letter_spacing": {
               "$type": "letterSpacing",
-              "$value": "{ob.s.static.letter_spacing_px.narrower}"
+              "$value": "{ob.s.typography.scale.static.letter_spacing_px.narrower}"
             },
             "color": {
               "fg": {
                 "$type": "color",
-                "$value": "{ob.s3.color.neutral.fg.contrast_low.inversity_normal}",
+                "$value": "{ob.s.color.neutral.fg.contrast_low.inversity_normal}",
                 "$description": "Low contrast is moresuitable for larger font sizes in terms of Grauwert."
               }
             },
             "paragraph_spacing": {
               "$type": "paragraphSpacing",
-              "$value": "{ob.s.static.paragraphSpacing.2xl}",
+              "$value": "{ob.s.typography.scale.static.paragraph_spacing.3xl}",
               "$description": "[FIGMA-ONLY]\nSpacing after manual line breaks. Not exported to CSS."
             },
             "spacing": {
@@ -182,34 +189,34 @@
           "h5": {
             "font_family": {
               "$type": "fontFamilies",
-              "$value": "{ob.s.static.font_family.heading}"
+              "$value": "{ob.s.typography.scale.static.font_family.heading}"
             },
             "font_size": {
               "$type": "fontSizes",
-              "$value": "{ob.s.static.font_size.xl}"
+              "$value": "{ob.s.typography.scale.static.font_size.2xl}"
             },
             "font_weight": {
               "$type": "fontWeights",
-              "$value": "{ob.s.static.font_weight.bold}"
+              "$value": "{ob.s.typography.scale.static.font_weight.bold}"
             },
             "line_height": {
               "$type": "lineHeights",
-              "$value": "{ob.s.static.lineHeight.lg}"
+              "$value": "{ob.s.typography.scale.static.line_height.lg}"
             },
             "letter_spacing": {
               "$type": "letterSpacing",
-              "$value": "{ob.s.static.letter_spacing_px.narrow}"
+              "$value": "{ob.s.typography.scale.static.letter_spacing_px.narrow}"
             },
             "color": {
               "fg": {
                 "$type": "color",
-                "$value": "{ob.s3.color.neutral.fg.contrast_medium.inversity_normal}",
+                "$value": "{ob.s.color.neutral.fg.contrast_medium.inversity_normal}",
                 "$description": "Foreground-color of H5 in Prose mode. Value: Medium contrast is suitable here in terms of Grauwert."
               }
             },
             "paragraph_spacing": {
               "$type": "paragraphSpacing",
-              "$value": "{ob.s.static.paragraphSpacing.2xl}",
+              "$value": "{ob.s.typography.scale.static.paragraph_spacing.3xl}",
               "$description": "[FIGMA-ONLY]\nSpacing after manual line breaks. Not exported to CSS."
             },
             "spacing": {
@@ -226,34 +233,34 @@
           "h6": {
             "font_family": {
               "$type": "fontFamilies",
-              "$value": "{ob.s.static.font_family.heading}"
+              "$value": "{ob.s.typography.scale.static.font_family.heading}"
             },
             "font_size": {
               "$type": "fontSizes",
-              "$value": "{ob.s.static.font_size.lg}"
+              "$value": "{ob.s.typography.scale.static.font_size.lg}"
             },
             "font_weight": {
               "$type": "fontWeights",
-              "$value": "{ob.s.static.font_weight.bold}"
+              "$value": "{ob.s.typography.scale.static.font_weight.bold}"
             },
             "line_height": {
               "$type": "lineHeights",
-              "$value": "{ob.s.static.lineHeight.md}"
+              "$value": "{ob.s.typography.scale.static.line_height.md}"
             },
             "letter_spacing": {
               "$type": "letterSpacing",
-              "$value": "{ob.s.static.letter_spacing_px.normal}"
+              "$value": "{ob.s.typography.scale.static.letter_spacing_px.normal}"
             },
             "color": {
               "fg": {
                 "$type": "color",
-                "$value": "{ob.s3.color.neutral.fg.contrast_high.inversity_normal}",
+                "$value": "{ob.s.color.neutral.fg.contrast_high.inversity_normal}",
                 "$description": "Foreground-color of H5 in Prose mode. Value: High contrast is suitable here in terms of Grauwert."
               }
             },
             "paragraph_spacing": {
               "$type": "paragraphSpacing",
-              "$value": "{ob.s.static.paragraphSpacing.2xl}",
+              "$value": "{ob.s.typography.scale.static.paragraph_spacing.3xl}",
               "$description": "[FIGMA-ONLY]\nSpacing after manual line breaks. Not exported to CSS."
             },
             "spacing": {
@@ -271,101 +278,101 @@
             "normal": {
               "font_family": {
                 "$type": "fontFamilies",
-                "$value": "{ob.s.static.font_family.body}"
+                "$value": "{ob.s.typography.scale.static.font_family.body}"
               },
               "font_size": {
                 "$type": "fontSizes",
-                "$value": "{ob.s.static.font_size.lg}"
+                "$value": "{ob.s.typography.scale.static.font_size.lg}"
               },
               "font_weight": {
                 "$type": "fontWeights",
-                "$value": "{ob.s.static.font_weight.medium}"
+                "$value": "{ob.s.typography.scale.static.font_weight.medium}"
               },
               "line_height": {
                 "$type": "lineHeights",
-                "$value": "{ob.s.static.lineHeight.lg}"
+                "$value": "{ob.s.typography.scale.static.line_height.lg}"
               },
               "letter_spacing": {
                 "$type": "letterSpacing",
-                "$value": "{ob.s.static.letter_spacing_px.normal}"
+                "$value": "{ob.s.typography.scale.static.letter_spacing_px.normal}"
               }
             },
             "link": {
               "font_family": {
                 "$type": "fontFamilies",
-                "$value": "{ob.s.static.font_family.body}"
+                "$value": "{ob.s.typography.scale.static.font_family.body}"
               },
               "font_size": {
                 "$type": "fontSizes",
-                "$value": "{ob.s.static.font_size.lg}"
+                "$value": "{ob.s.typography.scale.static.font_size.lg}"
               },
               "font_weight": {
                 "$type": "fontWeights",
-                "$value": "{ob.s.static.font_weight.medium}"
+                "$value": "{ob.s.typography.scale.static.font_weight.medium}"
               },
               "line_height": {
                 "$type": "lineHeights",
-                "$value": "{ob.s.static.lineHeight.lg}"
+                "$value": "{ob.s.typography.scale.static.line_height.lg}"
               },
               "letter_spacing": {
                 "$type": "letterSpacing",
-                "$value": "{ob.s.static.letter_spacing_px.normal}"
+                "$value": "{ob.s.typography.scale.static.letter_spacing_px.normal}"
               }
             },
             "strong": {
               "font_family": {
                 "$type": "fontFamilies",
-                "$value": "{ob.s.static.font_family.body}"
+                "$value": "{ob.s.typography.scale.static.font_family.body}"
               },
               "font_size": {
                 "$type": "fontSizes",
-                "$value": "{ob.s.static.font_size.lg}"
+                "$value": "{ob.s.typography.scale.static.font_size.lg}"
               },
               "font_weight": {
                 "$type": "fontWeights",
-                "$value": "{ob.s.static.font_weight.bold}"
+                "$value": "{ob.s.typography.scale.static.font_weight.bold}"
               },
               "line_height": {
                 "$type": "lineHeights",
-                "$value": "{ob.s.static.lineHeight.lg}"
+                "$value": "{ob.s.typography.scale.static.line_height.lg}"
               },
               "letter_spacing": {
                 "$type": "letterSpacing",
-                "$value": "{ob.s.static.letter_spacing_px.normal}"
+                "$value": "{ob.s.typography.scale.static.letter_spacing_px.normal}"
               }
             },
             "lead": {
               "font_family": {
                 "$type": "fontFamilies",
-                "$value": "{ob.s.static.font_family.body}"
+                "$value": "{ob.s.typography.scale.static.font_family.body}"
               },
               "font_size": {
                 "$type": "fontSizes",
-                "$value": "{ob.s.static.font_size.lg}"
+                "$value": "{ob.s.typography.scale.static.font_size.lg}"
               },
               "font_weight": {
                 "$type": "fontWeights",
-                "$value": "{ob.s.static.font_weight.bold}"
+                "$value": "{ob.s.typography.scale.static.font_weight.bold}"
               },
               "line_height": {
                 "$type": "lineHeights",
-                "$value": "{ob.s.static.lineHeight.lg}"
+                "$value": "{ob.s.typography.scale.static.line_height.lg}"
               },
               "letter_spacing": {
                 "$type": "letterSpacing",
-                "$value": "{ob.s.static.letter_spacing_px.narrow}"
+                "$value": "{ob.s.typography.scale.static.letter_spacing_px.narrow}"
               }
             },
             "color": {
               "fg": {
                 "$type": "color",
-                "$value": "{ob.s3.color.neutral.fg.contrast_highest.inversity_normal}",
+                "$value": "{ob.s.color.neutral.fg.contrast_highest.inversity_normal}",
                 "$description": "Foreground-color of body in all typography context modes. Value: Highest contrast for optimal readability."
               }
             },
             "paragraph_spacing": {
               "$type": "paragraphSpacing",
-              "$value": "{ob.s.static.paragraphSpacing.2xl}"
+              "$value": "{ob.s.typography.scale.static.paragraph_spacing.3xl}"
             }
           },
           "p": {

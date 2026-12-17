@@ -3,6 +3,13 @@
     "s": {
       "motion": {
         "easing": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Mode-independent easing curve tokens — standard, entrance, exit, and emphasis. Not affected by motion mode.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
           "standard": {
             "$type": "cubicBezier",
             "$value": "{ob.p.motion.easing.ease_out}",

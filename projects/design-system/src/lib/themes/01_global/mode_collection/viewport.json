@@ -1,0 +1,176 @@
+{
+  "ob": {
+    "g": {
+      "mode_collection": {
+        "viewport": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Viewport mode collection with six responsive ranges: xs, sm, md, lg, xl and 2xl. xl is the base. It holds the breakpoints, the range bounds, the CSS class per viewport and the minimum page width the system supports.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "breakpoint": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Lower bound of each viewport range, for developers. The range bounds reference these values.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "xs": {
+              "$type": "dimension",
+              "$value": "0px",
+              "$description": "Lower boundary of the xs (extra-small) viewport range."
+            },
+            "sm": {
+              "$type": "dimension",
+              "$value": "480px",
+              "$description": "Lower boundary of the sm (small) viewport range."
+            },
+            "md": {
+              "$type": "dimension",
+              "$value": "768px",
+              "$description": "Lower boundary of the md (medium) viewport range."
+            },
+            "lg": {
+              "$type": "dimension",
+              "$value": "1024px",
+              "$description": "Lower boundary of the lg (large) viewport range."
+            },
+            "xl": {
+              "$type": "dimension",
+              "$value": "1440px",
+              "$description": "Lower boundary of the xl (extra-large) viewport range."
+            },
+            "2xl": {
+              "$type": "dimension",
+              "$value": "1920px",
+              "$description": "Lower boundary of the 2xl (extra-extra-large) viewport range."
+            }
+          },
+          "min_supported_width": {
+            "$type": "dimension",
+            "$value": "320px",
+            "$description": "[FIGMA-ONLY] Minimum page width the system supports. The xs viewport range starts at 0px, but the layouts in the Figma library are not designed below this width: the xs page container uses this value as its floor.\n"
+          },
+          "css_selector": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "CSS class per viewport, for developers. xl is the base viewport: its value is default, which means no class. For every other viewport, the application adds its class to the body element, for example .ob-viewport-md.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "xs": {
+              "$type": "other",
+              "$value": ".ob-viewport-xs",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to activate the xs viewport mode, overriding the xl base. Scopes which viewport-dependent token values resolve."
+            },
+            "sm": {
+              "$type": "other",
+              "$value": ".ob-viewport-sm",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to activate the sm viewport mode, overriding the xl base. Scopes which viewport-dependent token values resolve."
+            },
+            "md": {
+              "$type": "other",
+              "$value": ".ob-viewport-md",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to activate the md viewport mode, overriding the xl base. Scopes which viewport-dependent token values resolve."
+            },
+            "lg": {
+              "$type": "other",
+              "$value": ".ob-viewport-lg",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to activate the lg viewport mode, overriding the xl base. Scopes which viewport-dependent token values resolve."
+            },
+            "xl": {
+              "$type": "other",
+              "$value": "default",
+              "$description": "[NO-FIGMA] xl is the base viewport: no class is applied to <body>. It is the first-paint default, rendered before any viewport class is set; other viewports override it via their .ob-viewport-* class. Scopes which viewport-dependent token values resolve."
+            },
+            "2xl": {
+              "$type": "other",
+              "$value": ".ob-viewport-2xl",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to activate the 2xl viewport mode, overriding the xl base. Scopes which viewport-dependent token values resolve."
+            }
+          },
+          "range": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Range bounds per viewport. The bound from is inclusive and equals the breakpoint of the viewport. The bound to is inclusive and is one pixel below the next breakpoint, so ranges do not overlap. 2xl is open-ended: it has from but no to.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
+            "xs": {
+              "from": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.xs}",
+                "$description": "xs range start, inclusive — the xs breakpoint."
+              },
+              "to": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.sm} - 1px",
+                "$description": "xs range end, inclusive — one pixel below the sm breakpoint, so adjacent ranges do not overlap."
+              }
+            },
+            "sm": {
+              "from": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.sm}",
+                "$description": "sm range start, inclusive — the sm breakpoint."
+              },
+              "to": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.md} - 1px",
+                "$description": "sm range end, inclusive — one pixel below the md breakpoint, so adjacent ranges do not overlap."
+              }
+            },
+            "md": {
+              "from": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.md}",
+                "$description": "md range start, inclusive — the md breakpoint."
+              },
+              "to": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.lg} - 1px",
+                "$description": "md range end, inclusive — one pixel below the lg breakpoint, so adjacent ranges do not overlap."
+              }
+            },
+            "lg": {
+              "from": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.lg}",
+                "$description": "lg range start, inclusive — the lg breakpoint."
+              },
+              "to": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.xl} - 1px",
+                "$description": "lg range end, inclusive — one pixel below the xl breakpoint, so adjacent ranges do not overlap."
+              }
+            },
+            "xl": {
+              "from": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.xl}",
+                "$description": "xl range start, inclusive — the xl breakpoint."
+              },
+              "to": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.2xl} - 1px",
+                "$description": "xl range end, inclusive — one pixel below the 2xl breakpoint, so adjacent ranges do not overlap."
+              }
+            },
+            "2xl": {
+              "from": {
+                "$type": "dimension",
+                "$value": "{ob.g.mode_collection.viewport.breakpoint.2xl}",
+                "$description": "2xl range start, inclusive — the 2xl breakpoint. Open-ended, no upper boundary."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

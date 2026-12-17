@@ -1,0 +1,31 @@
+{
+  "ob": {
+    "g": {
+      "mode_collection": {
+        "emphasis": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Emphasis mode collection \u2014 design-hierarchy intensity. Modes: high (the base \u2014 no class is applied), low (.ob-emphasis-low). Each mode carries the CSS class string the application adds to a container to activate it.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "high": {
+            "selector": {
+              "$type": "other",
+              "$value": "default",
+              "$description": "[NO-FIGMA] High is the base emphasis mode \u2014 no class is applied. It is the first-paint default; low overrides it via .ob-emphasis-low."
+            }
+          },
+          "low": {
+            "selector": {
+              "$type": "other",
+              "$value": ".ob-emphasis-low",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate low-emphasis colour resolution."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "ob": {
+    "g": {
+      "mode_collection": {
+        "ui_scale": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "UI Scale mode collection \u2014 per-component size variation. Modes: sm (.ob-component-size-sm), md (the base \u2014 no class is applied), lg (.ob-component-size-lg). Each mode carries the CSS class string the application adds to a container to activate it. The collection also holds the dimension and typography multipliers that the active mode applies to base values.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "sm": {
+            "selector": {
+              "$type": "other",
+              "$value": ".ob-component-size-sm",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate the small component size."
+            }
+          },
+          "md": {
+            "selector": {
+              "$type": "other",
+              "$value": "default",
+              "$description": "[NO-FIGMA] md is the base ui_scale mode \u2014 no class is applied. It is the first-paint default."
+            }
+          },
+          "lg": {
+            "selector": {
+              "$type": "other",
+              "$value": ".ob-component-size-lg",
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate the large component size."
+            }
+          },
+          "multiplier": {
+            "dimension": {
+              "sm": {
+                "$type": "number",
+                "$value": "0.8",
+                "$description": "Small component size dimension multiplier."
+              },
+              "md": {
+                "$type": "number",
+                "$value": "1",
+                "$description": "Medium (default) component size dimension multiplier."
+              },
+              "lg": {
+                "$type": "number",
+                "$value": "1.25",
+                "$description": "Large component size dimension multiplier."
+              }
+            },
+            "typography": {
+              "sm": {
+                "$type": "number",
+                "$value": "0.875",
+                "$description": "Compact text sizing for dense UIs."
+              },
+              "md": {
+                "$type": "number",
+                "$value": "1",
+                "$description": "Default, base reference for all text."
+              },
+              "lg": {
+                "$type": "number",
+                "$value": "1.125",
+                "$description": "Enhanced text sizing for readability."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

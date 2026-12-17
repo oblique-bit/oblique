@@ -2,6 +2,13 @@
   "ob": {
     "p": {
       "number": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Unitless numeric primitives — percentage, line-height ratios, letter-spacing values, and infinity. Referenced by semantic typography tokens.",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
         "percentage": {
           "50": {
             "$type": "number",
@@ -14,7 +21,7 @@
             "$description": "Represents a 100% ratio."
           }
         },
-        "line-height": {
+        "line_height": {
           "tight": {
             "$type": "number",
             "$value": "1.2",
@@ -26,7 +33,7 @@
             "$description": "Standard unitless line-height for body copy."
           }
         },
-        "letter-spacing": {
+        "letter_spacing": {
           "tight": {
             "$type": "number",
             "$value": "-2",

@@ -3,6 +3,13 @@
     "s": {
       "motion": {
         "duration": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Durations that follow the motion mode. In enabled, they go from instant to relaxed. In disabled, every duration is zero, for reduced motion. Components use the same tokens in both modes.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
           "instant": {
             "$type": "duration",
             "$value": "{ob.p.motion.duration.instant}",

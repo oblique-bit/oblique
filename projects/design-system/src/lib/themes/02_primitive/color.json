@@ -2,598 +2,341 @@
   "ob": {
     "p": {
       "color": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Raw color values: the scales of the Design system for the Swiss Confederation (Bundeskanzlei) and colors added by Oblique. 11 color scales with 10 steps each, 2 alpha scales (cobalt, white) and 3 basic colors (white, federal red, transparent). Semantic tokens reference them. Avoid: using them directly in designs or components.",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
         "red": {
           "50": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#ffedee",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fae1e2",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ffccce",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fa9da1",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fc656b",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#e53940",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#d8232a",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#bf1f25",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#99191e",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#801519",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for critical and fatal status and for navigation borders."
           }
         },
         "cobalt": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#f0f4f7",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#dfe4e9",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#acb4bd",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#828e9a",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#596978",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#46596b",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#2f4356",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#263645",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#1c2834",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#131b22",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Core neutral scale. Used across neutral, interaction, navigation, and free tokens."
           }
         },
         "basic": {
           "white": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ffffff",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Base white. Used for backgrounds, foregrounds, and borders across all families."
           },
-          "bundesrot": {
+          "federal_red": {
             "parent": "Primitives/Colors",
             "oldValue": "#ff0000",
             "$type": "color",
             "$value": "#ff0000",
-            "$description": "The color provided by Federal Chancellery.",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Brand color mandated by Federal Chancellery. Used for the navigation brand border."
           },
           "transparent": {
             "$type": "color",
             "$value": "transparent",
-            "$description": "Fully transparent color. CSS 'transparent' keyword for optimal browser compatibility and semantic clarity.",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Fully transparent. Maps to the CSS transparent keyword."
           }
         },
         "orange": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fff7ed",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ffedd5",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fed7aa",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for attention status and as the foreground of free yellow."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fdba74",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fb923c",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#f97316",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ea580c",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#c2410c",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#9a3412",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#7c2d12",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for attention status. Do not use in other semantic contexts."
           }
         },
         "yellow": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fffbeb",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fef3c7",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fde68a",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fcd34d",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fbbf24",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#f59e0b",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#d97706",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#b45309",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#92400e",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#78350f",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.yellow. No exclusive system assignment."
           }
         },
         "green": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ecfdf5",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#d1fae5",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#a7f3d0",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#6ee7b7",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#34d399",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#10b981",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#059669",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#047857",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#065f46",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#064e3b",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for resolved status. Do not use in other semantic contexts."
           }
         },
         "steelblue": {
@@ -601,549 +344,309 @@
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#F3F4F5",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "100": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#D3DEE9",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "200": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#AACAE6",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "300": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#6EB8E9",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "400": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#48A4D7",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "500": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#2E8FBF",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "600": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#2379A4",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "700": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#236487",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "800": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#255069",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           },
           "900": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#233C4D",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for emphasis_high interaction. Do not use in other semantic contexts."
           }
         },
         "teal": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#f2fdfc",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#cbfbf8",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#98f6f3",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#5de8ea",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#2bced4",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#14afb8",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#0d8b96",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#0f6b75",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#11575f",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#13474e",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.teal. No exclusive system assignment."
           }
         },
         "indigo": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#eef2ff",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for visited links and available via ob.s.color.free.indigo."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#e0e7ff",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for visited links and available via ob.s.color.free.indigo."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#c7d2fe",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for visited links and available via ob.s.color.free.indigo."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#a5b4fc",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.indigo. No exclusive system assignment."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#818cf8",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.indigo. No exclusive system assignment."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#6366f1",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.indigo. No exclusive system assignment."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#4f46e5",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.indigo. No exclusive system assignment."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#4338ca",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for visited links and available via ob.s.color.free.indigo."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#3730a3",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for visited links and available via ob.s.color.free.indigo."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#312e81",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Shared. Used for visited links and available via ob.s.color.free.indigo."
           }
         },
         "purple": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#f5f3ff",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Unassigned. Not used by any semantic token."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ede9fe",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Unassigned. Not used by any semantic token."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ddd6fe",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Unassigned. Not used by any semantic token."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#c4b5fd",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for focus ring aura (lower contrast neighbor). Do not use in other semantic contexts."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#a78bfa",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for focus ring in light mode. Do not use in other semantic contexts."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#8b5cf6",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for focus ring in dark mode. Do not use in other semantic contexts."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#7c3aed",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for focus ring aura (higher contrast neighbor). Do not use in other semantic contexts."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#6d28d9",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Unassigned. Not used by any semantic token."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#5b21b6",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Unassigned. Not used by any semantic token."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#4c1d95",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Unassigned. Not used by any semantic token."
           }
         },
         "pink": {
           "50": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fdf2f8",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "100": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fce7f3",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "200": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#fbcfe8",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "300": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#f9a8d4",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "400": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#f472b6",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "500": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#ec4899",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "600": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#db2777",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "700": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#be185d",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "800": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#9d174d",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           },
           "900": {
             "parent": "Colors/Mode 1",
-            "description": "",
             "$type": "color",
             "$value": "#831843",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Free. Available via ob.s.color.free.pink. No exclusive system assignment."
           }
         },
         "cobalt_alpha": {
@@ -1156,13 +659,11 @@
                   "value": "0.05",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "100": {
             "parent": "Colors/Mode 1",
@@ -1173,13 +674,11 @@
                   "value": "0.1",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "200": {
             "parent": "Colors/Mode 1",
@@ -1190,13 +689,11 @@
                   "value": "0.2",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "300": {
             "parent": "Colors/Mode 1",
@@ -1207,13 +704,11 @@
                   "value": "0.3",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "400": {
             "parent": "Colors/Mode 1",
@@ -1224,13 +719,11 @@
                   "value": "0.4",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "500": {
             "parent": "Colors/Mode 1",
@@ -1241,13 +734,11 @@
                   "value": "0.5",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "600": {
             "parent": "Colors/Mode 1",
@@ -1258,13 +749,11 @@
                   "value": "0.6",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "700": {
             "parent": "Colors/Mode 1",
@@ -1275,13 +764,11 @@
                   "value": "0.7",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "800": {
             "parent": "Colors/Mode 1",
@@ -1292,13 +779,11 @@
                   "value": "0.8",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           },
           "900": {
             "parent": "Colors/Mode 1",
@@ -1309,13 +794,11 @@
                   "value": "0.9",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.cobalt.900}"
+            "$value": "{ob.p.color.cobalt.900}",
+            "$description": "Role: Shared. Transparent neutral. Used for disabled states, overlays, and shadows."
           }
         },
         "white_alpha": {
@@ -1328,13 +811,11 @@
                   "value": "0.05",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "100": {
             "parent": "Colors/Mode 1",
@@ -1345,13 +826,11 @@
                   "value": "0.1",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "200": {
             "parent": "Colors/Mode 1",
@@ -1362,13 +841,11 @@
                   "value": "0.2",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "300": {
             "parent": "Colors/Mode 1",
@@ -1379,13 +856,11 @@
                   "value": "0.3",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "400": {
             "parent": "Colors/Mode 1",
@@ -1396,13 +871,11 @@
                   "value": "0.4",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "500": {
             "parent": "Colors/Mode 1",
@@ -1413,13 +886,11 @@
                   "value": "0.5",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "600": {
             "parent": "Colors/Mode 1",
@@ -1430,13 +901,11 @@
                   "value": "0.6",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "700": {
             "parent": "Colors/Mode 1",
@@ -1447,13 +916,11 @@
                   "value": "0.7",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "800": {
             "parent": "Colors/Mode 1",
@@ -1464,13 +931,11 @@
                   "value": "0.8",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           },
           "900": {
             "parent": "Colors/Mode 1",
@@ -1481,33 +946,11 @@
                   "value": "0.9",
                   "space": "srgb"
                 }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
               }
             },
             "$type": "color",
-            "$value": "{ob.p.color.basic.white}"
-          }
-        },
-        "indigo_alpha": {
-          "900": {
-            "parent": "Colors/Mode 1",
-            "$extensions": {
-              "studio.tokens": {
-                "modify": {
-                  "type": "alpha",
-                  "value": "0.2",
-                  "space": "srgb"
-                }
-              },
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            },
-            "$type": "color",
-            "$value": "#312e81",
-            "$description": "For Spinner"
+            "$value": "{ob.p.color.basic.white}",
+            "$description": "Role: Shared. Used for disabled states and transparent white overlays."
           }
         },
         "blue": {
@@ -1515,101 +958,61 @@
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#EFF6FF",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "100": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#DBEAFE",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "200": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#bfdbfe",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "300": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#93c5fd",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "400": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#60a5fa",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "500": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#3b82f6",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "600": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#2563EB",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "700": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#1D4ED8",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "800": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#1E40AF",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           },
           "900": {
             "parent": "Colors/Mode 1",
             "$type": "color",
             "$value": "#1E3A8A",
-            "$extensions": {
-              "ob.figma": {
-                "semanticAssigned": true
-              }
-            }
+            "$description": "Role: Exclusive. Reserved for informational status. Do not use in other semantic contexts."
           }
         }
       }

@@ -2,30 +2,37 @@
   "ob": {
     "s": {
       "typography": {
-        "grouped": {
+        "authoring": {
           "dynamic": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Composite text styles in t-shirt sizes. Their values follow the ui_scale mode (sm, md, lg). Use: text in components that should scale with the component size.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "xs": {
               "normal": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.medium}",
-                  "fontSize": "{ob.s.dynamic.font_size.xs}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.xs}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.xs}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.medium}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.xs}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.xs}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.xs}"
                 },
                 "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
               },
               "strong": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.xs}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.xs}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.xs}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.xs}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.xs}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.xs}"
                 },
                 "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
               }
@@ -34,24 +41,24 @@
               "normal": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.medium}",
-                  "fontSize": "{ob.s.dynamic.font_size.sm}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.sm}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.sm}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.medium}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.sm}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.sm}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.sm}"
                 },
                 "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
               },
               "strong": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.sm}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.sm}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.sm}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.sm}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.sm}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.sm}"
                 },
                 "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
               }
@@ -60,24 +67,24 @@
               "normal": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.medium}",
-                  "fontSize": "{ob.s.dynamic.font_size.md}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.md}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.md}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.medium}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.md}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.md}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.md}"
                 },
                 "$description": "T-shirt named composite type of typography token. Used as the default style for body typography."
               },
               "strong": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.md}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.md}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.md}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.md}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.md}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.md}"
                 },
                 "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
               }
@@ -86,50 +93,24 @@
               "normal": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.regular}",
-                  "fontSize": "{ob.s.dynamic.font_size.lg}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.lg}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.lg}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.regular}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.lg}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.lg}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.lg}"
                 },
                 "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
               },
               "strong": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.lg}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.lg}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.lg}"
-                },
-                "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
-              }
-            },
-            "xl": {
-              "normal": {
-                "$type": "typography",
-                "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.regular}",
-                  "fontSize": "{ob.s.dynamic.font_size.xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.xl}"
-                },
-                "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
-              },
-              "strong": {
-                "$type": "typography",
-                "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.xl}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.lg}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.lg}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.lg}"
                 },
                 "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
               }
@@ -138,24 +119,24 @@
               "normal": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.regular}",
-                  "fontSize": "{ob.s.dynamic.font_size.2xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.2xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.2xl}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.regular}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.2xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.2xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.2xl}"
                 },
                 "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
               },
               "strong": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.2xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.2xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.2xl}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.2xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.2xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.2xl}"
                 },
                 "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
               }
@@ -164,24 +145,24 @@
               "normal": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.regular}",
-                  "fontSize": "{ob.s.dynamic.font_size.3xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.3xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.3xl}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.regular}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.3xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.3xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.3xl}"
                 },
                 "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
               },
               "strong": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.3xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.3xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.3xl}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.3xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.3xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.3xl}"
                 },
                 "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
               }
@@ -190,24 +171,50 @@
               "normal": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.regular}",
-                  "fontSize": "{ob.s.dynamic.font_size.4xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.4xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.4xl}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.regular}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.4xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.4xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.4xl}"
                 },
                 "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
               },
               "strong": {
                 "$type": "typography",
                 "$value": {
-                  "fontFamily": "{ob.s.static.font_family.body}",
-                  "fontWeight": "{ob.s.dynamic.font_weight.extraBold}",
-                  "fontSize": "{ob.s.dynamic.font_size.4xl}",
-                  "lineHeight": "{ob.s.dynamic.lineHeight.4xl}",
-                  "letterSpacing": "{ob.s.dynamic.letter_spacing_px.normal}",
-                  "paragraphSpacing": "{ob.s.dynamic.paragraphSpacing.4xl}"
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.4xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.4xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.4xl}"
+                },
+                "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
+              }
+            },
+            "5xl": {
+              "normal": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.regular}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.5xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.5xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.5xl}"
+                },
+                "$description": "T-shirt named composite type of typography token. Used in Figma styles for components such as Footer, Badge etc."
+              },
+              "strong": {
+                "$type": "typography",
+                "$value": {
+                  "fontFamily": "{ob.s.typography.scale.static.font_family.body}",
+                  "fontWeight": "{ob.s.typography.scale.dynamic.font_weight.extraBold}",
+                  "fontSize": "{ob.s.typography.scale.dynamic.font_size.5xl}",
+                  "lineHeight": "{ob.s.typography.scale.dynamic.line_height.5xl}",
+                  "letterSpacing": "{ob.s.typography.scale.dynamic.letter_spacing_px.normal}",
+                  "paragraphSpacing": "{ob.s.typography.scale.dynamic.paragraph_spacing.5xl}"
                 },
                 "$description": "T-shirt named composite type of typography token. Having a weight ExtraBold, not used in Figma components, yet staying at disposal in Figma styles."
               }

@@ -1,0 +1,138 @@
+{
+  "ob": {
+    "s2": {
+      "color": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Interaction colors resolved for the emphasis mode (high, low): an intermediate step for the 18 interaction fg, bg and border tokens. Avoid: S2 tokens in designs and in component tokens (use the ob.s colors).",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
+        "interaction": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Interaction colors per emphasis mode: fg and bg at high, medium and low contrast, border at strong, medium and subtle. In the mode high (the base mode), the colors are saturated: for primary buttons, calls to action and text links in content. In the mode low, they are near-neutral: for headers, footers and sidebars, where actions should not draw attention. Avoid: the mode low for primary form actions and submit buttons.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "fg": {
+            "contrast_high": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.fg.contrast_high.inversity_normal}",
+                "$description": "High contrast foreground for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.fg.contrast_high.inversity_flipped}",
+                "$description": "High contrast foreground for emphasis-high interaction. Inverse surface."
+              }
+            },
+            "contrast_medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.fg.contrast_medium.inversity_normal}",
+                "$description": "Medium contrast foreground for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.fg.contrast_medium.inversity_flipped}",
+                "$description": "Medium contrast foreground for emphasis-high interaction. Inverse surface."
+              }
+            },
+            "contrast_low": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.fg.contrast_low.inversity_normal}",
+                "$description": "Low contrast foreground for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.fg.contrast_low.inversity_flipped}",
+                "$description": "Low contrast foreground for emphasis-high interaction. Inverse surface."
+              }
+            }
+          },
+          "bg": {
+            "contrast_high": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.bg.contrast_high.inversity_normal}",
+                "$description": "High contrast background for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.bg.contrast_high.inversity_flipped}",
+                "$description": "High contrast background for emphasis-high interaction. Inverse surface."
+              }
+            },
+            "contrast_medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.bg.contrast_medium.inversity_normal}",
+                "$description": "Medium contrast background for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.bg.contrast_medium.inversity_flipped}",
+                "$description": "Medium contrast background for emphasis-high interaction. Inverse surface."
+              }
+            },
+            "contrast_low": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.bg.contrast_low.inversity_normal}",
+                "$description": "Low contrast background for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.bg.contrast_low.inversity_flipped}",
+                "$description": "Low contrast background for emphasis-high interaction. Inverse surface."
+              }
+            }
+          },
+          "border": {
+            "strong": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.border.strong.inversity_normal}",
+                "$description": "Strong border for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.border.strong.inversity_flipped}",
+                "$description": "Strong border for emphasis-high interaction. Inverse surface."
+              }
+            },
+            "medium": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.border.medium.inversity_normal}",
+                "$description": "Medium border for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.border.medium.inversity_flipped}",
+                "$description": "Medium border for emphasis-high interaction. Inverse surface."
+              }
+            },
+            "subtle": {
+              "inversity_normal": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.border.subtle.inversity_normal}",
+                "$description": "Subtle border for emphasis-high interaction. Standard surface."
+              },
+              "inversity_flipped": {
+                "$type": "color",
+                "$value": "{ob.s1.color.interaction.emphasis_high.border.subtle.inversity_flipped}",
+                "$description": "Subtle border for emphasis-high interaction. Inverse surface."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

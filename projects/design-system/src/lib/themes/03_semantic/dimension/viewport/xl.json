@@ -1,0 +1,27 @@
+{
+  "ob": {
+    "s": {
+      "dimension": {
+        "viewport": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Minimum and maximum width of the page container, per viewport mode. The token min_width is the start of the viewport range and max_width is its end. Exceptions: in xs, min_width is the minimum page width the system supports, and in 2xl, max_width is a very large value, because the range has no end. Use: bind them to the page container frame in Figma.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
+          "min_width": {
+            "$type": "dimension",
+            "$value": "{ob.g.mode_collection.viewport.range.xl.from}",
+            "$description": "Role: minimum width of the page container. Changes with the viewport mode."
+          },
+          "max_width": {
+            "$type": "dimension",
+            "$value": "{ob.g.mode_collection.viewport.range.xl.to}",
+            "$description": "Role: maximum width of the page container. Changes with the viewport mode."
+          }
+        }
+      }
+    }
+  }
+}

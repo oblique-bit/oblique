@@ -1,229 +1,294 @@
 {
   "ob": {
     "s": {
-      "dynamic": {
-        "font_size": {
-          "xs": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.100} * {ob.g.multiplier.typography.md}"
-          },
-          "sm": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.200} * {ob.g.multiplier.typography.md}"
-          },
-          "md": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.300} * {ob.g.multiplier.typography.md}"
-          },
-          "lg": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.400} * {ob.g.multiplier.typography.md}"
-          },
-          "xl": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.500} * {ob.g.multiplier.typography.md}"
-          },
-          "2xl": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.600} * {ob.g.multiplier.typography.md}"
-          },
-          "3xl": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.700} * {ob.g.multiplier.typography.md}"
-          },
-          "4xl": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.800} * {ob.g.multiplier.typography.md}"
-          },
-          "5xl": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.900} * {ob.g.multiplier.typography.md}"
-          },
-          "base": {
-            "$type": "fontSizes",
-            "$value": "{ob.p.font_size_rem.300} * {ob.g.multiplier.typography.md}"
-          }
-        },
-        "lineHeight": {
-          "xs": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.300} * {ob.g.multiplier.typography.md}"
-          },
-          "sm": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.400} * {ob.g.multiplier.typography.md}"
-          },
-          "md": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.500} * {ob.g.multiplier.typography.md}"
-          },
-          "lg": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.600} * {ob.g.multiplier.typography.md}"
-          },
-          "xl": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.800} * {ob.g.multiplier.typography.md}"
-          },
-          "2xl": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.1000} * {ob.g.multiplier.typography.md}"
-          },
-          "3xl": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.1300} * {ob.g.multiplier.typography.md}"
-          },
-          "4xl": {
-            "$type": "lineHeights",
-            "$value": "{ob.p.lineHeightRem.1400} * {ob.g.multiplier.typography.md}"
-          }
-        },
-        "paragraphSpacing": {
-          "xs": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.xs} * {ob.g.multiplier.typography.md}) / 2"
-          },
-          "sm": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.sm} * {ob.g.multiplier.typography.md}) / 2"
-          },
-          "md": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.md} * {ob.g.multiplier.typography.md}) / 2"
-          },
-          "lg": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.lg} * {ob.g.multiplier.typography.md}) / 2"
-          },
-          "xl": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.xl} * {ob.g.multiplier.typography.md}) / 2"
-          },
-          "2xl": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.2xl} * {ob.g.multiplier.typography.md}) / 2"
-          },
-          "3xl": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.3xl} * {ob.g.multiplier.typography.md}) / 2"
-          },
-          "4xl": {
-            "$type": "paragraphSpacing",
-            "$value": "({ob.s.dynamic.lineHeight.4xl} * {ob.g.multiplier.typography.md}) / 2"
-          }
-        },
-        "spacing": {
-          "heading": {
-            "top": {
-              "$type": "spacing",
-              "$value": "{ob.s.dimension.static.component_size.none.px}",
-              "$description": "Standard spacing above H1 is none to use vertical space."
+      "typography": {
+        "scale": {
+          "dynamic": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Single typography tokens, one property per token. Font size, line height and paragraph spacing follow the ui_scale mode (sm, md, lg). Font weight, letter spacing, text decoration and spacing are the same in all three modes.",
+                "$description": "[DOCS-ONLY]"
+              }
             },
-            "top_after_p": {
-              "$type": "spacing",
-              "$value": "{ob.s.dimension.static.component_size.container.md.px}",
-              "$description": "SPecial spacing above H1 after a paragraph"
+            "font_size": {
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Dynamic font-size scale — values scale with the active ui_scale mode (sm/md/lg) via the typography multiplier.",
+                  "$description": "[DOCS-ONLY]"
+                }
+              },
+              "xs": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.100} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "sm": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.200} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "md": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.300} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "lg": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.400} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "xl": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.500} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)",
+                "$description": "Inserted step — aligns H3 (interface context) with the current production font-size. Sits between lg and the renumbered 2xl."
+              },
+              "2xl": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.600} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "3xl": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.700} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "4xl": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.800} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "5xl": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.900} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "6xl": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.1000} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "base": {
+                "$type": "fontSizes",
+                "$value": "roundTo({ob.p.font_size_unitless.300} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              }
             },
-            "bottom": {
-              "$type": "spacing",
-              "$value": "{ob.s.dimension.static.component_size.element.md.px}"
-            }
-          },
-          "paragraph": {
-            "bottom": {
-              "$type": "spacing",
-              "$value": "{ob.s.dimension.static.density.6xl.rem}"
-            }
-          }
-        },
-        "font_weight": {
-          "regular": {
-            "$type": "fontWeights",
-            "$value": "{ob.p.font_weight.400}"
-          },
-          "medium": {
-            "$type": "fontWeights",
-            "$value": "{ob.p.font_weight.500}"
-          },
-          "semiBold": {
-            "$type": "fontWeights",
-            "$value": "{ob.p.font_weight.600}"
-          },
-          "bold": {
-            "$type": "fontWeights",
-            "$value": "{ob.p.font_weight.700}"
-          },
-          "extraBold": {
-            "$type": "fontWeights",
-            "$value": "{ob.p.font_weight.800}"
-          }
-        },
-        "text_decoration": {
-          "link": {
-            "emphasis_high": {
-              "$type": "textDecoration",
-              "$value": "{ob.p.text_decoration.underline}",
-              "$description": "Standard text-link has an underline."
+            "line_height": {
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Dynamic line-height scale — paired with the dynamic font-size scale. Scales with ui_scale (sm/md/lg).",
+                  "$description": "[DOCS-ONLY]"
+                }
+              },
+              "xs": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.300} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "sm": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.400} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "md": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.500} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "lg": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.600} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "2xl": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.800} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "3xl": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.1100} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "4xl": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.1300} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              },
+              "5xl": {
+                "$type": "lineHeights",
+                "$value": "roundTo({ob.p.line_height.1400} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}, 0)"
+              }
             },
-            "emphasis_low": {
-              "$type": "textDecoration",
-              "$value": "{ob.p.text_decoration.none}",
-              "$description": "Use where it is obvious that it is link and no need for additional typographical emphasis such as underline."
+            "paragraph_spacing": {
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Dynamic paragraph-spacing scale — half the matching dynamic line-height, so paragraph rhythm scales with ui_scale.",
+                  "$description": "[DOCS-ONLY]"
+                }
+              },
+              "xs": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.xs} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              },
+              "sm": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.sm} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              },
+              "md": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.md} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              },
+              "lg": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.lg} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              },
+              "2xl": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.2xl} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              },
+              "3xl": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.3xl} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              },
+              "4xl": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.4xl} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              },
+              "5xl": {
+                "$type": "paragraphSpacing",
+                "$value": "roundTo(({ob.s.typography.scale.dynamic.line_height.5xl} * {ob.g.mode_collection.ui_scale.multiplier.typography.md}) / 2, 0)"
+              }
+            },
+            "spacing": {
+              "heading": {
+                "top": {
+                  "$type": "spacing",
+                  "$value": "{ob.s.dimension.static.ui_scale.none.px}",
+                  "$description": "Standard spacing above H1 is none to use vertical space."
+                },
+                "top_after_p": {
+                  "$type": "spacing",
+                  "$value": "{ob.s.dimension.static.ui_scale.container.md.px}",
+                  "$description": "SPecial spacing above H1 after a paragraph"
+                },
+                "bottom": {
+                  "$type": "spacing",
+                  "$value": "{ob.s.dimension.static.ui_scale.element.md.px}"
+                }
+              },
+              "paragraph": {
+                "bottom": {
+                  "$type": "spacing",
+                  "$value": "{ob.s.dimension.static.density.6xl.rem}"
+                }
+              }
+            },
+            "font_weight": {
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Dynamic font weight tokens — identical numeric mapping to the static set, exposed in the ui_scale collection for parity.",
+                  "$description": "[DOCS-ONLY]"
+                }
+              },
+              "regular": {
+                "$type": "fontWeights",
+                "$value": "{ob.p.font_weight.400}"
+              },
+              "medium": {
+                "$type": "fontWeights",
+                "$value": "{ob.p.font_weight.500}"
+              },
+              "semiBold": {
+                "$type": "fontWeights",
+                "$value": "{ob.p.font_weight.600}"
+              },
+              "bold": {
+                "$type": "fontWeights",
+                "$value": "{ob.p.font_weight.700}"
+              },
+              "extraBold": {
+                "$type": "fontWeights",
+                "$value": "{ob.p.font_weight.800}"
+              }
+            },
+            "text_decoration": {
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Dynamic text-decoration tokens — primarily for links. Mirrors the static set.",
+                  "$description": "[DOCS-ONLY]"
+                }
+              },
+              "link": {
+                "emphasis_high": {
+                  "$type": "textDecoration",
+                  "$value": "{ob.p.text_decoration.underline}",
+                  "$description": "Standard text-link has an underline."
+                },
+                "emphasis_low": {
+                  "$type": "textDecoration",
+                  "$value": "{ob.p.text_decoration.none}",
+                  "$description": "Use where it is obvious that it is link and no need for additional typographical emphasis such as underline."
+                }
+              }
+            },
+            "letter_spacing_rem": {
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Dynamic letter spacing (rem) — tracking values authored in rem in the ui_scale collection.",
+                  "$description": "[DOCS-ONLY]"
+                }
+              },
+              "superNarrow": {
+                "$type": "letterSpacing",
+                "$value": "-0.03rem",
+                "$description": "For font sizes 4xl, 5xl, 6xl for a more compact visual appearance. \nHas to be convertered to em!"
+              },
+              "narrower": {
+                "$type": "letterSpacing",
+                "$value": "-0.01rem",
+                "$description": "For font size 3x for a more compact visual appearance.\nHas to be convertered to em!"
+              },
+              "narrow": {
+                "$type": "letterSpacing",
+                "$value": "0.005rem",
+                "$description": "For font sizes 2xl for a more compact visual appearance.\nHas to be convertered to em!\n"
+              },
+              "normal": {
+                "$type": "letterSpacing",
+                "$value": "auto",
+                "$description": "Default letter spacing for body and labels.\nHas to be convertered to em!"
+              },
+              "wide": {
+                "$type": "letterSpacing",
+                "$value": "0.5%",
+                "$description": "For buttons for a more confortable visual appearance\nHas to be convertered to em!"
+              }
+            },
+            "letter_spacing_px": {
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Dynamic letter spacing (px) — tracking values authored in px in the ui_scale collection.",
+                  "$description": "[DOCS-ONLY]"
+                }
+              },
+              "superNarrow": {
+                "$type": "letterSpacing",
+                "$value": "{ob.p.letter_spacing_px.neg_150}",
+                "$description": "For font sizes 4xl, 5xl, 6xl for a more compact visual appearance. \nHas to be convertered to em!"
+              },
+              "narrower": {
+                "$type": "letterSpacing",
+                "$value": "{ob.p.letter_spacing_px.neg_100}",
+                "$description": "For font size 3x for a more compact visual appearance.\nHas to be convertered to em!"
+              },
+              "narrow": {
+                "$type": "letterSpacing",
+                "$value": "{ob.p.letter_spacing_px.neg_50}",
+                "$description": "For font sizes 2xl for a more compact visual appearance.\nHas to be convertered to em!\n"
+              },
+              "normal": {
+                "$type": "letterSpacing",
+                "$value": "{ob.p.letter_spacing_px.0}",
+                "$description": "Default letter spacing for body and labels.\nHas to be convertered to em!"
+              },
+              "wide": {
+                "$type": "letterSpacing",
+                "$value": "{ob.p.letter_spacing_px.50}",
+                "$description": "For buttons for a more confortable visual appearance\nHas to be convertered to em!"
+              }
             }
-          }
-        },
-        "letter_spacing_rem": {
-          "superNarrow": {
-            "$type": "letterSpacing",
-            "$value": "-0.03rem",
-            "$description": "For font sizes 4xl, 5xl, 6xl for a more compact visual appearance. \nHas to be convertered to em!"
-          },
-          "narrower": {
-            "$type": "letterSpacing",
-            "$value": "-0.01rem",
-            "$description": "For font size 3x for a more compact visual appearance.\nHas to be convertered to em!"
-          },
-          "narrow": {
-            "$type": "letterSpacing",
-            "$value": "0.005rem",
-            "$description": "For font sizes 2xl for a more compact visual appearance.\nHas to be convertered to em!\n"
-          },
-          "normal": {
-            "$type": "letterSpacing",
-            "$value": "auto",
-            "$description": "Default letter spacing for body and labels.\nHas to be convertered to em!"
-          },
-          "wide": {
-            "$type": "letterSpacing",
-            "$value": "0.5%",
-            "$description": "For buttons for a more confortable visual appearance\nHas to be convertered to em!"
-          }
-        },
-        "letter_spacing_px": {
-          "superNarrow": {
-            "$type": "letterSpacing",
-            "$value": "{ob.p.letterSpacing_px.neg_150}",
-            "$description": "For font sizes 4xl, 5xl, 6xl for a more compact visual appearance. \nHas to be convertered to em!"
-          },
-          "narrower": {
-            "$type": "letterSpacing",
-            "$value": "{ob.p.letterSpacing_px.neg_100}",
-            "$description": "For font size 3x for a more compact visual appearance.\nHas to be convertered to em!"
-          },
-          "narrow": {
-            "$type": "letterSpacing",
-            "$value": "{ob.p.letterSpacing_px.neg_50}",
-            "$description": "For font sizes 2xl for a more compact visual appearance.\nHas to be convertered to em!\n"
-          },
-          "normal": {
-            "$type": "letterSpacing",
-            "$value": "{ob.p.letterSpacing_px.0}",
-            "$description": "Default letter spacing for body and labels.\nHas to be convertered to em!"
-          },
-          "wide": {
-            "$type": "letterSpacing",
-            "$value": "{ob.p.letterSpacing_px.50}",
-            "$description": "For buttons for a more confortable visual appearance\nHas to be convertered to em!"
           }
         }
       }
