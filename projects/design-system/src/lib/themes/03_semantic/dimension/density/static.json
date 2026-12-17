@@ -14,7 +14,7 @@
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Density-independent spacing tokens — fixed values not affected by density mode. Use: for spacing that must remain constant regardless of density. Avoid: for spacing that should compress in compact or expand in spacious mode.",
+                "$value": "Density-independent spacing: fixed values, not affected by the density mode. Use: spacing that must stay the same in every density mode. Avoid: spacing that should compress in compact or expand in spacious mode.",
                 "$description": "[DOCS-ONLY]"
               }
             },

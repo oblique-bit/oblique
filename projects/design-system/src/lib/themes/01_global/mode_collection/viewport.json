@@ -6,11 +6,18 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Viewport mode collection — six responsive ranges. Modes: xs, sm, md, lg, xl (the base — no class is applied), 2xl. Each mode carries the CSS class string the application adds to <body> to activate it plus the range bounds (from / to). The collection also holds the breakpoint primitives that the range bounds reference; the upper bound of each range is the next breakpoint minus one pixel so adjacent ranges do not overlap; 2xl is open-ended and has no upper bound. The collection also defines the minimum page width the system supports — the floor for the xs page container, since the xs range itself starts at 0px.",
+              "$value": "Viewport mode collection with six responsive ranges: xs, sm, md, lg, xl and 2xl. xl is the base. It holds the breakpoints, the range bounds, the CSS class per viewport and the minimum page width the system supports.",
               "$description": "[DOCS-ONLY]"
             }
           },
           "breakpoint": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Lower bound of each viewport range, for developers. The range bounds reference these values.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "xs": {
               "$type": "dimension",
               "$value": "0px",
@@ -48,6 +55,13 @@
             "$description": "[FIGMA-ONLY] Minimum page width the system supports. The xs viewport range starts at 0px, but the layouts in the Figma library are not designed below this width: the xs page container uses this value as its floor.\n"
           },
           "css_selector": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "CSS class per viewport, for developers. xl is the base viewport: its value is default, which means no class. For every other viewport, the application adds its class to the body element, for example .ob-viewport-md.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "xs": {
               "$type": "other",
               "$value": ".ob-viewport-xs",
@@ -80,6 +94,13 @@
             }
           },
           "range": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Range bounds per viewport. The bound from is inclusive and equals the breakpoint of the viewport. The bound to is inclusive and is one pixel below the next breakpoint, so ranges do not overlap. 2xl is open-ended: it has from but no to.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "xs": {
               "from": {
                 "$type": "dimension",

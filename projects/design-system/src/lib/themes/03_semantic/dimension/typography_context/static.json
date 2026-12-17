@@ -7,7 +7,7 @@
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Fixed vertical spacing for HTML typography elements — padding-top and padding-bottom values for headings and paragraphs. Static because this surrounding spacing remains constant regardless of typography context mode (interface vs prose).",
+                "$value": "Fixed spacing steps for the space above and below HTML text elements such as headings and paragraphs. The values are the same in every typography_context mode. The HTML tokens in ob.h.typography.context pick a step per element and mode.",
                 "$description": "[DOCS-ONLY]"
               }
             },

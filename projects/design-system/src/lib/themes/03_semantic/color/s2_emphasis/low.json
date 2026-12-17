@@ -5,7 +5,7 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "State-based color mapping for interaction elements. Interactive state colors for components. Both Lightness (Light/Dark) and Emphasis (High/Low) modes affect resolved values across all 4 columns. Do: Reference when authoring compiled interaction tokens that require emphasis resolution. Avoid: Do not assign directly to component tokens — use compiled S-tier tokens instead.",
+            "$value": "Interaction colors resolved for the emphasis mode (high, low): an intermediate step for the 18 interaction fg, bg and border tokens. Avoid: S2 tokens in designs and in component tokens (use the ob.s colors).",
             "$description": "[DOCS-ONLY]"
           }
         },
@@ -13,7 +13,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Reduced-saturation emphasis for interactive elements in passive layout zones — headers, footers, and sidebars where actions should not draw attention away from primary content. Colors appear near-neutral while remaining interactive. Exposes fg, bg, and border at high, medium, and low contrast. Do: Use for navigation links, header and footer actions, and any interactive element in a zone where monochromatic appearance is preferred over a visible call-to-action color. Avoid: Do not use as the default for primary form actions or submission buttons — those require High emphasis to communicate their role clearly.",
+              "$value": "Interaction colors per emphasis mode: fg and bg at high, medium and low contrast, border at strong, medium and subtle. In the mode high (the base mode), the colors are saturated: for primary buttons, calls to action and text links in content. In the mode low, they are near-neutral: for headers, footers and sidebars, where actions should not draw attention. Avoid: the mode low for primary form actions and submit buttons.",
               "$description": "[DOCS-ONLY]"
             }
           },

@@ -5,7 +5,7 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "Scales provided by the Design system for the Swiss Confederation (Bundeskanzlei) and additional Oblique custom primitive colors.",
+            "$value": "Raw color values: the scales of the Design system for the Swiss Confederation (Bundeskanzlei) and colors added by Oblique. 11 color scales with 10 steps each, 2 alpha scales (cobalt, white) and 3 basic colors (white, federal red, transparent). Semantic tokens reference them. Avoid: using them directly in designs or components.",
             "$description": "[DOCS-ONLY]"
           }
         },

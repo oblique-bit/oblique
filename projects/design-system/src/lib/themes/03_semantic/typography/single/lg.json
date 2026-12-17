@@ -7,7 +7,7 @@
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Individual typography tokens for the Large component size mode — font-size, line-height, paragraph-spacing, and heading spacing.",
+                "$value": "Single typography tokens, one property per token. Font size, line height and paragraph spacing follow the ui_scale mode (sm, md, lg). Font weight, letter spacing, text decoration and spacing are the same in all three modes.",
                 "$description": "[DOCS-ONLY]"
               }
             },

@@ -6,7 +6,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Link icon tokens for the Prose typography context.",
+              "$value": "Size of the icon in text links. It follows the typography_context mode and matches the body text size.",
               "$description": "[DOCS-ONLY]"
             }
           },

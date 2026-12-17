@@ -3,11 +3,18 @@
     "s": {
       "typography": {
         "authoring": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Composite text styles in t-shirt sizes, mainly for building components. The group static keeps its size in every mode, the group dynamic follows the ui_scale mode.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
           "static": {
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Authoring typography tokens independent of component size mode.",
+                "$value": "Composite text styles in t-shirt sizes (font family, weight, size, line height, letter spacing, paragraph spacing) that do not change with the ui_scale mode. Use: text that must keep its size in sm, md and lg.",
                 "$description": "[DOCS-ONLY]"
               }
             },

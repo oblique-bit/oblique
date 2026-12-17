@@ -74,9 +74,9 @@ The two sub-families are split across files by whether the motion mode changes t
 
 ### `ob.s.motion.duration.*`: the durations
 
-> Motion tokens for the Enabled motion mode — durations from instant to relaxed for animated UI interactions.
+> Durations that follow the motion mode. In enabled, they go from instant to relaxed. In disabled, every duration is zero, for reduced motion. Components use the same tokens in both modes.
 >
-> *(`_docs.token_family_info` in `motion/mode/enabled.json`)*
+> *(`_docs.token_family_info`, the same in `motion/mode/enabled.json` and `disabled.json`)*
 
 | Token | `$description` (from `enabled.json`) |
 |---|---|
@@ -106,11 +106,7 @@ Only `ob.s.motion.duration.*`. Nothing else in the category is duplicated per mo
 | `comfortable` | `ob.p.motion.duration.slow` → `300ms` | `ob.p.motion.duration.instant` → `0ms` |
 | `relaxed` | `ob.p.motion.duration.slower` → `500ms` | `ob.p.motion.duration.instant` → `0ms` |
 
-In `disabled.json` the four non-instant tokens carry the `$description` "Reduced motion: instant transition", and the file's own family description states the intent:
-
-> Motion tokens for the Disabled motion mode — all durations set to zero for reduced-motion accessibility.
->
-> *(`_docs.token_family_info` in `motion/mode/disabled.json`)*
+In `disabled.json` the four non-instant tokens carry the `$description` "Reduced motion: instant transition".
 
 **Easing is not duplicated per mode.** The four curves in `motion/static.json` are the same in both modes.
 

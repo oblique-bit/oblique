@@ -5,7 +5,7 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "Source file for S1 color tokens in the Dark theme. Usage guidelines are documented per color family — see Neutral, Interaction, Status, Free, and Navigation.",
+            "$value": "Colors resolved for the lightness mode (light, dark). An intermediate step: designs and components use the ob.s colors.",
             "$description": "[DOCS-ONLY]"
           }
         },
@@ -730,6 +730,13 @@
           }
         },
         "free": {
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Free colors resolved for the lightness mode (light, dark). An intermediate step: designs and components use the ob.s.color.free colors.",
+              "$description": "[DOCS-ONLY]"
+            }
+          },
           "yellow": {
             "bg": {
               "contrast_highest": {
@@ -1891,7 +1898,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Navigation color tokens. Used for top navigation bar, left navigation panel, and tab components. Emphasis mode (high/low) has no effect. Backgrounds use the cobalt scale; red is reserved for borders and brand indicators only.",
+              "$value": "Navigation color tokens. Used for top navigation bar, left navigation panel, and tab components. Emphasis mode (high/low) has no effect. Backgrounds use the cobalt scale. Red is reserved for borders and brand indicators only.",
               "$description": "[DOCS-ONLY]"
             }
           },

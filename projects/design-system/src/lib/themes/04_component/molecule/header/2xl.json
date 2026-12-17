@@ -5,7 +5,7 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "[FIGMA-ONLY] Temporary tokens used only for Figma documentation of the viewport / responsive system. They drive the _pseudo_header component variant so the header swaps with viewport modes. Delete when the real header component ships.",
+            "$value": "A temporary token for the Figma documentation of the viewport modes. It switches the _pseudo_header variant per viewport mode: mobile below lg, desktop from lg up. Delete it with the _pseudo_header when the real header component ships.",
             "$description": "[DOCS-ONLY]"
           }
         },

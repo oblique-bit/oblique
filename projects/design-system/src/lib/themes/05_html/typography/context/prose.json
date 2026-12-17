@@ -6,7 +6,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Typography context tokens for the Prose context — font stack, size, and spacing for body text and content.",
+              "$value": "Typography values per HTML element (h1 to h6, body, p, p_lead) that follow the typography_context mode: font family, size, weight, line height, letter spacing, paragraph spacing, text color and the spacing above and below. The mode interface is for UI labels and controls, the mode prose for body text and long-form content. The text styles ob.h.heading and ob.h.body are built from them.",
               "$description": "[DOCS-ONLY]"
             }
           },

@@ -7,7 +7,7 @@
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Spacing tokens for the Spacious density mode — increased whitespace for comfortable reading and interaction. Values derived from base primitives × spacious multiplier with corrector offsets where needed.",
+                "$value": "Spacing between elements. It follows the density mode (compact, standard, spacious): each value is the primitive times the density multiplier, rounded to whole pixels, and some compact and spacious steps add a small correction. Set the density mode on a frame or a container. Use: gaps and margins between components and sections. Avoid: padding inside a component (use ui_scale).",
                 "$description": "[DOCS-ONLY]"
               }
             },

@@ -154,6 +154,9 @@ A token description can start with one label. The label says where the token is 
 
 See [Architecture: Token Classification](../01-introduction/01-architecture.md#signal-3-description-consumption-labels).
 
+### **Token family**
+A group of tokens with one purpose, described by one documentation node (`_docs.token_family_info`), for example `ob.s.color.status` or `ob.s.dimension.dynamic.density`. A family can hold smaller families, for example the five status groups. Not the same as a [color family](#color-family) (a primitive color scale).
+
 ### **Documentation node**
 A node named `_docs.token_family_info`, one per token family. It holds the description of the family as text and carries the label `[DOCS-ONLY]`. It is not a styling token: ignore it when you pick tokens. In Figma it is a string variable when its token set is exported. See [Architecture: Token Classification](../01-introduction/01-architecture.md#signal-1-name-token-vs-documentation).
 

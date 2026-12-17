@@ -1,18 +1,14 @@
 {
   "ob": {
     "h": {
-      "typography": {
-        "style": {
-          "_docs": {
-            "token_family_info": {
-              "$type": "text",
-              "$value": "Typography style tokens for HTML elements — heading and body style definitions.",
-              "$description": "[DOCS-ONLY]"
-            }
-          }
-        }
-      },
       "heading": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Heading text styles H1 to H6, for the HTML elements h1 to h6. They follow the typography_context mode (interface, prose): in Figma, set the mode on a frame.",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
         "H1": {
           "$type": "typography",
           "$value": {
@@ -87,6 +83,13 @@
         }
       },
       "body": {
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Body text styles for HTML content. They follow the typography_context mode (interface, prose). The style normal is for regular body text, strong for the HTML elements strong and b, lead for an opening paragraph and link for inline links.",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
         "normal": {
           "$type": "typography",
           "$value": {

@@ -5,7 +5,7 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "Fully resolved semantic color tokens — neutral, interaction, status, free, brand, and navigation. No mode resolution required. Light/Dark modes are pre-integrated — no manual mode switching needed. Use: Assign in component and HTML token files. Avoid: Referencing S1 tokens directly in components — S1 is a bridging layer where mode resolution is partial. Figma variable names for these colors drop the ob/s/color/ prefix (e.g. neutral/fg/contrast_medium/inversity_normal) for usability in the variables panel; the JSON token keeps the full ob.s.color path.",
+            "$value": "The colors to use in designs and components: neutral, interaction, status, free, brand and navigation. They follow the lightness mode, and the 18 interaction fg, bg and border tokens also follow the emphasis mode. The tokens brand.1, brand.2 and neutral.no_color are the same in every mode. In Figma the names drop the ob/s/color/ prefix, for example neutral/fg/contrast_medium/inversity_normal. Avoid: S1 and S2 tokens (internal steps).",
             "$description": "[DOCS-ONLY]"
           }
         },
@@ -23,7 +23,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Official federal identity color (Bundesrot). Light/Dark modes apply — no emphasis modes. Use: Primary brand accent in navigation active states and official federal identity elements. Avoid: Interactive states or status feedback — use the interaction or status scale instead.",
+              "$value": "Federal identity colors: brand.1 is federal red (Bundesrot), brand.2 is white. They are the same in every mode. Use: sparingly, as a brand accent in the navigation and in federal identity elements. Avoid: normal-size text (federal red is below 4.5:1), interaction states and status.",
               "$description": "[DOCS-ONLY]"
             }
           }
@@ -32,7 +32,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Foundational colors for backgrounds, text, borders, and surfaces. Light/Dark modes apply — no emphasis modes. Use: Text, background, border, and shadow roles in standard UI components. Avoid: Interactive state feedback — use the interaction scale. Status communication — use the status scale.",
+              "$value": "Colors for backgrounds, text, borders and shadows. They follow the lightness mode, not the emphasis mode. The token no_color is transparent in every mode. Body text and headings use fg.contrast_highest. Use: text, backgrounds, borders and shadows in standard UI. Avoid: interaction states (use interaction) and status (use status).",
               "$description": "[DOCS-ONLY]"
             }
           },
@@ -220,7 +220,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Interaction colors for buttons, links, form controls and other focusable elements. fg, bg and border follow the lightness and emphasis modes. emphasis_none, visited and focus_ring follow only the lightness mode. Use: interactive elements and their states. Avoid: static decoration, and status (use the status colors).",
+              "$value": "Interaction colors for buttons, links, form controls and other focusable elements. The tokens fg, bg and border follow the lightness and emphasis modes. The groups emphasis_none, visited and focus_ring follow only the lightness mode. The disabled look uses emphasis_none, not the low emphasis mode. Check each foreground and background pair on the color contrast pairing pages in the Figma file. Use: interactive elements and their states. Avoid: static decoration, and status (use the status colors).",
               "$description": "[DOCS-ONLY]"
             }
           },
@@ -535,11 +535,18 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Status communication colors. Contrast levels (e.g. contrast_highest) are available. Light/Dark modes apply — no emphasis modes. Use: Alerts, badges, and any element that communicates system or process state. Avoid: Decoration or branding — status colors carry fixed semantic meaning. Interactive states — use the interaction scale.",
+              "$value": "Colors for the five statuses: info, critical, resolved, attention, fatal. They follow the lightness mode, not the emphasis mode. On a status bg, use the fg tokens of the same status. Use: alerts, badges and any element that shows the state of the system or a process, never by color alone: with a text label and, where useful, an icon. Avoid: decoration, branding and interaction states.",
               "$description": "[DOCS-ONLY]"
             }
           },
           "info": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "General information, tips and announcements. No urgency.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "bg": {
               "contrast_highest": {
                 "inversity_normal": {
@@ -642,6 +649,13 @@
             }
           },
           "critical": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Errors, system failures and urgent alerts.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "bg": {
               "contrast_highest": {
                 "inversity_normal": {
@@ -744,6 +758,13 @@
             }
           },
           "resolved": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "A task or a process is complete, with a positive outcome.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "bg": {
               "contrast_highest": {
                 "inversity_normal": {
@@ -846,6 +867,13 @@
             }
           },
           "attention": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Warnings and items to review. Not critical.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "bg": {
               "contrast_highest": {
                 "inversity_normal": {
@@ -948,6 +976,13 @@
             }
           },
           "fatal": {
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Emergencies, for example a danger to the population.",
+                "$description": "[DOCS-ONLY]"
+              }
+            },
             "bg": {
               "contrast_highest": {
                 "inversity_normal": {
@@ -1054,7 +1089,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Free colors — no predefined semantic role. Contrast levels (e.g. contrast_highest) are available. Light/Dark modes apply — no emphasis modes. Use: Tags, badges, and contextual color accents. Suitable for categorical distinction. Avoid: Substituting for status or interaction colors — free tokens carry no fixed semantic meaning.",
+              "$value": "Free colors without a meaning in the design system: cobalt, indigo, pink, teal, yellow. A project can give one of them its own meaning, for example a status of its own: it then creates its own token that references the free color. They follow the lightness mode, not the emphasis mode. Check each foreground and background pair on the color contrast pairing pages in the Figma file. Use: tags, badges, categories and data visualization. Avoid: replacing the five system statuses or the interaction colors.",
               "$description": "[DOCS-ONLY]"
             }
           },
@@ -1573,7 +1608,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Navigation color tokens. Used for top navigation bar, left navigation panel, and tab components. Emphasis mode (high/low) has no effect. Backgrounds use the cobalt scale; red is reserved for borders and brand indicators only.",
+              "$value": "Colors for the top navigation bar, the left navigation panel and tabs, with one token per state: enabled, hover, focus, pressed, selected, disabled. They follow the lightness mode, not the emphasis mode. Backgrounds use the cobalt scale. Red is only for borders and brand indicators.",
               "$description": "[DOCS-ONLY]"
             }
           },

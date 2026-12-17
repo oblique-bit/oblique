@@ -7,7 +7,7 @@
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Authoring typography token sets for the Large component size mode — bundled font-size, line-height, and spacing.",
+                "$value": "Composite text styles in t-shirt sizes. Their values follow the ui_scale mode (sm, md, lg). Use: text in components that should scale with the component size.",
                 "$description": "[DOCS-ONLY]"
               }
             },

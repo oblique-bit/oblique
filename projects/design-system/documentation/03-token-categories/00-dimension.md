@@ -51,7 +51,7 @@ Semantic dimension tokens are split into four orthogonal **groups**. Three of th
 
 ## `density` — spacing between elements
 
-> Density-independent spacing tokens — fixed values not affected by density mode. Use: for spacing that must remain constant regardless of density. Avoid: for spacing that should compress in compact or expand in spacious mode.
+> Density-independent spacing: fixed values, not affected by the density mode. Use: spacing that must stay the same in every density mode. Avoid: spacing that should compress in compact or expand in spacious mode.
 >
 > *(`_docs.token_family_info` in `density/static.json`)*
 
@@ -73,7 +73,7 @@ See [`../04-modes/05-density.md`](../04-modes/05-density.md) for mode mechanics.
 
 ## `ui_scale` — sizing of elements
 
-> Fixed component dimensions (UI Scale) — values that remain constant across all size modes. Use: for dimensions that must not scale between size modes. Avoid: for dimensions that should respond to UI Scale changes.
+> Fixed component dimensions: the same in every ui_scale mode (sm, md, lg). Use: dimensions that must not scale, for example of layout parts such as the navigation. Avoid: dimensions that should follow the ui_scale mode.
 >
 > *(`_docs.token_family_info` in `ui_scale/static.json`)*
 
@@ -103,7 +103,7 @@ See [`../04-modes/03-ui-scale.md`](../04-modes/03-ui-scale.md) for mode mechanic
 
 ## `typography_context` — vertical padding around typography
 
-> Fixed vertical spacing for HTML typography elements — padding-top and padding-bottom values for headings and paragraphs. Static because this surrounding spacing remains constant regardless of typography context mode (interface vs prose).
+> Fixed spacing steps for the space above and below HTML text elements such as headings and paragraphs. The values are the same in every typography_context mode. The HTML tokens in ob.h.typography.context pick a step per element and mode.
 >
 > *(`_docs.token_family_info` in `typography_context/static.json`)*
 
@@ -126,9 +126,9 @@ See [`../04-modes/04-typography-context.md`](../04-modes/04-typography-context.m
 
 ## `viewport` — page-container width per viewport
 
-> Min/max width for the page-container component, per viewport. Mode-scoped: each of the six viewport modes resolves `min_width` and `max_width` to its own range.
+> Minimum and maximum width of the page container, per viewport mode. The token min_width is the start of the viewport range and max_width is its end. Exceptions: in xs, min_width is the minimum page width the system supports, and in 2xl, max_width is a very large value, because the range has no end. Use: bind them to the page container frame in Figma.
 >
-> *(`_docs.token_family_info` pattern in `viewport/xs.json`)*
+> *(`_docs.token_family_info`, the same in all six `viewport/<mode>.json` files)*
 
 - **No static flavour** — every viewport size is itself a mode; there is no viewport-independent constant. 6 modes × 2 tokens (`min_width`, `max_width`) = 12 tokens.
 - **Modes**: `xs.json`, `sm.json`, `md.json`, `lg.json`, `xl.json`, `2xl.json`, one file per viewport range. `xl` is the base viewport.
