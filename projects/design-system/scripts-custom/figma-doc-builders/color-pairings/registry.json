@@ -1,0 +1,198 @@
+{
+  "schema": "ob.color-pairing.registry.v1",
+  "version": "1.0.0",
+  "sourceCollection": "semantic",
+  "varPathPrefix": "ob/s/color",
+  "targetPageName": "🎨  Colors – Contrast Pairing",
+  "rootFrameName": "color-pairing-build",
+  "pageIntro": {
+    "intro": "We show the WCAG 2.1 contrast ratio of foreground and background pairs of the semantic color tokens, in light and dark mode. Use this page to choose a pair that fits your content.",
+    "column1": [
+      { "heading": "How to read a pairing" },
+      { "text": "Each pairing shows the two tokens, a preview, the contrast ratio and the WCAG result for normal and large text (AA and AAA). It also says what the pair is recommended for." },
+      { "text": "The pairings are grouped like the semantic colors on the Colors page. Brand is shown for reference only, without pairings.",
+        "links": { "Colors page": {"page": "Colors"} } }
+    ],
+    "byMode": {
+      "light": {
+        "column2": [
+          { "heading": "Light and dark mode" },
+          { "text": "This page shows light mode. The dark mode page shows the same pairs in dark mode. The mode of this page is fixed, so do not change it.",
+            "links": { "dark mode page": {"page": "Dark mode"} } },
+          { "heading": "How to use" },
+          { "text": "Choose the pair for your content, for example at least 4.5:1 for normal text (level AA). Use the tokens of that pair in your design." },
+          { "heading": "Links" },
+          { "text": "Read more in the color documentation on GitHub.",
+            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+        ]
+      },
+      "dark": {
+        "column2": [
+          { "heading": "Light and dark mode" },
+          { "text": "This page shows dark mode. The light mode page shows the same pairs in light mode. The mode of this page is fixed, so do not change it.",
+            "links": { "light mode page": {"page": "Light mode"} } },
+          { "heading": "How to use" },
+          { "text": "Choose the pair for your content, for example at least 4.5:1 for normal text (level AA). Use the tokens of that pair in your design." },
+          { "heading": "Links" },
+          { "text": "Read more in the color documentation on GitHub.",
+            "links": { "color documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/colors/00-overview.md" } }
+        ]
+      }
+    }
+  },
+  "componentNames": {
+    "swatch": "_docs/color-pairings/contrast_swatch",
+    "sectionBar": "_docs/shared/section_bar",
+    "groupHeader": "_docs/shared/group_header",
+    "pillSet": "_docs/color-pairings/wcag_pill",
+    "recommendationBadgeSet": "_docs/color-pairings/wcag_recommendation_badge",
+    "foundationIntro": "_building_blocks/shared/foundation_intro"
+  },
+  "wcag": {
+    "AA_normal": 4.5,
+    "AA_large": 3.0,
+    "AAA": 7.0
+  },
+  "usage": {
+    "_comment": "Maps a contrast result to real design-system use cases for the swatch 'Recommended for' / 'Not recommended for' frames. WCAG pass/fail itself is shown ONLY on the AA/AAA pills — never as a recommendation. Tier is picked by ratio: aaa >= 7, aaNormal >= 4.5, aaLarge >= 3, else fail.",
+    "aaa": {
+      "range": "ratio >= 7:1",
+      "recContent": "H1–H6, body, lead, strong",
+      "recComponent": "xs, sm, md, lg, xl, 2xl, 3xl, 4xl, all weights",
+      "notContent": "n/A",
+      "notComponent": "n/A"
+    },
+    "aaNormal": {
+      "range": "4.5:1 <= ratio < 7:1",
+      "recContent": "H1–H6, body, lead, strong",
+      "recComponent": "md, lg, xl, 2xl, 3xl, 4xl, all weights",
+      "notContent": "n/A",
+      "notComponent": "xs, sm"
+    },
+    "aaLarge": {
+      "range": "3:1 <= ratio < 4.5:1",
+      "recContent": "H1–H4, bold body, lead",
+      "recComponent": "lg, xl, 2xl, 3xl, 4xl (bold below xl)",
+      "notContent": "body, strong",
+      "notComponent": "xs, sm, md"
+    },
+    "fail": {
+      "range": "ratio < 3:1",
+      "recContent": "decorative only",
+      "recComponent": "n/A",
+      "notContent": "all semantic text",
+      "notComponent": "all sizes"
+    }
+  },
+  "categories": {
+    "neutral": {
+      "section": {
+        "tier": "S",
+        "title": "Neutral"
+      },
+      "blocks": [
+        {
+          "type": "grid",
+          "rowAxis": "fg",
+          "fgPath": "neutral/fg/contrast_{fg}/inversity_normal",
+          "bgPath": "neutral/bg/contrast_{bg}/inversity_normal",
+          "fgLevels": ["highest", "high", "medium", "low", "lowest"],
+          "bgLevels": ["highest", "high", "medium", "low", "lowest"]
+        },
+        {
+          "type": "textlink-row",
+          "fgPath": "interaction/fg/contrast_medium/inversity_normal",
+          "bgPath": "neutral/bg/contrast_{bg}/inversity_normal",
+          "bgLevels": ["highest", "high", "medium", "low", "lowest"]
+        }
+      ]
+    },
+    "interaction": {
+      "section": {
+        "tier": "S",
+        "title": "Interaction"
+      },
+      "blocks": [
+        {
+          "type": "states-row",
+          "states": ["high", "medium", "low"],
+          "fgPath": "interaction/fg/contrast_{state}/inversity_normal",
+          "bgPath": "interaction/bg/contrast_{state}/inversity_normal"
+        }
+      ]
+    },
+    "status": {
+      "section": {
+        "tier": "S",
+        "title": "Status"
+      },
+      "groups": ["info", "critical", "resolved", "attention", "fatal"],
+      "groupHeaders": {
+        "info":      { "title": "Info" },
+        "critical":  { "title": "Critical" },
+        "resolved":  { "title": "Resolved" },
+        "attention": { "title": "Attention" },
+        "fatal":     { "title": "Fatal" }
+      },
+      "perGroup": {
+        "type": "grid",
+        "rowAxis": "bg",
+        "fgPath": "status/{group}/fg/contrast_{fg}/inversity_normal",
+        "bgPath": "status/{group}/bg/contrast_{bg}/inversity_normal",
+        "fgLevels": ["highest", "high", "medium", "low"],
+        "bgLevels": ["highest", "high", "medium", "low"]
+      },
+      "textLink": {
+        "type": "textlink-row",
+        "fgPath": "interaction/fg/contrast_medium/inversity_normal",
+        "bgPath": "status/{group}/bg/contrast_{bg}/inversity_normal",
+        "bgLevels": ["highest", "high", "medium", "low"]
+      }
+    },
+    "navigation": {
+      "section": {
+        "tier": "S",
+        "title": "Navigation"
+      },
+      "blocks": [
+        {
+          "type": "states-row",
+          "states": ["enabled", "hover", "focus", "pressed", "selected", "disabled"],
+          "fgPath": "navigation/fg/{state}",
+          "bgPath": "navigation/bg/{state}"
+        }
+      ]
+    },
+    "free": {
+      "section": {
+        "tier": "S",
+        "title": "Free hues"
+      },
+      "groups": ["cobalt", "teal", "indigo", "pink", "yellow"],
+      "groupHeaders": {
+        "cobalt": { "title": "Cobalt", "description": "Cool accent." },
+        "teal":   { "title": "Teal",   "description": "Cool accent." },
+        "indigo": { "title": "Indigo", "description": "Cool accent (includes alpha variants)." },
+        "pink":   { "title": "Pink",   "description": "Warm accent." },
+        "yellow": { "title": "Yellow", "description": "Warm accent." }
+      },
+      "perGroup": {
+        "type": "grid",
+        "rowAxis": "bg",
+        "fgPath": "free/{group}/fg/contrast_{fg}/inversity_normal",
+        "bgPath": "free/{group}/bg/contrast_{bg}/inversity_normal",
+        "fgLevels": ["highest", "high", "medium", "low"],
+        "bgLevels": ["highest", "high", "medium", "low"]
+      }
+    },
+    "brand": {
+      "section": {
+        "tier": "S",
+        "title": "Brand"
+      },
+      "blocks": [
+        { "type": "single", "path": "brand/1" }
+      ]
+    }
+  }
+}

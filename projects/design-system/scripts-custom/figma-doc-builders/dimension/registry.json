@@ -1,0 +1,108 @@
+{
+  "schema": "ob.dimension.registry.v1",
+  "page": "📐 Dimension – Spacing & Sizing",
+  "allowedFiles": [],
+  "pageIntro": {
+    "intro": "We provide one shared set of sizes and spacing for federal applications. It adapts to the UI scale, density and typography context modes.",
+    "column1": [
+      { "heading": "Sizing and spacing" },
+      { "text": "Dimension tokens hold the lengths of the system:" },
+      { "list": [
+          "Sizing: the size of an element, mainly set by the UI scale mode",
+          "Spacing: the space between or around elements, mainly set by the density and typography context modes"
+        ] },
+      { "heading": "Dynamic and static tokens" },
+      { "text": "Dynamic tokens change with their mode: UI scale (sm, md, lg), density (compact, standard, spacious) and typography context (interface, prose). Static tokens keep the same value in every mode." }
+    ],
+    "column2": [
+      { "heading": "Which tokens are for product designers" },
+      { "text": "Use the semantic dimension tokens (ob.s.dimension…) in designs and components. Use a dynamic token when the size or space should follow the mode, and a static token when it must stay fixed." },
+      { "heading": "Links" },
+      { "text": "Read more in the dimension documentation on GitHub.",
+        "links": { "dimension documentation": "https://github.com/oblique-bit/oblique/blob/tokens-next-preview/projects/design-system/documentation/03-token-categories/00-dimension.md" } }
+    ]
+  },
+  "componentNames": {
+    "sectionBar":     "_docs/shared/section_bar",
+    "headerRow":      "_docs/dimension/header_row",
+    "row":            "_docs/dimension/row",
+    "headerRow2mode": "_docs/dimension/header_row_2mode",
+    "row2mode":       "_docs/dimension/row_2mode",
+    "headerRow3mode": "_docs/dimension/header_row_3mode",
+    "row3mode":       "_docs/dimension/row_3mode",
+    "previewBar":     "_docs/dimension/preview_bar",
+    "groupHeader":    "_docs/shared/group_header",
+    "foundationIntro": "_building_blocks/shared/foundation_intro"
+  },
+  "tables": [
+    {
+      "id": "typography_context-static",
+      "sectionName": "Typography Context — Static",
+      "tableName": "Table: typography_context/static",
+      "section": { "tier": "S", "title": "Typography Context — Static" },
+      "family": "ob.s.dimension.static.typography_context",
+      "kind": "static",
+      "collection": "semantic",
+      "prefix": "ob/s/dimension/static/typography_context/",
+      "grouping": "none"
+    },
+    {
+      "id": "density-static",
+      "sectionName": "Density — Static",
+      "tableName": "Table: density/static",
+      "section": { "tier": "S", "title": "Density — Static" },
+      "family": "ob.s.dimension.static.density",
+      "kind": "static",
+      "collection": "semantic",
+      "prefix": "ob/s/dimension/static/density/",
+      "grouping": "size_class"
+    },
+    {
+      "id": "ui_scale-static",
+      "sectionName": "UI Scale — Static",
+      "tableName": "Table: ui_scale/static",
+      "section": { "tier": "S", "title": "UI Scale — Static" },
+      "family": "ob.s.dimension.static.ui_scale",
+      "kind": "static",
+      "collection": "semantic",
+      "prefix": "ob/s/dimension/static/ui_scale/",
+      "grouping": "category"
+    },
+    {
+      "id": "typography_context-dynamic",
+      "sectionName": "Typography Context — Dynamic",
+      "tableName": "Table: typography_context/dynamic",
+      "section": { "tier": "S", "title": "Typography Context — Dynamic" },
+      "family": "ob.s.dimension.dynamic.typography_context",
+      "kind": "dynamic",
+      "collection": "typography_context",
+      "prefix": "ob/s/dimension/dynamic/typography_context/",
+      "modes": ["interface", "prose"],
+      "grouping": "none"
+    },
+    {
+      "id": "density-dynamic",
+      "sectionName": "Density — Dynamic",
+      "tableName": "Table: density/dynamic",
+      "section": { "tier": "S", "title": "Density — Dynamic" },
+      "family": "ob.s.dimension.dynamic.density",
+      "kind": "dynamic",
+      "collection": "density",
+      "prefix": "ob/s/dimension/dynamic/density/",
+      "modes": ["standard", "compact", "spacious"],
+      "grouping": "size_class"
+    },
+    {
+      "id": "ui_scale-dynamic",
+      "sectionName": "UI Scale — Dynamic",
+      "tableName": "Table: ui_scale/dynamic",
+      "section": { "tier": "S", "title": "UI Scale — Dynamic" },
+      "family": "ob.s.dimension.dynamic.ui_scale",
+      "kind": "dynamic",
+      "collection": "ui_scale",
+      "prefix": "ob/s/dimension/dynamic/ui_scale/",
+      "modes": ["sm", "md", "lg"],
+      "grouping": "category"
+    }
+  ]
+}
