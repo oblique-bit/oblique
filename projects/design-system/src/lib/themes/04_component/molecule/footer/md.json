@@ -12,7 +12,7 @@
         "variant": {
           "$type": "text",
           "$value": "mobile",
-          "$description": "[FIGMA-ONLY] Pseudo / temporary. Selects the _pseudo_footer component variant for the xl viewport. Mobile fotter below lg, desktop from lg up. Bind to the footer component's variant property; delete when the real footer ships."
+          "$description": "[FIGMA-ONLY] Pseudo / temporary. Selects the _pseudo_footer component variant per viewport mode. Mobile footer below lg, desktop from lg up. Bind to the footer component's variant property. Delete it when the real footer ships."
         }
       }
     }

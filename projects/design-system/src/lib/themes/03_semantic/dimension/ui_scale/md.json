@@ -15,7 +15,7 @@
               "px": {
                 "$type": "dimension",
                 "$value": "{ob.p.dimension.px.0}",
-                "$description": "Zero dimension for collapse and reset. Absolute (px) — does not change on mode switch."
+                "$description": "Zero dimension for collapse and reset. Absolute (px), the same in every ui_scale mode."
               }
             },
             "micro": {
@@ -23,21 +23,21 @@
                 "px": {
                   "$type": "dimension",
                   "$value": "{ob.p.dimension.px.1}",
-                  "$description": "Finest hairline dimension. Absolute (px) — does not change on mode switch. Use for 1px borders and sub-pixel rules."
+                  "$description": "Finest hairline dimension. Absolute (px), the same in every ui_scale mode. Use for 1px borders and sub-pixel rules."
                 }
               },
               "sm": {
                 "px": {
                   "$type": "dimension",
                   "$value": "{ob.p.dimension.px.2}",
-                  "$description": "Thin border dimension. Absolute (px) — does not change on mode switch. Use for subtle dividers, thin outlines, nudge adjustments."
+                  "$description": "Thin border dimension. Absolute (px), the same in every ui_scale mode. Use for subtle dividers, thin outlines, nudge adjustments."
                 }
               },
               "md": {
                 "px": {
                   "$type": "dimension",
                   "$value": "{ob.p.dimension.px.3}",
-                  "$description": "Visible border dimension. Absolute (px) — does not change on mode switch. Use for prominent outlines and focus indicators."
+                  "$description": "Visible border dimension. Absolute (px), the same in every ui_scale mode. Use for prominent outlines and focus indicators."
                 }
               }
             },
@@ -46,35 +46,35 @@
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.4} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Minimal component-internal dimension. Absolute (px) — does not change on mode switch. Use for tight fixed-size padding and small icon gaps."
+                  "$description": "Minimal component-internal dimension. Absolute (px), follows the ui_scale mode. Use for tight padding and small icon gaps."
                 }
               },
               "sm": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.6} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Small component-internal dimension. Absolute (px) — does not change on mode switch. Use for compact component gaps and fine internal adjustments."
+                  "$description": "Small component-internal dimension. Absolute (px), follows the ui_scale mode. Use for compact component gaps and fine internal adjustments."
                 }
               },
               "md": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.8} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Standard component-internal dimension. Absolute (px) — does not change on mode switch. Use for typical component padding and grid alignment."
+                  "$description": "Standard component-internal dimension. Absolute (px), follows the ui_scale mode. Use for typical component padding and grid alignment."
                 }
               },
               "lg": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.10} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Enhanced component-internal dimension. Absolute (px) — does not change on mode switch. Use for comfortable internal spacing and improved legibility."
+                  "$description": "Enhanced component-internal dimension. Absolute (px), follows the ui_scale mode. Use for comfortable internal spacing and improved legibility."
                 }
               },
               "xl": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.12} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Large component-internal dimension. Absolute (px) — does not change on mode switch. Use for spacious component padding and prominent internal gaps."
+                  "$description": "Large component-internal dimension. Absolute (px), follows the ui_scale mode. Use for spacious component padding and prominent internal gaps."
                 }
               }
             },
@@ -83,35 +83,35 @@
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.16} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Small content spacing dimension. Absolute (px) — does not change on mode switch. Use for fixed gaps between sibling elements and standard content separation."
+                  "$description": "Small content spacing dimension. Absolute (px), follows the ui_scale mode. Use for gaps between sibling elements and standard content separation."
                 }
               },
               "sm": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.20} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Medium content spacing dimension. Absolute (px) — does not change on mode switch. Use for standard fixed section gaps."
+                  "$description": "Medium content spacing dimension. Absolute (px), follows the ui_scale mode. Use for standard section gaps."
                 }
               },
               "md": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.24} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Large content spacing dimension. Absolute (px) — does not change on mode switch. Use for clear fixed separation between content areas."
+                  "$description": "Large content spacing dimension. Absolute (px), follows the ui_scale mode. Use for clear separation between content areas."
                 }
               },
               "lg": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.28} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Enhanced content spacing dimension. Absolute (px) — does not change on mode switch. Use for prominent fixed visual separation."
+                  "$description": "Enhanced content spacing dimension. Absolute (px), follows the ui_scale mode. Use for prominent visual separation."
                 }
               },
               "xl": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.32} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Extra-large content spacing dimension. Absolute (px) — does not change on mode switch. Use for significant fixed visual breaks between sections."
+                  "$description": "Extra-large content spacing dimension. Absolute (px), follows the ui_scale mode. Use for significant visual breaks between sections."
                 }
               }
             },
@@ -120,35 +120,35 @@
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.36} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Small container padding dimension. Absolute (px) — does not change on mode switch. Use for tight fixed container internals."
+                  "$description": "Small container padding dimension. Absolute (px), follows the ui_scale mode. Use for tight container internals."
                 }
               },
               "sm": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.40} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Medium container padding dimension. Absolute (px) — does not change on mode switch. Use for standard fixed card and panel padding."
+                  "$description": "Medium container padding dimension. Absolute (px), follows the ui_scale mode. Use for standard card and panel padding."
                 }
               },
               "md": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.48} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Large container padding dimension. Absolute (px) — does not change on mode switch. Use for generous fixed container padding."
+                  "$description": "Large container padding dimension. Absolute (px), follows the ui_scale mode. Use for generous container padding."
                 }
               },
               "lg": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.56} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Enhanced container padding dimension. Absolute (px) — does not change on mode switch. Use for spacious fixed containers and prominent visual areas."
+                  "$description": "Enhanced container padding dimension. Absolute (px), follows the ui_scale mode. Use for spacious containers and prominent visual areas."
                 }
               },
               "xl": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.64} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Extra-large container padding dimension. Absolute (px) — does not change on mode switch. Use for maximum fixed container breathing room."
+                  "$description": "Extra-large container padding dimension. Absolute (px), follows the ui_scale mode. Use for maximum container breathing room."
                 }
               }
             },
@@ -157,35 +157,35 @@
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.80} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Small layout gap dimension. Absolute (px) — does not change on mode switch. Use for fixed spacing between major page sections."
+                  "$description": "Small layout gap dimension. Absolute (px), follows the ui_scale mode. Use for spacing between major page sections."
                 }
               },
               "sm": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.96} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Medium layout gap dimension. Absolute (px) — does not change on mode switch. Use for clear fixed separation between independent page areas."
+                  "$description": "Medium layout gap dimension. Absolute (px), follows the ui_scale mode. Use for clear separation between independent page areas."
                 }
               },
               "md": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.128} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Large layout gap dimension. Absolute (px) — does not change on mode switch. Use for significant fixed gaps between major layout elements."
+                  "$description": "Large layout gap dimension. Absolute (px), follows the ui_scale mode. Use for significant gaps between major layout elements."
                 }
               },
               "lg": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.160} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Enhanced layout gap dimension. Absolute (px) — does not change on mode switch. Use for generous fixed page-level spacing."
+                  "$description": "Enhanced layout gap dimension. Absolute (px), follows the ui_scale mode. Use for generous page-level spacing."
                 }
               },
               "xl": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.192} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Extra-large layout gap dimension. Absolute (px) — does not change on mode switch. Use for maximum fixed page-level separation."
+                  "$description": "Extra-large layout gap dimension. Absolute (px), follows the ui_scale mode. Use for maximum page-level separation."
                 }
               }
             },
@@ -194,14 +194,14 @@
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.256} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Small page-level dimension. Absolute (px) — does not change on mode switch. Use for hero sections and feature-area spacing."
+                  "$description": "Small page-level dimension. Absolute (px), follows the ui_scale mode. Use for hero sections and feature-area spacing."
                 }
               },
               "sm": {
                 "px": {
                   "$type": "dimension",
                   "$value": "roundTo({ob.p.dimension.px.320} * {ob.g.mode_collection.ui_scale.multiplier.dimension.md}, 0)",
-                  "$description": "Large page-level dimension. Absolute (px) — does not change on mode switch. Use for maximum page-level spacing and full-width features."
+                  "$description": "Large page-level dimension. Absolute (px), follows the ui_scale mode. Use for maximum page-level spacing and full-width features."
                 }
               }
             }

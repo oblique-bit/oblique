@@ -297,7 +297,7 @@ The system provides two approaches for typography tokens:
 
 | Approach | When to use | Example patterns |
 |---|---|---|
-| **Semantic typography styles** (composition tokens) | Headings and body text: combines font family, size, weight, line height into one token | `ob.h.heading.H1` |
+| **HTML text styles** (composition tokens) | Headings and body text: combines font family, size, weight, line height into one token | `ob.h.heading.H1` |
 | **Element typography tokens** (individual properties) | HTML elements and component parts: separate tokens for each property | `ob.h.typography.context.h1.font_size`, `ob.h.typography.context.h1.line_height` |
 
 Semantic typography tokens come in two variants:

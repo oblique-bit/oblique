@@ -46,7 +46,7 @@ The `.rem` tokens of the same steps are in `03_semantic/dimension/rem/density/`,
 }
 ```
 
-Each mode multiplies the same primitive base value by its mode multiplier. The multipliers are defined once in `01_global/mode_collection/density.json` as `ob.g.mode_collection.density.multiplier.dimension.{compact|standard|spacious}` (`0.75` / `1` / `1.5`). Some steps also carry a small whole-number corrector, so that no two modes land on the same value and results stay on the grid. Standard mode is never corrected: it is always the pure base value.
+Each mode multiplies the same primitive base value by its mode multiplier. The multipliers are defined once in `01_global/mode_collection/density.json` as `ob.g.mode_collection.density.multiplier.dimension.{compact|standard|spacious}` (`0.75` / `1` / `1.5`). Some steps also add or subtract a small correction before rounding (a whole number, or 0.5 for some steps), so that no two modes land on the same value and results stay on the grid. Standard mode is never corrected: it is always the pure base value.
 
 ### **Reference Chain**
 ```

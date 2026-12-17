@@ -45,8 +45,8 @@ The roles below follow the token descriptions in the JSON.
 
 | Level | Role |
 |---|---|
-| `contrast_highest` | Headings, primary content, maximum legibility |
-| `contrast_high` | Body text, primary labels, standard readable content |
+| `contrast_highest` | Body text, headings, primary content, maximum legibility |
+| `contrast_high` | Primary labels, standard readable content |
 | `contrast_medium` | Secondary labels and supporting content |
 | `contrast_low` | Supplementary or de-emphasized text; avoid where readable body text is needed |
 | `contrast_lowest` | Placeholder text or minimum-visibility elements |
@@ -103,6 +103,6 @@ Neutral colors are the main semantic tool to organize and structure information.
 Check each fg/bg pair on the color contrast pairing pages in the Figma file.
 
 ### Usage Recommendations
-1. **Text on backgrounds**: Use `fg.contrast_high` for body text and `fg.contrast_highest` for headings and primary content
+1. **Text on backgrounds**: Use `fg.contrast_highest` for body text, headings and primary content
 2. **Subtle elements**: Use lower contrast levels for supporting information
 3. **Borders and dividers**: Use `subtle`, `medium` or `strong` to match the emphasis of the separation

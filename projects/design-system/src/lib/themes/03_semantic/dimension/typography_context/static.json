@@ -19,27 +19,27 @@
             "xs": {
               "$type": "spacing",
               "$value": "{ob.p.dimension.px.8}",
-              "$description": "Minimal vertical spacing. Consumed as bottom padding on all headings (h1–h6)."
+              "$description": "Minimal vertical spacing. Consumed as bottom padding on headings: h1–h6 in interface, h3–h6 in prose."
             },
             "sm": {
               "$type": "spacing",
               "$value": "{ob.p.dimension.px.12}",
-              "$description": "Small vertical spacing. Consumed as top padding on subheadings (h2–h6) and bottom padding on paragraphs."
+              "$description": "Small vertical spacing. Consumed as bottom padding on paragraphs in both modes. Interface: top padding on subheadings (h2–h6). Prose: bottom padding on h1 and h2, top padding on h6."
             },
             "md": {
               "$type": "spacing",
               "$value": "{ob.p.dimension.px.16}",
-              "$description": "Medium vertical spacing step in the typography padding scale."
+              "$description": "Medium vertical spacing. Consumed in prose as top padding on h2–h5."
             },
             "lg": {
               "$type": "spacing",
               "$value": "{ob.p.dimension.px.20}",
-              "$description": "Large vertical spacing step in the typography padding scale."
+              "$description": "Large vertical spacing step in the typography padding scale. Not yet referenced by any heading or paragraph token."
             },
             "xl": {
               "$type": "spacing",
               "$value": "{ob.p.dimension.px.24}",
-              "$description": "Extra-large vertical spacing step in the typography padding scale."
+              "$description": "Extra-large vertical spacing step in the typography padding scale. Not yet referenced by any heading or paragraph token."
             },
             "2xl": {
               "$type": "spacing",
@@ -49,7 +49,7 @@
             "3xl": {
               "$type": "spacing",
               "$value": "{ob.p.dimension.px.32}",
-              "$description": "3XL vertical spacing step in the typography padding scale."
+              "$description": "3XL vertical spacing step in the typography padding scale. Not yet referenced by any heading or paragraph token."
             },
             "4xl": {
               "$type": "spacing",
