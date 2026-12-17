@@ -4,10 +4,11 @@
       "dimension": {
         "dynamic": {
           "ui_scale": {
-            "token_family_docs": {
-              "description": {
-                "$type": "other",
-                "$value": "Component dimensions for the Medium UI Scale mode — values derived from base primitives × md multiplier. Dynamic tokens: scale automatically when the Medium mode is active."
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Component dimensions for the Medium UI Scale mode — values derived from base primitives × md multiplier. Dynamic tokens: scale automatically when the Medium mode is active.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "none": {

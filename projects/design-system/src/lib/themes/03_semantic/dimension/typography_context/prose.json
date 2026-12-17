@@ -4,10 +4,11 @@
       "dimension": {
         "dynamic": {
           "typography_context": {
-            "token_family_docs": {
-              "description": {
-                "$type": "other",
-                "$value": "Typography dimensions for the Prose context — generous spacing optimized for readable body text and long-form content."
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Typography dimensions for the Prose context — generous spacing optimized for readable body text and long-form content.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "xs": {

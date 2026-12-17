@@ -3,10 +3,11 @@
     "h": {
       "typography": {
         "context": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Typography context tokens for the Interface context — font stack, size, and spacing for UI labels and controls."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Typography context tokens for the Interface context — font stack, size, and spacing for UI labels and controls.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "h1": {

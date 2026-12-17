@@ -4,10 +4,11 @@
       "typography": {
         "authoring": {
           "dynamic": {
-            "token_family_docs": {
-              "description": {
-                "$type": "other",
-                "$value": "Authoring typography token sets for the Small component size mode."
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Authoring typography token sets for the Small component size mode.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "xs": {

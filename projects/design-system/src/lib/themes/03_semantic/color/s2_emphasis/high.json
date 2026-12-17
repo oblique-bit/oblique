@@ -5,14 +5,16 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "State-based color mapping for interaction elements. Interactive state colors for components. Both Lightness (Light/Dark) and Emphasis (High/Low) modes affect resolved values across all 4 columns. Do: Reference when authoring compiled interaction tokens that require emphasis resolution. Avoid: Do not assign directly to component tokens — use compiled S-tier tokens instead."
+            "$value": "State-based color mapping for interaction elements. Interactive state colors for components. Both Lightness (Light/Dark) and Emphasis (High/Low) modes affect resolved values across all 4 columns. Do: Reference when authoring compiled interaction tokens that require emphasis resolution. Avoid: Do not assign directly to component tokens — use compiled S-tier tokens instead.",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "interaction": {
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Default emphasis for interactive elements — buttons, links, and form controls where the interactive role must be clearly visible. Colors are saturated and fully contrasted to signal primary actions. Exposes fg, bg, and border at high, medium, and low contrast. Do: Use for primary buttons, default call-to-action elements, and text links in content areas where a saturated interactive color is expected. Avoid: Do not use in headers, footers, or passive layout zones where saturated color would compete with surrounding content. Use Low emphasis instead."
+              "$value": "Default emphasis for interactive elements — buttons, links, and form controls where the interactive role must be clearly visible. Colors are saturated and fully contrasted to signal primary actions. Exposes fg, bg, and border at high, medium, and low contrast. Do: Use for primary buttons, default call-to-action elements, and text links in content areas where a saturated interactive color is expected. Avoid: Do not use in headers, footers, or passive layout zones where saturated color would compete with surrounding content. Use Low emphasis instead.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "fg": {

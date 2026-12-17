@@ -3,10 +3,11 @@
     "h": {
       "link": {
         "icon": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Link icon tokens for the Prose typography context."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Link icon tokens for the Prose typography context.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "size": {

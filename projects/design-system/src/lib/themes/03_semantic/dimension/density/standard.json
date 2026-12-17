@@ -4,10 +4,11 @@
       "dimension": {
         "dynamic": {
           "density": {
-            "token_family_docs": {
-              "description": {
-                "$type": "other",
-                "$value": "Semantic spacing tokens for the Standard density mode — balanced spacing for general-purpose layouts."
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Semantic spacing tokens for the Standard density mode — balanced spacing for general-purpose layouts.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "xs": {

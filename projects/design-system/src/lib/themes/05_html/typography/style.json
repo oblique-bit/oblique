@@ -3,10 +3,11 @@
     "h": {
       "typography": {
         "style": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Typography style tokens for HTML elements — heading and body style definitions."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Typography style tokens for HTML elements — heading and body style definitions.",
+              "$description": "[DOCS-ONLY]"
             }
           }
         }

@@ -4,10 +4,11 @@
       "dimension": {
         "static": {
           "ui_scale": {
-            "token_family_docs": {
-              "description": {
-                "$type": "other",
-                "$value": "Fixed component dimensions (UI Scale) — values that remain constant across all size modes. Use: for dimensions that must not scale between size modes. Avoid: for dimensions that should respond to UI Scale changes."
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Fixed component dimensions (UI Scale) — values that remain constant across all size modes. Use: for dimensions that must not scale between size modes. Avoid: for dimensions that should respond to UI Scale changes.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "none": {

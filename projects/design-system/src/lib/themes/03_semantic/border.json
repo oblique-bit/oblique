@@ -2,10 +2,11 @@
   "ob": {
     "s": {
       "border_radius": {
-        "token_family_docs": {
-          "description": {
-            "$type": "other",
-            "$value": "Semantic border tokens — border-radius, border-width, outline-offset, and border shorthand. Referenced by component and HTML token files."
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Semantic border tokens — border-radius, border-width, outline-offset, and border shorthand. Referenced by component and HTML token files.",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "none": {

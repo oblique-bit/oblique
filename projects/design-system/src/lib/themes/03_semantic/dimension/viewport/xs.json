@@ -3,10 +3,11 @@
     "s": {
       "dimension": {
         "viewport": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Min/max width for the page-container component in the Figma library, at the xs (extra-small) viewport. Mode-scoped: applies when the xs viewport mode is active. max_width is the xs range end; min_width is the minimum page width the system supports — the xs range starts at 0px, below the supported floor."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Min/max width for the page-container component in the Figma library, at the xs (extra-small) viewport. Mode-scoped: applies when the xs viewport mode is active. max_width is the xs range end; min_width is the minimum page width the system supports — the xs range starts at 0px, below the supported floor.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "min_width": {

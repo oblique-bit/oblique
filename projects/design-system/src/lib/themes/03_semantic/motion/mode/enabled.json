@@ -3,10 +3,11 @@
     "s": {
       "motion": {
         "duration": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Motion tokens for the Enabled motion mode — durations from instant to relaxed for animated UI interactions."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Motion tokens for the Enabled motion mode — durations from instant to relaxed for animated UI interactions.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "instant": {

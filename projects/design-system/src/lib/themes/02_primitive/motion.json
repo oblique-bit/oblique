@@ -2,10 +2,11 @@
   "ob": {
     "p": {
       "motion": {
-        "token_family_docs": {
-          "description": {
-            "$type": "other",
-            "$value": "Primitive duration steps (instant, fast, medium, slow, slower) and easing curves (linear, ease_out, ease_in, ease_in_out). Referenced by semantic motion tokens."
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Primitive duration steps (instant, fast, medium, slow, slower) and easing curves (linear, ease_out, ease_in, ease_in_out). Referenced by semantic motion tokens.",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "duration": {

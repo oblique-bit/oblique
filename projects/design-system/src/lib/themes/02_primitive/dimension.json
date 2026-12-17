@@ -2,10 +2,11 @@
   "ob": {
     "p": {
       "dimension": {
-        "token_family_docs": {
-          "description": {
-            "$type": "other",
-            "$value": "Base dimension primitives in px and rem. Named by pixel step (px) or index (rem). rem descriptions show the pixel equivalent for quick reference. Not for direct use — consumed by semantic tokens."
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Base dimension primitives in px and rem. Named by pixel step (px) or index (rem). rem descriptions show the pixel equivalent for quick reference. Not for direct use — consumed by semantic tokens.",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "px": {

@@ -3,8 +3,12 @@
     "g": {
       "mode_collection": {
         "typography_context": {
-          "token_family_docs": {
-            "$description": "Typography-context mode collection \u2014 text rendering for UI versus reading content. Modes: interface (the base \u2014 no class is applied), prose (.ob-typography-context-prose). Each mode carries the CSS class string the application adds to a container to activate it."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Typography-context mode collection \u2014 text rendering for UI versus reading content. Modes: interface (the base \u2014 no class is applied), prose (.ob-typography-context-prose). Each mode carries the CSS class string the application adds to a container to activate it.",
+              "$description": "[DOCS-ONLY]"
+            }
           },
           "interface": {
             "selector": {

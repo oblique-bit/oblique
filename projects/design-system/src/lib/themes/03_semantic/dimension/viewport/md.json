@@ -3,10 +3,11 @@
     "s": {
       "dimension": {
         "viewport": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Min/max width for the page-container component in the Figma library, at the md (medium) viewport. Mode-scoped: resolves to the md range when the md viewport mode is active."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Min/max width for the page-container component in the Figma library, at the md (medium) viewport. Mode-scoped: resolves to the md range when the md viewport mode is active.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "min_width": {

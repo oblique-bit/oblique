@@ -5,7 +5,8 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "Fully resolved semantic color tokens — neutral, interaction, status, free, brand, and navigation. No mode resolution required. Light/Dark modes are pre-integrated — no manual mode switching needed. Use: Assign in component and HTML token files. Avoid: Referencing S1 tokens directly in components — S1 is a bridging layer where mode resolution is partial. Figma variable names for these colors drop the ob/s/color/ prefix (e.g. neutral/fg/contrast_medium/inversity_normal) for usability in the variables panel; the JSON token keeps the full ob.s.color path."
+            "$value": "Fully resolved semantic color tokens — neutral, interaction, status, free, brand, and navigation. No mode resolution required. Light/Dark modes are pre-integrated — no manual mode switching needed. Use: Assign in component and HTML token files. Avoid: Referencing S1 tokens directly in components — S1 is a bridging layer where mode resolution is partial. Figma variable names for these colors drop the ob/s/color/ prefix (e.g. neutral/fg/contrast_medium/inversity_normal) for usability in the variables panel; the JSON token keeps the full ob.s.color path.",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "brand": {
@@ -22,7 +23,8 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Official federal identity color (Bundesrot). Light/Dark modes apply — no emphasis modes. Use: Primary brand accent in navigation active states and official federal identity elements. Avoid: Interactive states or status feedback — use the interaction or status scale instead."
+              "$value": "Official federal identity color (Bundesrot). Light/Dark modes apply — no emphasis modes. Use: Primary brand accent in navigation active states and official federal identity elements. Avoid: Interactive states or status feedback — use the interaction or status scale instead.",
+              "$description": "[DOCS-ONLY]"
             }
           }
         },
@@ -30,7 +32,8 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Foundational colors for backgrounds, text, borders, and surfaces. Light/Dark modes apply — no emphasis modes. Use: Text, background, border, and shadow roles in standard UI components. Avoid: Interactive state feedback — use the interaction scale. Status communication — use the status scale."
+              "$value": "Foundational colors for backgrounds, text, borders, and surfaces. Light/Dark modes apply — no emphasis modes. Use: Text, background, border, and shadow roles in standard UI components. Avoid: Interactive state feedback — use the interaction scale. Status communication — use the status scale.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "no_color": {
@@ -217,7 +220,8 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Interaction colors for buttons, links, form controls and other focusable elements. fg, bg and border follow the lightness and emphasis modes. emphasis_none, visited and focus_ring follow only the lightness mode. Use: interactive elements and their states. Avoid: static decoration, and status (use the status colors)."
+              "$value": "Interaction colors for buttons, links, form controls and other focusable elements. fg, bg and border follow the lightness and emphasis modes. emphasis_none, visited and focus_ring follow only the lightness mode. Use: interactive elements and their states. Avoid: static decoration, and status (use the status colors).",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "fg": {
@@ -338,7 +342,8 @@
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Interaction colours that do not carry an emphasis level. Peer of emphasis_high and emphasis_low, resolved straight into the compiled tier with no entry in s2, so the emphasis mode never reaches it. For elements that need hover and active feedback but no emphasis: cards, table rows, menu items, tags. Values start as a copy of emphasis_low and are independent of it from here on. Use: interactive surfaces that must stay neutral whatever the emphasis mode. Avoid: anything that should follow the emphasis mode."
+                "$value": "Interaction colours that do not carry an emphasis level. Peer of emphasis_high and emphasis_low, resolved straight into the compiled tier with no entry in s2, so the emphasis mode never reaches it. For elements that need hover and active feedback but no emphasis: cards, table rows, menu items, tags. Values start as a copy of emphasis_low and are independent of it from here on. Use: interactive surfaces that must stay neutral whatever the emphasis mode. Avoid: anything that should follow the emphasis mode.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "bg": {
@@ -476,7 +481,8 @@
             "_docs": {
               "token_family_info": {
                 "$type": "text",
-                "$value": "Visited link colour. A resting colour, not a computed state: a visited link is a different colour, not a modifier applied to the unvisited one. Emphasis does not apply, visitedness does not change with it. Peer of the emphasis branches and resolved straight into the compiled tier. Use: the visited condition on links. Avoid: anywhere the colour is derived from a resting colour rather than replacing it."
+                "$value": "Visited link colour. A resting colour, not a computed state: a visited link is a different colour, not a modifier applied to the unvisited one. Emphasis does not apply, visitedness does not change with it. Peer of the emphasis branches and resolved straight into the compiled tier. Use: the visited condition on links. Avoid: anywhere the colour is derived from a resting colour rather than replacing it.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "fg": {
@@ -529,7 +535,8 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Status communication colors. Contrast levels (e.g. contrast_highest) are available. Light/Dark modes apply — no emphasis modes. Use: Alerts, badges, and any element that communicates system or process state. Avoid: Decoration or branding — status colors carry fixed semantic meaning. Interactive states — use the interaction scale."
+              "$value": "Status communication colors. Contrast levels (e.g. contrast_highest) are available. Light/Dark modes apply — no emphasis modes. Use: Alerts, badges, and any element that communicates system or process state. Avoid: Decoration or branding — status colors carry fixed semantic meaning. Interactive states — use the interaction scale.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "info": {
@@ -1047,7 +1054,8 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Free colors — no predefined semantic role. Contrast levels (e.g. contrast_highest) are available. Light/Dark modes apply — no emphasis modes. Use: Tags, badges, and contextual color accents. Suitable for categorical distinction. Avoid: Substituting for status or interaction colors — free tokens carry no fixed semantic meaning."
+              "$value": "Free colors — no predefined semantic role. Contrast levels (e.g. contrast_highest) are available. Light/Dark modes apply — no emphasis modes. Use: Tags, badges, and contextual color accents. Suitable for categorical distinction. Avoid: Substituting for status or interaction colors — free tokens carry no fixed semantic meaning.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "cobalt": {
@@ -1565,7 +1573,8 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Navigation color tokens. Used for top navigation bar, left navigation panel, and tab components. Emphasis mode (high/low) has no effect. Backgrounds use the cobalt scale; red is reserved for borders and brand indicators only."
+              "$value": "Navigation color tokens. Used for top navigation bar, left navigation panel, and tab components. Emphasis mode (high/low) has no effect. Backgrounds use the cobalt scale; red is reserved for borders and brand indicators only.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "fg": {

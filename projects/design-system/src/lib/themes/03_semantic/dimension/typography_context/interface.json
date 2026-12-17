@@ -4,10 +4,11 @@
       "dimension": {
         "dynamic": {
           "typography_context": {
-            "token_family_docs": {
-              "description": {
-                "$type": "other",
-                "$value": "Typography dimensions for the Interface context — compact spacing tuned for UI controls and labels. Values match the static defaults for this context."
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Typography dimensions for the Interface context — compact spacing tuned for UI controls and labels. Values match the static defaults for this context.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "none": {

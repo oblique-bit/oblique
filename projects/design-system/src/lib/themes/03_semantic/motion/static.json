@@ -3,10 +3,11 @@
     "s": {
       "motion": {
         "easing": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Mode-independent easing curve tokens — standard, entrance, exit, and emphasis. Not affected by motion mode."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Mode-independent easing curve tokens — standard, entrance, exit, and emphasis. Not affected by motion mode.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "standard": {

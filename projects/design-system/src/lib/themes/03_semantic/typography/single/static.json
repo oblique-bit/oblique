@@ -2,25 +2,28 @@
   "ob": {
     "s": {
       "typography": {
-        "token_family_docs": {
-          "description": {
-            "$type": "other",
-            "$value": "Typography foundation — every text-related token in the system. Covers font families, font weights, font sizes, line heights, paragraph spacing, letter spacing and text-decoration / text-case / text-align. Composite text styles (Figma styles) are built by combining tokens from these sub-families."
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Typography foundation — every text-related token in the system. Covers font families, font weights, font sizes, line heights, paragraph spacing, letter spacing and text-decoration / text-case / text-align. Composite text styles (Figma styles) are built by combining tokens from these sub-families.",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "scale": {
           "static": {
-            "token_family_docs": {
-              "description": {
-                "$type": "other",
-                "$value": "Size-mode-independent individual typography tokens."
+            "_docs": {
+              "token_family_info": {
+                "$type": "text",
+                "$value": "Size-mode-independent individual typography tokens.",
+                "$description": "[DOCS-ONLY]"
               }
             },
             "font_size": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Static font-size scale (xs → 5xl + base) — single-mode font sizes that do not change with ui_scale."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Static font-size scale (xs → 5xl + base) — single-mode font sizes that do not change with ui_scale.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "xs": {
@@ -70,10 +73,11 @@
               }
             },
             "line_height": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Static line-height scale paired with the static font-size scale — single-mode line heights for body and heading sizes."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Static line-height scale paired with the static font-size scale — single-mode line heights for body and heading sizes.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "xs": {
@@ -110,10 +114,11 @@
               }
             },
             "paragraph_spacing": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Static paragraph-spacing scale — vertical gap between paragraphs in static contexts. Derived as half the matching line-height."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Static paragraph-spacing scale — vertical gap between paragraphs in static contexts. Derived as half the matching line-height.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "none": {
@@ -178,10 +183,11 @@
               }
             },
             "font_family": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Font family tokens — semantic roles (body, heading, code) mapped to primitive font families. Switch the primitive to rebrand without touching every consumer."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Font family tokens — semantic roles (body, heading, code) mapped to primitive font families. Switch the primitive to rebrand without touching every consumer.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "body": {
@@ -201,10 +207,11 @@
               }
             },
             "font_weight": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Font weight tokens — semantic names (regular, medium, semiBold, bold, extraBold) mapped to numeric weights (400 / 500 / 600 / 700 / 800)."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Font weight tokens — semantic names (regular, medium, semiBold, bold, extraBold) mapped to numeric weights (400 / 500 / 600 / 700 / 800).",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "regular": {
@@ -229,10 +236,11 @@
               }
             },
             "text_decoration": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Text decoration tokens — primarily for links. Default has an underline; low-emphasis variants drop the underline."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Text decoration tokens — primarily for links. Default has an underline; low-emphasis variants drop the underline.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "link": {
@@ -249,10 +257,11 @@
               }
             },
             "text_case": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Text case tokens — controls letter casing transforms (none, uppercase, lowercase, capitalize). Use for label semantics; respect content casing for prose."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Text case tokens — controls letter casing transforms (none, uppercase, lowercase, capitalize). Use for label semantics; respect content casing for prose.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "none": {
@@ -277,10 +286,11 @@
               }
             },
             "letter_spacing_rem": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Letter spacing (rem) — tracking values authored in rem. Rem-based tracking scales with root font-size."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Letter spacing (rem) — tracking values authored in rem. Rem-based tracking scales with root font-size.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "superNarrow": {
@@ -310,10 +320,11 @@
               }
             },
             "letter_spacing_px": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Letter spacing (px) — tracking values authored in px. Use where absolute tracking matters (e.g. small caps, all-caps labels)."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Letter spacing (px) — tracking values authored in px. Use where absolute tracking matters (e.g. small caps, all-caps labels).",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "superNarrow": {
@@ -343,10 +354,11 @@
               }
             },
             "text_align": {
-              "token_family_docs": {
-                "description": {
-                  "$type": "other",
-                  "$value": "Text alignment tokens — left / center / right. Drives the horizontal alignment of text within its containing block."
+              "_docs": {
+                "token_family_info": {
+                  "$type": "text",
+                  "$value": "Text alignment tokens — left / center / right. Drives the horizontal alignment of text within its containing block.",
+                  "$description": "[DOCS-ONLY]"
                 }
               },
               "left": {

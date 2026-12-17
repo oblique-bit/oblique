@@ -2,10 +2,11 @@
   "ob": {
     "h": {
       "link": {
-        "token_family_docs": {
-          "description": {
-            "$type": "other",
-            "$value": "Base tokens for the HTML anchor element — spacing, motion, asset, color, and interaction states (enabled, hover, focus, active)."
+        "_docs": {
+          "token_family_info": {
+            "$type": "text",
+            "$value": "Base tokens for the HTML anchor element — spacing, motion, asset, color, and interaction states (enabled, hover, focus, active).",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "spacing": {

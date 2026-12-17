@@ -5,7 +5,8 @@
         "_docs": {
           "token_family_info": {
             "$type": "text",
-            "$value": "Scales provided by the Design system for the Swiss Confederation (Bundeskanzlei) and additional Oblique custom primitive colors."
+            "$value": "Scales provided by the Design system for the Swiss Confederation (Bundeskanzlei) and additional Oblique custom primitive colors.",
+            "$description": "[DOCS-ONLY]"
           }
         },
         "red": {

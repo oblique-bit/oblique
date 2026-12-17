@@ -3,10 +3,11 @@
     "s": {
       "motion": {
         "duration": {
-          "token_family_docs": {
-            "description": {
-              "$type": "other",
-              "$value": "Motion tokens for the Disabled motion mode — all durations set to zero for reduced-motion accessibility."
+          "_docs": {
+            "token_family_info": {
+              "$type": "text",
+              "$value": "Motion tokens for the Disabled motion mode — all durations set to zero for reduced-motion accessibility.",
+              "$description": "[DOCS-ONLY]"
             }
           },
           "instant": {
