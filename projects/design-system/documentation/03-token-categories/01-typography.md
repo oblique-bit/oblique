@@ -2,7 +2,7 @@
 
 > Typography foundation — every text-related token in the system. Covers font families, font weights, font sizes, line heights, paragraph spacing, letter spacing and text-decoration / text-case / text-align. Composite text styles (Figma styles) are built by combining tokens from these sub-families.
 >
-> *(`ob.s.typography.token_family_docs.description` in [`03_semantic/typography/single/static.json`](../../src/lib/themes/03_semantic/typography/single/static.json))*
+> *(`ob.s.typography._docs.token_family_info` in [`03_semantic/typography/single/static.json`](../../src/lib/themes/03_semantic/typography/single/static.json))*
 
 ## At a glance
 

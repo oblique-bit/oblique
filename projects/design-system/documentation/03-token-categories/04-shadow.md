@@ -2,7 +2,7 @@
 
 > Semantic elevation shadows — four steps (`none`, `sm`, `md`, `lg`), each a single drop shadow whose vertical offset and blur grow with the elevation. Semantic-only: there is no shadow primitive tier.
 >
-> *(Summarised from the four tokens' own `$description` fields — [`03_semantic/shadow.json`](../../src/lib/themes/03_semantic/shadow.json) carries no `token_family_docs` node.)*
+> *(Summarised from the four tokens' own `$description` fields: [`03_semantic/shadow.json`](../../src/lib/themes/03_semantic/shadow.json) carries no documentation node (`_docs.token_family_info`).)*
 
 ## At a glance
 

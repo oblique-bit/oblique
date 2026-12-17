@@ -2,7 +2,7 @@
 
 > Semantic border tokens: border radius, border width, outline offset and the border shorthand (focus ring).
 >
-> *(Summarised from `ob.s.border_radius.token_family_docs.description` in [`03_semantic/border.json`](../../src/lib/themes/03_semantic/border.json). The node sits under `border_radius` but describes the whole file.)*
+> *(Summarised from `ob.s.border_radius._docs.token_family_info` in [`03_semantic/border.json`](../../src/lib/themes/03_semantic/border.json). The node sits under `border_radius` but describes the whole file.)*
 
 ## At a glance
 

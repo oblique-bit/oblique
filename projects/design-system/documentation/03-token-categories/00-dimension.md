@@ -2,7 +2,7 @@
 
 > Semantic dimension tokens — every length-based value in the system, covering both sizing (the element itself, mainly `ui_scale`) and spacing (gaps between or around elements, mainly `density` and `typography_context`). Surface in CSS with px or rem units preserved.
 >
-> *(`ob.s.dimension.token_family_docs.description` in [`03_semantic/dimension/density/static.json`](../../src/lib/themes/03_semantic/dimension/density/static.json))*
+> *(`ob.s.dimension._docs.token_family_info` in [`03_semantic/dimension/density/static.json`](../../src/lib/themes/03_semantic/dimension/density/static.json))*
 
 ## At a glance
 
@@ -53,7 +53,7 @@ Semantic dimension tokens are split into four orthogonal **groups**. Three of th
 
 > Density-independent spacing tokens — fixed values not affected by density mode. Use: for spacing that must remain constant regardless of density. Avoid: for spacing that should compress in compact or expand in spacious mode.
 >
-> *(`token_family_docs.description` in `density/static.json`)*
+> *(`_docs.token_family_info` in `density/static.json`)*
 
 - **Static**: 30 tokens — 15 sizes × `{px, rem}` (the `.px` tokens in `density/static.json`, the `.rem` tokens in `rem/density/static.json`). Sizes follow a single t-shirt + numeric scale:
 
@@ -75,7 +75,7 @@ See [`../04-modes/05-density.md`](../04-modes/05-density.md) for mode mechanics.
 
 > Fixed component dimensions (UI Scale) — values that remain constant across all size modes. Use: for dimensions that must not scale between size modes. Avoid: for dimensions that should respond to UI Scale changes.
 >
-> *(`token_family_docs.description` in `ui_scale/static.json`)*
+> *(`_docs.token_family_info` in `ui_scale/static.json`)*
 
 Organised into **7 magnitude buckets**, ordered by px range (data-derived):
 
@@ -105,7 +105,7 @@ See [`../04-modes/03-ui-scale.md`](../04-modes/03-ui-scale.md) for mode mechanic
 
 > Fixed vertical spacing for HTML typography elements — padding-top and padding-bottom values for headings and paragraphs. Static because this surrounding spacing remains constant regardless of typography context mode (interface vs prose).
 >
-> *(`token_family_docs.description` in `typography_context/static.json`)*
+> *(`_docs.token_family_info` in `typography_context/static.json`)*
 
 Sizes: 9 steps (`none, xs, sm, md, lg, xl, 2xl, 3xl, 4xl`). **No `px`/`rem` split** — each token is single-valued; `$type` is `spacing` (Tokens Studio unofficial type that compiles to `dimension` on export).
 
@@ -128,7 +128,7 @@ See [`../04-modes/04-typography-context.md`](../04-modes/04-typography-context.m
 
 > Min/max width for the page-container component, per viewport. Mode-scoped: each of the six viewport modes resolves `min_width` and `max_width` to its own range.
 >
-> *(`token_family_docs.description` pattern in `viewport/xs.json`)*
+> *(`_docs.token_family_info` pattern in `viewport/xs.json`)*
 
 - **No static flavour** — every viewport size is itself a mode; there is no viewport-independent constant. 6 modes × 2 tokens (`min_width`, `max_width`) = 12 tokens.
 - **Modes**: `xs.json`, `sm.json`, `md.json`, `lg.json`, `xl.json`, `2xl.json`, one file per viewport range. `xl` is the base viewport.

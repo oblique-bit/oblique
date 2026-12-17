@@ -65,7 +65,7 @@ Section title / purpose / guideline / subtitle / tier letter all come from `regi
 
 The tier subtitles ("Global Tokens", "Semantic Tokens", "Component Tokens") of the tier header bars come from `registry.json` → `tierSubtitles`. They are shown in the text layer `__sectionSubTitle` of the `section_bar` variants; the builder adds that layer (hidden by default) when a variant has none.
 
-The **page header** texts (intro and two columns) come from `registry.json` → `pageIntro`; `../_shared/page-intro.plugin.js` fills them (format in that file). The family description of the tokens (`token_family_docs`) is not shown on the page. The foundation name (`Responsiveness`) comes from `registry.json` → `foundationName`.
+The **page header** texts (intro and two columns) come from `registry.json` → `pageIntro`; `../_shared/page-intro.plugin.js` fills them (format in that file). The family description of the tokens (`_docs.token_family_info`) is not shown on the page. The foundation name (`Responsiveness`) comes from `registry.json` → `foundationName`.
 
 ## Usage
 

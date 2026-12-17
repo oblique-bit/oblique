@@ -188,7 +188,7 @@ In Figma, each mode collection is a variable collection, with one Figma mode per
 
 ### **Documentation nodes**
 
-One per token family, holding the family's description. See Signal 1 below.
+One per token family: `<family>._docs.token_family_info`, holding the family's description as text (`$type: "text"`). See Signal 1 below.
 
 ---
 
@@ -198,7 +198,7 @@ Most tokens are ordinary, consumable design values. A few are "special": documen
 
 ### **Signal 1: Name (token vs documentation)**
 
-A node named `token_family_docs` (in some files `_docs.token_family_info`) is a documentation node, **not a styling token**. It holds the description of a token family. Ignore it when you pick tokens. Every other node is a real token.
+A node named `_docs.token_family_info` is a documentation node, **not a styling token**. It holds the description of a token family and carries the label `[DOCS-ONLY]` (Signal 3). Ignore it when you pick tokens. Every other node is a real token.
 
 ### **Signal 2: Folder / tier (who consumes it)**
 
@@ -216,10 +216,12 @@ A token's `$description` may begin with **at most one** label. The label lives i
 |---|---|
 | *(none)* | Normal: used in both Figma and code. |
 | `[FIGMA-ONLY]` | Figma applies it automatically; developers can ignore it. |
-| `[NO-FIGMA]` | Not in Figma; developers apply it in code. |
-| `[NO-CODE]` | Exists only to complete a set: used by neither Figma nor code. |
+| `[NO-FIGMA]` | Kept out of Figma on purpose; developers apply it in code. |
+| `[DOCS-ONLY]` | The description of a token family, on every documentation node. Not a design value. |
 
-`[NO-CODE]` is **not** the same as `[FIGMA-ONLY]`: `[FIGMA-ONLY]` means Figma actively applies the token; `[NO-CODE]` means the token is used nowhere and exists only so a set is structurally complete.
+In code, skip every token whose `$description` starts with `[FIGMA-ONLY]` or `[DOCS-ONLY]`.
+
+`[NO-FIGMA]` records a decision. The token stays out of Figma in one of three ways: a tool does not accept it, its token set is not exported (status `source` in Tokens Studio, for example the mode selectors), or a cleanup script removes it after the export. A token that should be in Figma but that a tool cannot take yet, for example the rem values, has no label.
 
 ### **`$extensions`**
 

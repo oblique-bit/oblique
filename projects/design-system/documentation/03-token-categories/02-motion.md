@@ -2,7 +2,7 @@
 
 > Primitive duration steps (instant, fast, medium, slow, slower) and easing curves (linear, ease_out, ease_in, ease_in_out). Referenced by semantic motion tokens.
 >
-> *(`ob.p.motion.token_family_docs.description` in [`02_primitive/motion.json`](../../src/lib/themes/02_primitive/motion.json). The semantic layer has no single family description; it carries one per sub-family, quoted in the sections below.)*
+> *(`ob.p.motion._docs.token_family_info` in [`02_primitive/motion.json`](../../src/lib/themes/02_primitive/motion.json). The semantic layer has no single family description; it carries one per sub-family, quoted in the sections below.)*
 
 ## At a glance
 
@@ -61,7 +61,7 @@ The two sub-families are split across files by whether the motion mode changes t
 
 > Mode-independent easing curve tokens — standard, entrance, exit, and emphasis. Not affected by motion mode.
 >
-> *(`token_family_docs.description` in `motion/static.json`)*
+> *(`_docs.token_family_info` in `motion/static.json`)*
 
 | Token | Resolves to | `$description` |
 |---|---|---|
@@ -76,7 +76,7 @@ The two sub-families are split across files by whether the motion mode changes t
 
 > Motion tokens for the Enabled motion mode — durations from instant to relaxed for animated UI interactions.
 >
-> *(`token_family_docs.description` in `motion/mode/enabled.json`)*
+> *(`_docs.token_family_info` in `motion/mode/enabled.json`)*
 
 | Token | `$description` (from `enabled.json`) |
 |---|---|
@@ -110,7 +110,7 @@ In `disabled.json` the four non-instant tokens carry the `$description` "Reduced
 
 > Motion tokens for the Disabled motion mode — all durations set to zero for reduced-motion accessibility.
 >
-> *(`token_family_docs.description` in `motion/mode/disabled.json`)*
+> *(`_docs.token_family_info` in `motion/mode/disabled.json`)*
 
 **Easing is not duplicated per mode.** The four curves in `motion/static.json` are the same in both modes.
 

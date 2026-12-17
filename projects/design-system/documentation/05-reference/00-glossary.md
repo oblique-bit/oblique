@@ -145,17 +145,17 @@ The fields of a token in the JSON (DTCG format):
 - **`$type`:** the kind of value, for example `color`, `dimension` or `boxShadow`. It controls how Tokens Studio exports the token to Figma. See [Token Types](02-token-types.md).
 - **`$description`:** what the token is for. Tokens Studio copies it into the description of the Figma variable.
 
-### **Consumption labels: `[FIGMA-ONLY]`, `[NO-FIGMA]`, `[NO-CODE]`**
+### **Consumption labels: `[FIGMA-ONLY]`, `[NO-FIGMA]`, `[DOCS-ONLY]`**
 A token description can start with one label. The label says where the token is used:
 - **No label:** in Figma and in code.
 - **`[FIGMA-ONLY]`:** Figma applies it. Developers can ignore it.
-- **`[NO-FIGMA]`:** not in Figma. Developers apply it in code.
-- **`[NO-CODE]`:** neither Figma nor code uses it. It exists only to complete a set.
+- **`[NO-FIGMA]`:** kept out of Figma on purpose. Developers apply it in code.
+- **`[DOCS-ONLY]`:** the description of a token family, on every documentation node. Developers skip it.
 
 See [Architecture: Token Classification](../01-introduction/01-architecture.md#signal-3-description-consumption-labels).
 
 ### **Documentation node**
-A node named `token_family_docs` (in some files `_docs.token_family_info`). It holds the description of a token family. It is not a styling token: ignore it when you pick tokens. The `_docs` nodes are also string variables in Figma. See [Architecture: Token Classification](../01-introduction/01-architecture.md#signal-1-name-token-vs-documentation).
+A node named `_docs.token_family_info`, one per token family. It holds the description of the family as text and carries the label `[DOCS-ONLY]`. It is not a styling token: ignore it when you pick tokens. In Figma it is a string variable when its token set is exported. See [Architecture: Token Classification](../01-introduction/01-architecture.md#signal-1-name-token-vs-documentation).
 
 ### **Composite token**
 A token whose value has several parts, for example a typography token (font family, font size, font weight, line height and more) or a shadow token (offset, blur, spread, color). A Figma variable holds one value only, so Tokens Studio exports composite tokens in other ways:

@@ -96,7 +96,7 @@ Defined mappings:
 
 > **`$type` values are immutable: do not rename them.** These identifiers are Tokens Studio's internal conventions. Renaming any `$type` value (e.g. `boxShadow` → `box_shadow`) causes Tokens Studio to fall back to `other`, silently dropping the token from all Figma export pipelines. The path segment (left column) follows Oblique's snake\_case rule; the `$type` value (right column) follows Tokens Studio's camelCase convention. Both are intentional and coexist by design. See [Tokens Studio `$type` Exceptions](../01-introduction/02-naming.md#tokens-studio-type-exceptions) in the naming reference.
 
-> **Note on `other`**: `other` is the correct type for a token or node that carries no styling value: the mode selectors and the `token_family_docs` descriptions (see *Configuration & documentation tokens* in [Architecture](../01-introduction/01-architecture.md)). These are intentionally `other` and need no `{type}` path segment: rule R1 exists so consumers can read a *styling* type from the path, which does not apply here. `other` is a problem only when used as a catch-all on a token that does hold a styling value.
+> **Note on `other`**: `other` is the correct type for a token that carries no styling value: the mode selectors (see *Configuration & documentation tokens* in [Architecture](../01-introduction/01-architecture.md)). They are intentionally `other` and need no `{type}` path segment: rule R1 exists so consumers can read a *styling* type from the path, which does not apply here. `other` is a problem only when used as a catch-all on a token that does hold a styling value. The documentation nodes (`_docs.token_family_info`) carry no styling value either, but use `text`, so that they reach Figma as string variables.
 
 Per the DTCG format, type must not be inferred from the file or folder an object is stored in. The `$type` annotation is authoritative. The `{type}` path segment and `$type` must independently convey the type: neither replaces the other.
 
@@ -185,8 +185,8 @@ The tables below list the types used in Oblique token files (via `$type`), mappe
 
 | Oblique `$type` | DTCG | Tokens Studio | Figma Variables | Notes |
 |-----------------|----------|---------------|-----------------|-------|
-| `other` | Not specified | Unofficial | Not supported | Tokens Studio's type for values with no styling meaning. Correct for the *Configuration & documentation tokens*: mode selectors and `token_family_docs`. A problem only when used as a catch-all on a token that has a real styling value. |
-| `text` | Not specified | Unofficial → `string` | **String** | Tokens Studio label for string/text tokens. |
+| `other` | Not specified | Unofficial | Not supported | Tokens Studio's type for values with no styling meaning. Correct for the mode selectors (*Configuration & documentation tokens*). A problem only when used as a catch-all on a token that has a real styling value. |
+| `text` | Not specified | Unofficial → `string` | **String** | Tokens Studio label for string/text tokens. Used by the documentation nodes (`_docs.token_family_info`). |
 | `asset` | Not specified | Unofficial | Not supported | Asset references, for example an icon name. Not in the DTCG format. No Figma variable binding. |
 
 ---
