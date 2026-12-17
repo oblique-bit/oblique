@@ -14,21 +14,21 @@
             "selector": {
               "$type": "other",
               "$value": ".ob-density-compact",
-              "$description": "Developer-facing class. The application adds it to a container to activate compact density."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate compact density."
             }
           },
           "standard": {
             "selector": {
               "$type": "other",
               "$value": "default",
-              "$description": "standard is the base density mode \u2014 no class is applied. It is the first-paint default."
+              "$description": "[NO-FIGMA] standard is the base density mode \u2014 no class is applied. It is the first-paint default."
             }
           },
           "spacious": {
             "selector": {
               "$type": "other",
               "$value": ".ob-density-spacious",
-              "$description": "Developer-facing class. The application adds it to a container to activate spacious density."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate spacious density."
             }
           },
           "multiplier": {

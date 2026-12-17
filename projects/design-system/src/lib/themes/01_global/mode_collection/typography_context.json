@@ -14,14 +14,14 @@
             "selector": {
               "$type": "other",
               "$value": "default",
-              "$description": "interface is the base typography-context mode \u2014 no class is applied. It is the first-paint default."
+              "$description": "[NO-FIGMA] interface is the base typography-context mode \u2014 no class is applied. It is the first-paint default."
             }
           },
           "prose": {
             "selector": {
               "$type": "other",
               "$value": ".ob-typography-context-prose",
-              "$description": "Developer-facing class. The application adds it to a container to activate prose typography context."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate prose typography context."
             }
           }
         }

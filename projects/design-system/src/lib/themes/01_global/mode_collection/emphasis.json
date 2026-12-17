@@ -14,14 +14,14 @@
             "selector": {
               "$type": "other",
               "$value": "default",
-              "$description": "High is the base emphasis mode \u2014 no class is applied. It is the first-paint default; low overrides it via .ob-emphasis-low."
+              "$description": "[NO-FIGMA] High is the base emphasis mode \u2014 no class is applied. It is the first-paint default; low overrides it via .ob-emphasis-low."
             }
           },
           "low": {
             "selector": {
               "$type": "other",
               "$value": ".ob-emphasis-low",
-              "$description": "Developer-facing class. The application adds it to a container to activate low-emphasis colour resolution."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate low-emphasis colour resolution."
             }
           }
         }

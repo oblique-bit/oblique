@@ -21,14 +21,14 @@
             "selector": {
               "$type": "other",
               "$value": "default",
-              "$description": "Light is the base lightness mode \u2014 no class is applied to <body>. It is the first-paint default; dark overrides it via .ob-lightness-dark."
+              "$description": "[NO-FIGMA] Light is the base lightness mode \u2014 no class is applied to <body>. It is the first-paint default; dark overrides it via .ob-lightness-dark."
             }
           },
           "dark": {
             "selector": {
               "$type": "other",
               "$value": ".ob-lightness-dark",
-              "$description": "Developer-facing class. The application adds it to <body> to activate the dark lightness mode, overriding the light base."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to activate the dark lightness mode, overriding the light base."
             }
           }
         }

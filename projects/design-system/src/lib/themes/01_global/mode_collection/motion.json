@@ -14,14 +14,14 @@
             "selector": {
               "$type": "other",
               "$value": "default",
-              "$description": "enabled is the base motion mode \u2014 no class is applied. It is the first-paint default."
+              "$description": "[NO-FIGMA] enabled is the base motion mode \u2014 no class is applied. It is the first-paint default."
             }
           },
           "disabled": {
             "selector": {
               "$type": "other",
               "$value": ".ob-motion-disabled",
-              "$description": "Developer-facing class. The application adds it to <body> to disable motion."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to <body> to disable motion."
             }
           }
         }

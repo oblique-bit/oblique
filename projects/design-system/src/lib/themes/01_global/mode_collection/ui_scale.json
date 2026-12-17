@@ -14,21 +14,21 @@
             "selector": {
               "$type": "other",
               "$value": ".ob-component-size-sm",
-              "$description": "Developer-facing class. The application adds it to a container to activate the small component size."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate the small component size."
             }
           },
           "md": {
             "selector": {
               "$type": "other",
               "$value": "default",
-              "$description": "md is the base ui_scale mode \u2014 no class is applied. It is the first-paint default."
+              "$description": "[NO-FIGMA] md is the base ui_scale mode \u2014 no class is applied. It is the first-paint default."
             }
           },
           "lg": {
             "selector": {
               "$type": "other",
               "$value": ".ob-component-size-lg",
-              "$description": "Developer-facing class. The application adds it to a container to activate the large component size."
+              "$description": "[NO-FIGMA] Developer-facing class. The application adds it to a container to activate the large component size."
             }
           },
           "multiplier": {
