@@ -223,7 +223,7 @@
           "_docs": {
             "token_family_info": {
               "$type": "text",
-              "$value": "Interactive state colors for components. Light/Dark and High/Low emphasis modes apply — all 4 mode combinations resolve to distinct values. No border token — fg covers text, border, and icon color as a single unified value per state. Use: Interactive component states — buttons, links, form controls, and focusable elements. Avoid: Static decorative elements. Status communication — use the status scale instead."
+              "$value": "Interaction colors for buttons, links, form controls and other focusable elements. fg, bg and border follow the lightness and emphasis modes. emphasis_none, visited and focus_ring follow only the lightness mode. Use: interactive elements and their states. Avoid: static decoration, and status (use the status colors)."
             }
           },
           "fg": {
