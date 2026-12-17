@@ -38,7 +38,7 @@ Design tokens answer these demands directly.
 - Modes make accessibility needs easier to meet, for example reduced motion
 
 ### What this Design System release contains
-This release is called Ob-DS Next – Tokens Preview Public Preview. It contains:
+**Oblique Next Design System – Public Preview** contains:
 - Design tokens as JSON files for color, typography, dimension, and more
 - Modes: lightness (light/dark), emphasis, UI scale, typography context, density, viewport, motion
 - Figma library with token-based variables, styles and variable modes
@@ -68,12 +68,17 @@ This release is called Ob-DS Next – Tokens Preview Public Preview. It contains
 
 ## Token types
 
-Sorted along two axes. **Tiers** define where a token sits in the reference chain. **Categories** define what kind of value it holds and cut across every tier. For what the `$type` field means and how it maps to Tokens Studio and Figma, see [Token Types](05-reference/02-token-types.md).
+Each token has a tier and a category:
+
+- **Tier:** where the token sits in the reference chain: global, primitive, semantic or component.
+- **Category:** what kind of value the token holds: color, dimension, typography, motion, border or shadow. A category can appear in several tiers. Color, for example, has primitive and semantic tokens.
+
+For what the `$type` field means and how it maps to Tokens Studio and Figma, see [Token Types](05-reference/02-token-types.md).
 
 ### Tiers
 - [Global Tokens](02-token-tiers/01-global.md): `ob.g.*`
 - [Primitive Tokens](02-token-tiers/02-primitive.md): `ob.p.*`
-- [Semantic Tokens](02-token-tiers/03-semantic.md): S1/S2/`ob.s.*`
+- [Semantic Tokens](02-token-tiers/03-semantic.md): `ob.s.*`
 - [Component Tokens](02-token-tiers/04-component.md): `ob.c.*` and `ob.h.*`
 
 ### Categories

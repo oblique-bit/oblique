@@ -51,20 +51,20 @@ Foundational colors for backgrounds, text, borders, and shadows:
 
 #### Interaction Colors
 Colors for interactive elements:
-- **`fg`, `bg`, `border`**: Follow the emphasis mode (high/low)
-- **`emphasis_none`**: Interactive surfaces that stay neutral in every emphasis mode, for example cards, table rows, menu items, tags
-- **`visited`**: Visited links
-- **`focus_ring`**: Keyboard focus
+- **`fg`, `bg`, `border`**: Buttons, links, form controls and other focusable elements. They follow the emphasis mode (high/low).
+- **`emphasis_none`**: The disabled look, and neutral interactive surfaces such as cards, table rows, menu items and tags. The emphasis mode does not change them.
+- **`visited`**: Text color of visited links
+- **`focus_ring`**: Focus ring for keyboard focus
 
 [View Interaction Colors Documentation →](06-semantic-interaction.md)
 
 #### Status Colors
 Colors that communicate a system or process state:
-- **Info**: Information, tips, additional context
-- **Resolved**: Positive results, completed states, confirmations
-- **Critical**: Errors, failed states
-- **Attention**: Warnings, states that need attention
-- **Fatal**: Emergencies
+- **`info`**: General information, tips and announcements. No urgency.
+- **`critical`**: Errors, system failures and urgent alerts
+- **`resolved`**: A task or a process is complete, with a positive outcome
+- **`attention`**: Warnings and items to review. Not critical.
+- **`fatal`**: Emergencies, for example a danger to the population
 
 [View Status Colors Documentation →](07-semantic-status.md)
 
