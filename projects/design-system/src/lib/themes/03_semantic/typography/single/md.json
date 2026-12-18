@@ -246,7 +246,7 @@
               },
               "normal": {
                 "$type": "letterSpacing",
-                "$value": "auto",
+                "$value": "0",
                 "$description": "Default letter spacing for body and labels.\nHas to be convertered to em!"
               },
               "wide": {
