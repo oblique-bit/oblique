@@ -55,6 +55,8 @@
     "03_semantic/dimension/rem/density/compact",
     "03_semantic/dimension/rem/density/spacious",
     "03_semantic/dimension/rem/density/static",
+    "04_component/atom/icon/01_color",
+    "04_component/atom/icon/02_layout",
     "04_component/molecule/header/xl",
     "04_component/molecule/header/xs",
     "04_component/molecule/header/sm",
