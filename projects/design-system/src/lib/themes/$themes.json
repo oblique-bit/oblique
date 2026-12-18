@@ -154,6 +154,7 @@
       "02_primitive/typography": "source",
       "02_primitive/motion": "source",
       "02_primitive/dimension": "source",
+      "05_html/link/link": "enabled",
       "01_global/mode_collection/emphasis": "source",
       "01_global/mode_collection/lightness": "source",
       "01_global/mode_collection/viewport": "source",
