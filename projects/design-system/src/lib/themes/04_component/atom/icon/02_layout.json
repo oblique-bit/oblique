@@ -1,0 +1,85 @@
+{
+  "ob": {
+    "c": {
+      "icon": {
+        "token_family_docs": {
+          "description": {
+            "$type": "other",
+            "$value": "Layout and size tokens for the Icon atom — static, component, and inline-text size variants.",
+            "$description": "[DOCS-ONLY]"
+          }
+        },
+        "static": {
+          "size": {
+            "xs": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.static.ui_scale.spacing.xs.px}",
+              "$description": "16px fixed. Does not react to ui_scale mode."
+            },
+            "sm": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.static.ui_scale.spacing.sm.px}",
+              "$description": "20px fixed. Does not react to ui_scale mode."
+            },
+            "md": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.static.ui_scale.spacing.md.px}",
+              "$description": "Default. 24px fixed. Does not react to any size mode."
+            },
+            "lg": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.static.ui_scale.spacing.xl.px}",
+              "$description": "32px fixed. Does not react to ui_scale mode."
+            }
+          }
+        },
+        "ui_scale": {
+          "size": {
+            "xs": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.dynamic.ui_scale.spacing.xs.px}",
+              "$description": "Smallest icon size. Reacts to ui_scale mode."
+            },
+            "sm": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.dynamic.ui_scale.spacing.sm.px}",
+              "$description": "Small icon size. Reacts to ui_scale mode."
+            },
+            "md": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.dynamic.ui_scale.spacing.md.px}",
+              "$description": "Default icon size. Reacts to ui_scale mode."
+            },
+            "lg": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.dynamic.ui_scale.spacing.xl.px}",
+              "$description": "Large icon size. Reacts to ui_scale mode."
+            }
+          }
+        },
+        "typography_context": {
+          "size": {
+            "body": {
+              "$type": "sizing",
+              "$value": "{ob.s.dimension.dynamic.typography_context.md}",
+              "$description": "Inline icon size for body text only. Reacts to typography_context mode."
+            }
+          }
+        },
+        "inline_text": {
+          "body": {
+            "spacing": {
+              "vertical": {
+                "offset": {
+                  "$type": "spacing",
+                  "$value": "{ob.s.dimension.static.ui_scale.micro.sm.px}",
+                  "$description": "Upward optical baseline offset for inline icons with adjacent capital letters. Fixed at 2px (= 0.125em at 16px base). Figma does not support em units — devs should implement as 0.125em in CSS so the offset scales proportionally with the adjacent text size. Does not react to any mode."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
