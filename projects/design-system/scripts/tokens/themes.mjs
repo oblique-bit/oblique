@@ -30,6 +30,12 @@
 import {readdirSync, readFileSync} from 'node:fs';
 import {checkoutThemeFiles} from './git.mjs';
 
+// Order of the mode blocks in the CSS, as in the old 01_global/modes.json. Without this list the
+// blocks follow the file names (density first). The order matters: when two mode classes on the
+// same element set the same variable, the later block wins (for example .ob-emphasis-low and
+// .ob-lightness-dark). An axis that is not in the list comes last.
+const AXIS_ORDER = ['viewport', 'lightness', 'emphasis', 'ui_scale', 'density', 'typography_context', 'motion'];
+
 export function listModes(themesPath) {
 	checkoutThemeFiles(themesPath);
 	return buildModes(themesPath);
@@ -105,7 +111,13 @@ function readModeGroups(themesFolder) {
 								isDefault: def.selector.$value === 'default',
 							}));
 			return {group: axis, modes};
-		});
+		})
+		.sort((a, b) => axisRank(a.group) - axisRank(b.group) || a.group.localeCompare(b.group));
+}
+
+function axisRank(axis) {
+	const index = AXIS_ORDER.indexOf(axis);
+	return index === -1 ? AXIS_ORDER.length : index;
 }
 
 function themeFor(themes, name, group) {
