@@ -13,6 +13,24 @@ StyleDictionary.registerTransform(kebabTransform);
 StyleDictionary.registerTransform(colorTransform);
 StyleDictionary.registerPreprocessor(compositionPreprocessor);
 
+// Tokens Studio stores px line heights as plain numbers: roundTo needs unitless operands, or Figma gets 0.
+// CSS reads a plain line-height number as a multiplier, so the px unit is added after the math is resolved.
+const lineHeightPxTransform = {
+	name: 'ob/lineHeight/px',
+	type: 'value',
+	transitive: true,
+	filter: token => ['lineHeight', 'typography'].includes(token.$type ?? token.type),
+	transform: token => {
+		const value = token.$value ?? token.value;
+		const addPx = v => (/^-?\d+(\.\d+)?$/.test(String(v)) && Number(v) !== 0 ? `${v}px` : v);
+		if ((token.$type ?? token.type) !== 'typography') {
+			return addPx(value);
+		}
+		return value && typeof value === 'object' && value.lineHeight !== undefined ? {...value, lineHeight: addPx(value.lineHeight)} : value;
+	},
+};
+StyleDictionary.registerTransform(lineHeightPxTransform);
+
 export async function generateCSS(modes, libFolder) {
 	const components = listComponents(modes, libFolder);
 	for (const config of buildConfigs(modes, libFolder, components)) {
@@ -37,8 +55,9 @@ function buildConfigs(modes, libFolder, components) {
 							kebabTransform.name,
 							colorTransform.name,
 							'ts/color/modifiers',
-							'ts/size/px',
 							'ts/resolveMath',
+							'ts/size/px',
+							lineHeightPxTransform.name,
 							'ts/shadow/innerShadow',
 						],
 						files: [
