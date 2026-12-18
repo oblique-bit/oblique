@@ -532,7 +532,7 @@
       "letter_spacing_px": {
         "0": {
           "$type": "letterSpacing",
-          "$value": "auto",
+          "$value": "0",
           "$description": "For font sizes 4xl, 5xl, 6xl for a more compact visual appearance. \nHas to be convertered to em!"
         },
         "50": {
